@@ -1,0 +1,18 @@
+run_at 2026-11-28T12:04:23
+command .venv/Scripts/python.exe -I scripts/backtest/rerun_2026.py
+
+Viran FI award notices 2026 (no direct awards) with tenders_received: 954; signals after dedupe: {'single': 132, 'normal': 239}; last observed date 2026-11-27
+single/2026                          n= 132  hits  10 (TED-only 9)  control (TED-only) 20.40 [11-29]  lift 0.4412  observable window median 113.0 d
+single/since 1.10.2026/TED open      n=  15  hits   0 (TED-only 0)  control (TED-only) 1.25 [0-4]  lift 0.0  observable window median 38 d
+normal/2026                          n= 239  hits  11 (TED-only 9)  control (TED-only) 33.15 [25-42]  lift 0.2715  observable window median 100 d
+normal/since 1.10.2026/TED open      n=  38  hits   0 (TED-only 0)  control (TED-only) 1.00 [0-2]  lift 0.0  observable window median 23.5 d
+  2026-01-30 ted:FI:69033-2026 -> 2026-06-05 388075-2026 lead 126 d | Maatalouslomituspalveluiden hankinta Etelä-Suomen  -> Maatalouslomituspalveluiden hankinta Etelä-Suomen 
+  2026-01-30 hilma:FI:39499_20260130 -> 2026-06-05 388075-2026 lead 126 d | Maatalouslomituspalveluiden hankinta Etelä-Suomen  -> Maatalouslomituspalveluiden hankinta Etelä-Suomen 
+  2026-01-29 ted:FI:64490-2026 -> 2026-03-13 175430-2026 lead 43 d | Puutavarat ja rakennuslevyt -> Rakennesuunnittelupalvelujen puitejärjestely 2026-
+  2026-01-25 hilma:FI:38920_20260125 -> 2026-07-23 510802-2026 lead 179 d | 931519/ HUSK Yleisäänentoistojärjestelmien uudisha -> HUSK Kameravalvontajärjestelmien asennus-, huolto-
+  2026-06-23 hilma:FI:52203_20260623 -> 2026-11-05 hilma:FI:61272_20261105 lead 135 d | Nurmeksen kaupungin ja sen tytäryhteisöjen tilinta -> Outokummun kaupungin ja sen tytäryhteisöjen tilint
+  2026-03-18 ted:FI:186087-2026 -> 2026-10-14 710921-2026 lead 210 d | Maanmuokkaus-, kunnostusojitus- ja soiden ennallis -> Kaivinkonemuokkaus- ja soiden ennallistamispalvelu
+  2026-08-18 ted:FI:570790-2026 -> 2026-09-21 649124-2026 lead 34 d | Potilasvalvontalaite MRI, Pohjois-Savon hyvinvoint -> Artroskopiatornit, Pohjois-Savon hyvinvointialue
+  2026-06-09 ted:FI:395154-2026 -> 2026-06-10 hilma:FI:51243_20260610 lead 1 d | Uudelleen kilpailutus: Vuokra-autopalvelu 2026-202 -> 3D-skannerin hankinta ohjelmistoineen / Pohjois-Ka
+  2026-08-18 hilma:FI:55045_20260818 -> 2026-08-31 599460-2026 lead 13 d | 3D-skannerin hankinta ohjelmistoineen / Pohjois-Ka -> Pyöräalusteinen kaivinkone / Pohjois-Karjalan koul
+  2026-07-09 ted:FI:473718-2026 -> 2026-09-22 652581-2026 lead 75 d | Tarjouskilpailu reittipohjaisista joukkoliikennepa -> Reittipohjaiset joukkoliikennepalvelut, brutto, ta

@@ -1,0 +1,461 @@
+{
+ "run_at": "2026-11-28T13:08:06",
+ "method": "quotes compared after collapsing whitespace; case-sensitive substring match",
+ "cases": [
+  {
+   "case_id": "inhouse-vantaa-kerava-payroll",
+   "signal_quote_found": true,
+   "signal_date_found_in_source": true,
+   "link_quote": "Sarastia Oy on ollut ainoa tuottaja, joka on pystynyt tarjoamaan hankintayksikölle palkanlaskentapalvelut ja niiden käyttöönottoprojektin",
+   "link_quote_where": "sources/mao_154_2024.txt",
+   "link_quote_found": true,
+   "tender_subject_found": true,
+   "context_quote_found": null,
+   "tender_notice_type": "cn-standard",
+   "first_notice": {
+    "source": "TED",
+    "ref": "ted:FI:779282-2024",
+    "date": "2024-12-19",
+    "kind": "call",
+    "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – Palkanlaskentapalvelu ja HR-järjestelmäratkaisu",
+    "jaccard": 1.0
+   },
+   "first_notice_candidates": [
+    {
+     "source": "TED",
+     "ref": "ted:FI:779282-2024",
+     "date": "2024-12-19",
+     "kind": "call",
+     "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – Palkanlaskentapalvelu ja HR-järjestelmäratkaisu",
+     "jaccard": 1.0
+    },
+    {
+     "source": "TED",
+     "ref": "ted:FI:779282-2024",
+     "date": "2024-12-19",
+     "kind": "call",
+     "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – Palkanlaskentapalvelu ja HR-järjestelmäratkaisu",
+     "jaccard": 1.0
+    }
+   ],
+   "first_notice_method": "same buyer id, call/PIN/market consultation, title-stem Jaccard >= 0.5 and >= 2 shared stems, Viran notices.parquet or TED (2 years up to the tender)"
+  },
+  {
+   "case_id": "inhouse-luhva-payroll",
+   "signal_quote_found": true,
+   "signal_date_found_in_source": true,
+   "link_quote": "Länsi-Uudenmaan hyvinvointialueen palkka- ja matka- sekä kululaskupalvelut ovat ulkoistettu tällä hetkellä Sarastia Oy:lle.",
+   "link_quote_where": "TED 595914-2025 notice text",
+   "link_quote_found": true,
+   "tender_subject_found": true,
+   "context_quote_found": null,
+   "tender_notice_type": "cn-standard",
+   "first_notice": {
+    "source": "TED",
+    "ref": "ted:FI:595914-2025",
+    "date": "2025-09-12",
+    "kind": "market consultation",
+    "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – HR- ja palkkajärjestelmän sekä palveluiden ulkoistuksen hankinta",
+    "jaccard": 1.0
+   },
+   "first_notice_candidates": [
+    {
+     "source": "TED",
+     "ref": "ted:FI:595914-2025",
+     "date": "2025-09-12",
+     "kind": "market consultation",
+     "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – HR- ja palkkajärjestelmän sekä palveluiden ulkoistuksen hankinta",
+     "jaccard": 1.0
+    },
+    {
+     "source": "TED",
+     "ref": "ted:FI:633631-2025",
+     "date": "2025-09-29",
+     "kind": "call",
+     "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – Osallistumispyyntö: HR- ja palkkajärjestelmän sekä palveluiden ulkoistuksen hankinta",
+     "jaccard": 1.0
+    },
+    {
+     "source": "TED",
+     "ref": "ted:FI:633631-2025",
+     "date": "2025-09-29",
+     "kind": "call",
+     "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – Osallistumispyyntö: HR- ja palkkajärjestelmän sekä palveluiden ulkoistuksen hankinta",
+     "jaccard": 1.0
+    }
+   ],
+   "first_notice_method": "same buyer id, call/PIN/market consultation, title-stem Jaccard >= 0.5 and >= 2 shared stems, Viran notices.parquet or TED (2 years up to the tender)"
+  },
+  {
+   "case_id": "inhouse-kauniainen-payroll",
+   "signal_quote_found": true,
+   "signal_date_found_in_source": true,
+   "link_quote": "Lisäksi osa palkanlaskentapalveluista ostetaan Sarastia Oy:ltä.",
+   "link_quote_where": "Viran documents.parquet, ted:FI:385220-2026 / Liite 1 Hankinnan kohteen kuvaus palkanlaskentapalvelu ja HR-järjestelmä.pdf",
+   "link_quote_found": true,
+   "tender_subject_found": true,
+   "context_quote_found": null,
+   "tender_notice_type": "cn-standard",
+   "first_notice": {
+    "source": "TED",
+    "ref": "ted:FI:215109-2026",
+    "date": "2026-03-30",
+    "kind": "PIN",
+    "title": "Suomi – Henkilöstö- ja palkanlaskentapalvelut – Palkanlaskentapalveluiden ulkoistaminen (ml. liikkeenluovutus) ja HR-järjestelmä",
+    "jaccard": 1.0
+   },
+   "first_notice_candidates": [
+    {
+     "source": "TED",
+     "ref": "ted:FI:215109-2026",
+     "date": "2026-03-30",
+     "kind": "PIN",
+     "title": "Suomi – Henkilöstö- ja palkanlaskentapalvelut – Palkanlaskentapalveluiden ulkoistaminen (ml. liikkeenluovutus) ja HR-järjestelmä",
+     "jaccard": 1.0
+    },
+    {
+     "source": "Viran",
+     "ref": "ted:FI:385220-2026",
+     "date": "2026-06-04",
+     "kind": "call",
+     "title": "Suomi – Henkilöstö- ja palkanlaskentapalvelut – Palkanlaskentapalveluiden ulkoistaminen (ml. liikkeenluovutus) ja HR-järjestelmän hankinta",
+     "jaccard": 1.0
+    },
+    {
+     "source": "Viran",
+     "ref": "hilma:FI:50693_20260604",
+     "date": "2026-06-04",
+     "kind": "call",
+     "title": "Palkanlaskentapalveluiden ulkoistaminen (ml. liikkeenluovutus) ja HR-järjestelmän hankinta",
+     "jaccard": 1.0
+    },
+    {
+     "source": "TED",
+     "ref": "ted:FI:385220-2026",
+     "date": "2026-06-04",
+     "kind": "call",
+     "title": "Suomi – Henkilöstö- ja palkanlaskentapalvelut – Palkanlaskentapalveluiden ulkoistaminen (ml. liikkeenluovutus) ja HR-järjestelmän hankinta",
+     "jaccard": 1.0
+    },
+    {
+     "source": "TED",
+     "ref": "ted:FI:385220-2026",
+     "date": "2026-06-04",
+     "kind": "call",
+     "title": "Suomi – Henkilöstö- ja palkanlaskentapalvelut – Palkanlaskentapalveluiden ulkoistaminen (ml. liikkeenluovutus) ja HR-järjestelmän hankinta",
+     "jaccard": 1.0
+    }
+   ],
+   "first_notice_method": "same buyer id, call/PIN/market consultation, title-stem Jaccard >= 0.5 and >= 2 shared stems, Viran notices.parquet or TED (2 years up to the tender)"
+  },
+  {
+   "case_id": "inhouse-siun-tyoterveys-finance-hr",
+   "signal_quote_found": true,
+   "signal_date_found_in_source": true,
+   "link_quote": "Raindance Nykyinen palveluntarjoaja, Meita Oy",
+   "link_quote_where": "Viran documents.parquet, ted:FI:384183-2026 / Lähtötilannekuvaus.docx",
+   "link_quote_found": true,
+   "tender_subject_found": true,
+   "context_quote_found": null,
+   "tender_notice_type": "cn-standard",
+   "first_notice": {
+    "source": "TED",
+    "ref": "ted:FI:248174-2026",
+    "date": "2026-04-13",
+    "kind": "call",
+    "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – Talous- ja henkilöstöhallinnon palvelut, Siun työterveys Oy",
+    "jaccard": 1.0
+   },
+   "first_notice_candidates": [
+    {
+     "source": "TED",
+     "ref": "ted:FI:248174-2026",
+     "date": "2026-04-13",
+     "kind": "call",
+     "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – Talous- ja henkilöstöhallinnon palvelut, Siun työterveys Oy",
+     "jaccard": 1.0
+    },
+    {
+     "source": "TED",
+     "ref": "ted:FI:248174-2026",
+     "date": "2026-04-13",
+     "kind": "call",
+     "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – Talous- ja henkilöstöhallinnon palvelut, Siun työterveys Oy",
+     "jaccard": 1.0
+    },
+    {
+     "source": "TED",
+     "ref": "ted:FI:248174-2026",
+     "date": "2026-04-13",
+     "kind": "call",
+     "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – Talous- ja henkilöstöhallinnon palvelut, Siun työterveys Oy",
+     "jaccard": 1.0
+    }
+   ],
+   "first_notice_method": "same buyer id, call/PIN/market consultation, title-stem Jaccard >= 0.5 and >= 2 shared stems, Viran notices.parquet or TED (2 years up to the tender)"
+  },
+  {
+   "case_id": "inhouse-polkka-finance-hr",
+   "signal_quote_found": true,
+   "signal_date_found_in_source": true,
+   "link_quote": "Polkan talous- ja henkilöstöhallinnon palvelut on ulkoistettu tällä hetkellä Meidän IT ja Talous Oy:lle.",
+   "link_quote_where": "TED 200932-2026 notice text",
+   "link_quote_found": true,
+   "tender_subject_found": true,
+   "context_quote_found": null,
+   "tender_notice_type": "cn-standard",
+   "first_notice": {
+    "source": "TED",
+    "ref": "ted:FI:200932-2026",
+    "date": "2026-03-24",
+    "kind": "market consultation",
+    "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – Kutsu markkinavuoropuheluun: Talous- ja henkilöstöhallinnon kokonaispalveluiden hankinta Polkka - Pohjois-Karjalan tukipalvelut oy:lle",
+    "jaccard": 0.571
+   },
+   "first_notice_candidates": [
+    {
+     "source": "TED",
+     "ref": "ted:FI:200932-2026",
+     "date": "2026-03-24",
+     "kind": "market consultation",
+     "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – Kutsu markkinavuoropuheluun: Talous- ja henkilöstöhallinnon kokonaispalveluiden hankinta Polkka - Pohjois-Karjalan tukipalvelut oy:lle",
+     "jaccard": 0.571
+    },
+    {
+     "source": "TED",
+     "ref": "ted:FI:200932-2026",
+     "date": "2026-03-24",
+     "kind": "market consultation",
+     "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – Kutsu markkinavuoropuheluun: Talous- ja henkilöstöhallinnon kokonaispalveluiden hankinta Polkka - Pohjois-Karjalan tukipalvelut oy:lle",
+     "jaccard": 0.571
+    },
+    {
+     "source": "TED",
+     "ref": "ted:FI:367882-2026",
+     "date": "2026-05-29",
+     "kind": "call",
+     "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – Talous- ja henkilöstöhallinnon kokonaispalveluiden hankinta / Polkka Oy",
+     "jaccard": 1.0
+    },
+    {
+     "source": "TED",
+     "ref": "ted:FI:367882-2026",
+     "date": "2026-05-29",
+     "kind": "call",
+     "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – Talous- ja henkilöstöhallinnon kokonaispalveluiden hankinta / Polkka Oy",
+     "jaccard": 1.0
+    },
+    {
+     "source": "TED",
+     "ref": "ted:FI:367882-2026",
+     "date": "2026-05-29",
+     "kind": "call",
+     "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – Talous- ja henkilöstöhallinnon kokonaispalveluiden hankinta / Polkka Oy",
+     "jaccard": 1.0
+    }
+   ],
+   "first_notice_method": "same buyer id, call/PIN/market consultation, title-stem Jaccard >= 0.5 and >= 2 shared stems, Viran notices.parquet or TED (2 years up to the tender)"
+  },
+  {
+   "case_id": "inhouse-taivassalo-ict",
+   "signal_quote_found": true,
+   "signal_date_found_in_source": true,
+   "link_quote": "Tilaaja on jo vuosia hankkinut hankinnan kohteena olevia palveluita mm. Tiera Oy:ltä, mutta hankintalainsäädännön muuttuessa, Taivassalon on haettava itselleen uusi palveluntuottaja. Nykyinen palvelusopimus Tieran kanssa on irtisanottu, ja sopimus päättyy 30.6.2027.",
+   "link_quote_where": "TED 757560-2026 notice text",
+   "link_quote_found": true,
+   "tender_subject_found": true,
+   "context_quote_found": null,
+   "tender_notice_type": "cn-standard",
+   "first_notice": {
+    "source": "TED",
+    "ref": "ted:FI:757560-2026",
+    "date": "2026-11-02",
+    "kind": "call",
+    "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – Taivassalon kunnan ICT-peruspalveluiden hankinta",
+    "jaccard": 1.0
+   },
+   "first_notice_candidates": [
+    {
+     "source": "TED",
+     "ref": "ted:FI:757560-2026",
+     "date": "2026-11-02",
+     "kind": "call",
+     "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – Taivassalon kunnan ICT-peruspalveluiden hankinta",
+     "jaccard": 1.0
+    },
+    {
+     "source": "TED",
+     "ref": "ted:FI:757560-2026",
+     "date": "2026-11-02",
+     "kind": "call",
+     "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – Taivassalon kunnan ICT-peruspalveluiden hankinta",
+     "jaccard": 1.0
+    }
+   ],
+   "first_notice_method": "same buyer id, call/PIN/market consultation, title-stem Jaccard >= 0.5 and >= 2 shared stems, Viran notices.parquet or TED (2 years up to the tender)"
+  },
+  {
+   "case_id": "inhouse-sastamala-ict",
+   "signal_quote_found": true,
+   "signal_date_found_in_source": true,
+   "link_quote": "Hankintarenkaalla on tällä hetkellä käytössä Tiera Oy:n (entinen Kuntien Tiera) tarjoamat käyttäjätukipalvelut",
+   "link_quote_where": "TED 688870-2026 notice text",
+   "link_quote_found": true,
+   "tender_subject_found": true,
+   "context_quote_found": null,
+   "tender_notice_type": "cn-standard",
+   "first_notice": {
+    "source": "TED",
+    "ref": "ted:FI:343340-2026",
+    "date": "2026-05-20",
+    "kind": "PIN",
+    "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – TIETOPYYNTÖ: Sastamalan ja Punkalaitumen perustietotekniikkapalvelut",
+    "jaccard": 1.0
+   },
+   "first_notice_candidates": [
+    {
+     "source": "TED",
+     "ref": "ted:FI:343340-2026",
+     "date": "2026-05-20",
+     "kind": "PIN",
+     "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – TIETOPYYNTÖ: Sastamalan ja Punkalaitumen perustietotekniikkapalvelut",
+     "jaccard": 1.0
+    },
+    {
+     "source": "TED",
+     "ref": "ted:FI:343340-2026",
+     "date": "2026-05-20",
+     "kind": "PIN",
+     "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – TIETOPYYNTÖ: Sastamalan ja Punkalaitumen perustietotekniikkapalvelut",
+     "jaccard": 1.0
+    },
+    {
+     "source": "TED",
+     "ref": "ted:FI:688870-2026",
+     "date": "2026-10-06",
+     "kind": "call",
+     "title": "Suomi – Tietokonepalvelut – Sastamalan ja Punkalaitumen hankintarenkaan perustietotekniikkapalvelut",
+     "jaccard": 1.0
+    },
+    {
+     "source": "TED",
+     "ref": "ted:FI:688870-2026",
+     "date": "2026-10-06",
+     "kind": "call",
+     "title": "Suomi – Tietokonepalvelut – Sastamalan ja Punkalaitumen hankintarenkaan perustietotekniikkapalvelut",
+     "jaccard": 1.0
+    },
+    {
+     "source": "TED",
+     "ref": "ted:FI:688870-2026",
+     "date": "2026-10-06",
+     "kind": "call",
+     "title": "Suomi – Tietokonepalvelut – Sastamalan ja Punkalaitumen hankintarenkaan perustietotekniikkapalvelut",
+     "jaccard": 1.0
+    }
+   ],
+   "first_notice_method": "same buyer id, call/PIN/market consultation, title-stem Jaccard >= 0.5 and >= 2 shared stems, Viran notices.parquet or TED (2 years up to the tender)"
+  },
+  {
+   "case_id": "inhouse-provincia-ict",
+   "signal_quote_found": true,
+   "signal_date_found_in_source": true,
+   "link_quote": "Yhteistyö nykyisen palveluntarjoajamme Meidän IT ja Talous Oy:n (Meita) kanssa päättyy kesällä 2027.",
+   "link_quote_where": "TED 697831-2026 notice text",
+   "link_quote_found": true,
+   "tender_subject_found": true,
+   "context_quote_found": null,
+   "tender_notice_type": "pin-only",
+   "first_notice": {
+    "source": "Viran",
+    "ref": "ted:FI:697831-2026",
+    "date": "2026-10-09",
+    "kind": "PIN",
+    "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – TIETOPYYNTÖ: Provincian ICT-, asiantuntija- ja kehityspalvelut",
+    "jaccard": 1.0
+   },
+   "first_notice_candidates": [
+    {
+     "source": "Viran",
+     "ref": "ted:FI:697831-2026",
+     "date": "2026-10-09",
+     "kind": "PIN",
+     "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – TIETOPYYNTÖ: Provincian ICT-, asiantuntija- ja kehityspalvelut",
+     "jaccard": 1.0
+    },
+    {
+     "source": "Viran",
+     "ref": "hilma:FI:59016_20261009",
+     "date": "2026-10-09",
+     "kind": "PIN",
+     "title": "TIETOPYYNTÖ: Provincian ICT-, asiantuntija- ja kehityspalvelut",
+     "jaccard": 1.0
+    },
+    {
+     "source": "TED",
+     "ref": "ted:FI:697831-2026",
+     "date": "2026-10-09",
+     "kind": "PIN",
+     "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – TIETOPYYNTÖ: Provincian ICT-, asiantuntija- ja kehityspalvelut",
+     "jaccard": 1.0
+    },
+    {
+     "source": "TED",
+     "ref": "ted:FI:697831-2026",
+     "date": "2026-10-09",
+     "kind": "PIN",
+     "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – TIETOPYYNTÖ: Provincian ICT-, asiantuntija- ja kehityspalvelut",
+     "jaccard": 1.0
+    }
+   ],
+   "first_notice_method": "same buyer id, call/PIN/market consultation, title-stem Jaccard >= 0.5 and >= 2 shared stems, Viran notices.parquet or TED (2 years up to the tender)"
+  },
+  {
+   "case_id": "inhouse-isonkyro-school-transport",
+   "signal_quote_found": true,
+   "signal_date_found_in_source": true,
+   "link_quote": "Isonkyrön kunnan sivistyspalvelut pyytää tarjouksia esi- ja perusopetuksen sekä lukion oppilaiden koulukuljetuksista kunnan tarpeisiin.",
+   "link_quote_where": "TED 515267-2022 notice XML",
+   "link_quote_found": true,
+   "tender_subject_found": true,
+   "context_quote_found": true,
+   "tender_notice_type": "cn-standard",
+   "first_notice": {
+    "source": "TED",
+    "ref": "ted:FI:450235-2022",
+    "date": "2022-08-17",
+    "kind": "PIN",
+    "title": "Suomi-Isokyrö: Kuljetuspalvelut (jätteen kuljetusta lukuun ottamatta)",
+    "jaccard": 1.0
+   },
+   "first_notice_candidates": [
+    {
+     "source": "TED",
+     "ref": "ted:FI:450235-2022",
+     "date": "2022-08-17",
+     "kind": "PIN",
+     "title": "Suomi-Isokyrö: Kuljetuspalvelut (jätteen kuljetusta lukuun ottamatta)",
+     "jaccard": 1.0
+    },
+    {
+     "source": "TED",
+     "ref": "ted:FI:515267-2022",
+     "date": "2022-09-21",
+     "kind": "call",
+     "title": "Suomi-Isokyrö: Kuljetuspalvelut (jätteen kuljetusta lukuun ottamatta)",
+     "jaccard": 1.0
+    },
+    {
+     "source": "TED",
+     "ref": "ted:FI:515267-2022",
+     "date": "2022-09-21",
+     "kind": "call",
+     "title": "Suomi-Isokyrö: Kuljetuspalvelut (jätteen kuljetusta lukuun ottamatta)",
+     "jaccard": 1.0
+    }
+   ],
+   "first_notice_method": "same buyer id, call/PIN/market consultation, title-stem Jaccard >= 0.5 and >= 2 shared stems, Viran notices.parquet or TED (2 years up to the tender)"
+  }
+ ],
+ "dropped": []
+}

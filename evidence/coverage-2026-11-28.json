@@ -1,0 +1,130 @@
+{
+ "run_at": "2026-11-28T15:59:42",
+ "command": ".venv/Scripts/python.exe -I pipeline/checks.py",
+ "inputs": [
+  "data/derived/rules.json",
+  "data/derived/cases.json",
+  "data/ted/probe/can_2023_2025.json",
+  "data/ted/probe/can_2026.json",
+  "data/ted/probe/cn_2021_2022.json",
+  "data/ted/probe/cn_2023_2026.json",
+  "data/ted/probe/pin_2023_2026.json",
+  "data/viran/notices.parquet",
+  "evidence/backtest-retender-variants-2026-11-28/input_can_values.json",
+  "evidence/backtest-retender-variants-2026-11-28/input_can_modif.json",
+  "evidence/backtest-rerun-2026-11-28/input_can_results.json",
+  "evidence/backtest-fitout-2026-11-28/cases.json",
+  "evidence/rule-search-2026-11-28/final_test.json",
+  "evidence/rule-search-2026-11-28/final_cases.json",
+  "evidence/inhouse-2026-11-28/forward_list_2027.csv",
+  "evidence/inhouse-2026-11-28/forward_veat_flags.csv",
+  "evidence/inhouse-2026-11-28/ted_fulltext.json",
+  "evidence/backtest-miner-discontinued-2026-11-28/cases.json",
+  "evidence/backtest-pin-to-cn-2026-11-28/cases.json",
+  "evidence/backtest-rerun-2026-11-28/cases.json",
+  "evidence/backtest-retender-variants-2026-11-28/cases.json"
+ ],
+ "code": [
+  "pipeline/flags.py",
+  "pipeline/checks.py",
+  "pipeline/contract.py",
+  "scripts/backtest/engine.py",
+  "scripts/backtest/title_retender.py",
+  "scripts/backtest/retender_variants.py",
+  "scripts/backtest/rerun.py",
+  "scripts/backtest/fitout.py",
+  "scripts/search/rulelang.py"
+ ],
+ "inputs_sha256": "8f9c539d293474535558190eeb9628892be35816ce0bd74e4cf70fca423a53f8",
+ "population": {
+  "viran FI tenders": 1615,
+  "viran: no call for tenders in the set": 373,
+  "TED-only FI calls": 24083,
+  "case tenders applied": 72,
+  "checks built from a case tender": 2
+ },
+ "titles_cut_to_160": 118,
+ "checks_json_bytes": 12577753,
+ "coverage": {
+  "viran_fi": {
+   "covered": 110,
+   "n": 1615,
+   "share": 0.0681
+  },
+  "viran_fi_with_a_call": {
+   "covered": 110,
+   "n": 1243,
+   "share": 0.0885
+  },
+  "viran_fi_covered_by_backtested_rules": 102,
+  "ted_only_fi_calls": {
+   "covered": 1835,
+   "n": 24085,
+   "share": 0.0762
+  },
+  "all": {
+   "covered": 1945,
+   "n": 25700,
+   "share": 0.0757
+  },
+  "viran_first_kind": {
+   "PIN": 180,
+   "null": 205,
+   "call": 1228,
+   "earlier notice": 2
+  },
+  "viran_covered_median_lead_days": 56.0,
+  "viran_covered_median_lead_vs_viran_days": 205,
+  "viran_covered_lead_vs_viran_positive": 21,
+  "earliest_signal_rule_viran": {
+   "rerun-failed": 86,
+   "retender-1m": 6,
+   "fitout-new-building": 1,
+   "miner-rerun": 8,
+   "miner-pin-to-call": 1,
+   "miner-new-building-fitout": 4,
+   "miner-reorg-shared-service": 2,
+   "inhouse-provider-privatised": 1,
+   "inhouse-law-transition": 1
+  },
+  "earliest_signal_rule_all": {
+   "rerun-failed": 1794,
+   "retender-1m": 102,
+   "fitout-new-building": 3,
+   "miner-rerun": 8,
+   "miner-pin-to-call": 1,
+   "miner-new-building-fitout": 4,
+   "miner-reorg-shared-service": 2,
+   "inhouse-provider-privatised": 1,
+   "inhouse-law-transition": 5,
+   "pin-to-cn": 3,
+   "inhouse-court-ends-inhouse": 3,
+   "fitout-small-buyer": 2,
+   "retender-title": 6,
+   "search-pin-in-consulting-and-social": 3,
+   "retender-renewals": 3,
+   "rerun-single-bid": 3,
+   "search-pin-in-it-and-software-same-field": 2
+  }
+ },
+ "hero_267626_2026": {
+  "covered": true,
+  "signals": [
+   {
+    "rule_id": "retender-1m",
+    "date": "2025-08-14",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/533050-2025",
+    "title": "Award notice 533050-2025: 'Hiekoitussepelin hankinta', contract ends 2026-04-30",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 249,
+    "case_id": null
+   }
+  ],
+  "viran_first": {
+   "date": "2026-04-20",
+   "notice_ref": "ted:FI:267626-2026",
+   "kind": "call"
+  }
+ }
+}

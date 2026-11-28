@@ -1,0 +1,50 @@
+run_at 2026-11-28T12:57:50
+command .venv/Scripts/python.exe -I scripts/backtest/fitout.py
+
+own CNs (<= 3 buyers) 2021-01..2026-11-27: 31522; fit-out CNs: 3738 buyer-rows; buyers: 1717
+construction signals after merging repeats within 180 d: public building CPV 101, any 4521* 176; testable anchors 2021-01-01 .. 2024-05-28 (window +182..+913 d)
+BASE RATE (all 1717 FI buyers, random date): 11.0% get a fit-out call in a random window
+
+public-building/all/all buyers           n=  53 hits   33 =  62.3%  control  27.38 =  51.7% [19-35]  lift 1.2053 draws>=hits 12/1000  median lead 339 IQR [214.5, 462.5]  | not-after-construction rate 56.1%
+public-building/all/small buyers         n=  24 hits   11 =  45.8%  control   5.93 =  24.7% [0-11]  lift 1.855 draws>=hits 1/1000  median lead 361 IQR [236.0, 593.0]  | not-after-construction rate 31.7%
+public-building/train 2021-22/all buyers n=  28 hits   18 =  64.3%  control  14.68 =  52.4% [8-20]  lift 1.2262 draws>=hits 50/1000  median lead 303.5 IQR [196.5, 369.5]
+public-building/train 2021-22/small buyers n=  12 hits    5 =  41.7%  control   2.57 =  21.4% [0-6]  lift 1.9455 draws>=hits 60/1000  median lead 236 IQR [182.5, 317.5]
+public-building/test 2023-24/all buyers  n=  25 hits   15 =  60.0%  control   12.6 =  50.4% [8-17]  lift 1.1905 draws>=hits 106/1000  median lead 402 IQR [317.0, 593.0]
+public-building/test 2023-24/small buyers n=  12 hits    6 =  50.0%  control   3.25 =  27.1% [0-7]  lift 1.8462 draws>=hits 33/1000  median lead 518.5 IQR [379.0, 642.25]
+any-building/all/all buyers              n=  95 hits   44 =  46.3%  control  37.99 =  40.0% [29-47]  lift 1.1582 draws>=hits 42/1000  median lead 336.5 IQR [213.25, 565.0]  | not-after-construction rate 39.4%
+any-building/all/small buyers            n=  45 hits   13 =  28.9%  control   7.13 =  15.8% [1-14]  lift 1.8233 draws>=hits 3/1000  median lead 361 IQR [245.0, 525.0]  | not-after-construction rate 21.7%
+any-building/train 2021-22/all buyers    n=  54 hits   24 =  44.4%  control  21.28 =  39.4% [14-28]  lift 1.1278 draws>=hits 173/1000  median lead 310.0 IQR [205.0, 557.75]
+any-building/train 2021-22/small buyers  n=  24 hits    6 =  25.0%  control   2.79 =  11.6% [0-7]  lift 2.1505 draws>=hits 18/1000  median lead 245.0 IQR [182.75, 295.75]
+any-building/test 2023-24/all buyers     n=  41 hits   20 =  48.8%  control  16.77 =  40.9% [11-22]  lift 1.1926 draws>=hits 73/1000  median lead 403.0 IQR [232.75, 565.0]
+any-building/test 2023-24/small buyers   n=  21 hits    7 =  33.3%  control   4.26 =  20.3% [0-9]  lift 1.6432 draws>=hits 58/1000  median lead 457 IQR [386.0, 630.0]
+with Hilma: Viran sample has 1199 FI Hilma competition notices with a buyer id, 2018-09-07 .. 2026-11-24, 280 of them fit-out by CPV (per year: {2018: 15, 2019: 51, 2020: 53, 2021: 60, 2022: 72, 2023: 94, 2024: 126, 2025: 188, 2026: 540})
+public-building/all/all buyers/with Hilma            n=  53 hits   34 =  64.1%  control  27.75 [21-36]  lift 1.2252 draws>=hits 10/1000  median lead 341.0
+public-building/all/small buyers/with Hilma          n=  24 hits   12 =  50.0%  control    6.4 [1-12]  lift 1.875 draws>=hits 1/1000  median lead 370.0
+public-building/train 2021-22/all buyers/with Hilma  n=  28 hits   18 =  64.3%  control  14.68 [8-20]  lift 1.2262 draws>=hits 50/1000  median lead 303.5
+public-building/train 2021-22/small buyers/with Hilma n=  12 hits    5 =  41.7%  control   2.57 [0-6]  lift 1.9455 draws>=hits 60/1000  median lead 236
+public-building/test 2023-24/all buyers/with Hilma   n=  25 hits   16 =  64.0%  control  13.05 [8-18]  lift 1.2261 draws>=hits 62/1000  median lead 394.0
+public-building/test 2023-24/small buyers/with Hilma n=  12 hits    7 =  58.3%  control   3.77 [0-7]  lift 1.8568 draws>=hits 20/1000  median lead 444
+public-building/linked/with Hilma                    n=  15 hits    2  control 1.63  lift 1.227  draws>=hits 559/1000
+
+public-building/linked (real titles only) n=  15 hits    1  control 1.13  lift 0.885  draws>=hits 819/1000  median lead 358
+
+first fit-out call by kind (public-building hits): {'kitchen equipment': 3, 'medical equipment': 7, 'furniture': 11, 'lab instruments': 3, 'AV equipment': 4, 'IT equipment': 5}
+dated cases: 34 (2 where the fit-out title names the same building; the rest are measured hits: same buyer, 6-30 months later)
+  2024-04-09  207825-2024 -> 2025-04-02  210810-2025 lead  358d IT equipment       ['jalkap', 'sekä', 'sisäpe', 'yleisu'] own CNs 4 | ['Kerava-Sipoo Liikuntahallit  | Kerava-Sipoo Liikuntahallien yleisurheil -> Yleisurheilu- ja sisäpelihallin sekä jal
+  2024-02-22  109657-2024 -> 2025-03-07 hilma:FI:154706_20250307 lead  379d kitchen equipment  ['daghem', 'pjelax'] own CNs 47 | ['Närpes stad - Närpiön kaupun | Pjelax skola och daghem - Sähkötekniset  -> Köksutrustning till Pjelax skola och dag
+  2023-08-18  500281-2023 -> 2025-04-02  210810-2025 lead  593d IT equipment       [] own CNs 4 | ['Kerava-Sipoo Liikuntahallit  | Finland-Kerava: Construction work -> Yleisurheilu- ja sisäpelihallin sekä jal
+  2023-06-09  342325-2023 -> 2025-02-28  133943-2025 lead  630d furniture          [] own CNs 6 | ['Södra Ålands Utbildningsdist | Finland-Jomala: Construction work for sc -> Inventarier till Kyrkby högstadieskola
+  2023-12-12  753116-2023 -> 2025-02-28  133943-2025 lead  444d furniture          [] own CNs 6 | ['Kommunalförbundet Södra Ålan | VVS-upphandling för om- och tillbyggnad  -> Inventarier till Kyrkby högstadieskola
+  2023-10-23  643248-2023 -> 2024-11-12  688900-2024 lead  386d kitchen equipment  [] own CNs 18 | ['Keski-Uudenmaan koulutuskunt | Keudan rakennustöiden puitejärjestely -> Keittiölaitteiden puitejärjestely vuosil
+  2021-12-07  623135-2021 -> 2022-09-07  486446-2022 lead  274d kitchen equipment  [] own CNs 21 | ['Kauhavan kaupunki'] | Finland-Ylihärmä: Construction work -> Finland-Kauhava: Industrial kitchen equi
+  2021-09-20  472925-2021 -> 2022-09-16  503572-2022 lead  361d lab instruments    [] own CNs 29 | ['Lapin ammattikorkeakoulu Oy' | Finland-Rovaniemi: Checking and testing  -> Finland-Rovaniemi: Checking and testing 
+  2021-10-25  540430-2021 -> 2022-04-26  217358-2022 lead  183d medical equipment  [] own CNs 35 | ['Pohjois-Savon sairaanhoitopi | Finland-KYS: Construction work -> Finland-Kuopio: Medical equipments
+  2024-02-09   85232-2024 -> 2025-12-19  848059-2025 lead  679d furniture          [] own CNs 38 | ['Akaan kaupunki'] | Akaa Areenan uuden katsomon hankinta -> Toijalan alakoulun peruskalustus, kattoh
+  2021-06-25  317099-2021 -> 2022-02-16   83930-2022 lead  236d furniture          [] own CNs 46 | ['Lapin sairaanhoitopiirin kun | Finland-Rovaniemi: Construction work -> Finland-Rovaniemi: Furniture
+  2021-10-15  521001-2021 -> 2022-04-15  199537-2022 lead  182d AV equipment       [] own CNs 46 | ['Lapin sairaanhoitopiirin kun | Finland-Rovaniemi: Building construction -> Finland-Rovaniemi: Television and audio-
+
+miner cases (data/derived/lanes/miner.json, rule miner-new-building-fitout) checked against the TED snapshot:
+  miner-new-building-fitout-hilma-fi-55159-20260819            2025-09-12 -> 2026-08-19 (341 d, in 6-30 mo window: True): construction in TED, fit-out national only ['597686-2025'] []
+  miner-new-building-fitout-hilma-fi-43609-20260313            2025-09-06 -> 2026-03-13 (188 d, in 6-30 mo window: True): neither in TED (national notices) [] []
+  miner-new-building-fitout-hilma-fi-44284-20260320            2024-11-19 -> 2026-03-20 (486 d, in 6-30 mo window: True): construction in TED, fit-out national only ['568677-2024', '591468-2024', '592122-2024', '592624-2024', '592801-2024', '681442-2024', '701381-2024', '763994-2024', '764043-2024', '764266-2024', '765574-2024'] []
+  miner-new-building-fitout-hilma-fi-63273-20210202            2019-07-01 -> 2021-02-02 (582 d, in 6-30 mo window: True): neither in TED (national notices) [] []

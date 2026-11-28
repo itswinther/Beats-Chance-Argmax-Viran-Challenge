@@ -1,0 +1,102 @@
+You are a public-procurement analyst designing explicit, human-readable trigger rules that let a
+supplier see a Finnish public purchase coming BEFORE the call for tenders is published. Each rule must be
+executable in the JSON rule language below and readable by a judge as one IF ... THEN ... WITHIN sentence.
+You reply with one JSON object only.
+
+RULE LANGUAGE (Python executes it exactly):
+Rule language for the automated rule search: every rule is one IF ... THEN ... WITHIN sentence.
+
+A rule is a JSON object (validated by `validate`, executed by `run_rule`, read aloud by `sentence`):
+
+{
+ "name": "<= 60 chars",
+ "signal": {                         # which TED notices of Finnish buyers fire the rule
+   "kind": "award" | "pin" | "cn" | "modification",
+   "cpv_prefix":   ["4521", ...],     # any CPV code of the notice starts with one of these (optional)
+   "cpv_exclude":  ["79", ...],       # no CPV code starts with these (optional)
+   "title_any":    ["koulu", ...],    # full notice title (lower case) contains one of these (optional)
+   "title_none":   ["puite", ...],    # ... and none of these (optional)
+   "buyer_kind":   ["municipality", ...],  # see BUYER_KINDS, derived from the buyer name (optional)
+   # award notices only (TED fields BT-161, BT-759, BT-142, BT-144, procedure type):
+   "value_min_eur": 1000000, "value_max_eur": null,
+   "procedure_type": ["open", "restricted", "neg-w-call", "neg-wo-call", "comp-dial"],
+   "tenders_min": 1, "tenders_max": 1,          # fewest tenders received in any awarded lot
+   "outcome": "awarded" | "failed" | "any",     # failed = some lot closed with no winner (BT-142 clos-nw)
+   "no_award_reason": ["no-rece", "all-rej", ...],  # BT-144 codes (only with outcome failed)
+   # award notices and calls for tenders:
+   "duration_months_min": 24, "duration_months_max": null,  # contract duration (end - start, or stated period)
+   "framework": true | false,                   # framework agreement or not
+   "has_renewal": true | false,                 # renewal / option periods stated
+   "end_months_min": 6, "end_months_max": 24    # stated contract end lies this many months after the notice
+ },
+ "anchor": "publication" | "contract_end",      # the window is counted from the notice date or the stated end
+ "window": [30, 365],                           # days after (negative = before) the anchor
+ "target": {                                    # the later call for tenders (cn-standard) of the SAME buyer
+   "title_sim_min": 0.5,     # title-stem Jaccard with the signal title (eForms titles only) (optional)
+   "same_cpv_digits": 3,     # target main CPV shares this many leading digits with the signal main CPV (optional)
+   "cpv_prefix": ["391"],    # target main CPV starts with one of these (optional)
+   "title_any": ["kalust"]   # target title contains one of these (optional)
+ }                           # at least one target condition; all given conditions must hold
+}
+
+
+DATA (TED API snapshots, buyers in Finland; CN observation 2023-10-01..2026-11-27):
+{"notices_by_kind": {"award": {"notices": 17630, "by_year": {"2023": 3032, "2024": 4852, "2025": 4853, "2026": 4893}, "real_title": 15210}, "pin": {"notices": 2978, "by_year": {"2023": 635, "2024": 948, "2025": 947, "2026": 448}, "real_title": 2579}, "cn": {"notices": 19195, "by_year": {"2023": 3800, "2024": 5100, "2025": 5235, "2026": 5060}, "real_title": 16858}, "modification": {"notices": 443, "by_year": {"2023": 117, "2024": 118, "2025": 116, "2026": 92}, "real_title": 371}}, "top_cpv_divisions_main": {"award": [["60", 2071], ["33", 1725], ["45", 1613], ["72", 1548], ["71", 1136], ["79", 1083], ["90", 1003], ["34", 735], ["50", 664], ["48", 624], ["39", 455], ["38", 443], ["09", 436], ["44", 295], ["66", 293], ["70", 277], ["42", 256], ["30", 246], ["31", 233], ["98", 231]], "cn": [["45", 2378], ["71", 1641], ["33", 1576], ["72", 1427], ["90", 1371], ["60", 1134], ["79", 1048], ["50", 827], ["34", 784], ["48", 717], ["09", 488], ["39", 458], ["66", 423], ["38", 414], ["44", 411], ["70", 369], ["42", 355], ["31", 317], ["15", 272], ["77", 236]]}, "award_buyer_kinds": {"state": 4025, "wellbeing_region": 2534, "company": 4680, "municipality": 3976, "other": 1261, "education": 701, "joint_authority": 453}, "award_failed_reason_codes": {"one-admis": 172, "tch-pr-error": 1024, "other": 564, "chan-need": 203, "no-rece": 394, "all-rej": 255, "ins-fund": 96, "no-signed": 9, "rev-buyer": 89, "rev-body": 21}, "award_with_value": 12102, "award_with_tenders_count": 13592, "award_with_contract_end": 6245, "cn_with_contract_end": 12378}
+Titles are Finnish/Swedish/English; eForms titles look like "Finland – <CPV text in English> – <buyer's own title>",
+so title keywords can be English CPV words or Finnish stems (e.g. 'koulu', 'päiväkoti', 'kalust', 'peruskorja',
+'uudisrakennus', 'järjestelmä', 'kuljetu', 'siivou', 'ruokapalvel', 'leasing', 'ylläpito', 'tietojärjestelm').
+Value, tenders received, outcome and procedure type exist only for award notices. Modification notices are few (443).
+
+WHAT BUYERS SAY TRIGGERS A PURCHASE (an LLM read 861 tender documents; cluster, count, where it is public):
+1    replacement_end_of_life           83   9.6%   57   26    14  no  the award notice for the current system (its year) and vendor end-of-support dates
+2    new_building                      73   8.5%   52   21    15  yes municipal investment decision, building permit, or the construction contract award notice
+3    strategy_or_programme             59   6.9%   36   23     4  no  published strategies, programme decisions, project plans (council minutes)
+4    rerun                             36   4.2%   31    5     7  yes TED/national notice of the earlier procedure (cancellation or 'not awarded' result) and the buyer's procurement decision
+5    contract_expiry                   28   3.3%   17   11    16  yes previous award notice (TED/Hilma) with contract duration or end date
+6    budget_or_investment_programme    27   3.1%   20    7     5  yes council/board budget and investment programme (minutes, published annually)
+7    eu_or_grant_funding               22   2.6%   14    8     4  yes funding decision registers (kohesio.ec.europa.eu, national EU-fund portals, Business Finland, ministry grant decisions)
+8    earlier_notice                    17   2.0%   12    5     2  yes TED prior information notices and market consultation notices (Viran already tracks these; here as the buyer's own words)
+9    organisational_change             10   1.2%    4    6     4  yes council or government decisions on the reorganisation
+10   law_or_reform                      9   1.0%    7    2     4  yes legislation and rulings (Finlex, EUR-Lex, government bills, Market Court / KKV decisions)
+11   other                             25   2.9%   20    5     0  no  none identified
+
+REWARD: the backtest on TRAIN signals (published 2023-2024). lift = hits / hits of the same signals at random
+dates (20 seeded draws). A rule is eligible only with n >= 30, hits > the highest control draw, and
+median lead (signal -> call) >= 60 days. score = (hits - sqrt(hits)) / control_mean. A held-out
+2025-2026 test decides at the end, so prefer rules that make procurement sense over lucky narrow filters.
+Rules whose name starts with REF are already known (built by hand); beat them with NEW angles, do not copy them.
+Windows must end <= 365 days (longer windows leave nothing to test). Target conditions match the buyer's
+later call (another procedure); title_sim_min needs eForms titles (2023-10 onwards).
+
+SCOREBOARD so far (round 3; best first):
+- [ref0] REF pin-to-cn (Viran's own yardstick) | n=1148 hits=500 control=236.2 (max 259) lift=2.1169 lead=79.0 score=2.0222
+- [ref2] REF retender-1m (EUR 1M+ contract ends) | n=153 hits=25 control=17.35 (max 21) lift=1.4409 lead=460 score=1.1527
+- [r1-2] Long contract with options ending: call before end | n=166 hits=15 control=9.75 (max 14) lift=1.5385 lead=602 score=1.1412
+- [ref3] REF retender-title (any contract ends) | n=403 hits=60 control=50.1 (max 57) lift=1.1976 lead=307.0 score=1.043
+- [r2-2] Municipal or wellbeing-area service contract ending soon | n=61 hits=8 control=5.05 (max 7) lift=1.5842 lead=566.5 score=1.0241
+- [r2-7] Single-bidder long contract: retender before end | n=93 hits=37 control=31.75 (max 36) lift=1.1654 lead=505 score=0.9738
+- [ref1] REF rerun-failed (lot closed, no winner) | n=955 hits=471 control=250.75 (max 280) lift=1.8784 lead=18 score=None | not eligible: median lead 18 d < 60
+- [ref4] REF fit-out after building works call | n=95 hits=29 control=33.25 (max 38) lift=0.8722 lead=201 score=None | not eligible: hits 29 <= control_max 38
+- [r1-1] Contract end 6-24m ahead, same CPV 4 digits, framework | n=80 hits=6 control=5.75 (max 9) lift=1.0435 lead=609.0 score=None | not eligible: hits 6 <= control_max 9
+- [r1-3] Municipal IT system award, ends within 2 years | n=8 hits=3 control=2.85 (max 5) lift=1.0526 lead=488 score=None | not eligible: n=8 < 30
+- [r1-4] Single-bidder award leads to retender of same service | n=59 hits=8 control=5.7 (max 8) lift=1.4035 lead=563.5 score=None | not eligible: hits 8 <= control_max 8
+- [r1-5] No tenders received: rerun same title within a year | n=273 hits=37 control=34.25 (max 42) lift=1.0803 lead=109 score=None | not eligible: hits 37 <= control_max 42
+- [r1-6] PIN for construction predicts works call in 2-12 months | n=224 hits=179 control=180.85 (max 191) lift=0.9898 lead=73 score=None | not eligible: hits 179 <= control_max 191
+- [r1-7] Large works award: later furniture or equipment call | n=15 hits=13 control=14 (max 15) lift=0.9286 lead=123 score=None | not eligible: n=15 < 30
+- [r1-8] Multi-year service award ends: cleaning, meals, transport | n=14 hits=4 control=3.1 (max 5) lift=1.2903 lead=521.0 score=None | not eligible: n=14 < 30
+- [r2-1] Options contract ending: same-service call, CPV 4 digits | n=45 hits=8 control=5.8 (max 8) lift=1.3793 lead=592.0 score=None | not eligible: hits 8 <= control_max 8
+- [r2-3] Failed for changed need: rerun after rethink | n=138 hits=22 control=24.9 (max 32) lift=0.8835 lead=148.5 score=None | not eligible: hits 22 <= control_max 32
+- [r2-5] Design services award leads to works call | n=41 hits=37 control=34.45 (max 38) lift=1.074 lead=102 score=None | not eligible: hits 37 <= control_max 38
+- [r2-6] Contract modification signals nearing re-tender | n=168 hits=0 control=0 (max 0) lift=None lead=None score=None | not eligible: hits 0 <= control_max 0
+- [r2-8] IT system or software award nearing end of term | n=32 hits=1 control=1 (max 1) lift=1.0 lead=449 score=None | not eligible: hits 1 <= control_max 1
+INVALID earlier proposals:
+- State or wellbeing-region PIN: same-field call in 2-12 months: name missing or longer than 60 chars
+TOP RULES (full JSON, mutate these):
+[{"id": "r1-2", "rule": {"name": "Long contract with options ending: call before end", "signal": {"kind": "award", "has_renewal": true, "end_months_min": 9, "end_months_max": 36, "outcome": "awarded"}, "anchor": "contract_end", "window": [-330, 0], "target": {"same_cpv_digits": 3, "title_sim_min": 0.35}}}, {"id": "r2-2", "rule": {"name": "Municipal or wellbeing-area service contract ending soon", "signal": {"kind": "award", "outcome": "awarded", "buyer_kind": ["municipality", "wellbeing_region", "joint_authority"], "cpv_prefix": ["90", "55", "60", "85", "98", "50"], "end_months_min": 9, "end_months_max": 42}, "anchor": "contract_end", "window": [-365, -45], "target": {"same_cpv_digits": 3, "title_sim_min": 0.3}}}, {"id": "r2-7", "rule": {"name": "Single-bidder long contract: retender before end", "signal": {"kind": "award", "outcome": "awarded", "tenders_max": 1, "end_months_min": 6, "end_months_max": 48}, "anchor": "contract_end", "window": [-330, -30], "target": {"same_cpv_digits": 4}}}]
+
+TASK: propose 8 NEW rules not on the scoreboard. About half: mutations of the top rules (narrow or widen a
+CPV, buyer kind, value band, window, target). About half: new angles from the buyer reasons above (e.g. a
+construction call -> fit-out / furniture / IT / kitchen calls; a long contract with renewals; a failed lot with
+a specific reason; small buyers; a modification notice; a PIN for one thing predicting a call for another).
+Return {"rules": [{"name": "<= 60 chars, plain words", "why": "one sentence: the procurement logic",
+"trigger_type": one of ["contract_expiry", "rerun_after_failed_procedure", "replacement_or_renewal", "new_building_or_renovation", "funding_decision", "organisational_change", "end_of_life_or_capacity", "strategy_or_programme", "other"], "signal": {...}, "anchor": "...", "window": [a, b], "target": {...}}]}

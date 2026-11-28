@@ -1,0 +1,200 @@
+{
+ "rules": [
+  {
+   "name": "Options contract ending: same-service call, CPV 4 digits",
+   "why": "A multi-year contract with option periods is usually re-tendered in the year before it ends, so the same service at the same buyer reappears as a new call.",
+   "trigger_type": "contract_expiry",
+   "signal": {
+    "kind": "award",
+    "outcome": "awarded",
+    "has_renewal": true,
+    "duration_months_min": 24,
+    "end_months_min": 6,
+    "end_months_max": 48
+   },
+   "anchor": "contract_end",
+   "window": [
+    -365,
+    -30
+   ],
+   "target": {
+    "same_cpv_digits": 4,
+    "title_sim_min": 0.3
+   }
+  },
+  {
+   "name": "Municipal or wellbeing-area service contract ending soon",
+   "why": "Cleaning, meals, transport and similar services bought by municipalities and wellbeing regions run on fixed terms and are re-tendered ahead of the stated end date.",
+   "trigger_type": "contract_expiry",
+   "signal": {
+    "kind": "award",
+    "outcome": "awarded",
+    "buyer_kind": [
+     "municipality",
+     "wellbeing_region",
+     "joint_authority"
+    ],
+    "cpv_prefix": [
+     "90",
+     "55",
+     "60",
+     "85",
+     "98",
+     "50"
+    ],
+    "end_months_min": 9,
+    "end_months_max": 42
+   },
+   "anchor": "contract_end",
+   "window": [
+    -365,
+    -45
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.3
+   }
+  },
+  {
+   "name": "Failed for changed need: rerun after rethink",
+   "why": "When a buyer closes a lot because its need changed, it redefines the requirement and re-tenders the same subject a few months later, not immediately.",
+   "trigger_type": "rerun_after_failed_procedure",
+   "signal": {
+    "kind": "award",
+    "outcome": "failed",
+    "no_award_reason": [
+     "chan-need",
+     "rev-buyer",
+     "ins-fund"
+    ]
+   },
+   "anchor": "publication",
+   "window": [
+    60,
+    365
+   ],
+   "target": {
+    "same_cpv_digits": 4,
+    "title_sim_min": 0.4
+   }
+  },
+  {
+   "name": "State or wellbeing-region PIN: same-field call in 2-12 months",
+   "why": "Prior information notices from large central buyers announce a planned procurement in the same CPV field, and the call usually follows after market preparation.",
+   "trigger_type": "other",
+   "signal": {
+    "kind": "pin",
+    "buyer_kind": [
+     "state",
+     "wellbeing_region"
+    ]
+   },
+   "anchor": "publication",
+   "window": [
+    60,
+    365
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.25
+   }
+  },
+  {
+   "name": "Design services award leads to works call",
+   "why": "Awarding architect or engineering design for a building project is followed by the construction call once the plans are ready.",
+   "trigger_type": "new_building_or_renovation",
+   "signal": {
+    "kind": "award",
+    "outcome": "awarded",
+    "cpv_prefix": [
+     "712",
+     "713",
+     "714"
+    ],
+    "title_any": [
+     "koulu",
+     "päiväkoti",
+     "sairaala",
+     "kirjasto",
+     "halli",
+     "kiinteist",
+     "rakennu",
+     "peruskorja",
+     "uudisrakennus",
+     "terveysasema"
+    ]
+   },
+   "anchor": "publication",
+   "window": [
+    60,
+    365
+   ],
+   "target": {
+    "cpv_prefix": [
+     "45"
+    ]
+   }
+  },
+  {
+   "name": "Contract modification signals nearing re-tender",
+   "why": "A buyer that modifies a running contract (extension, extra scope) is often bridging until a new tender, which follows within the year.",
+   "trigger_type": "replacement_or_renewal",
+   "signal": {
+    "kind": "modification"
+   },
+   "anchor": "publication",
+   "window": [
+    60,
+    365
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.3
+   }
+  },
+  {
+   "name": "Single-bidder long contract: retender before end",
+   "why": "A contract won with only one tender tends to be re-tendered with a reworked scope as it nears its end, to open up competition.",
+   "trigger_type": "contract_expiry",
+   "signal": {
+    "kind": "award",
+    "outcome": "awarded",
+    "tenders_max": 1,
+    "end_months_min": 6,
+    "end_months_max": 48
+   },
+   "anchor": "contract_end",
+   "window": [
+    -330,
+    -30
+   ],
+   "target": {
+    "same_cpv_digits": 4
+   }
+  },
+  {
+   "name": "IT system or software award nearing end of term",
+   "why": "Information systems have fixed support terms, and the buyer replaces or re-tenders the system before the term and vendor support end.",
+   "trigger_type": "end_of_life_or_capacity",
+   "signal": {
+    "kind": "award",
+    "outcome": "awarded",
+    "cpv_prefix": [
+     "72",
+     "48"
+    ],
+    "end_months_min": 12,
+    "end_months_max": 48
+   },
+   "anchor": "contract_end",
+   "window": [
+    -365,
+    -30
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.25
+   }
+  }
+ ]
+}

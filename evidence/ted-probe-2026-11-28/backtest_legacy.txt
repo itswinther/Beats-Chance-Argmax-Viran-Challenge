@@ -1,0 +1,6 @@
+{'fetched': 500, 'duration': 268, 'no_duration': 73, 'renewal_flag': 256, 'date_end': 159}
+eligible (prediction fully observable): 317 | predicted years: {2022: 17, 2023: 84, 2024: 106, 2025: 96, 2026: 14}
+cpv3: +-90d rule 145/317=45.7% vs random 46.4% | +-183d rule 176/317=55.5% vs random 59.0%
+cpv5: +-90d rule 118/317=37.2% vs random 35.6% | +-183d rule 139/317=43.8% vs random 46.4%
+cpv8: +-90d rule 118/317=37.2% vs random 34.7% | +-183d rule 138/317=43.5% vs random 45.1%
+cpv5 hits written: 139

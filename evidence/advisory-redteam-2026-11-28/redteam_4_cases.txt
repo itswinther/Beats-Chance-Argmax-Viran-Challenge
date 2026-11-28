@@ -1,0 +1,75 @@
+run_at 2026-11-28T12:09:09
+
+cases: 69
+ok         fitout-207825-2024-210810-2025                       X=2024-04-09 Y=2025-04-02 claimed first notice 2025-04-02 | same need between: -
+ok         fitout-109657-2024-hilma-FI-154706_20250307          X=2024-02-22 Y=2025-03-07 claimed first notice 2025-03-07 | same need between: -
+ok         fitout-342325-2023-133943-2025                       X=2023-06-09 Y=2025-02-28 claimed first notice 2025-02-28 | same need between: -
+ok         fitout-45321-2022-605313-2023                        X=2022-01-28 Y=2023-10-06 claimed first notice 2023-10-06 | same need between: -
+ok         fitout-623135-2021-486446-2022                       X=2021-12-07 Y=2022-09-07 claimed first notice 2022-09-07 | same need between: -
+ok         fitout-500281-2023-210810-2025                       X=2023-08-18 Y=2025-04-02 claimed first notice 2025-04-02 | same need between: -
+ok         fitout-753116-2023-133943-2025                       X=2023-12-12 Y=2025-02-28 claimed first notice 2025-02-28 | same need between: -
+ok         inhouse-vantaa-kerava-payroll                        X=2024-03-15 Y=2024-12-19 claimed first notice None | same need between: -
+ok         inhouse-luhva-payroll                                X=2024-03-15 Y=2025-09-29 claimed first notice None | same need between: -
+OVERSTATED inhouse-kauniainen-payroll                           X=2025-06-23 Y=2026-06-04 claimed first notice 2026-06-04 | same need between: 2026-03-30 PIN ted:FI:215109-2026
+ok         inhouse-siun-tyoterveys-finance-hr                   X=2026-02-05 Y=2026-04-13 claimed first notice 2026-06-04 | same need between: -
+ok         inhouse-polkka-finance-hr                            X=2026-02-05 Y=2026-05-29 claimed first notice None | same need between: -
+ok         inhouse-taivassalo-ict                               X=2026-06-16 Y=2026-11-02 claimed first notice None | same need between: -
+ok         inhouse-sastamala-ict                                X=2026-06-16 Y=2026-10-06 claimed first notice None | same need between: -
+ok         inhouse-provincia-ict                                X=2026-06-16 Y=2026-10-09 claimed first notice 2026-10-09 | same need between: -
+ok         miner-new-building-fitout-hilma-fi-55159-20260819    X=2025-09-12 Y=2026-08-19 claimed first notice 2026-08-19 | same need between: -
+ok         miner-new-building-fitout-hilma-fi-43609-20260313    X=2025-09-06 Y=2026-03-13 claimed first notice 2026-03-13 | same need between: -
+ok         miner-new-building-fitout-hilma-fi-44284-20260320    X=2024-11-19 Y=2026-03-20 claimed first notice 2026-03-20 | same need between: -
+ok         miner-new-building-fitout-hilma-fi-63273-20210202    X=2019-07-01 Y=2021-02-02 claimed first notice 2021-02-02 | same need between: -
+OVERSTATED miner-rerun-ted-fi-310248-2026                       X=2026-03-11 Y=2026-05-06 claimed first notice 2026-05-06 | same need between: 2026-04-10 call ted:FI:245728-2026; 2026-04-10 competition hilma:FI:46048_20260410; 2026-04-10 competition ted:FI:245728-2026
+ok         miner-rerun-ted-fi-280919-2026                       X=2026-02-27 Y=2026-04-24 claimed first notice 2026-04-24 | same need between: -
+OVERSTATED miner-rerun-ted-fi-430718-2026                       X=2025-02-28 Y=2026-06-24 claimed first notice 2026-06-24 | same need between: 2026-04-12 competition hilma:FI:46203_20260412; 2026-04-13 call ted:FI:249957-2026; 2026-04-13 competition ted:FI:249957-2026
+ok         miner-rerun-ted-fi-363595-2026                       X=2026-04-02 Y=2026-05-28 claimed first notice 2026-05-28 | same need between: -
+ok         miner-rerun-ted-fi-16784-2026                        X=2025-06-20 Y=2026-01-12 claimed first notice 2026-01-11 | same need between: 2026-01-11 prior_info hilma:FI:37702_20260111
+ok         miner-rerun-hilma-fi-46091-20260409                  X=2026-03-19 Y=2026-04-09 claimed first notice 2026-04-09 | same need between: -
+OVERSTATED miner-pin-to-call-ted-fi-115842-2026                 X=2025-03-19 Y=2026-02-18 claimed first notice 2026-02-18 | same need between: 2025-10-13 call ted:FI:669752-2025; 2025-11-11 call ted:FI:746366-2025; 2025-12-09 call ted:FI:814515-2025
+ok         miner-stated-expiry-ted-fi-788132-2026               X=2026-03-24 Y=2026-11-12 claimed first notice 2026-11-12 | same need between: -
+ok         miner-reorg-shared-service-ted-fi-305322-2026        X=2025-08-21 Y=2026-05-05 claimed first notice 2026-05-05 | same need between: -
+ok         miner-reorg-shared-service-ted-fi-328169-2026        X=2025-08-21 Y=2026-05-13 claimed first notice 2026-05-13 | same need between: -
+OVERSTATED retender-533050-2025-267626-2026                     X=2025-08-14 Y=2026-04-20 claimed first notice 2026-04-20 | same need between: 2025-11-05 award ted:FI:731061-2025
+OVERSTATED retender-73525-2025-611181-2025                      X=2025-02-03 Y=2025-09-18 claimed first notice 2025-09-18 | same need between: 2025-03-07 award ted:FI:151922-2025
+ok         retender-337296-2024-614064-2026                     X=2024-06-07 Y=2026-09-07 claimed first notice 2026-09-07 | same need between: -
+ok         retender-278623-2025-852678-2025                     X=2025-04-30 Y=2025-12-22 claimed first notice 2025-12-22 | same need between: -
+OVERSTATED retender-109487-2024-238189-2026                     X=2024-02-21 Y=2026-04-08 claimed first notice 2026-04-08 | same need between: 2024-06-06 call ted:FI:334783-2024; 2024-06-17 call ted:FI:355131-2024; 2025-02-19 award ted:FI:112295-2025
+ok         retender-785327-2025-589046-2026                     X=2025-11-26 Y=2026-08-26 claimed first notice 2026-08-26 | same need between: -
+ok         retender-695052-2023-628499-2025                     X=2023-11-16 Y=2025-09-25 claimed first notice 2025-09-25 | same need between: -
+ok         retender-87231-2025-564444-2025                      X=2025-02-10 Y=2025-08-29 claimed first notice 2025-08-29 | same need between: -
+ok         retender-534434-2025-277560-2026                     X=2025-08-14 Y=2026-04-23 claimed first notice 2026-04-23 | same need between: -
+ok         retender-782981-2024-370187-2025                     X=2024-12-20 Y=2025-06-10 claimed first notice 2025-06-10 | same need between: -
+ok         retender-618216-2024-683481-2025                     X=2024-10-14 Y=2025-10-17 claimed first notice 2025-10-17 | same need between: -
+ok         retender-414922-2025-178270-2026                     X=2025-06-27 Y=2026-03-16 claimed first notice 2026-03-16 | same need between: -
+ok         retender-543076-2024-335248-2025                     X=2024-09-10 Y=2025-05-23 claimed first notice 2025-05-23 | same need between: -
+ok         retender-575469-2024-261083-2025                     X=2024-09-25 Y=2025-04-23 claimed first notice 2025-04-23 | same need between: -
+ok         rerun-841862-2025-312406-2026                        X=2025-12-18 Y=2026-05-07 claimed first notice 2026-05-07 | same need between: -
+ok         rerun-822931-2025-360451-2026                        X=2025-12-11 Y=2026-05-27 claimed first notice 2026-05-27 | same need between: -
+ok         rerun-229268-2024-8017-2025                          X=2024-04-18 Y=2025-01-08 claimed first notice 2024-09-24 | same need between: 2024-09-24 PIN ted:FI:574376-2024
+ok         rerun-11255-2024-791579-2024                         X=2024-01-08 Y=2024-12-23 claimed first notice 2024-12-23 | same need between: -
+OVERSTATED rerun-599575-2024-612005-2025                        X=2024-10-04 Y=2025-09-18 claimed first notice 2025-09-18 | same need between: 2024-10-14 award ted:FI:618450-2024
+OVERSTATED rerun-292383-2025-263214-2026                        X=2025-05-07 Y=2026-04-17 claimed first notice 2026-04-17 | same need between: 2025-08-28 award ted:FI:560899-2025
+ok         rerun-463089-2024-382443-2025                        X=2024-08-01 Y=2025-06-13 claimed first notice 2025-06-13 | same need between: -
+OVERSTATED rerun-201672-2025-88150-2026                         X=2025-03-28 Y=2026-02-06 claimed first notice 2026-02-06 | same need between: 2025-05-22 award ted:FI:331711-2025
+ok         rerun-349822-2025-268213-2026                        X=2025-05-30 Y=2026-04-20 claimed first notice 2026-04-20 | same need between: -
+ok         rerun-105066-2025-811614-2025                        X=2025-02-17 Y=2025-12-08 claimed first notice 2025-12-08 | same need between: -
+ok         rerun-770803-2024-648482-2025                        X=2024-12-17 Y=2025-10-03 claimed first notice 2025-10-03 | same need between: -
+ok         pin-1255-2025-819062-2025                            X=2025-01-02 Y=2025-12-10 claimed first notice 2025-01-02 | same need between: -
+ok         pin-596201-2023-520453-2024                          X=2023-10-03 Y=2024-08-30 claimed first notice 2023-10-03 | same need between: 2024-03-25 PIN ted:FI:176065-2024
+ok         pin-204124-2024-139099-2025                          X=2024-04-08 Y=2025-03-03 claimed first notice 2024-04-08 | same need between: -
+ok         retender-675849-2023-613660-2025                     X=2023-11-07 Y=2025-09-19 claimed first notice 2025-09-19 | same need between: -
+OVERSTATED retender-730902-2023-238247-2026                     X=2023-12-01 Y=2026-04-08 claimed first notice 2026-04-08 | same need between: 2024-11-05 call ted:FI:672423-2024; 2025-01-21 award ted:FI:41090-2025; 2025-02-24 call ted:FI:122836-2025
+ok         retender-97173-2024-751285-2025                      X=2024-02-15 Y=2025-11-12 claimed first notice 2025-11-12 | same need between: -
+ok         search-pin-in-it-and-software-same-field-call-l-3478 X=2025-05-30 Y=2026-01-20 claimed first notice 2026-01-20 | same need between: -
+ok         search-pin-in-it-and-software-same-field-call-l-6754 X=2025-01-31 Y=2025-08-28 claimed first notice 2025-08-28 | same need between: -
+ok         search-pin-in-it-and-software-same-field-call-l-4125 X=2025-06-26 Y=2026-01-08 claimed first notice 2026-01-08 | same need between: -
+ok         search-pin-in-consulting-and-social-services-sa-1161 X=2025-02-20 Y=2025-11-20 claimed first notice 2025-11-20 | same need between: -
+ok         search-pin-in-consulting-and-social-services-sa-6754 X=2025-01-31 Y=2025-08-28 claimed first notice 2025-08-28 | same need between: -
+ok         search-pin-in-consulting-and-social-services-sa-4326 X=2025-07-03 Y=2026-01-12 claimed first notice 2026-01-12 | same need between: -
+ok         search-open-procedure-award-of-500k-ends-same-f-5662 X=2025-01-27 Y=2025-10-02 claimed first notice 2025-10-02 | same need between: -
+ok         search-open-procedure-award-of-500k-ends-same-f-1422 X=2026-03-02 Y=2026-10-29 claimed first notice 2026-10-29 | same need between: -
+OVERSTATED search-open-procedure-award-of-500k-ends-same-f-3158 X=2026-01-16 Y=2026-08-05 claimed first notice 2026-08-05 | same need between: 2026-04-02 call ted:FI:227011-2026
+
+cases where Viran's data already shows the same need between signal and tender (lead vs Viran overstated): 12 of 69
+cases without a buyer id (not checkable): 0

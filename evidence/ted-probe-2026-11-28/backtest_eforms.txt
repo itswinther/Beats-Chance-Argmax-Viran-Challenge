@@ -1,0 +1,15 @@
+award notices 2023-2025: 15095 with usable predicted end: 2935 {'end-date': 1984, 'start+duration': 951}
+predicted-end year distribution: {2023: 4, 2024: 94, 2025: 288, 2026: 556, 2027: 645, 2028: 471, 2029: 523, 2030: 186, 2031: 63, 2032: 40, 2033: 24, 2034: 8, 2035: 10, 2036: 6, 2037: 3, 2039: 1, 2040: 1, 2041: 1, 2045: 3, 2046: 2, 2054: 3, 2099: 3}
+expiry rule                            k=3 shift=   +0: sample=540 hits=325 rate=60.2% median(CN-pred)=0d
+expiry rule                            k=5 shift=   +0: sample=540 hits=261 rate=48.3% median(CN-pred)=0d
+control: window shifted                k=3 shift= -365: sample=1066 hits=480 rate=45.0% median(CN-pred)=12.0d
+control: window shifted                k=3 shift= +365: sample=141 hits=78 rate=55.3% median(CN-pred)=-3.0d
+control: window shifted                k=3 shift= -730: sample=1515 hits=532 rate=35.1% median(CN-pred)=39.0d
+control: shuffled predictions          k=3 shift=   +0: sample=540 hits=234 rate=43.3% median(CN-pred)=8.0d
+--- same-sample controls (random prediction date) and stricter CPV ---
+expiry rule                            k=3 shift=   +0: sample=540 hits=325 rate=60.2% median(CN-pred)=0d
+control: same awards, random date      k=3 shift=   +0: sample=520 hits=324 rate=62.3% median(CN-pred)=-1.0d
+expiry rule                            k=5 shift=   +0: sample=540 hits=261 rate=48.3% median(CN-pred)=0d
+control: same awards, random date      k=5 shift=   +0: sample=520 hits=256 rate=49.2% median(CN-pred)=0.5d
+expiry rule                            k=8 shift=   +0: sample=540 hits=255 rate=47.2% median(CN-pred)=0d
+control: same awards, random date      k=8 shift=   +0: sample=520 hits=251 rate=48.3% median(CN-pred)=1d

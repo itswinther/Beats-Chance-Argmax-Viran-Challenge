@@ -1,0 +1,6395 @@
+{
+ "run_at": "2026-11-28T16:19:58",
+ "command": ".venv/Scripts/python.exe -I site/data.py (called by site/build.py on every build)",
+ "inputs": [
+  "data/derived/rules.json",
+  "data/derived/cases.json",
+  "data/derived/flags.json",
+  "data/derived/checks.json"
+ ],
+ "summary": {
+  "today": "2026-11-28",
+  "n_rules": 18,
+  "n_beats": 6,
+  "proven_rules": [
+   "inhouse-law-transition",
+   "miner-rerun",
+   "pin-to-cn",
+   "rerun-failed",
+   "search-pin-in-consulting-and-social",
+   "search-pin-in-it-and-software-same-field"
+  ],
+  "proven_rule_definition": "beats_chance true (lift >= 1.5 and hits > control_max)",
+  "n_cases": 32,
+  "median_lead": 94,
+  "n_vs": 7,
+  "median_vs": 47,
+  "n_cases_all_rules": 72,
+  "median_lead_all_rules": 261,
+  "n_flags_90": 476,
+  "n_due_14": 364,
+  "n_flags_365": 500,
+  "flags_by_tier": {
+   "proven": {
+    "n": 513,
+    "n_90": 476,
+    "n_365": 500,
+    "n_due_14": 364
+   },
+   "watch": {
+    "n": 1061,
+    "n_90": 172,
+    "n_365": 1061,
+    "n_due_14": 140
+   }
+  },
+  "flags_all_tiers": {
+   "n": 1574,
+   "n_90": 648,
+   "n_365": 1561,
+   "n_due_14": 504
+  },
+  "k_covered": 56,
+  "n_viran_fi": 1169,
+  "coverage_definition": "Viran-set Finnish tenders with a call from 2024-01-01 on, with a signal of a proven rule more than 30 days before the call",
+  "coverage_from": "2024-01-01",
+  "k_covered_all_rules": 110,
+  "n_viran_fi_all": 1615,
+  "ted_as_of": "2026-11-27",
+  "viran_as_of": "2026-11-28",
+  "flags_computed_at": "2026-11-28",
+  "hero_seed": "757560-2026",
+  "hero_vs_viran": "688870-2026",
+  "hero_seed_guaranteed": "757560-2026",
+  "hero_crm_flag": "inhouse-law-transition:reg-123d0fdcce",
+  "beats_chance_rules": [
+   "inhouse-law-transition",
+   "miner-rerun",
+   "rerun-failed",
+   "pin-to-cn",
+   "search-pin-in-it-and-software-same-field",
+   "search-pin-in-consulting-and-social"
+  ],
+  "rules_by_status": {
+   "backtested": 7,
+   "live": 0,
+   "candidate": 11
+  },
+  "funnel": {
+   "steps": [
+    {
+     "id": "mined",
+     "label": "tenders whose documents the miner read",
+     "n": 861,
+     "fi": 564,
+     "intl": 297,
+     "evidence": [
+      "evidence/reasons-sample-FI_all_v2.json",
+      "evidence/reasons-sample-INTL11x27_v2.json"
+     ]
+    },
+    {
+     "id": "stated_reason",
+     "label": "with a verified stated reason (quote found verbatim)",
+     "n": 305,
+     "share": 0.354,
+     "fi": 208,
+     "fi_share": 0.369,
+     "fi_ci95": [
+      0.329,
+      0.409
+     ],
+     "evidence": [
+      "evidence/reasons-sample-FI_all_v2.json",
+      "evidence/reasons-sample-INTL11x27_v2.json"
+     ]
+    },
+    {
+     "id": "clusters",
+     "label": "reason clusters",
+     "n": 11,
+     "top": [
+      {
+       "cluster": "replacement_end_of_life",
+       "label": "Replace or renew an existing system, asset or licence",
+       "tenders": 83
+      },
+      {
+       "cluster": "new_building",
+       "label": "New building, extension or renovation",
+       "tenders": 73
+      },
+      {
+       "cluster": "strategy_or_programme",
+       "label": "Strategy, digital programme or project plan",
+       "tenders": 59
+      },
+      {
+       "cluster": "rerun",
+       "label": "Earlier procedure cancelled, failed or re-tendered",
+       "tenders": 36
+      },
+      {
+       "cluster": "contract_expiry",
+       "label": "Current contract ends",
+       "tenders": 28
+      }
+     ],
+     "evidence": [
+      "evidence/reasons-clusters.json"
+     ]
+    },
+    {
+     "id": "miner_rules",
+     "label": "candidate rules from the miner",
+     "n": 5,
+     "backtested": [
+      "miner-rerun"
+     ],
+     "evidence": [
+      "data/derived/lanes/miner.json"
+     ]
+    },
+    {
+     "id": "search",
+     "label": "rules proposed by the rule search",
+     "n": 64,
+     "executable": 63,
+     "eligible_on_train": 24,
+     "finalists": 4,
+     "survived_held_out": [
+      "PIN in IT and software: same-field call later",
+      "PIN in consulting and social services: same-field call"
+     ],
+     "survive_if": "test lift > 1.3 and test hits > test control_max (max over 1000 draws)",
+     "evidence": [
+      "evidence/rule-search-2026-11-28/final_test.json"
+     ]
+    },
+    {
+     "id": "backtested",
+     "label": "rules in the catalogue with a backtest",
+     "n": 12,
+     "plus_search_tried": 64,
+     "evidence": [
+      "data/derived/rules.json"
+     ]
+    },
+    {
+     "id": "beat_chance",
+     "label": "rules that beat chance (lift >= 1.5, hits > every draw)",
+     "n": 6,
+     "rules": [
+      {
+       "rule_id": "inhouse-law-transition",
+       "name": "In-house contract must end by 30.6.2027",
+       "lift": 1.514,
+       "evidence": "evidence/inhouse-2026-11-28/backtest_register.json"
+      },
+      {
+       "rule_id": "miner-rerun",
+       "name": "Cancellation notice -> re-tender of the same need",
+       "lift": 2.8004,
+       "evidence": "evidence/backtest-miner-discontinued-2026-11-28/results.json"
+      },
+      {
+       "rule_id": "rerun-failed",
+       "name": "Discontinued procedure -> re-run within weeks",
+       "lift": 5.6282,
+       "evidence": "evidence/backtest-rerun-2026-11-28/results.json"
+      },
+      {
+       "rule_id": "pin-to-cn",
+       "name": "Prior information notice -> call (Viran's yardstick)",
+       "lift": 2.0601,
+       "evidence": "evidence/backtest-pin-to-cn-2026-11-28/results.json"
+      },
+      {
+       "rule_id": "search-pin-in-it-and-software-same-field",
+       "name": "PIN in IT and software: same-field call later",
+       "lift": 2.1323,
+       "evidence": "evidence/rule-search-2026-11-28/final_test.json"
+      },
+      {
+       "rule_id": "search-pin-in-consulting-and-social",
+       "name": "PIN in consulting and social services: same-field call",
+       "lift": 2.1061,
+       "evidence": "evidence/rule-search-2026-11-28/final_test.json"
+      }
+     ]
+    }
+   ],
+   "notable_failures": [
+    {
+     "rule_id": "retender-1m",
+     "what": "EUR 1M+ contract ends -> re-tender",
+     "lift": 1.1605,
+     "hits": 18,
+     "n": 105,
+     "control_mean": 15.51,
+     "draws_ge_hits": 147,
+     "draws": 1000,
+     "evidence": "evidence/backtest-retender-variants-2026-11-28/results.json"
+    },
+    {
+     "rule_id": "r4-5",
+     "what": "Open-procedure award of 500k+ ends: same-field call",
+     "lift": 1.3193,
+     "hits": 10,
+     "n": 65,
+     "control_mean": 7.58,
+     "draws_ge_hits": 19,
+     "draws": 1000,
+     "held_out": true,
+     "evidence": "evidence/rule-search-2026-11-28/final_test.json"
+    }
+   ]
+  },
+  "watcher": {
+   "pulled_at": "2026-11-28T16:09:25+02:00",
+   "agent": "argmax-tender-watch-v2",
+   "source": "maritime chat argmax-tender-watch-v2 \"status\" / \"today\"",
+   "rules": [
+    {
+     "rule_id": "inhouse-law-transition",
+     "flags": 12,
+     "calls_arrived": 0,
+     "windows_closed": 0,
+     "track_record": "53 / 290 vs 35.0 by chance (1.51×)"
+    },
+    {
+     "rule_id": "pin-to-cn",
+     "flags": 19,
+     "calls_arrived": 0,
+     "windows_closed": 0,
+     "track_record": "943 / 2138 vs 457.8 by chance (2.06×) · median lead 87 d"
+    },
+    {
+     "rule_id": "rerun-failed",
+     "flags": 26,
+     "calls_arrived": 1,
+     "windows_closed": 0,
+     "track_record": "887 / 2458 vs 157.6 by chance (5.63×) · median lead 11 d"
+    },
+    {
+     "rule_id": "search-pin-in-consulting-and-social",
+     "flags": 1,
+     "calls_arrived": 0,
+     "windows_closed": 0,
+     "track_record": "27 / 79 vs 12.8 by chance (2.11×) · median lead 106 d"
+    }
+   ],
+   "record_since": "2026-11-28T15:54:29+02:00",
+   "flags_total": 58,
+   "outcomes": {
+    "call_arrived": 1,
+    "call_published": 7,
+    "open": 50
+   },
+   "last_scan": {
+    "time": "2026-11-28T15:54:25+02:00",
+    "status": "ok",
+    "notices": 361,
+    "new_flags": 58
+   },
+   "top_flags": [
+    {
+     "rank": 1,
+     "buyer": "Salon kaupunki",
+     "buyer_id": "0139533-1",
+     "what": "Markkinakartoitus / kutsu markkinavuoropuheluun: Talous- ja henkilöstöhallinnon palvelukokonaisuuden hankinta",
+     "rule": "In-house contract must end by 30.6.2027 [inhouse-law-transition] · track record 53 / 290 vs 35.0 by chance (1.51×)",
+     "why": "Register buyer Salo just published a market consultation: 811499-2026, public 23.11.2026; the State Treasury in-house register lists Salo buying ICT-palvelut (CPV 48, 72) from Tiera Oy (target 31.12.2028).",
+     "expect": "18.2.2027 (window 24.11.2026 .. 31.12.2028). ≈ notice + 87 d: the median lead of past PIN -> call hits (pin-to-cn, evidence/backtest-pin-to-cn-2026-11-28/results.json); the register's target date (31.12.2028) is the latest the call can come.",
+     "next_step": "Check this contract in the State Treasury in-house list by 7.12.2026",
+     "also_fires": "pin-to-cn",
+     "rule_id": "inhouse-law-transition",
+     "signal_url": "https://ted.europa.eu/en/notice/-/detail/811499-2026",
+     "signal_date": "2026-11-23"
+    },
+    {
+     "rank": 2,
+     "buyer": "Tampereen kaupunki",
+     "buyer_id": "0211675-2",
+     "what": "Markkinointi- ja viestintätoimistopalveluiden hankinta",
+     "rule": "PIN in consulting and social services: same-field call [search-pin-in-consulting-and-social] · track record 27 / 79 vs 12.8 by chance (2.11×) · median lead 106 d",
+     "why": "Prior information notice 814825-2026, public 24.11.2026, CPV 79340000.",
+     "expect": "10.3.2027 (window 23.1.2027 .. 24.11.2027). ≈ notice + 106 d: the median of the rule's 27 held-out hits (of 27) that would still lie ahead (evidence/rule-search-2026-11-28/final_cases.json).",
+     "next_step": "Answer the RFI or comment on the draft documents by 9.1.2027",
+     "also_fires": "pin-to-cn",
+     "rule_id": "search-pin-in-consulting-and-social",
+     "signal_url": "https://ted.europa.eu/en/notice/-/detail/814825-2026",
+     "signal_date": "2026-11-24"
+    },
+    {
+     "rank": 3,
+     "buyer": "Ålands landskapsregering",
+     "buyer_id": "0145076-7",
+     "what": "Färjetrafik 2028-2042",
+     "rule": "Discontinued procedure -> re-run within weeks [rerun-failed] · track record 887 / 2458 vs 157.6 by chance (5.63×) · median lead 11 d",
+     "why": "Award notice 814415-2026, public 24.11.2026, states a lot closed with no winner.",
+     "expect": "10.12.2026 (window 25.11.2026 .. 23.1.2027). ≈ notice + 16 d: the median lead of the 637 past hits (of 887) that came later than 4 d after their signal (evidence/backtest-rerun-2026-11-28/results.json).",
+     "next_step": "Set a Hilma alert on this buyer and check its procurement plan by 8.12.2026",
+     "also_fires": null,
+     "rule_id": "rerun-failed",
+     "signal_url": "https://ted.europa.eu/en/notice/-/detail/814415-2026",
+     "signal_date": "2026-11-24"
+    },
+    {
+     "rank": 4,
+     "buyer": "Helsingin kaupunki, kaupunkiympäristön toimiala",
+     "buyer_id": "0201256-6",
+     "what": "Ennakkoilmoitus ja kutsu markkinavuoropuheluun: Pienrakennusten SR-urakoiden puitejärjestely",
+     "rule": "Prior information notice -> call (Viran's yardstick) [pin-to-cn] · track record 943 / 2138 vs 457.8 by chance (2.06×) · median lead 87 d",
+     "why": "Prior information notice 812423-2026, public 23.11.2026, announces this purchase.",
+     "expect": "18.2.2027 (window 24.11.2026 .. 23.11.2027). ≈ notice + 87 d: the median lead of the 942 past hits (of 943) that came later than 5 d after their signal (evidence/backtest-pin-to-cn-2026-11-28/results.json).",
+     "next_step": "Answer the RFI or comment on the draft documents by 20.12.2026",
+     "also_fires": null,
+     "rule_id": "pin-to-cn",
+     "signal_url": "https://ted.europa.eu/en/notice/-/detail/812423-2026",
+     "signal_date": "2026-11-23"
+    },
+    {
+     "rank": 5,
+     "buyer": "Istekki Oy",
+     "buyer_id": "2292633-0",
+     "what": "Tarjouspyyntö materiaalit luettavaksi / Ostotilausjärjestelmän hankinta istekille 2026",
+     "rule": "In-house contract must end by 30.6.2027 [inhouse-law-transition] · track record 53 / 290 vs 35.0 by chance (1.51×)",
+     "why": "Register buyer Istekki Oy just published a prior information notice: 811624-2026, public 23.11.2026; the State Treasury in-house register lists Istekki Oy buying ICT-palvelut (CPV 48, 72) from Joki ICT Oy;Tiera Oy (target 30.6.2027).",
+     "expect": "18.2.2027 (window 24.11.2026 .. 30.6.2027). ≈ notice + 87 d: the median lead of past PIN -> call hits (pin-to-cn, evidence/backtest-pin-to-cn-2026-11-28/results.json); the register's target date (30.6.2027) is the latest the call can come.",
+     "next_step": "Check this contract in the State Treasury in-house list by 7.12.2026",
+     "also_fires": "search-pin-in-it-and-software-same-field, pin-to-cn",
+     "rule_id": "inhouse-law-transition",
+     "signal_url": "https://ted.europa.eu/en/notice/-/detail/811624-2026",
+     "signal_date": "2026-11-23"
+    },
+    {
+     "rank": 6,
+     "buyer": "HUS Group",
+     "buyer_id": "1567535-0",
+     "what": "Unit Dose - Medicine Packing and Distribution System",
+     "rule": "Discontinued procedure -> re-run within weeks [rerun-failed] · track record 887 / 2458 vs 157.6 by chance (5.63×) · median lead 11 d",
+     "why": "Award notice 814941-2026, public 24.11.2026, states a lot closed with no winner.",
+     "expect": "10.12.2026 (window 25.11.2026 .. 23.1.2027). ≈ notice + 16 d: the median lead of the 637 past hits (of 887) that came later than 4 d after their signal (evidence/backtest-rerun-2026-11-28/results.json).",
+     "next_step": "Set a Hilma alert on this buyer and check its procurement plan by 8.12.2026",
+     "also_fires": null,
+     "rule_id": "rerun-failed",
+     "signal_url": "https://ted.europa.eu/en/notice/-/detail/814941-2026",
+     "signal_date": "2026-11-24"
+    },
+    {
+     "rank": 7,
+     "buyer": "Hansel Oy",
+     "buyer_id": "0988084-1",
+     "what": "Koulu-, taide- ja tekstiilityötarvikkeet 2028 (00730)",
+     "rule": "Prior information notice -> call (Viran's yardstick) [pin-to-cn] · track record 943 / 2138 vs 457.8 by chance (2.06×) · median lead 87 d",
+     "why": "Market consultation 812471-2026, public 23.11.2026, announces this purchase.",
+     "expect": "18.2.2027 (window 24.11.2026 .. 23.11.2027). ≈ notice + 87 d: the median lead of the 942 past hits (of 943) that came later than 5 d after their signal (evidence/backtest-pin-to-cn-2026-11-28/results.json).",
+     "next_step": "Answer the RFI or comment on the draft documents by 20.12.2026",
+     "also_fires": null,
+     "rule_id": "pin-to-cn",
+     "signal_url": "https://ted.europa.eu/en/notice/-/detail/812471-2026",
+     "signal_date": "2026-11-23"
+    },
+    {
+     "rank": 8,
+     "buyer": "Istekki Oy",
+     "buyer_id": "2292633-0",
+     "what": "Puhealustojen ylläpitopalvelu ja alustaan liittyvät lisäpalvelut, tuotteet ja lisenssit, kutsu markkinavuoropu",
+     "rule": "In-house contract must end by 30.6.2027 [inhouse-law-transition] · track record 53 / 290 vs 35.0 by chance (1.51×)",
+     "why": "Register buyer Istekki Oy just published a market consultation: 813604-2026, public 23.11.2026; the State Treasury in-house register lists Istekki Oy buying ICT-palvelut (CPV 48, 72) from Joki ICT Oy;Tiera Oy (target 30.6.2027).",
+     "expect": "18.2.2027 (window 24.11.2026 .. 30.6.2027). ≈ notice + 87 d: the median lead of past PIN -> call hits (pin-to-cn, evidence/backtest-pin-to-cn-2026-11-28/results.json); the register's target date (30.6.2027) is the latest the call can come.",
+     "next_step": "Check this contract in the State Treasury in-house list by 7.12.2026",
+     "also_fires": "pin-to-cn",
+     "rule_id": "inhouse-law-transition",
+     "signal_url": "https://ted.europa.eu/en/notice/-/detail/813604-2026",
+     "signal_date": "2026-11-23"
+    },
+    {
+     "rank": 9,
+     "buyer": "Helsingin kaupunki",
+     "buyer_id": "0201256-6",
+     "what": "Työkykyvalmennuspalvelut KESKEYTTÄMINEN",
+     "rule": "Discontinued procedure -> re-run within weeks [rerun-failed] · track record 887 / 2458 vs 157.6 by chance (5.63×) · median lead 11 d",
+     "why": "Award notice 815358-2026, public 24.11.2026, states a lot closed with no winner.",
+     "expect": "10.12.2026 (window 25.11.2026 .. 23.1.2027). ≈ notice + 16 d: the median lead of the 637 past hits (of 887) that came later than 4 d after their signal (evidence/backtest-rerun-2026-11-28/results.json).",
+     "next_step": "Set a Hilma alert on this buyer and check its procurement plan by 8.12.2026",
+     "also_fires": null,
+     "rule_id": "rerun-failed",
+     "signal_url": "https://ted.europa.eu/en/notice/-/detail/815358-2026",
+     "signal_date": "2026-11-24"
+    },
+    {
+     "rank": 10,
+     "buyer": "Väylävirasto",
+     "buyer_id": "1010547-1",
+     "what": "Kutsu markkinainfoon: Kt 67 & Vt 19 Kivisaari-Atria 1 vaihe, STKU",
+     "rule": "Prior information notice -> call (Viran's yardstick) [pin-to-cn] · track record 943 / 2138 vs 457.8 by chance (2.06×) · median lead 87 d",
+     "why": "Prior information notice 813304-2026, public 23.11.2026, announces this purchase.",
+     "expect": "18.2.2027 (window 24.11.2026 .. 23.11.2027). ≈ notice + 87 d: the median lead of the 942 past hits (of 943) that came later than 5 d after their signal (evidence/backtest-pin-to-cn-2026-11-28/results.json).",
+     "next_step": "Answer the RFI or comment on the draft documents by 20.12.2026",
+     "also_fires": null,
+     "rule_id": "pin-to-cn",
+     "signal_url": "https://ted.europa.eu/en/notice/-/detail/813304-2026",
+     "signal_date": "2026-11-23"
+    },
+    {
+     "rank": 11,
+     "buyer": "Helsingin seudun liikenne -kuntayhtymä",
+     "buyer_id": "2274586-3",
+     "what": "LIJ-tuki- ja ylläpitosopimuksen jatkaminen",
+     "rule": "In-house contract must end by 30.6.2027 [inhouse-law-transition] · track record 53 / 290 vs 35.0 by chance (1.51×)",
+     "why": "Register buyer Helsingin seudun liikenne -kuntayhtymä just published a direct award (VEAT): 823693-2026, public 26.11.2026; Helsingin seudun liikenne -kuntayhtymä bought this service as a transition (privatised (Sarastia -> Administer), 656353-2026 of 23.9.2026).",
+     "expect": "30.6.2027 (window 27.11.2026 .. 30.6.2027). The register's target date (30.6.2027): the call must come before it; a transition direct award states no end, so no earlier date is claimed.",
+     "next_step": "Check this contract in the State Treasury in-house list by 10.12.2026",
+     "also_fires": null,
+     "rule_id": "inhouse-law-transition",
+     "signal_url": "https://ted.europa.eu/en/notice/-/detail/823693-2026",
+     "signal_date": "2026-11-26"
+    },
+    {
+     "rank": 12,
+     "buyer": "HAUS kehittämiskeskus Oy",
+     "buyer_id": "1778388-1",
+     "what": "Sisäinen kilpailutus (DPS) Tekoälyn peruskoulutukset",
+     "rule": "Discontinued procedure -> re-run within weeks [rerun-failed] · track record 887 / 2458 vs 157.6 by chance (5.63×) · median lead 11 d",
+     "why": "Award notice 815736-2026, public 24.11.2026, states a lot closed with no winner.",
+     "expect": "10.12.2026 (window 25.11.2026 .. 23.1.2027). ≈ notice + 16 d: the median lead of the 637 past hits (of 887) that came later than 4 d after their signal (evidence/backtest-rerun-2026-11-28/results.json).",
+     "next_step": "Set a Hilma alert on this buyer and check its procurement plan by 8.12.2026",
+     "also_fires": null,
+     "rule_id": "rerun-failed",
+     "signal_url": "https://ted.europa.eu/en/notice/-/detail/815736-2026",
+     "signal_date": "2026-11-24"
+    }
+   ],
+   "hits": [
+    {
+     "buyer": "Lounais-Suomen Jätehuolto Oy",
+     "rule_id": "rerun-failed",
+     "signal_date": "2026-11-26",
+     "signal_notice": "821957-2026",
+     "signal_url": "https://ted.europa.eu/en/notice/-/detail/821957-2026",
+     "call_notice": "827570-2026",
+     "call_date": "2026-11-27",
+     "call_url": "https://ted.europa.eu/en/notice/-/detail/827570-2026",
+     "lead_days": 1,
+     "signal_resolved_from": "local TED snapshot (buyer + publication date)"
+    }
+   ],
+   "today": {
+    "date": "2026-11-28",
+    "new_flags": 58
+   },
+   "hits_total": 1
+  },
+  "segments": [
+   {
+    "id": "ict",
+    "name": "ICT services & software",
+    "cpv": [
+     "48",
+     "72"
+    ],
+    "proven_90": 102,
+    "proven_365": 121,
+    "proven_due_14": 72,
+    "watch_365": 109,
+    "value_eur_proven": 1789657,
+    "value_eur_watch": 1333847727,
+    "flags_with_value": 107,
+    "inhouse_register": {
+     "contracts": 2719,
+     "value_eur": 1390556207,
+     "planned_tender": 709,
+     "nearest_deadline": "2027-01-01",
+     "source": "evidence/inhouse-2026-11-28/register_raw.json"
+    },
+    "cases_proven": [
+     "inhouse-siun-tyoterveys-finance-hr",
+     "inhouse-polkka-finance-hr",
+     "inhouse-taivassalo-ict",
+     "inhouse-sastamala-ict",
+     "inhouse-provincia-ict",
+     "miner-rerun-ted-fi-363595-2026",
+     "miner-rerun-hilma-fi-35975-20251217-hilma-fi-45455-20260404",
+     "search-pin-in-it-and-software-same-field-347815-2025-39762-2026",
+     "search-pin-in-it-and-software-same-field-67548-2025-561420-2025",
+     "search-pin-in-it-and-software-same-field-412599-2025-11120-2026",
+     "search-pin-in-consulting-and-social-67548-2025-561420-2025"
+    ],
+    "cases_all": 19,
+    "flag_ids": [
+     "search-pin-in-it-and-software-same-field:217703-2026",
+     "search-pin-in-it-and-software-same-field:373481-2026",
+     "search-pin-in-it-and-software-same-field:422127-2026",
+     "pin-to-cn:807162-2025",
+     "rerun-failed:671856-2026",
+     "rerun-failed:673045-2026",
+     "rerun-failed:678638-2026",
+     "pin-to-cn:206248-2026",
+     "search-pin-in-it-and-software-same-field:308601-2026",
+     "search-pin-in-it-and-software-same-field:311197-2026",
+     "search-pin-in-it-and-software-same-field:382520-2026",
+     "search-pin-in-it-and-software-same-field:386011-2026",
+     "retender-1m:170803-2025",
+     "rerun-failed:796018-2026",
+     "search-pin-in-it-and-software-same-field:141414-2026",
+     "search-pin-in-it-and-software-same-field:157799-2026",
+     "search-pin-in-it-and-software-same-field:165636-2026",
+     "search-pin-in-it-and-software-same-field:223842-2026",
+     "search-pin-in-it-and-software-same-field:287867-2026",
+     "search-pin-in-it-and-software-same-field:359657-2026",
+     "rerun-failed:799301-2026",
+     "pin-to-cn:182944-2026",
+     "retender-title:788923-2025",
+     "search-pin-in-it-and-software-same-field:145489-2026",
+     "search-pin-in-it-and-software-same-field:147723-2026",
+     "retender-title:277578-2025",
+     "search-pin-in-it-and-software-same-field:444044-2026",
+     "search-pin-in-it-and-software-same-field:444310-2026",
+     "retender-title:800102-2026",
+     "retender-title:798565-2026",
+     "search-pin-in-it-and-software-same-field:805-2026",
+     "search-pin-in-it-and-software-same-field:171020-2026",
+     "search-pin-in-it-and-software-same-field:445906-2026",
+     "rerun-failed:700913-2026",
+     "rerun-failed:701299-2026",
+     "rerun-failed:701354-2026",
+     "rerun-failed:805417-2026",
+     "rerun-failed:806753-2026",
+     "search-pin-in-it-and-software-same-field:185864-2026",
+     "search-pin-in-it-and-software-same-field:297097-2026",
+     "search-pin-in-it-and-software-same-field:297951-2026",
+     "search-pin-in-it-and-software-same-field:298544-2026",
+     "search-pin-in-it-and-software-same-field:435818-2026",
+     "search-pin-in-it-and-software-same-field:437087-2026",
+     "search-pin-in-it-and-software-same-field:466356-2026",
+     "search-pin-in-it-and-software-same-field:466464-2026",
+     "retender-title:805656-2026",
+     "rerun-failed:809789-2026",
+     "rerun-failed:810168-2026",
+     "search-pin-in-it-and-software-same-field:189695-2026",
+     "search-pin-in-it-and-software-same-field:189976-2026",
+     "search-pin-in-it-and-software-same-field:330050-2026",
+     "search-pin-in-it-and-software-same-field:393945-2026",
+     "search-pin-in-it-and-software-same-field:458379-2026",
+     "search-pin-in-it-and-software-same-field:475486-2026",
+     "rerun-failed:718341-2026",
+     "retender-1m:582418-2025",
+     "retender-1m:248362-2024",
+     "retender-1m:68000-2025",
+     "search-pin-in-it-and-software-same-field:332533-2026",
+     "search-pin-in-it-and-software-same-field:336801-2026",
+     "rerun-failed:811298-2026",
+     "rerun-failed:817345-2026",
+     "search-pin-in-it-and-software-same-field:197418-2026",
+     "search-pin-in-it-and-software-same-field:343340-2026",
+     "search-pin-in-it-and-software-same-field:482267-2026",
+     "retender-title:815767-2026",
+     "rerun-failed:729230-2026",
+     "rerun-failed:818086-2026",
+     "search-pin-in-it-and-software-same-field:407241-2026",
+     "retender-title:553567-2025",
+     "retender-title:423346-2024",
+     "search-pin-in-it-and-software-same-field:350503-2026",
+     "search-pin-in-it-and-software-same-field:351242-2026",
+     "retender-1m:465290-2024",
+     "rerun-failed:762743-2026",
+     "rerun-failed:783681-2026",
+     "rerun-failed:784004-2026",
+     "rerun-failed:787987-2026",
+     "rerun-failed:788253-2026",
+     "search-pin-in-it-and-software-same-field:27302-2026",
+     "retender-title:401508-2024",
+     "rerun-failed:780192-2026",
+     "rerun-failed:781704-2026",
+     "search-pin-in-it-and-software-same-field:377434-2026",
+     "search-pin-in-it-and-software-same-field:420446-2026",
+     "retender-1m:488685-2024",
+     "search-pin-in-it-and-software-same-field:37841-2026",
+     "retender-title:609311-2026",
+     "miner-rerun:hilma:FI:60917_20261103",
+     "miner-rerun:hilma:FI:61680_20261111",
+     "retender-title:651777-2025",
+     "retender-title:392339-2026",
+     "retender-title:349859-2025",
+     "search-pin-in-it-and-software-same-field:43435-2026",
+     "retender-title:489139-2025",
+     "search-pin-in-it-and-software-same-field:504392-2026",
+     "search-pin-in-it-and-software-same-field:49049-2026",
+     "search-pin-in-it-and-software-same-field:66839-2026",
+     "inhouse-provider-privatised:245048-2026",
+     "retender-1m:388959-2024",
+     "search-pin-in-it-and-software-same-field:53527-2026",
+     "search-pin-in-it-and-software-same-field:55035-2026",
+     "inhouse-provider-privatised:249441-2026",
+     "retender-1m:488960-2024",
+     "retender-title:471316-2026",
+     "retender-title:505092-2025",
+     "retender-title:632888-2025",
+     "search-pin-in-it-and-software-same-field:565845-2026",
+     "retender-1m:383292-2024",
+     "retender-title:471578-2026",
+     "search-pin-in-it-and-software-same-field:592432-2026",
+     "retender-title:470301-2024",
+     "retender-1m:343915-2025",
+     "search-pin-in-it-and-software-same-field:596208-2026",
+     "search-pin-in-it-and-software-same-field:231500-2026",
+     "search-pin-in-it-and-software-same-field:232305-2026",
+     "search-pin-in-it-and-software-same-field:99500-2026",
+     "retender-1m:499362-2025",
+     "search-pin-in-it-and-software-same-field:103665-2026",
+     "retender-1m:689696-2025",
+     "retender-title:491547-2026",
+     "retender-1m:333104-2024",
+     "search-pin-in-it-and-software-same-field:615631-2026",
+     "search-pin-in-it-and-software-same-field:244395-2026",
+     "search-pin-in-it-and-software-same-field:108663-2026",
+     "retender-title:90007-2024",
+     "search-pin-in-it-and-software-same-field:114709-2026",
+     "miner-rerun:hilma:FI:58972_20261009",
+     "search-pin-in-it-and-software-same-field:119147-2026",
+     "search-pin-in-it-and-software-same-field:252630-2026",
+     "search-pin-in-it-and-software-same-field:269726-2026",
+     "search-pin-in-it-and-software-same-field:270614-2026",
+     "inhouse-law-transition:reg-56390723c8",
+     "search-pin-in-it-and-software-same-field:121223-2026",
+     "search-pin-in-it-and-software-same-field:212456-2026",
+     "search-pin-in-it-and-software-same-field:255104-2026",
+     "search-pin-in-it-and-software-same-field:633753-2026",
+     "search-pin-in-it-and-software-same-field:634506-2026",
+     "search-pin-in-it-and-software-same-field:643679-2026",
+     "search-pin-in-it-and-software-same-field:263699-2026",
+     "search-pin-in-it-and-software-same-field:283065-2026",
+     "retender-title:368362-2024",
+     "retender-title:283013-2024",
+     "retender-title:404448-2025",
+     "retender-title:444683-2025",
+     "search-pin-in-it-and-software-same-field:657566-2026",
+     "retender-title:336741-2024",
+     "inhouse-provider-privatised:190760-2026",
+     "retender-title:380375-2026",
+     "search-pin-in-it-and-software-same-field:671985-2026",
+     "retender-title:641996-2025",
+     "search-pin-in-it-and-software-same-field:693610-2026",
+     "search-pin-in-it-and-software-same-field:697831-2026",
+     "search-pin-in-it-and-software-same-field:698518-2026",
+     "search-pin-in-it-and-software-same-field:702969-2026",
+     "search-pin-in-it-and-software-same-field:705994-2026",
+     "retender-title:574738-2026",
+     "retender-title:618206-2026",
+     "retender-title:762127-2026",
+     "search-pin-in-it-and-software-same-field:745194-2026",
+     "retender-1m:581052-2026",
+     "retender-title:574750-2025",
+     "retender-title:586431-2024",
+     "retender-title:618880-2025",
+     "retender-title:637561-2025",
+     "retender-title:678308-2025",
+     "search-pin-in-it-and-software-same-field:764884-2026",
+     "retender-1m:598397-2026",
+     "retender-1m:577789-2024",
+     "retender-title:588600-2025",
+     "retender-title:102697-2025",
+     "inhouse-law-transition:439202-2026",
+     "inhouse-law-transition:reg-2ac40dd1c6",
+     "inhouse-law-transition:reg-b523a17824",
+     "retender-title:600254-2024",
+     "search-pin-in-it-and-software-same-field:799577-2026",
+     "search-pin-in-it-and-software-same-field:808529-2026",
+     "search-pin-in-it-and-software-same-field:811624-2026",
+     "retender-title:648408-2025",
+     "retender-1m:735609-2025",
+     "retender-title:724702-2025",
+     "retender-title:692241-2025",
+     "retender-1m:393746-2024",
+     "retender-1m:774281-2023",
+     "retender-title:715964-2026",
+     "retender-1m:740180-2025",
+     "retender-title:20408-2026",
+     "retender-title:725566-2023",
+     "retender-title:8783-2026",
+     "retender-title:837619-2025",
+     "retender-1m:12147-2026",
+     "retender-title:823645-2025",
+     "retender-title:393890-2026",
+     "retender-1m:1178-2026",
+     "inhouse-provider-privatised:656353-2026",
+     "retender-title:846567-2025",
+     "retender-1m:845712-2025",
+     "inhouse-provider-privatised:678402-2026",
+     "retender-1m:20505-2026",
+     "retender-title:225735-2026",
+     "retender-title:223738-2026",
+     "retender-title:243556-2024",
+     "retender-title:36217-2026",
+     "retender-title:372627-2026",
+     "retender-title:373359-2025",
+     "retender-title:4184-2025",
+     "retender-title:440103-2026",
+     "retender-title:551028-2026",
+     "retender-title:616939-2024",
+     "retender-title:692184-2026",
+     "retender-title:723796-2025",
+     "retender-title:787932-2023",
+     "retender-title:832684-2025",
+     "retender-1m:20899-2025",
+     "retender-1m:237230-2025",
+     "retender-1m:450709-2026",
+     "retender-1m:572608-2024",
+     "retender-1m:58196-2025",
+     "retender-1m:64691-2026",
+     "retender-1m:696717-2026",
+     "retender-1m:706231-2026",
+     "retender-title:38178-2024",
+     "retender-title:59423-2025",
+     "retender-1m:55625-2025",
+     "retender-1m:480604-2026",
+     "retender-title:71827-2026",
+     "retender-title:142003-2026",
+     "retender-title:438372-2026",
+     "retender-title:141829-2026",
+     "inhouse-law-transition:reg-050d82a7f5",
+     "inhouse-law-transition:reg-0876d2d429",
+     "inhouse-law-transition:reg-162f9dc8ba",
+     "inhouse-law-transition:reg-54152561c4",
+     "inhouse-law-transition:reg-7f2e94c24f",
+     "inhouse-law-transition:reg-8cd9467ab4",
+     "inhouse-law-transition:reg-9398473e91",
+     "inhouse-law-transition:reg-a85196c9e0",
+     "inhouse-law-transition:reg-d2acb9a207",
+     "inhouse-law-transition:reg-d6e6db8e52",
+     "inhouse-law-transition:reg-ecbfdbc14d"
+    ],
+    "case_ids": [
+     "inhouse-vantaa-kerava-payroll",
+     "inhouse-luhva-payroll",
+     "inhouse-kauniainen-payroll",
+     "inhouse-siun-tyoterveys-finance-hr",
+     "inhouse-polkka-finance-hr",
+     "inhouse-taivassalo-ict",
+     "inhouse-sastamala-ict",
+     "inhouse-provincia-ict",
+     "miner-rerun-ted-fi-363595-2026",
+     "miner-pin-to-call-ted-fi-115842-2026",
+     "miner-stated-expiry-ted-fi-788132-2026",
+     "miner-reorg-shared-service-ted-fi-305322-2026",
+     "miner-reorg-shared-service-ted-fi-328169-2026",
+     "miner-rerun-hilma-fi-35975-20251217-hilma-fi-45455-20260404",
+     "rerun-105066-2025-811614-2025",
+     "search-pin-in-it-and-software-same-field-347815-2025-39762-2026",
+     "search-pin-in-it-and-software-same-field-67548-2025-561420-2025",
+     "search-pin-in-it-and-software-same-field-412599-2025-11120-2026",
+     "search-pin-in-consulting-and-social-67548-2025-561420-2025"
+    ],
+    "inhouse_contracts": 2719,
+    "inhouse_value_eur": 1390556207,
+    "inhouse_deadline": "2027-01-01",
+    "inhouse_evidence": "evidence/inhouse-2026-11-28/register_raw.json",
+    "evidence_path": "evidence/coverage-2026-11-28-summary.json"
+   },
+   {
+    "id": "construction",
+    "name": "Construction works",
+    "cpv": [
+     "45"
+    ],
+    "proven_90": 58,
+    "proven_365": 58,
+    "proven_due_14": 48,
+    "watch_365": 92,
+    "value_eur_proven": 0,
+    "value_eur_watch": 555583372,
+    "flags_with_value": 80,
+    "inhouse_register": {
+     "contracts": 0,
+     "value_eur": 0,
+     "planned_tender": 0,
+     "nearest_deadline": null,
+     "source": "evidence/inhouse-2026-11-28/register_raw.json"
+    },
+    "cases_proven": [
+     "miner-rerun-hilma-fi-39053-20260127-hilma-fi-47574-20260504",
+     "rerun-134494-2025-276506-2025",
+     "rerun-392537-2024-512591-2024",
+     "pin-596201-2023-520453-2024"
+    ],
+    "cases_all": 6,
+    "flag_ids": [
+     "retender-title:373295-2025",
+     "retender-title:373756-2025",
+     "retender-title:374653-2025",
+     "retender-title:376437-2025",
+     "pin-to-cn:638887-2026",
+     "pin-to-cn:740883-2026",
+     "pin-to-cn:716495-2026",
+     "pin-to-cn:744201-2026",
+     "pin-to-cn:745121-2026",
+     "rerun-failed:795664-2026",
+     "pin-to-cn:473232-2026",
+     "pin-to-cn:606749-2026",
+     "pin-to-cn:611019-2026",
+     "pin-to-cn:612483-2026",
+     "pin-to-cn:615235-2026",
+     "pin-to-cn:730466-2026",
+     "pin-to-cn:733941-2026",
+     "pin-to-cn:606006-2026",
+     "rerun-failed:690009-2026",
+     "rerun-failed:690496-2026",
+     "rerun-failed:804103-2026",
+     "retender-title:806446-2026",
+     "retender-title:804225-2026",
+     "rerun-failed:697859-2026",
+     "rerun-failed:808466-2026",
+     "rerun-failed:809465-2026",
+     "rerun-failed:810867-2026",
+     "miner-rerun:hilma:FI:62520_20261120",
+     "retender-1m:375273-2025",
+     "pin-to-cn:823351-2025",
+     "pin-to-cn:561562-2026",
+     "pin-to-cn:839599-2025",
+     "pin-to-cn:564793-2026",
+     "pin-to-cn:853534-2025",
+     "pin-to-cn:846402-2025",
+     "pin-to-cn:855906-2025",
+     "rerun-failed:815795-2026",
+     "rerun-failed:815975-2026",
+     "pin-to-cn:392803-2026",
+     "miner-rerun:hilma:FI:55790_20260830",
+     "rerun-failed:736803-2026",
+     "rerun-failed:764927-2026",
+     "pin-to-cn:406135-2026",
+     "pin-to-cn:781776-2026",
+     "pin-to-cn:408269-2026",
+     "pin-to-cn:409328-2026",
+     "pin-to-cn:786244-2026",
+     "rerun-failed:776342-2026",
+     "rerun-failed:778254-2026",
+     "rerun-failed:778288-2026",
+     "retender-title:174501-2026",
+     "retender-title:174869-2026",
+     "retender-title:175891-2026",
+     "retender-title:177487-2026",
+     "pin-to-cn:375227-2026",
+     "pin-to-cn:383178-2026",
+     "pin-to-cn:450150-2026",
+     "pin-to-cn:790405-2026",
+     "pin-to-cn:791004-2026",
+     "pin-to-cn:18397-2026",
+     "retender-title:661956-2024",
+     "retender-1m:652576-2026",
+     "retender-title:4017-2026",
+     "pin-to-cn:801524-2026",
+     "retender-1m:176350-2026",
+     "retender-title:571565-2026",
+     "retender-1m:47500-2026",
+     "pin-to-cn:812423-2026",
+     "pin-to-cn:813304-2026",
+     "pin-to-cn:50306-2026",
+     "retender-title:484883-2025",
+     "retender-1m:725633-2025",
+     "retender-title:730654-2026",
+     "pin-to-cn:86927-2026",
+     "pin-to-cn:89993-2026",
+     "pin-to-cn:92439-2026",
+     "retender-1m:208201-2026",
+     "pin-to-cn:122633-2026",
+     "retender-title:669968-2026",
+     "miner-rerun:hilma:FI:58772_20261007",
+     "retender-1m:310486-2026",
+     "retender-1m:620931-2026",
+     "retender-title:555230-2026",
+     "retender-title:588285-2026",
+     "retender-title:609640-2025",
+     "retender-1m:519163-2025",
+     "retender-1m:817385-2025",
+     "retender-1m:237673-2026",
+     "retender-title:333613-2026",
+     "retender-title:334417-2026",
+     "retender-1m:309773-2026",
+     "retender-title:560705-2026",
+     "retender-title:560840-2026",
+     "retender-title:561472-2026",
+     "retender-title:664720-2026",
+     "retender-title:665242-2026",
+     "retender-title:667141-2026",
+     "retender-1m:563381-2026",
+     "retender-title:331237-2026",
+     "retender-title:588772-2025",
+     "retender-title:643103-2026",
+     "retender-title:646059-2026",
+     "retender-title:646138-2026",
+     "retender-1m:334415-2026",
+     "retender-1m:586268-2025",
+     "retender-1m:587283-2025",
+     "retender-1m:587709-2025",
+     "retender-1m:587819-2025",
+     "retender-1m:645291-2026",
+     "retender-1m:646165-2026",
+     "retender-1m:697743-2026",
+     "retender-1m:590316-2026",
+     "retender-title:734860-2025",
+     "retender-1m:766829-2025",
+     "retender-1m:766911-2025",
+     "retender-title:366016-2026",
+     "retender-1m:191852-2026",
+     "retender-1m:411111-2026",
+     "retender-1m:511616-2025",
+     "retender-1m:415080-2026",
+     "retender-1m:587200-2025",
+     "retender-1m:844040-2025",
+     "retender-title:443475-2026",
+     "retender-1m:336172-2026",
+     "retender-1m:741746-2026",
+     "retender-title:75391-2026",
+     "retender-1m:679690-2026",
+     "retender-1m:201257-2026",
+     "retender-1m:445051-2026",
+     "retender-1m:449484-2026",
+     "retender-1m:453277-2026",
+     "retender-1m:538231-2024",
+     "retender-title:11338-2026",
+     "retender-title:118703-2026",
+     "retender-title:130890-2026",
+     "retender-title:162279-2026",
+     "retender-title:629989-2025",
+     "retender-1m:557868-2026",
+     "retender-1m:760935-2026",
+     "retender-1m:847456-2025",
+     "retender-1m:584859-2025",
+     "retender-1m:583082-2025",
+     "retender-title:471076-2026",
+     "retender-title:227865-2026",
+     "retender-1m:468466-2026",
+     "retender-1m:469595-2026",
+     "retender-1m:472053-2026",
+     "retender-1m:472140-2026",
+     "retender-1m:307097-2026",
+     "retender-title:83189-2025"
+    ],
+    "case_ids": [
+     "miner-rerun-hilma-fi-39053-20260127-hilma-fi-47574-20260504",
+     "retender-411024-2024-671740-2025",
+     "retender-488208-2024-388333-2025",
+     "rerun-134494-2025-276506-2025",
+     "rerun-392537-2024-512591-2024",
+     "pin-596201-2023-520453-2024"
+    ],
+    "inhouse_contracts": 0,
+    "inhouse_value_eur": 0,
+    "inhouse_deadline": null,
+    "inhouse_evidence": "evidence/inhouse-2026-11-28/register_raw.json",
+    "evidence_path": "evidence/coverage-2026-11-28-summary.json"
+   },
+   {
+    "id": "health",
+    "name": "Health & medical",
+    "cpv": [
+     "33"
+    ],
+    "proven_90": 123,
+    "proven_365": 123,
+    "proven_due_14": 92,
+    "watch_365": 139,
+    "value_eur_proven": 0,
+    "value_eur_watch": 150933476,
+    "flags_with_value": 93,
+    "inhouse_register": {
+     "contracts": 0,
+     "value_eur": 0,
+     "planned_tender": 0,
+     "nearest_deadline": null,
+     "source": "evidence/inhouse-2026-11-28/register_raw.json"
+    },
+    "cases_proven": [
+     "miner-rerun-hilma-fi-46091-20260409",
+     "miner-rerun-hilma-fi-38963-20260125-hilma-fi-47404-20260426",
+     "rerun-245842-2024-365799-2024",
+     "rerun-511871-2026-640853-2026"
+    ],
+    "cases_all": 7,
+    "flag_ids": [
+     "pin-to-cn:152349-2026",
+     "pin-to-cn:252639-2026",
+     "pin-to-cn:286033-2026",
+     "pin-to-cn:359396-2026",
+     "pin-to-cn:414388-2026",
+     "pin-to-cn:633899-2026",
+     "pin-to-cn:719986-2026",
+     "pin-to-cn:738309-2026",
+     "pin-to-cn:803733-2025",
+     "pin-to-cn:806194-2025",
+     "pin-to-cn:204611-2026",
+     "pin-to-cn:260430-2026",
+     "pin-to-cn:288601-2026",
+     "pin-to-cn:291792-2026",
+     "pin-to-cn:292391-2026",
+     "pin-to-cn:304122-2026",
+     "pin-to-cn:432991-2026",
+     "pin-to-cn:434354-2026",
+     "pin-to-cn:458982-2026",
+     "pin-to-cn:463718-2026",
+     "pin-to-cn:642234-2026",
+     "pin-to-cn:726355-2026",
+     "fitout-new-building:830865-2025",
+     "rerun-failed:793648-2026",
+     "pin-to-cn:180584-2026",
+     "retender-title:121516-2024",
+     "pin-to-cn:474625-2026",
+     "pin-to-cn:477150-2026",
+     "pin-to-cn:479427-2026",
+     "pin-to-cn:600157-2026",
+     "pin-to-cn:600817-2026",
+     "pin-to-cn:608895-2026",
+     "pin-to-cn:629123-2026",
+     "pin-to-cn:732455-2026",
+     "pin-to-cn:735431-2026",
+     "search-pin-in-it-and-software-same-field:359657-2026",
+     "rerun-failed:799247-2026",
+     "pin-to-cn:176213-2026",
+     "pin-to-cn:469070-2026",
+     "pin-to-cn:522804-2026",
+     "pin-to-cn:685994-2026",
+     "pin-to-cn:691463-2026",
+     "pin-to-cn:696685-2026",
+     "pin-to-cn:697492-2026",
+     "pin-to-cn:755149-2026",
+     "rerun-failed:692730-2026",
+     "rerun-failed:692765-2026",
+     "pin-to-cn:187539-2026",
+     "pin-to-cn:188146-2026",
+     "pin-to-cn:693952-2026",
+     "pin-to-cn:812614-2025",
+     "rerun-failed:805417-2026",
+     "rerun-failed:806295-2026",
+     "rerun-failed:806342-2026",
+     "pin-to-cn:537566-2026",
+     "pin-to-cn:541094-2026",
+     "pin-to-cn:541830-2026",
+     "pin-to-cn:757699-2026",
+     "retender-title:804188-2026",
+     "retender-title:804457-2026",
+     "retender-title:805656-2026",
+     "fitout-small-buyer:51294-2025",
+     "rerun-failed:807664-2026",
+     "rerun-failed:809117-2026",
+     "rerun-failed:809240-2026",
+     "rerun-failed:809616-2026",
+     "retender-title:810525-2026",
+     "pin-to-cn:548325-2026",
+     "retender-title:809624-2026",
+     "pin-to-cn:823730-2025",
+     "pin-to-cn:833335-2025",
+     "pin-to-cn:319470-2026",
+     "pin-to-cn:558516-2026",
+     "pin-to-cn:829300-2025",
+     "pin-to-cn:830810-2025",
+     "pin-to-cn:832286-2025",
+     "rerun-failed:717314-2026",
+     "pin-to-cn:325024-2026",
+     "pin-to-cn:565372-2026",
+     "pin-to-cn:574810-2026",
+     "pin-to-cn:579111-2026",
+     "pin-to-cn:850452-2025",
+     "pin-to-cn:332410-2026",
+     "retender-title:616678-2025",
+     "pin-to-cn:867531-2025",
+     "rerun-failed:723190-2026",
+     "rerun-failed:814941-2026",
+     "search-pin-in-it-and-software-same-field:197418-2026",
+     "retender-title:814261-2026",
+     "retender-1m:814446-2026",
+     "fitout-new-building:817376-2026",
+     "rerun-failed:818245-2026",
+     "rerun-failed:819847-2026",
+     "pin-to-cn:400681-2026",
+     "pin-to-cn:777535-2026",
+     "pin-to-cn:447-2026",
+     "rerun-failed:820827-2026",
+     "fitout-new-building:690003-2024",
+     "fitout-new-building:148498-2026",
+     "retender-1m:452895-2026",
+     "retender-title:823399-2026",
+     "rerun-failed:755334-2026",
+     "rerun-failed:763402-2026",
+     "retender-title:538780-2026",
+     "pin-to-cn:451109-2026",
+     "pin-to-cn:451976-2026",
+     "pin-to-cn:786375-2026",
+     "pin-to-cn:786861-2026",
+     "pin-to-cn:790110-2026",
+     "pin-to-cn:16851-2026",
+     "pin-to-cn:17949-2026",
+     "fitout-small-buyer:78207-2025",
+     "retender-title:205782-2026",
+     "pin-to-cn:800248-2026",
+     "pin-to-cn:32523-2026",
+     "pin-to-cn:807230-2026",
+     "pin-to-cn:40797-2026",
+     "retender-1m:294093-2026",
+     "retender-1m:514326-2025",
+     "retender-1m:520111-2025",
+     "pin-to-cn:62348-2026",
+     "pin-to-cn:64163-2026",
+     "pin-to-cn:67451-2026",
+     "pin-to-cn:820733-2026",
+     "pin-to-cn:823791-2026",
+     "retender-title:708236-2026",
+     "retender-title:546865-2026",
+     "fitout-new-building:38946-2026",
+     "retender-title:510468-2025",
+     "pin-to-cn:58137-2026",
+     "pin-to-cn:76172-2026",
+     "retender-title:187674-2026",
+     "retender-title:211247-2025",
+     "retender-1m:460019-2025",
+     "pin-to-cn:73730-2026",
+     "pin-to-cn:83044-2026",
+     "pin-to-cn:83381-2026",
+     "pin-to-cn:90028-2026",
+     "pin-to-cn:92387-2026",
+     "fitout-small-buyer:214794-2026",
+     "retender-1m:526305-2025",
+     "retender-1m:516988-2025",
+     "pin-to-cn:106851-2026",
+     "pin-to-cn:108532-2026",
+     "retender-title:570356-2025",
+     "pin-to-cn:114845-2026",
+     "retender-title:452568-2025",
+     "pin-to-cn:129194-2026",
+     "pin-to-cn:129308-2026",
+     "fitout-new-building:121331-2025",
+     "retender-title:707409-2024",
+     "pin-to-cn:231621-2026",
+     "pin-to-cn:277222-2026",
+     "retender-title:708776-2024",
+     "pin-to-cn:229890-2026",
+     "pin-to-cn:230302-2026",
+     "pin-to-cn:274205-2026",
+     "retender-title:539794-2026",
+     "pin-to-cn:142509-2026",
+     "pin-to-cn:150162-2026",
+     "pin-to-cn:247326-2026",
+     "fitout-new-building:139980-2025",
+     "fitout-new-building:254692-2026",
+     "retender-title:459716-2026",
+     "fitout-small-buyer:60264-2026",
+     "retender-title:457677-2026",
+     "fitout-new-building:321684-2026",
+     "retender-title:542181-2025",
+     "fitout-new-building:325640-2026",
+     "fitout-new-building:783889-2025",
+     "fitout-new-building:445627-2025",
+     "fitout-new-building:308422-2026",
+     "fitout-new-building:318032-2026",
+     "retender-title:517513-2025",
+     "fitout-small-buyer:311274-2026",
+     "retender-title:261132-2024",
+     "retender-title:537626-2025",
+     "fitout-small-buyer:330263-2026",
+     "retender-title:486510-2025",
+     "fitout-new-building:433981-2026",
+     "fitout-new-building:435709-2026",
+     "retender-title:611497-2025",
+     "fitout-small-buyer:345954-2026",
+     "retender-title:553346-2025",
+     "retender-1m:507026-2024",
+     "retender-title:653131-2026",
+     "retender-title:577762-2025",
+     "retender-title:702103-2025",
+     "retender-title:731120-2026",
+     "retender-title:688059-2025",
+     "retender-title:658887-2025",
+     "retender-title:664463-2025",
+     "retender-title:664623-2025",
+     "fitout-small-buyer:692734-2025",
+     "retender-1m:632153-2025",
+     "retender-title:600120-2025",
+     "fitout-small-buyer:442278-2026",
+     "retender-title:624751-2025",
+     "fitout-small-buyer:468167-2026",
+     "retender-1m:629611-2025",
+     "fitout-new-building:553714-2026",
+     "retender-1m:694194-2026",
+     "retender-1m:778921-2025",
+     "fitout-new-building:570124-2026",
+     "retender-1m:667816-2025",
+     "retender-title:748154-2026",
+     "retender-title:793616-2025",
+     "fitout-new-building:621245-2026",
+     "retender-title:728127-2025",
+     "retender-title:814620-2025",
+     "retender-title:748582-2025",
+     "retender-1m:643518-2025",
+     "retender-1m:251441-2026",
+     "retender-1m:729785-2025",
+     "retender-title:765192-2025",
+     "retender-title:771192-2025",
+     "retender-title:784628-2025",
+     "retender-1m:824357-2025",
+     "retender-1m:832032-2025",
+     "retender-title:834321-2025",
+     "retender-title:117709-2026",
+     "retender-title:258299-2026",
+     "retender-title:4205-2024",
+     "retender-title:536557-2025",
+     "retender-title:54-2026",
+     "retender-title:7345-2024",
+     "retender-title:789445-2025",
+     "retender-title:85974-2024",
+     "retender-title:799480-2025",
+     "retender-title:817089-2025",
+     "retender-1m:149754-2026",
+     "retender-title:834118-2025",
+     "retender-title:11515-2026",
+     "retender-1m:649350-2024",
+     "retender-title:852582-2025",
+     "fitout-new-building:750152-2026",
+     "retender-title:857073-2025",
+     "retender-title:859794-2025",
+     "retender-1m:9421-2026",
+     "retender-title:16465-2026",
+     "retender-title:262847-2026",
+     "retender-title:289483-2026",
+     "retender-title:30631-2026",
+     "retender-title:359565-2026",
+     "retender-title:559576-2025",
+     "retender-title:62268-2026",
+     "retender-title:649169-2026",
+     "retender-title:70257-2026",
+     "retender-title:70548-2026",
+     "fitout-small-buyer:701497-2026",
+     "retender-title:618924-2026",
+     "retender-title:680641-2026",
+     "retender-title:774922-2026",
+     "retender-title:612698-2026",
+     "retender-1m:62400-2026",
+     "retender-1m:650059-2023",
+     "retender-1m:763637-2025",
+     "retender-title:46548-2026",
+     "retender-title:113958-2026",
+     "retender-title:66535-2026",
+     "retender-1m:83051-2026",
+     "retender-1m:182335-2024"
+    ],
+    "case_ids": [
+     "miner-rerun-hilma-fi-46091-20260409",
+     "miner-rerun-hilma-fi-38963-20260125-hilma-fi-47404-20260426",
+     "retender-87231-2025-564444-2025",
+     "retender-102564-2024-605560-2025",
+     "retender-61474-2024-270945-2024",
+     "rerun-245842-2024-365799-2024",
+     "rerun-511871-2026-640853-2026"
+    ],
+    "inhouse_contracts": 0,
+    "inhouse_value_eur": 0,
+    "inhouse_deadline": null,
+    "inhouse_evidence": "evidence/inhouse-2026-11-28/register_raw.json",
+    "evidence_path": "evidence/coverage-2026-11-28-summary.json"
+   },
+   {
+    "id": "consulting",
+    "name": "Consulting & business services",
+    "cpv": [
+     "79"
+    ],
+    "proven_90": 25,
+    "proven_365": 29,
+    "proven_due_14": 22,
+    "watch_365": 82,
+    "value_eur_proven": 379984,
+    "value_eur_watch": 45276122,
+    "flags_with_value": 67,
+    "inhouse_register": {
+     "contracts": 281,
+     "value_eur": 319564817,
+     "planned_tender": 124,
+     "nearest_deadline": "2027-01-01",
+     "source": "evidence/inhouse-2026-11-28/register_raw.json"
+    },
+    "cases_proven": [
+     "inhouse-siun-tyoterveys-finance-hr",
+     "inhouse-polkka-finance-hr",
+     "search-pin-in-it-and-software-same-field-67548-2025-561420-2025",
+     "search-pin-in-consulting-and-social-67548-2025-561420-2025",
+     "search-pin-in-consulting-and-social-432610-2025-17496-2026"
+    ],
+    "cases_all": 7,
+    "flag_ids": [
+     "retender-1m:447369-2024",
+     "search-pin-in-it-and-software-same-field:382520-2026",
+     "rerun-failed:796018-2026",
+     "retender-title:446986-2025",
+     "retender-title:788923-2025",
+     "search-pin-in-it-and-software-same-field:147723-2026",
+     "retender-title:802871-2026",
+     "rerun-failed:701299-2026",
+     "rerun-failed:805417-2026",
+     "retender-title:804036-2026",
+     "retender-title:805656-2026",
+     "retender-title:808195-2026",
+     "search-pin-in-consulting-and-social:683903-2026",
+     "rerun-failed:715649-2026",
+     "rerun-failed:718341-2026",
+     "pin-to-cn:866339-2025",
+     "rerun-failed:816472-2026",
+     "rerun-failed:817345-2026",
+     "rerun-failed:728607-2026",
+     "rerun-failed:729230-2026",
+     "rerun-failed:732092-2026",
+     "rerun-failed:732776-2026",
+     "rerun-failed:733160-2026",
+     "rerun-failed:735250-2026",
+     "rerun-failed:744974-2026",
+     "rerun-failed:747886-2026",
+     "rerun-failed:756822-2026",
+     "search-pin-in-it-and-software-same-field:351242-2026",
+     "retender-title:336932-2024",
+     "retender-1m:499016-2024",
+     "rerun-failed:780192-2026",
+     "pin-to-cn:20380-2026",
+     "retender-title:741190-2026",
+     "retender-title:384970-2024",
+     "retender-title:412473-2026",
+     "retender-title:430323-2026",
+     "retender-title:489139-2025",
+     "retender-title:627495-2026",
+     "retender-title:734431-2026",
+     "inhouse-provider-privatised:245048-2026",
+     "inhouse-provider-privatised:249441-2026",
+     "retender-title:666192-2023",
+     "search-pin-in-consulting-and-social:399279-2026",
+     "retender-title:471578-2026",
+     "retender-title:353799-2024",
+     "retender-title:534372-2026",
+     "miner-rerun:hilma:FI:57934_20260927",
+     "retender-title:399143-2025",
+     "retender-1m:499362-2025",
+     "retender-title:491547-2026",
+     "search-pin-in-consulting-and-social:800550-2026",
+     "search-pin-in-it-and-software-same-field:615631-2026",
+     "retender-title:711115-2025",
+     "retender-title:559964-2025",
+     "search-pin-in-consulting-and-social:814825-2026",
+     "retender-title:337379-2024",
+     "retender-title:432930-2025",
+     "retender-title:633294-2025",
+     "retender-title:360306-2024",
+     "retender-title:73345-2026",
+     "retender-1m:523916-2025",
+     "retender-title:574738-2026",
+     "retender-title:762127-2026",
+     "retender-title:659977-2025",
+     "retender-1m:570045-2025",
+     "retender-1m:577789-2024",
+     "inhouse-law-transition:740280-2026",
+     "retender-title:711649-2026",
+     "retender-title:641223-2024",
+     "retender-title:618850-2025",
+     "retender-title:649098-2025",
+     "retender-title:719687-2025",
+     "retender-1m:541461-2025",
+     "retender-1m:574766-2025",
+     "retender-title:715964-2026",
+     "retender-1m:735200-2025",
+     "retender-title:782341-2025",
+     "retender-title:594907-2025",
+     "retender-title:725566-2023",
+     "retender-1m:805570-2025",
+     "retender-title:221474-2025",
+     "retender-title:785302-2024",
+     "retender-1m:695152-2024",
+     "inhouse-provider-privatised:656353-2026",
+     "retender-title:25090-2025",
+     "retender-1m:12435-2025",
+     "retender-1m:11990-2026",
+     "retender-title:225735-2026",
+     "retender-title:197752-2026",
+     "retender-title:373359-2025",
+     "retender-title:378424-2026",
+     "retender-title:378543-2025",
+     "retender-title:467890-2026",
+     "retender-title:578914-2026",
+     "retender-title:595326-2025",
+     "retender-title:614980-2025",
+     "retender-title:660331-2024",
+     "retender-title:747261-2023",
+     "retender-title:749514-2026",
+     "retender-title:770537-2026",
+     "retender-title:795367-2025",
+     "retender-title:812535-2025",
+     "retender-title:859922-2025",
+     "retender-1m:431630-2026",
+     "retender-1m:566581-2026",
+     "retender-1m:53615-2024",
+     "retender-title:839052-2025",
+     "retender-title:323732-2024",
+     "retender-title:62382-2026",
+     "retender-title:102495-2026",
+     "retender-1m:113636-2024",
+     "inhouse-law-transition:reg-050d82a7f5",
+     "inhouse-law-transition:reg-d6e6db8e52"
+    ],
+    "case_ids": [
+     "inhouse-luhva-payroll",
+     "inhouse-kauniainen-payroll",
+     "inhouse-siun-tyoterveys-finance-hr",
+     "inhouse-polkka-finance-hr",
+     "search-pin-in-it-and-software-same-field-67548-2025-561420-2025",
+     "search-pin-in-consulting-and-social-67548-2025-561420-2025",
+     "search-pin-in-consulting-and-social-432610-2025-17496-2026"
+    ],
+    "inhouse_contracts": 281,
+    "inhouse_value_eur": 319564817,
+    "inhouse_deadline": "2027-01-01",
+    "inhouse_evidence": "evidence/inhouse-2026-11-28/register_raw.json",
+    "evidence_path": "evidence/coverage-2026-11-28-summary.json"
+   },
+   {
+    "id": "transport",
+    "name": "Transport",
+    "cpv": [
+     "60"
+    ],
+    "proven_90": 20,
+    "proven_365": 20,
+    "proven_due_14": 13,
+    "watch_365": 104,
+    "value_eur_proven": 0,
+    "value_eur_watch": 165659977,
+    "flags_with_value": 95,
+    "inhouse_register": {
+     "contracts": 11,
+     "value_eur": 40926568,
+     "planned_tender": 4,
+     "nearest_deadline": "2027-12-31",
+     "source": "evidence/inhouse-2026-11-28/register_raw.json"
+    },
+    "cases_proven": [
+     "miner-rerun-hilma-fi-38963-20260125-hilma-fi-47404-20260426",
+     "pin-1255-2025-819062-2025"
+    ],
+    "cases_all": 5,
+    "flag_ids": [
+     "retender-1m:335115-2024",
+     "retender-1m:379363-2024",
+     "retender-title:430792-2026",
+     "retender-title:441679-2026",
+     "retender-title:498503-2025",
+     "retender-title:504687-2024",
+     "retender-title:620651-2026",
+     "retender-title:783927-2026",
+     "rerun-failed:672668-2026",
+     "pin-to-cn:710374-2026",
+     "pin-to-cn:726559-2026",
+     "retender-1m:361843-2025",
+     "retender-title:529178-2025",
+     "retender-title:674096-2024",
+     "retender-title:821508-2025",
+     "retender-title:850445-2025",
+     "pin-to-cn:700736-2026",
+     "retender-title:797881-2026",
+     "retender-title:802871-2026",
+     "pin-to-cn:665520-2026",
+     "rerun-failed:805417-2026",
+     "retender-1m:323062-2024",
+     "retender-1m:324141-2024",
+     "retender-title:805656-2026",
+     "retender-title:616886-2026",
+     "retender-title:618997-2026",
+     "retender-1m:180027-2024",
+     "retender-1m:766584-2023",
+     "retender-1m:856579-2025",
+     "pin-to-cn:849232-2025",
+     "rerun-failed:814415-2026",
+     "pin-to-cn:570039-2026",
+     "rerun-failed:735250-2026",
+     "rerun-failed:745905-2026",
+     "rerun-failed:747111-2026",
+     "rerun-failed:777591-2026",
+     "retender-title:451043-2026",
+     "retender-title:627495-2026",
+     "pin-to-cn:805545-2026",
+     "pin-to-cn:40356-2026",
+     "retender-title:450356-2026",
+     "retender-title:450665-2026",
+     "retender-title:450747-2026",
+     "retender-1m:291499-2025",
+     "retender-title:450438-2026",
+     "retender-title:450592-2026",
+     "retender-title:461784-2025",
+     "retender-title:768673-2024",
+     "pin-to-cn:59878-2026",
+     "retender-1m:435810-2025",
+     "retender-title:489443-2026",
+     "pin-to-cn:86939-2026",
+     "pin-to-cn:111513-2026",
+     "pin-to-cn:115924-2026",
+     "retender-1m:528059-2025",
+     "pin-to-cn:227134-2026",
+     "retender-title:127760-2026",
+     "retender-title:401741-2026",
+     "retender-title:477113-2024",
+     "retender-title:172369-2026",
+     "retender-title:303015-2024",
+     "retender-title:361833-2026",
+     "retender-title:384716-2026",
+     "retender-title:384867-2026",
+     "retender-title:541332-2026",
+     "retender-title:560346-2025",
+     "retender-title:601095-2026",
+     "retender-title:635948-2026",
+     "retender-title:739031-2026",
+     "retender-title:747440-2024",
+     "retender-title:834480-2025",
+     "retender-title:550762-2025",
+     "retender-1m:216309-2024",
+     "retender-1m:378483-2024",
+     "retender-1m:341944-2024",
+     "retender-1m:393416-2025",
+     "retender-1m:820119-2025",
+     "retender-1m:837358-2025",
+     "retender-title:358316-2024",
+     "retender-1m:719206-2023",
+     "retender-title:554162-2025",
+     "retender-title:682892-2025",
+     "retender-title:702573-2026",
+     "retender-1m:544489-2025",
+     "retender-title:711649-2026",
+     "retender-title:665698-2025",
+     "retender-title:729312-2025",
+     "retender-title:745326-2026",
+     "retender-title:742126-2026",
+     "retender-title:742546-2026",
+     "retender-title:743439-2026",
+     "retender-title:700972-2026",
+     "retender-title:701112-2026",
+     "retender-title:701611-2026",
+     "retender-title:701637-2026",
+     "retender-title:701783-2026",
+     "retender-title:702138-2026",
+     "retender-title:702647-2026",
+     "retender-title:703303-2026",
+     "retender-title:703894-2026",
+     "retender-title:766024-2026",
+     "retender-title:767498-2026",
+     "retender-title:654964-2026",
+     "retender-1m:251077-2026",
+     "retender-title:764704-2026",
+     "retender-title:767440-2026",
+     "retender-title:767231-2026",
+     "retender-1m:418873-2026",
+     "retender-title:642801-2026",
+     "retender-title:134772-2026",
+     "retender-title:26466-2025",
+     "retender-title:27645-2026",
+     "retender-title:63619-2026",
+     "retender-title:680112-2024",
+     "retender-title:769915-2026",
+     "retender-title:549393-2026",
+     "retender-1m:566581-2026",
+     "retender-1m:707297-2025",
+     "retender-1m:784175-2024",
+     "retender-1m:796594-2025",
+     "retender-1m:46195-2025",
+     "retender-title:60434-2026",
+     "retender-title:39473-2026",
+     "retender-title:724183-2025"
+    ],
+    "case_ids": [
+     "inhouse-isonkyro-school-transport",
+     "miner-rerun-hilma-fi-38963-20260125-hilma-fi-47404-20260426",
+     "retender-109487-2024-238189-2026",
+     "retender-89030-2025-595353-2026",
+     "pin-1255-2025-819062-2025"
+    ],
+    "inhouse_contracts": 11,
+    "inhouse_value_eur": 40926568,
+    "inhouse_deadline": "2027-12-31",
+    "inhouse_evidence": "evidence/inhouse-2026-11-28/register_raw.json",
+    "evidence_path": "evidence/coverage-2026-11-28-summary.json"
+   },
+   {
+    "id": "cleaning",
+    "name": "Cleaning & facility",
+    "cpv": [
+     "90"
+    ],
+    "proven_90": 22,
+    "proven_365": 23,
+    "proven_due_14": 16,
+    "watch_365": 108,
+    "value_eur_proven": 415200,
+    "value_eur_watch": 104415957,
+    "flags_with_value": 90,
+    "inhouse_register": {
+     "contracts": 99,
+     "value_eur": 49696126,
+     "planned_tender": 5,
+     "nearest_deadline": "2027-04-30",
+     "source": "evidence/inhouse-2026-11-28/register_raw.json"
+    },
+    "cases_proven": [
+     "rerun-165688-2024-288971-2024"
+    ],
+    "cases_all": 1,
+    "flag_ids": [
+     "rerun-failed:672668-2026",
+     "retender-title:698369-2025",
+     "pin-to-cn:644773-2026",
+     "retender-1m:499691-2025",
+     "retender-title:112344-2026",
+     "retender-title:223055-2024",
+     "retender-title:527332-2025",
+     "pin-to-cn:472244-2026",
+     "retender-title:514663-2025",
+     "retender-title:802871-2026",
+     "rerun-failed:701299-2026",
+     "retender-title:137599-2025",
+     "rerun-failed:805909-2026",
+     "rerun-failed:805961-2026",
+     "retender-title:804746-2026",
+     "pin-to-cn:588352-2026",
+     "pin-to-cn:822337-2025",
+     "rerun-failed:708198-2026",
+     "retender-1m:856579-2025",
+     "rerun-failed:811400-2026",
+     "retender-title:814248-2026",
+     "rerun-failed:817345-2026",
+     "retender-1m:818016-2026",
+     "rerun-failed:735250-2026",
+     "rerun-failed:736803-2026",
+     "rerun-failed:757308-2026",
+     "pin-to-cn:405484-2026",
+     "rerun-failed:768904-2026",
+     "miner-rerun:hilma:FI:56215_20260903",
+     "retender-title:135105-2025",
+     "retender-title:156581-2026",
+     "miner-rerun:hilma:FI:61850_20261112",
+     "pin-to-cn:14757-2026",
+     "retender-title:342001-2026",
+     "retender-title:344603-2025",
+     "retender-title:39072-2026",
+     "retender-title:451637-2026",
+     "retender-title:627495-2026",
+     "retender-title:737984-2025",
+     "retender-title:142781-2025",
+     "retender-title:709629-2026",
+     "pin-to-cn:35355-2026",
+     "retender-1m:344425-2025",
+     "retender-1m:671818-2024",
+     "retender-title:710725-2025",
+     "retender-1m:505735-2024",
+     "retender-1m:536144-2025",
+     "pin-to-cn:127396-2026",
+     "retender-1m:783715-2024",
+     "retender-1m:776240-2026",
+     "inhouse-law-transition:reg-13500c1eb3",
+     "pin-to-cn:144047-2026",
+     "retender-title:270089-2024",
+     "retender-title:462377-2025",
+     "retender-title:474834-2024",
+     "retender-title:513686-2026",
+     "retender-title:670446-2025",
+     "retender-title:64646-2026",
+     "retender-title:402786-2024",
+     "retender-title:471371-2025",
+     "retender-title:519925-2025",
+     "retender-1m:361590-2024",
+     "retender-title:866688-2025",
+     "retender-title:866715-2025",
+     "retender-title:868153-2025",
+     "retender-title:866053-2025",
+     "retender-title:866249-2025",
+     "retender-title:867191-2025",
+     "retender-title:867462-2025",
+     "retender-title:762127-2026",
+     "retender-title:593448-2026",
+     "retender-title:656295-2025",
+     "retender-title:620804-2026",
+     "retender-title:636382-2025",
+     "retender-title:736597-2025",
+     "retender-1m:533756-2024",
+     "retender-title:602339-2025",
+     "retender-title:711649-2026",
+     "retender-title:119279-2026",
+     "retender-title:630408-2024",
+     "retender-title:76045-2025",
+     "retender-title:793389-2025",
+     "retender-title:703772-2025",
+     "retender-title:729312-2025",
+     "retender-1m:690013-2025",
+     "retender-title:832990-2025",
+     "retender-1m:723865-2026",
+     "retender-title:122421-2026",
+     "retender-title:728077-2025",
+     "retender-title:749991-2025",
+     "retender-title:837892-2025",
+     "retender-title:866663-2025",
+     "retender-1m:141380-2026",
+     "retender-1m:660133-2023",
+     "retender-1m:700444-2024",
+     "retender-title:811542-2025",
+     "retender-title:467352-2024",
+     "retender-title:96367-2026",
+     "retender-title:124265-2026",
+     "retender-title:13210-2025",
+     "retender-title:133036-2026",
+     "retender-title:150322-2026",
+     "retender-title:17017-2026",
+     "retender-title:193106-2025",
+     "retender-title:223747-2026",
+     "retender-title:37060-2026",
+     "retender-title:378543-2025",
+     "retender-title:379302-2026",
+     "retender-title:421978-2026",
+     "retender-title:590159-2024",
+     "retender-title:653014-2026",
+     "retender-title:659252-2024",
+     "retender-title:66245-2026",
+     "retender-title:749879-2025",
+     "retender-title:762682-2025",
+     "retender-title:79571-2026",
+     "retender-title:853577-2025",
+     "retender-title:865862-2025",
+     "retender-title:866259-2025",
+     "retender-title:143920-2026",
+     "retender-1m:12056-2026",
+     "retender-1m:140414-2024",
+     "retender-1m:246513-2024",
+     "retender-1m:247007-2024",
+     "retender-1m:248469-2024",
+     "retender-1m:566581-2026",
+     "retender-1m:702842-2024",
+     "retender-1m:782487-2024",
+     "retender-1m:818296-2025",
+     "retender-title:206533-2026",
+     "retender-title:232710-2025"
+    ],
+    "case_ids": [
+     "rerun-165688-2024-288971-2024"
+    ],
+    "inhouse_contracts": 99,
+    "inhouse_value_eur": 49696126,
+    "inhouse_deadline": "2027-04-30",
+    "inhouse_evidence": "evidence/inhouse-2026-11-28/register_raw.json",
+    "evidence_path": "evidence/coverage-2026-11-28-summary.json"
+   },
+   {
+    "id": "energy",
+    "name": "Energy",
+    "cpv": [
+     "09",
+     "65"
+    ],
+    "proven_90": 2,
+    "proven_365": 2,
+    "proven_due_14": 2,
+    "watch_365": 37,
+    "value_eur_proven": 0,
+    "value_eur_watch": 88082946,
+    "flags_with_value": 36,
+    "inhouse_register": {
+     "contracts": 0,
+     "value_eur": 0,
+     "planned_tender": 0,
+     "nearest_deadline": null,
+     "source": "evidence/inhouse-2026-11-28/register_raw.json"
+    },
+    "cases_proven": [
+     "rerun-134494-2025-276506-2025"
+    ],
+    "cases_all": 2,
+    "flag_ids": [
+     "retender-1m:719392-2024",
+     "retender-title:784634-2025",
+     "retender-title:230644-2026",
+     "rerun-failed:708793-2026",
+     "rerun-failed:779621-2026",
+     "retender-title:754658-2026",
+     "retender-1m:47500-2026",
+     "retender-1m:443708-2026",
+     "retender-title:561472-2026",
+     "retender-title:119326-2026",
+     "retender-title:127551-2024",
+     "retender-title:136632-2024",
+     "retender-title:197237-2025",
+     "retender-title:525789-2024",
+     "retender-title:588688-2026",
+     "retender-title:589311-2024",
+     "retender-title:655651-2026",
+     "retender-title:665502-2023",
+     "retender-title:691589-2023",
+     "retender-title:849688-2025",
+     "retender-1m:282780-2024",
+     "retender-1m:334171-2024",
+     "retender-1m:375987-2024",
+     "retender-1m:128675-2025",
+     "retender-1m:186148-2026",
+     "retender-1m:188353-2025",
+     "retender-1m:23925-2024",
+     "retender-1m:32198-2024",
+     "retender-1m:394168-2024",
+     "retender-1m:42516-2024",
+     "retender-1m:465797-2024",
+     "retender-1m:46782-2026",
+     "retender-1m:493411-2024",
+     "retender-1m:547422-2024",
+     "retender-1m:586316-2024",
+     "retender-1m:728025-2024",
+     "retender-1m:90273-2024",
+     "retender-1m:90650-2024",
+     "retender-title:258543-2026"
+    ],
+    "case_ids": [
+     "retender-762747-2023-670534-2025",
+     "rerun-134494-2025-276506-2025"
+    ],
+    "inhouse_contracts": 0,
+    "inhouse_value_eur": 0,
+    "inhouse_deadline": null,
+    "inhouse_evidence": "evidence/inhouse-2026-11-28/register_raw.json",
+    "evidence_path": "evidence/coverage-2026-11-28-summary.json"
+   },
+   {
+    "id": "furniture",
+    "name": "Furniture & fit-out",
+    "cpv": [
+     "39"
+    ],
+    "proven_90": 13,
+    "proven_365": 13,
+    "proven_due_14": 12,
+    "watch_365": 61,
+    "value_eur_proven": 0,
+    "value_eur_watch": 26243985,
+    "flags_with_value": 23,
+    "inhouse_register": {
+     "contracts": 0,
+     "value_eur": 0,
+     "planned_tender": 0,
+     "nearest_deadline": null,
+     "source": "evidence/inhouse-2026-11-28/register_raw.json"
+    },
+    "cases_proven": [
+     "miner-rerun-hilma-fi-35975-20251217-hilma-fi-45455-20260404",
+     "rerun-765979-2023-87403-2024"
+    ],
+    "cases_all": 8,
+    "flag_ids": [
+     "retender-title:179092-2026",
+     "pin-to-cn:744201-2026",
+     "fitout-new-building:830865-2025",
+     "retender-1m:553725-2025",
+     "pin-to-cn:730466-2026",
+     "rerun-failed:799301-2026",
+     "rerun-failed:691837-2026",
+     "retender-title:802871-2026",
+     "pin-to-cn:695395-2026",
+     "fitout-small-buyer:51294-2025",
+     "rerun-failed:808901-2026",
+     "pin-to-cn:578860-2026",
+     "pin-to-cn:332410-2026",
+     "retender-1m:427347-2025",
+     "fitout-new-building:817376-2026",
+     "pin-to-cn:400681-2026",
+     "rerun-failed:735250-2026",
+     "fitout-new-building:690003-2024",
+     "fitout-new-building:148498-2026",
+     "rerun-failed:752086-2026",
+     "rerun-failed:780192-2026",
+     "retender-title:359675-2025",
+     "retender-title:627495-2026",
+     "fitout-small-buyer:78207-2025",
+     "fitout-new-building:38946-2026",
+     "retender-1m:459914-2025",
+     "fitout-small-buyer:214794-2026",
+     "pin-to-cn:106851-2026",
+     "retender-1m:248566-2025",
+     "retender-1m:70981-2025",
+     "fitout-new-building:121331-2025",
+     "retender-title:707409-2024",
+     "fitout-new-building:139980-2025",
+     "fitout-new-building:254692-2026",
+     "fitout-small-buyer:60264-2026",
+     "retender-title:570853-2026",
+     "retender-title:629706-2026",
+     "fitout-new-building:321684-2026",
+     "retender-title:452106-2026",
+     "fitout-new-building:325640-2026",
+     "fitout-new-building:783889-2025",
+     "fitout-new-building:445627-2025",
+     "fitout-new-building:308422-2026",
+     "fitout-new-building:318032-2026",
+     "fitout-small-buyer:311274-2026",
+     "retender-title:261132-2024",
+     "fitout-small-buyer:330263-2026",
+     "fitout-new-building:433981-2026",
+     "fitout-new-building:435709-2026",
+     "fitout-small-buyer:345954-2026",
+     "retender-title:548339-2026",
+     "retender-title:618952-2026",
+     "retender-1m:584245-2025",
+     "fitout-small-buyer:692734-2025",
+     "fitout-small-buyer:442278-2026",
+     "retender-title:711649-2026",
+     "fitout-small-buyer:468167-2026",
+     "retender-title:297595-2026",
+     "retender-title:37195-2026",
+     "retender-title:723071-2026",
+     "fitout-new-building:553714-2026",
+     "fitout-new-building:570124-2026",
+     "fitout-new-building:621245-2026",
+     "retender-title:552516-2025",
+     "retender-title:775042-2023",
+     "retender-title:759843-2025",
+     "retender-title:450585-2026",
+     "fitout-new-building:750152-2026",
+     "retender-title:838471-2025",
+     "retender-title:95853-2026",
+     "fitout-small-buyer:701497-2026",
+     "retender-1m:566581-2026",
+     "retender-title:53089-2026",
+     "retender-title:142944-2026"
+    ],
+    "case_ids": [
+     "fitout-109657-2024-hilma-FI-154706_20250307",
+     "fitout-342325-2023-133943-2025",
+     "fitout-623135-2021-486446-2022",
+     "fitout-753116-2023-133943-2025",
+     "miner-new-building-fitout-hilma-fi-55159-20260819",
+     "miner-new-building-fitout-hilma-fi-43609-20260313",
+     "miner-rerun-hilma-fi-35975-20251217-hilma-fi-45455-20260404",
+     "rerun-765979-2023-87403-2024"
+    ],
+    "inhouse_contracts": 0,
+    "inhouse_value_eur": 0,
+    "inhouse_deadline": null,
+    "inhouse_evidence": "evidence/inhouse-2026-11-28/register_raw.json",
+    "evidence_path": "evidence/coverage-2026-11-28-summary.json"
+   }
+  ],
+  "flag_segments": {
+   "pin-to-cn:152349-2026": [
+    "health"
+   ],
+   "pin-to-cn:252639-2026": [
+    "health"
+   ],
+   "pin-to-cn:286033-2026": [
+    "health"
+   ],
+   "retender-title:373295-2025": [
+    "construction"
+   ],
+   "retender-title:373756-2025": [
+    "construction"
+   ],
+   "retender-title:374653-2025": [
+    "construction"
+   ],
+   "retender-title:376437-2025": [
+    "construction"
+   ],
+   "search-pin-in-it-and-software-same-field:217703-2026": [
+    "ict"
+   ],
+   "pin-to-cn:359396-2026": [
+    "health"
+   ],
+   "pin-to-cn:414388-2026": [
+    "health"
+   ],
+   "pin-to-cn:633899-2026": [
+    "health"
+   ],
+   "pin-to-cn:638887-2026": [
+    "construction"
+   ],
+   "pin-to-cn:719986-2026": [
+    "health"
+   ],
+   "pin-to-cn:738309-2026": [
+    "health"
+   ],
+   "pin-to-cn:740883-2026": [
+    "construction"
+   ],
+   "search-pin-in-it-and-software-same-field:373481-2026": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:422127-2026": [
+    "ict"
+   ],
+   "retender-1m:335115-2024": [
+    "transport"
+   ],
+   "retender-1m:379363-2024": [
+    "transport"
+   ],
+   "retender-1m:447369-2024": [
+    "consulting"
+   ],
+   "retender-title:430792-2026": [
+    "transport"
+   ],
+   "retender-title:441679-2026": [
+    "transport"
+   ],
+   "retender-title:498503-2025": [
+    "transport"
+   ],
+   "retender-title:504687-2024": [
+    "transport"
+   ],
+   "retender-title:620651-2026": [
+    "transport"
+   ],
+   "retender-title:783927-2026": [
+    "transport"
+   ],
+   "pin-to-cn:803733-2025": [
+    "health"
+   ],
+   "pin-to-cn:806194-2025": [
+    "health"
+   ],
+   "pin-to-cn:807162-2025": [
+    "ict"
+   ],
+   "rerun-failed:671856-2026": [
+    "ict"
+   ],
+   "rerun-failed:672668-2026": [
+    "transport",
+    "cleaning"
+   ],
+   "rerun-failed:673045-2026": [
+    "ict"
+   ],
+   "rerun-failed:678638-2026": [
+    "ict"
+   ],
+   "pin-to-cn:204611-2026": [
+    "health"
+   ],
+   "pin-to-cn:206248-2026": [
+    "ict"
+   ],
+   "pin-to-cn:260430-2026": [
+    "health"
+   ],
+   "pin-to-cn:288601-2026": [
+    "health"
+   ],
+   "pin-to-cn:291792-2026": [
+    "health"
+   ],
+   "pin-to-cn:292391-2026": [
+    "health"
+   ],
+   "pin-to-cn:304122-2026": [
+    "health"
+   ],
+   "retender-title:179092-2026": [
+    "furniture"
+   ],
+   "retender-title:698369-2025": [
+    "cleaning"
+   ],
+   "search-pin-in-it-and-software-same-field:308601-2026": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:311197-2026": [
+    "ict"
+   ],
+   "pin-to-cn:432991-2026": [
+    "health"
+   ],
+   "pin-to-cn:434354-2026": [
+    "health"
+   ],
+   "pin-to-cn:458982-2026": [
+    "health"
+   ],
+   "pin-to-cn:463718-2026": [
+    "health"
+   ],
+   "pin-to-cn:642234-2026": [
+    "health"
+   ],
+   "pin-to-cn:644773-2026": [
+    "cleaning"
+   ],
+   "pin-to-cn:710374-2026": [
+    "transport"
+   ],
+   "pin-to-cn:716495-2026": [
+    "construction"
+   ],
+   "pin-to-cn:726355-2026": [
+    "health"
+   ],
+   "pin-to-cn:726559-2026": [
+    "transport"
+   ],
+   "pin-to-cn:744201-2026": [
+    "construction",
+    "furniture"
+   ],
+   "pin-to-cn:745121-2026": [
+    "construction"
+   ],
+   "search-pin-in-it-and-software-same-field:382520-2026": [
+    "ict",
+    "consulting"
+   ],
+   "search-pin-in-it-and-software-same-field:386011-2026": [
+    "ict"
+   ],
+   "fitout-new-building:830865-2025": [
+    "health",
+    "furniture"
+   ],
+   "retender-1m:170803-2025": [
+    "ict"
+   ],
+   "retender-1m:361843-2025": [
+    "transport"
+   ],
+   "retender-1m:499691-2025": [
+    "cleaning"
+   ],
+   "retender-1m:553725-2025": [
+    "furniture"
+   ],
+   "retender-1m:719392-2024": [
+    "energy"
+   ],
+   "retender-title:529178-2025": [
+    "transport"
+   ],
+   "retender-title:674096-2024": [
+    "transport"
+   ],
+   "retender-title:821508-2025": [
+    "transport"
+   ],
+   "rerun-failed:793648-2026": [
+    "health"
+   ],
+   "rerun-failed:795664-2026": [
+    "construction"
+   ],
+   "rerun-failed:796018-2026": [
+    "ict",
+    "consulting"
+   ],
+   "pin-to-cn:180584-2026": [
+    "health"
+   ],
+   "retender-title:112344-2026": [
+    "cleaning"
+   ],
+   "retender-title:121516-2024": [
+    "health"
+   ],
+   "retender-title:223055-2024": [
+    "cleaning"
+   ],
+   "retender-title:446986-2025": [
+    "consulting"
+   ],
+   "retender-title:527332-2025": [
+    "cleaning"
+   ],
+   "retender-title:784634-2025": [
+    "energy"
+   ],
+   "retender-title:850445-2025": [
+    "transport"
+   ],
+   "search-pin-in-it-and-software-same-field:141414-2026": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:157799-2026": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:165636-2026": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:223842-2026": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:287867-2026": [
+    "ict"
+   ],
+   "pin-to-cn:472244-2026": [
+    "cleaning"
+   ],
+   "pin-to-cn:473232-2026": [
+    "construction"
+   ],
+   "pin-to-cn:474625-2026": [
+    "health"
+   ],
+   "pin-to-cn:477150-2026": [
+    "health"
+   ],
+   "pin-to-cn:479427-2026": [
+    "health"
+   ],
+   "pin-to-cn:600157-2026": [
+    "health"
+   ],
+   "pin-to-cn:600817-2026": [
+    "health"
+   ],
+   "pin-to-cn:606749-2026": [
+    "construction"
+   ],
+   "pin-to-cn:608895-2026": [
+    "health"
+   ],
+   "pin-to-cn:611019-2026": [
+    "construction"
+   ],
+   "pin-to-cn:612483-2026": [
+    "construction"
+   ],
+   "pin-to-cn:615235-2026": [
+    "construction"
+   ],
+   "pin-to-cn:629123-2026": [
+    "health"
+   ],
+   "pin-to-cn:700736-2026": [
+    "transport"
+   ],
+   "pin-to-cn:730466-2026": [
+    "construction",
+    "furniture"
+   ],
+   "pin-to-cn:732455-2026": [
+    "health"
+   ],
+   "pin-to-cn:733941-2026": [
+    "construction"
+   ],
+   "pin-to-cn:735431-2026": [
+    "health"
+   ],
+   "search-pin-in-it-and-software-same-field:359657-2026": [
+    "ict",
+    "health"
+   ],
+   "rerun-failed:799247-2026": [
+    "health"
+   ],
+   "rerun-failed:799301-2026": [
+    "ict",
+    "furniture"
+   ],
+   "pin-to-cn:176213-2026": [
+    "health"
+   ],
+   "pin-to-cn:182944-2026": [
+    "ict"
+   ],
+   "retender-title:514663-2025": [
+    "cleaning"
+   ],
+   "retender-title:788923-2025": [
+    "ict",
+    "consulting"
+   ],
+   "search-pin-in-it-and-software-same-field:145489-2026": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:147723-2026": [
+    "ict",
+    "consulting"
+   ],
+   "pin-to-cn:469070-2026": [
+    "health"
+   ],
+   "pin-to-cn:522804-2026": [
+    "health"
+   ],
+   "pin-to-cn:606006-2026": [
+    "construction"
+   ],
+   "pin-to-cn:685994-2026": [
+    "health"
+   ],
+   "pin-to-cn:691463-2026": [
+    "health"
+   ],
+   "pin-to-cn:696685-2026": [
+    "health"
+   ],
+   "pin-to-cn:697492-2026": [
+    "health"
+   ],
+   "pin-to-cn:755149-2026": [
+    "health"
+   ],
+   "retender-title:277578-2025": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:444044-2026": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:444310-2026": [
+    "ict"
+   ],
+   "retender-title:800102-2026": [
+    "ict"
+   ],
+   "retender-title:797881-2026": [
+    "transport"
+   ],
+   "retender-title:798565-2026": [
+    "ict"
+   ],
+   "rerun-failed:690009-2026": [
+    "construction"
+   ],
+   "rerun-failed:690496-2026": [
+    "construction"
+   ],
+   "rerun-failed:691837-2026": [
+    "furniture"
+   ],
+   "rerun-failed:692730-2026": [
+    "health"
+   ],
+   "rerun-failed:692765-2026": [
+    "health"
+   ],
+   "search-pin-in-it-and-software-same-field:805-2026": [
+    "ict"
+   ],
+   "retender-title:802871-2026": [
+    "consulting",
+    "transport",
+    "cleaning",
+    "furniture"
+   ],
+   "pin-to-cn:187539-2026": [
+    "health"
+   ],
+   "pin-to-cn:188146-2026": [
+    "health"
+   ],
+   "retender-title:230644-2026": [
+    "energy"
+   ],
+   "search-pin-in-it-and-software-same-field:171020-2026": [
+    "ict"
+   ],
+   "pin-to-cn:665520-2026": [
+    "transport"
+   ],
+   "pin-to-cn:693952-2026": [
+    "health"
+   ],
+   "pin-to-cn:695395-2026": [
+    "furniture"
+   ],
+   "search-pin-in-it-and-software-same-field:445906-2026": [
+    "ict"
+   ],
+   "pin-to-cn:812614-2025": [
+    "health"
+   ],
+   "rerun-failed:700913-2026": [
+    "ict"
+   ],
+   "rerun-failed:701299-2026": [
+    "ict",
+    "consulting",
+    "cleaning"
+   ],
+   "rerun-failed:701354-2026": [
+    "ict"
+   ],
+   "retender-title:137599-2025": [
+    "cleaning"
+   ],
+   "rerun-failed:804103-2026": [
+    "construction"
+   ],
+   "rerun-failed:805417-2026": [
+    "ict",
+    "health",
+    "consulting",
+    "transport"
+   ],
+   "rerun-failed:805909-2026": [
+    "cleaning"
+   ],
+   "rerun-failed:805961-2026": [
+    "cleaning"
+   ],
+   "rerun-failed:806295-2026": [
+    "health"
+   ],
+   "rerun-failed:806342-2026": [
+    "health"
+   ],
+   "rerun-failed:806753-2026": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:185864-2026": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:297097-2026": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:297951-2026": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:298544-2026": [
+    "ict"
+   ],
+   "pin-to-cn:537566-2026": [
+    "health"
+   ],
+   "pin-to-cn:541094-2026": [
+    "health"
+   ],
+   "pin-to-cn:541830-2026": [
+    "health"
+   ],
+   "pin-to-cn:757699-2026": [
+    "health"
+   ],
+   "search-pin-in-it-and-software-same-field:435818-2026": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:437087-2026": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:466356-2026": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:466464-2026": [
+    "ict"
+   ],
+   "retender-1m:323062-2024": [
+    "transport"
+   ],
+   "retender-1m:324141-2024": [
+    "transport"
+   ],
+   "retender-title:804188-2026": [
+    "health"
+   ],
+   "retender-title:804746-2026": [
+    "cleaning"
+   ],
+   "retender-title:804457-2026": [
+    "health"
+   ],
+   "retender-title:804036-2026": [
+    "consulting"
+   ],
+   "retender-title:805656-2026": [
+    "ict",
+    "health",
+    "consulting",
+    "transport"
+   ],
+   "retender-title:806446-2026": [
+    "construction"
+   ],
+   "retender-title:804225-2026": [
+    "construction"
+   ],
+   "fitout-small-buyer:51294-2025": [
+    "health",
+    "furniture"
+   ],
+   "rerun-failed:697859-2026": [
+    "construction"
+   ],
+   "rerun-failed:807664-2026": [
+    "health"
+   ],
+   "rerun-failed:808466-2026": [
+    "construction"
+   ],
+   "rerun-failed:808901-2026": [
+    "furniture"
+   ],
+   "rerun-failed:809117-2026": [
+    "health"
+   ],
+   "rerun-failed:809240-2026": [
+    "health"
+   ],
+   "rerun-failed:809465-2026": [
+    "construction"
+   ],
+   "rerun-failed:809616-2026": [
+    "health"
+   ],
+   "rerun-failed:809789-2026": [
+    "ict"
+   ],
+   "rerun-failed:810168-2026": [
+    "ict"
+   ],
+   "rerun-failed:810867-2026": [
+    "construction"
+   ],
+   "retender-title:810525-2026": [
+    "health"
+   ],
+   "miner-rerun:hilma:FI:62520_20261120": [
+    "construction"
+   ],
+   "retender-1m:375273-2025": [
+    "construction"
+   ],
+   "search-pin-in-it-and-software-same-field:189695-2026": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:189976-2026": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:330050-2026": [
+    "ict"
+   ],
+   "pin-to-cn:548325-2026": [
+    "health"
+   ],
+   "pin-to-cn:588352-2026": [
+    "cleaning"
+   ],
+   "retender-title:616886-2026": [
+    "transport"
+   ],
+   "retender-title:618997-2026": [
+    "transport"
+   ],
+   "retender-title:809624-2026": [
+    "health"
+   ],
+   "retender-title:808195-2026": [
+    "consulting"
+   ],
+   "pin-to-cn:822337-2025": [
+    "cleaning"
+   ],
+   "pin-to-cn:823351-2025": [
+    "construction"
+   ],
+   "pin-to-cn:823730-2025": [
+    "health"
+   ],
+   "pin-to-cn:833335-2025": [
+    "health"
+   ],
+   "rerun-failed:708198-2026": [
+    "cleaning"
+   ],
+   "rerun-failed:708793-2026": [
+    "energy"
+   ],
+   "pin-to-cn:319470-2026": [
+    "health"
+   ],
+   "search-pin-in-consulting-and-social:683903-2026": [
+    "consulting"
+   ],
+   "search-pin-in-it-and-software-same-field:393945-2026": [
+    "ict"
+   ],
+   "pin-to-cn:558516-2026": [
+    "health"
+   ],
+   "pin-to-cn:561562-2026": [
+    "construction"
+   ],
+   "search-pin-in-it-and-software-same-field:458379-2026": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:475486-2026": [
+    "ict"
+   ],
+   "retender-1m:180027-2024": [
+    "transport"
+   ],
+   "retender-1m:766584-2023": [
+    "transport"
+   ],
+   "pin-to-cn:829300-2025": [
+    "health"
+   ],
+   "pin-to-cn:830810-2025": [
+    "health"
+   ],
+   "pin-to-cn:832286-2025": [
+    "health"
+   ],
+   "pin-to-cn:839599-2025": [
+    "construction"
+   ],
+   "rerun-failed:715649-2026": [
+    "consulting"
+   ],
+   "rerun-failed:717314-2026": [
+    "health"
+   ],
+   "rerun-failed:718341-2026": [
+    "ict",
+    "consulting"
+   ],
+   "retender-1m:582418-2025": [
+    "ict"
+   ],
+   "pin-to-cn:325024-2026": [
+    "health"
+   ],
+   "retender-1m:248362-2024": [
+    "ict"
+   ],
+   "retender-1m:68000-2025": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:332533-2026": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:336801-2026": [
+    "ict"
+   ],
+   "pin-to-cn:564793-2026": [
+    "construction"
+   ],
+   "pin-to-cn:565372-2026": [
+    "health"
+   ],
+   "pin-to-cn:574810-2026": [
+    "health"
+   ],
+   "pin-to-cn:578860-2026": [
+    "furniture"
+   ],
+   "pin-to-cn:579111-2026": [
+    "health"
+   ],
+   "retender-1m:856579-2025": [
+    "transport",
+    "cleaning"
+   ],
+   "pin-to-cn:850452-2025": [
+    "health"
+   ],
+   "pin-to-cn:853534-2025": [
+    "construction"
+   ],
+   "rerun-failed:811298-2026": [
+    "ict"
+   ],
+   "rerun-failed:811400-2026": [
+    "cleaning"
+   ],
+   "pin-to-cn:332410-2026": [
+    "health",
+    "furniture"
+   ],
+   "retender-title:616678-2025": [
+    "health"
+   ],
+   "retender-title:814248-2026": [
+    "cleaning"
+   ],
+   "retender-1m:427347-2025": [
+    "furniture"
+   ],
+   "pin-to-cn:846402-2025": [
+    "construction"
+   ],
+   "pin-to-cn:849232-2025": [
+    "transport"
+   ],
+   "pin-to-cn:855906-2025": [
+    "construction"
+   ],
+   "pin-to-cn:866339-2025": [
+    "consulting"
+   ],
+   "pin-to-cn:867531-2025": [
+    "health"
+   ],
+   "rerun-failed:723190-2026": [
+    "health"
+   ],
+   "rerun-failed:814415-2026": [
+    "transport"
+   ],
+   "rerun-failed:814941-2026": [
+    "health"
+   ],
+   "rerun-failed:815795-2026": [
+    "construction"
+   ],
+   "rerun-failed:815975-2026": [
+    "construction"
+   ],
+   "rerun-failed:816472-2026": [
+    "consulting"
+   ],
+   "rerun-failed:817345-2026": [
+    "ict",
+    "consulting",
+    "cleaning"
+   ],
+   "search-pin-in-it-and-software-same-field:197418-2026": [
+    "ict",
+    "health"
+   ],
+   "search-pin-in-it-and-software-same-field:343340-2026": [
+    "ict"
+   ],
+   "pin-to-cn:570039-2026": [
+    "transport"
+   ],
+   "search-pin-in-it-and-software-same-field:482267-2026": [
+    "ict"
+   ],
+   "retender-title:815767-2026": [
+    "ict"
+   ],
+   "retender-title:814261-2026": [
+    "health"
+   ],
+   "retender-1m:814446-2026": [
+    "health"
+   ],
+   "fitout-new-building:817376-2026": [
+    "health",
+    "furniture"
+   ],
+   "rerun-failed:728607-2026": [
+    "consulting"
+   ],
+   "rerun-failed:729230-2026": [
+    "ict",
+    "consulting"
+   ],
+   "rerun-failed:732092-2026": [
+    "consulting"
+   ],
+   "rerun-failed:732776-2026": [
+    "consulting"
+   ],
+   "rerun-failed:733160-2026": [
+    "consulting"
+   ],
+   "rerun-failed:818086-2026": [
+    "ict"
+   ],
+   "rerun-failed:818245-2026": [
+    "health"
+   ],
+   "rerun-failed:819847-2026": [
+    "health"
+   ],
+   "pin-to-cn:392803-2026": [
+    "construction"
+   ],
+   "pin-to-cn:400681-2026": [
+    "health",
+    "furniture"
+   ],
+   "search-pin-in-it-and-software-same-field:407241-2026": [
+    "ict"
+   ],
+   "pin-to-cn:777535-2026": [
+    "health"
+   ],
+   "retender-title:553567-2025": [
+    "ict"
+   ],
+   "retender-1m:818016-2026": [
+    "cleaning"
+   ],
+   "miner-rerun:hilma:FI:55790_20260830": [
+    "construction"
+   ],
+   "pin-to-cn:447-2026": [
+    "health"
+   ],
+   "rerun-failed:735250-2026": [
+    "consulting",
+    "transport",
+    "cleaning",
+    "furniture"
+   ],
+   "rerun-failed:736803-2026": [
+    "construction",
+    "cleaning"
+   ],
+   "rerun-failed:744974-2026": [
+    "consulting"
+   ],
+   "rerun-failed:745905-2026": [
+    "transport"
+   ],
+   "rerun-failed:747111-2026": [
+    "transport"
+   ],
+   "rerun-failed:747886-2026": [
+    "consulting"
+   ],
+   "rerun-failed:756822-2026": [
+    "consulting"
+   ],
+   "rerun-failed:757308-2026": [
+    "cleaning"
+   ],
+   "rerun-failed:764927-2026": [
+    "construction"
+   ],
+   "rerun-failed:820827-2026": [
+    "health"
+   ],
+   "fitout-new-building:690003-2024": [
+    "health",
+    "furniture"
+   ],
+   "pin-to-cn:405484-2026": [
+    "cleaning"
+   ],
+   "pin-to-cn:406135-2026": [
+    "construction"
+   ],
+   "retender-title:423346-2024": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:350503-2026": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:351242-2026": [
+    "ict",
+    "consulting"
+   ],
+   "pin-to-cn:781776-2026": [
+    "construction"
+   ],
+   "fitout-new-building:148498-2026": [
+    "health",
+    "furniture"
+   ],
+   "retender-1m:452895-2026": [
+    "health"
+   ],
+   "retender-1m:465290-2024": [
+    "ict"
+   ],
+   "retender-title:336932-2024": [
+    "consulting"
+   ],
+   "retender-title:823399-2026": [
+    "health"
+   ],
+   "rerun-failed:752086-2026": [
+    "furniture"
+   ],
+   "rerun-failed:755334-2026": [
+    "health"
+   ],
+   "rerun-failed:762743-2026": [
+    "ict"
+   ],
+   "rerun-failed:763402-2026": [
+    "health"
+   ],
+   "rerun-failed:768904-2026": [
+    "cleaning"
+   ],
+   "rerun-failed:783681-2026": [
+    "ict"
+   ],
+   "rerun-failed:784004-2026": [
+    "ict"
+   ],
+   "rerun-failed:787987-2026": [
+    "ict"
+   ],
+   "rerun-failed:788253-2026": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:27302-2026": [
+    "ict"
+   ],
+   "pin-to-cn:408269-2026": [
+    "construction"
+   ],
+   "pin-to-cn:409328-2026": [
+    "construction"
+   ],
+   "pin-to-cn:786244-2026": [
+    "construction"
+   ],
+   "retender-1m:499016-2024": [
+    "consulting"
+   ],
+   "retender-title:401508-2024": [
+    "ict"
+   ],
+   "retender-title:538780-2026": [
+    "health"
+   ],
+   "rerun-failed:776342-2026": [
+    "construction"
+   ],
+   "rerun-failed:777591-2026": [
+    "transport"
+   ],
+   "rerun-failed:778254-2026": [
+    "construction"
+   ],
+   "rerun-failed:778288-2026": [
+    "construction"
+   ],
+   "rerun-failed:779621-2026": [
+    "energy"
+   ],
+   "rerun-failed:780192-2026": [
+    "ict",
+    "consulting",
+    "furniture"
+   ],
+   "rerun-failed:781704-2026": [
+    "ict"
+   ],
+   "retender-title:174501-2026": [
+    "construction"
+   ],
+   "retender-title:174869-2026": [
+    "construction"
+   ],
+   "retender-title:175891-2026": [
+    "construction"
+   ],
+   "retender-title:177487-2026": [
+    "construction"
+   ],
+   "pin-to-cn:375227-2026": [
+    "construction"
+   ],
+   "pin-to-cn:383178-2026": [
+    "construction"
+   ],
+   "pin-to-cn:450150-2026": [
+    "construction"
+   ],
+   "pin-to-cn:451109-2026": [
+    "health"
+   ],
+   "pin-to-cn:451976-2026": [
+    "health"
+   ],
+   "retender-title:451043-2026": [
+    "transport"
+   ],
+   "search-pin-in-it-and-software-same-field:377434-2026": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:420446-2026": [
+    "ict"
+   ],
+   "pin-to-cn:786375-2026": [
+    "health"
+   ],
+   "pin-to-cn:786861-2026": [
+    "health"
+   ],
+   "pin-to-cn:790110-2026": [
+    "health"
+   ],
+   "pin-to-cn:790405-2026": [
+    "construction"
+   ],
+   "pin-to-cn:791004-2026": [
+    "construction"
+   ],
+   "retender-1m:488685-2024": [
+    "ict"
+   ],
+   "pin-to-cn:16851-2026": [
+    "health"
+   ],
+   "pin-to-cn:17949-2026": [
+    "health"
+   ],
+   "pin-to-cn:18397-2026": [
+    "construction"
+   ],
+   "search-pin-in-it-and-software-same-field:37841-2026": [
+    "ict"
+   ],
+   "retender-title:609311-2026": [
+    "ict"
+   ],
+   "miner-rerun:hilma:FI:56215_20260903": [
+    "cleaning"
+   ],
+   "miner-rerun:hilma:FI:60917_20261103": [
+    "ict"
+   ],
+   "miner-rerun:hilma:FI:61680_20261111": [
+    "ict"
+   ],
+   "pin-to-cn:20380-2026": [
+    "consulting"
+   ],
+   "retender-title:135105-2025": [
+    "cleaning"
+   ],
+   "retender-title:156581-2026": [
+    "cleaning"
+   ],
+   "retender-title:651777-2025": [
+    "ict"
+   ],
+   "retender-title:661956-2024": [
+    "construction"
+   ],
+   "retender-title:741190-2026": [
+    "consulting"
+   ],
+   "retender-1m:652576-2026": [
+    "construction"
+   ],
+   "retender-title:384970-2024": [
+    "consulting"
+   ],
+   "retender-title:392339-2026": [
+    "ict"
+   ],
+   "miner-rerun:hilma:FI:61850_20261112": [
+    "cleaning"
+   ],
+   "pin-to-cn:14757-2026": [
+    "cleaning"
+   ],
+   "retender-title:349859-2025": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:43435-2026": [
+    "ict"
+   ],
+   "retender-title:342001-2026": [
+    "cleaning"
+   ],
+   "retender-title:344603-2025": [
+    "cleaning"
+   ],
+   "retender-title:359675-2025": [
+    "furniture"
+   ],
+   "retender-title:39072-2026": [
+    "cleaning"
+   ],
+   "retender-title:4017-2026": [
+    "construction"
+   ],
+   "retender-title:412473-2026": [
+    "consulting"
+   ],
+   "retender-title:430323-2026": [
+    "consulting"
+   ],
+   "retender-title:451637-2026": [
+    "cleaning"
+   ],
+   "retender-title:489139-2025": [
+    "ict",
+    "consulting"
+   ],
+   "retender-title:627495-2026": [
+    "consulting",
+    "transport",
+    "cleaning",
+    "furniture"
+   ],
+   "retender-title:734431-2026": [
+    "consulting"
+   ],
+   "retender-title:737984-2025": [
+    "cleaning"
+   ],
+   "search-pin-in-it-and-software-same-field:504392-2026": [
+    "ict"
+   ],
+   "fitout-small-buyer:78207-2025": [
+    "health",
+    "furniture"
+   ],
+   "retender-title:142781-2025": [
+    "cleaning"
+   ],
+   "retender-title:205782-2026": [
+    "health"
+   ],
+   "search-pin-in-it-and-software-same-field:49049-2026": [
+    "ict"
+   ],
+   "pin-to-cn:800248-2026": [
+    "health"
+   ],
+   "pin-to-cn:801524-2026": [
+    "construction"
+   ],
+   "retender-title:709629-2026": [
+    "cleaning"
+   ],
+   "pin-to-cn:32523-2026": [
+    "health"
+   ],
+   "pin-to-cn:35355-2026": [
+    "cleaning"
+   ],
+   "pin-to-cn:805545-2026": [
+    "transport"
+   ],
+   "pin-to-cn:807230-2026": [
+    "health"
+   ],
+   "pin-to-cn:40356-2026": [
+    "transport"
+   ],
+   "pin-to-cn:40797-2026": [
+    "health"
+   ],
+   "retender-1m:176350-2026": [
+    "construction"
+   ],
+   "retender-title:754658-2026": [
+    "energy"
+   ],
+   "search-pin-in-it-and-software-same-field:66839-2026": [
+    "ict"
+   ],
+   "retender-title:450356-2026": [
+    "transport"
+   ],
+   "retender-title:450665-2026": [
+    "transport"
+   ],
+   "retender-title:450747-2026": [
+    "transport"
+   ],
+   "inhouse-provider-privatised:245048-2026": [
+    "ict",
+    "consulting"
+   ],
+   "retender-title:571565-2026": [
+    "construction"
+   ],
+   "retender-1m:388959-2024": [
+    "ict"
+   ],
+   "retender-1m:47500-2026": [
+    "construction",
+    "energy"
+   ],
+   "search-pin-in-it-and-software-same-field:53527-2026": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:55035-2026": [
+    "ict"
+   ],
+   "pin-to-cn:812423-2026": [
+    "construction"
+   ],
+   "pin-to-cn:813304-2026": [
+    "construction"
+   ],
+   "pin-to-cn:50306-2026": [
+    "construction"
+   ],
+   "retender-1m:291499-2025": [
+    "transport"
+   ],
+   "retender-1m:294093-2026": [
+    "health"
+   ],
+   "retender-1m:344425-2025": [
+    "cleaning"
+   ],
+   "retender-1m:443708-2026": [
+    "energy"
+   ],
+   "retender-1m:671818-2024": [
+    "cleaning"
+   ],
+   "inhouse-provider-privatised:249441-2026": [
+    "ict",
+    "consulting"
+   ],
+   "retender-title:450438-2026": [
+    "transport"
+   ],
+   "retender-title:450592-2026": [
+    "transport"
+   ],
+   "retender-1m:514326-2025": [
+    "health"
+   ],
+   "retender-1m:520111-2025": [
+    "health"
+   ],
+   "pin-to-cn:62348-2026": [
+    "health"
+   ],
+   "pin-to-cn:64163-2026": [
+    "health"
+   ],
+   "pin-to-cn:67451-2026": [
+    "health"
+   ],
+   "pin-to-cn:820733-2026": [
+    "health"
+   ],
+   "pin-to-cn:823791-2026": [
+    "health"
+   ],
+   "retender-1m:488960-2024": [
+    "ict"
+   ],
+   "retender-title:708236-2026": [
+    "health"
+   ],
+   "retender-title:461784-2025": [
+    "transport"
+   ],
+   "retender-title:471316-2026": [
+    "ict"
+   ],
+   "retender-title:484883-2025": [
+    "construction"
+   ],
+   "retender-title:505092-2025": [
+    "ict"
+   ],
+   "retender-title:546865-2026": [
+    "health"
+   ],
+   "retender-title:632888-2025": [
+    "ict"
+   ],
+   "retender-title:666192-2023": [
+    "consulting"
+   ],
+   "retender-title:710725-2025": [
+    "cleaning"
+   ],
+   "retender-title:768673-2024": [
+    "transport"
+   ],
+   "fitout-new-building:38946-2026": [
+    "health",
+    "furniture"
+   ],
+   "retender-title:510468-2025": [
+    "health"
+   ],
+   "pin-to-cn:58137-2026": [
+    "health"
+   ],
+   "pin-to-cn:59878-2026": [
+    "transport"
+   ],
+   "pin-to-cn:76172-2026": [
+    "health"
+   ],
+   "retender-1m:459914-2025": [
+    "furniture"
+   ],
+   "retender-title:187674-2026": [
+    "health"
+   ],
+   "search-pin-in-it-and-software-same-field:565845-2026": [
+    "ict"
+   ],
+   "retender-1m:383292-2024": [
+    "ict"
+   ],
+   "retender-1m:725633-2025": [
+    "construction"
+   ],
+   "retender-title:211247-2025": [
+    "health"
+   ],
+   "search-pin-in-consulting-and-social:399279-2026": [
+    "consulting"
+   ],
+   "retender-1m:435810-2025": [
+    "transport"
+   ],
+   "retender-title:730654-2026": [
+    "construction"
+   ],
+   "retender-1m:460019-2025": [
+    "health"
+   ],
+   "retender-title:471578-2026": [
+    "ict",
+    "consulting"
+   ],
+   "retender-title:489443-2026": [
+    "transport"
+   ],
+   "pin-to-cn:73730-2026": [
+    "health"
+   ],
+   "pin-to-cn:83044-2026": [
+    "health"
+   ],
+   "pin-to-cn:83381-2026": [
+    "health"
+   ],
+   "search-pin-in-it-and-software-same-field:592432-2026": [
+    "ict"
+   ],
+   "retender-title:470301-2024": [
+    "ict"
+   ],
+   "pin-to-cn:86927-2026": [
+    "construction"
+   ],
+   "pin-to-cn:86939-2026": [
+    "transport"
+   ],
+   "pin-to-cn:89993-2026": [
+    "construction"
+   ],
+   "pin-to-cn:90028-2026": [
+    "health"
+   ],
+   "pin-to-cn:92387-2026": [
+    "health"
+   ],
+   "pin-to-cn:92439-2026": [
+    "construction"
+   ],
+   "retender-1m:343915-2025": [
+    "ict"
+   ],
+   "retender-title:353799-2024": [
+    "consulting"
+   ],
+   "search-pin-in-it-and-software-same-field:596208-2026": [
+    "ict"
+   ],
+   "fitout-small-buyer:214794-2026": [
+    "health",
+    "furniture"
+   ],
+   "retender-title:534372-2026": [
+    "consulting"
+   ],
+   "retender-1m:208201-2026": [
+    "construction"
+   ],
+   "retender-1m:505735-2024": [
+    "cleaning"
+   ],
+   "retender-1m:526305-2025": [
+    "health"
+   ],
+   "retender-1m:536144-2025": [
+    "cleaning"
+   ],
+   "miner-rerun:hilma:FI:57934_20260927": [
+    "consulting"
+   ],
+   "search-pin-in-it-and-software-same-field:231500-2026": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:232305-2026": [
+    "ict"
+   ],
+   "retender-1m:516988-2025": [
+    "health"
+   ],
+   "pin-to-cn:106851-2026": [
+    "health",
+    "furniture"
+   ],
+   "pin-to-cn:108532-2026": [
+    "health"
+   ],
+   "search-pin-in-it-and-software-same-field:99500-2026": [
+    "ict"
+   ],
+   "pin-to-cn:111513-2026": [
+    "transport"
+   ],
+   "retender-title:399143-2025": [
+    "consulting"
+   ],
+   "retender-1m:499362-2025": [
+    "ict",
+    "consulting"
+   ],
+   "retender-title:570356-2025": [
+    "health"
+   ],
+   "pin-to-cn:114845-2026": [
+    "health"
+   ],
+   "pin-to-cn:115924-2026": [
+    "transport"
+   ],
+   "search-pin-in-it-and-software-same-field:103665-2026": [
+    "ict"
+   ],
+   "retender-1m:689696-2025": [
+    "ict"
+   ],
+   "retender-title:491547-2026": [
+    "ict",
+    "consulting"
+   ],
+   "retender-1m:333104-2024": [
+    "ict"
+   ],
+   "search-pin-in-consulting-and-social:800550-2026": [
+    "consulting"
+   ],
+   "search-pin-in-it-and-software-same-field:615631-2026": [
+    "ict",
+    "consulting"
+   ],
+   "retender-title:452568-2025": [
+    "health"
+   ],
+   "pin-to-cn:122633-2026": [
+    "construction"
+   ],
+   "retender-1m:248566-2025": [
+    "furniture"
+   ],
+   "retender-1m:70981-2025": [
+    "furniture"
+   ],
+   "search-pin-in-it-and-software-same-field:244395-2026": [
+    "ict"
+   ],
+   "pin-to-cn:127396-2026": [
+    "cleaning"
+   ],
+   "search-pin-in-it-and-software-same-field:108663-2026": [
+    "ict"
+   ],
+   "retender-1m:783715-2024": [
+    "cleaning"
+   ],
+   "pin-to-cn:129194-2026": [
+    "health"
+   ],
+   "pin-to-cn:129308-2026": [
+    "health"
+   ],
+   "fitout-new-building:121331-2025": [
+    "health",
+    "furniture"
+   ],
+   "retender-1m:776240-2026": [
+    "cleaning"
+   ],
+   "retender-title:90007-2024": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:114709-2026": [
+    "ict"
+   ],
+   "inhouse-law-transition:reg-13500c1eb3": [
+    "cleaning"
+   ],
+   "retender-title:669968-2026": [
+    "construction"
+   ],
+   "retender-title:707409-2024": [
+    "health",
+    "furniture"
+   ],
+   "miner-rerun:hilma:FI:58972_20261009": [
+    "ict"
+   ],
+   "pin-to-cn:231621-2026": [
+    "health"
+   ],
+   "pin-to-cn:277222-2026": [
+    "health"
+   ],
+   "search-pin-in-it-and-software-same-field:119147-2026": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:252630-2026": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:269726-2026": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:270614-2026": [
+    "ict"
+   ],
+   "retender-1m:528059-2025": [
+    "transport"
+   ],
+   "retender-title:708776-2024": [
+    "health"
+   ],
+   "retender-title:711115-2025": [
+    "consulting"
+   ],
+   "inhouse-law-transition:reg-56390723c8": [
+    "ict"
+   ],
+   "miner-rerun:hilma:FI:58772_20261007": [
+    "construction"
+   ],
+   "pin-to-cn:227134-2026": [
+    "transport"
+   ],
+   "pin-to-cn:229890-2026": [
+    "health"
+   ],
+   "pin-to-cn:230302-2026": [
+    "health"
+   ],
+   "pin-to-cn:274205-2026": [
+    "health"
+   ],
+   "retender-title:559964-2025": [
+    "consulting"
+   ],
+   "search-pin-in-it-and-software-same-field:121223-2026": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:212456-2026": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:255104-2026": [
+    "ict"
+   ],
+   "search-pin-in-consulting-and-social:814825-2026": [
+    "consulting"
+   ],
+   "search-pin-in-it-and-software-same-field:633753-2026": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:634506-2026": [
+    "ict"
+   ],
+   "retender-title:539794-2026": [
+    "health"
+   ],
+   "pin-to-cn:142509-2026": [
+    "health"
+   ],
+   "pin-to-cn:144047-2026": [
+    "cleaning"
+   ],
+   "retender-1m:310486-2026": [
+    "construction"
+   ],
+   "retender-1m:620931-2026": [
+    "construction"
+   ],
+   "search-pin-in-it-and-software-same-field:643679-2026": [
+    "ict"
+   ],
+   "pin-to-cn:150162-2026": [
+    "health"
+   ],
+   "pin-to-cn:247326-2026": [
+    "health"
+   ],
+   "search-pin-in-it-and-software-same-field:263699-2026": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:283065-2026": [
+    "ict"
+   ],
+   "fitout-new-building:139980-2025": [
+    "health",
+    "furniture"
+   ],
+   "retender-title:127760-2026": [
+    "transport"
+   ],
+   "retender-title:368362-2024": [
+    "ict"
+   ],
+   "fitout-new-building:254692-2026": [
+    "health",
+    "furniture"
+   ],
+   "retender-title:270089-2024": [
+    "cleaning"
+   ],
+   "retender-title:283013-2024": [
+    "ict"
+   ],
+   "retender-title:337379-2024": [
+    "consulting"
+   ],
+   "retender-title:404448-2025": [
+    "ict"
+   ],
+   "retender-title:401741-2026": [
+    "transport"
+   ],
+   "retender-title:432930-2025": [
+    "consulting"
+   ],
+   "retender-title:444683-2025": [
+    "ict"
+   ],
+   "retender-title:459716-2026": [
+    "health"
+   ],
+   "retender-title:462377-2025": [
+    "cleaning"
+   ],
+   "retender-title:474834-2024": [
+    "cleaning"
+   ],
+   "retender-title:477113-2024": [
+    "transport"
+   ],
+   "retender-title:513686-2026": [
+    "cleaning"
+   ],
+   "retender-title:555230-2026": [
+    "construction"
+   ],
+   "retender-title:588285-2026": [
+    "construction"
+   ],
+   "retender-title:609640-2025": [
+    "construction"
+   ],
+   "retender-title:670446-2025": [
+    "cleaning"
+   ],
+   "search-pin-in-it-and-software-same-field:657566-2026": [
+    "ict"
+   ],
+   "retender-title:64646-2026": [
+    "cleaning"
+   ],
+   "retender-title:336741-2024": [
+    "ict"
+   ],
+   "retender-title:633294-2025": [
+    "consulting"
+   ],
+   "fitout-small-buyer:60264-2026": [
+    "health",
+    "furniture"
+   ],
+   "retender-title:457677-2026": [
+    "health"
+   ],
+   "inhouse-provider-privatised:190760-2026": [
+    "ict"
+   ],
+   "retender-title:380375-2026": [
+    "ict"
+   ],
+   "retender-title:570853-2026": [
+    "furniture"
+   ],
+   "retender-title:629706-2026": [
+    "furniture"
+   ],
+   "retender-title:360306-2024": [
+    "consulting"
+   ],
+   "search-pin-in-it-and-software-same-field:671985-2026": [
+    "ict"
+   ],
+   "fitout-new-building:321684-2026": [
+    "health",
+    "furniture"
+   ],
+   "retender-title:172369-2026": [
+    "transport"
+   ],
+   "retender-title:303015-2024": [
+    "transport"
+   ],
+   "retender-title:361833-2026": [
+    "transport"
+   ],
+   "retender-title:384716-2026": [
+    "transport"
+   ],
+   "retender-title:384867-2026": [
+    "transport"
+   ],
+   "retender-title:402786-2024": [
+    "cleaning"
+   ],
+   "retender-title:452106-2026": [
+    "furniture"
+   ],
+   "retender-title:471371-2025": [
+    "cleaning"
+   ],
+   "retender-title:519925-2025": [
+    "cleaning"
+   ],
+   "retender-title:541332-2026": [
+    "transport"
+   ],
+   "retender-title:542181-2025": [
+    "health"
+   ],
+   "retender-title:560346-2025": [
+    "transport"
+   ],
+   "retender-title:601095-2026": [
+    "transport"
+   ],
+   "retender-title:635948-2026": [
+    "transport"
+   ],
+   "retender-title:641996-2025": [
+    "ict"
+   ],
+   "retender-title:73345-2026": [
+    "consulting"
+   ],
+   "retender-title:739031-2026": [
+    "transport"
+   ],
+   "retender-title:747440-2024": [
+    "transport"
+   ],
+   "retender-title:834480-2025": [
+    "transport"
+   ],
+   "fitout-new-building:325640-2026": [
+    "health",
+    "furniture"
+   ],
+   "fitout-new-building:783889-2025": [
+    "health",
+    "furniture"
+   ],
+   "retender-title:550762-2025": [
+    "transport"
+   ],
+   "retender-1m:519163-2025": [
+    "construction"
+   ],
+   "fitout-new-building:445627-2025": [
+    "health",
+    "furniture"
+   ],
+   "fitout-new-building:308422-2026": [
+    "health",
+    "furniture"
+   ],
+   "retender-1m:216309-2024": [
+    "transport"
+   ],
+   "retender-1m:361590-2024": [
+    "cleaning"
+   ],
+   "retender-1m:378483-2024": [
+    "transport"
+   ],
+   "search-pin-in-it-and-software-same-field:693610-2026": [
+    "ict"
+   ],
+   "fitout-new-building:318032-2026": [
+    "health",
+    "furniture"
+   ],
+   "retender-1m:341944-2024": [
+    "transport"
+   ],
+   "retender-1m:393416-2025": [
+    "transport"
+   ],
+   "retender-1m:817385-2025": [
+    "construction"
+   ],
+   "retender-1m:820119-2025": [
+    "transport"
+   ],
+   "retender-1m:837358-2025": [
+    "transport"
+   ],
+   "retender-title:517513-2025": [
+    "health"
+   ],
+   "search-pin-in-it-and-software-same-field:697831-2026": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:698518-2026": [
+    "ict"
+   ],
+   "fitout-small-buyer:311274-2026": [
+    "health",
+    "furniture"
+   ],
+   "retender-1m:237673-2026": [
+    "construction"
+   ],
+   "retender-title:358316-2024": [
+    "transport"
+   ],
+   "retender-1m:523916-2025": [
+    "consulting"
+   ],
+   "search-pin-in-it-and-software-same-field:702969-2026": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:705994-2026": [
+    "ict"
+   ],
+   "retender-title:866688-2025": [
+    "cleaning"
+   ],
+   "retender-title:866715-2025": [
+    "cleaning"
+   ],
+   "retender-title:868153-2025": [
+    "cleaning"
+   ],
+   "retender-title:333613-2026": [
+    "construction"
+   ],
+   "retender-title:334417-2026": [
+    "construction"
+   ],
+   "retender-title:261132-2024": [
+    "health",
+    "furniture"
+   ],
+   "retender-title:537626-2025": [
+    "health"
+   ],
+   "fitout-small-buyer:330263-2026": [
+    "health",
+    "furniture"
+   ],
+   "retender-1m:719206-2023": [
+    "transport"
+   ],
+   "retender-title:486510-2025": [
+    "health"
+   ],
+   "retender-title:866053-2025": [
+    "cleaning"
+   ],
+   "retender-title:866249-2025": [
+    "cleaning"
+   ],
+   "retender-title:867191-2025": [
+    "cleaning"
+   ],
+   "fitout-new-building:433981-2026": [
+    "health",
+    "furniture"
+   ],
+   "fitout-new-building:435709-2026": [
+    "health",
+    "furniture"
+   ],
+   "retender-1m:309773-2026": [
+    "construction"
+   ],
+   "retender-title:574738-2026": [
+    "ict",
+    "consulting"
+   ],
+   "retender-title:554162-2025": [
+    "transport"
+   ],
+   "retender-title:611497-2025": [
+    "health"
+   ],
+   "retender-title:867462-2025": [
+    "cleaning"
+   ],
+   "fitout-small-buyer:345954-2026": [
+    "health",
+    "furniture"
+   ],
+   "retender-title:618206-2026": [
+    "ict"
+   ],
+   "retender-title:762127-2026": [
+    "ict",
+    "consulting",
+    "cleaning"
+   ],
+   "retender-title:553346-2025": [
+    "health"
+   ],
+   "search-pin-in-it-and-software-same-field:745194-2026": [
+    "ict"
+   ],
+   "retender-1m:581052-2026": [
+    "ict"
+   ],
+   "retender-title:593448-2026": [
+    "cleaning"
+   ],
+   "retender-1m:507026-2024": [
+    "health"
+   ],
+   "retender-title:656295-2025": [
+    "cleaning"
+   ],
+   "retender-title:560705-2026": [
+    "construction"
+   ],
+   "retender-title:560840-2026": [
+    "construction"
+   ],
+   "retender-title:561472-2026": [
+    "construction",
+    "energy"
+   ],
+   "retender-title:548339-2026": [
+    "furniture"
+   ],
+   "retender-title:574750-2025": [
+    "ict"
+   ],
+   "retender-title:586431-2024": [
+    "ict"
+   ],
+   "retender-title:618880-2025": [
+    "ict"
+   ],
+   "retender-title:620804-2026": [
+    "cleaning"
+   ],
+   "retender-title:636382-2025": [
+    "cleaning"
+   ],
+   "retender-title:637561-2025": [
+    "ict"
+   ],
+   "retender-title:653131-2026": [
+    "health"
+   ],
+   "retender-title:659977-2025": [
+    "consulting"
+   ],
+   "retender-title:664720-2026": [
+    "construction"
+   ],
+   "retender-title:665242-2026": [
+    "construction"
+   ],
+   "retender-title:667141-2026": [
+    "construction"
+   ],
+   "retender-title:678308-2025": [
+    "ict"
+   ],
+   "retender-title:682892-2025": [
+    "transport"
+   ],
+   "retender-title:702573-2026": [
+    "transport"
+   ],
+   "retender-title:736597-2025": [
+    "cleaning"
+   ],
+   "retender-title:577762-2025": [
+    "health"
+   ],
+   "retender-title:702103-2025": [
+    "health"
+   ],
+   "search-pin-in-it-and-software-same-field:764884-2026": [
+    "ict"
+   ],
+   "retender-1m:598397-2026": [
+    "ict"
+   ],
+   "retender-title:618952-2026": [
+    "furniture"
+   ],
+   "retender-title:731120-2026": [
+    "health"
+   ],
+   "retender-1m:563381-2026": [
+    "construction"
+   ],
+   "retender-title:688059-2025": [
+    "health"
+   ],
+   "retender-1m:544489-2025": [
+    "transport"
+   ],
+   "retender-1m:570045-2025": [
+    "consulting"
+   ],
+   "retender-1m:533756-2024": [
+    "cleaning"
+   ],
+   "retender-1m:584245-2025": [
+    "furniture"
+   ],
+   "retender-title:658887-2025": [
+    "health"
+   ],
+   "retender-title:664463-2025": [
+    "health"
+   ],
+   "retender-title:664623-2025": [
+    "health"
+   ],
+   "fitout-small-buyer:692734-2025": [
+    "health",
+    "furniture"
+   ],
+   "retender-1m:577789-2024": [
+    "ict",
+    "consulting"
+   ],
+   "retender-title:588600-2025": [
+    "ict"
+   ],
+   "retender-1m:632153-2025": [
+    "health"
+   ],
+   "retender-title:102697-2025": [
+    "ict"
+   ],
+   "retender-title:600120-2025": [
+    "health"
+   ],
+   "retender-title:602339-2025": [
+    "cleaning"
+   ],
+   "inhouse-law-transition:439202-2026": [
+    "ict"
+   ],
+   "inhouse-law-transition:740280-2026": [
+    "consulting"
+   ],
+   "inhouse-law-transition:reg-2ac40dd1c6": [
+    "ict"
+   ],
+   "inhouse-law-transition:reg-b523a17824": [
+    "ict"
+   ],
+   "retender-title:600254-2024": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:799577-2026": [
+    "ict"
+   ],
+   "search-pin-in-it-and-software-same-field:808529-2026": [
+    "ict"
+   ],
+   "fitout-small-buyer:442278-2026": [
+    "health",
+    "furniture"
+   ],
+   "retender-title:711649-2026": [
+    "consulting",
+    "transport",
+    "cleaning",
+    "furniture"
+   ],
+   "search-pin-in-it-and-software-same-field:811624-2026": [
+    "ict"
+   ],
+   "retender-title:624751-2025": [
+    "health"
+   ],
+   "fitout-small-buyer:468167-2026": [
+    "health",
+    "furniture"
+   ],
+   "retender-title:648408-2025": [
+    "ict"
+   ],
+   "retender-title:641223-2024": [
+    "consulting"
+   ],
+   "retender-title:119279-2026": [
+    "cleaning"
+   ],
+   "retender-title:331237-2026": [
+    "construction"
+   ],
+   "retender-1m:629611-2025": [
+    "health"
+   ],
+   "retender-1m:735609-2025": [
+    "ict"
+   ],
+   "retender-title:297595-2026": [
+    "furniture"
+   ],
+   "retender-title:37195-2026": [
+    "furniture"
+   ],
+   "retender-title:588772-2025": [
+    "construction"
+   ],
+   "retender-title:618850-2025": [
+    "consulting"
+   ],
+   "retender-title:630408-2024": [
+    "cleaning"
+   ],
+   "retender-title:649098-2025": [
+    "consulting"
+   ],
+   "retender-title:719687-2025": [
+    "consulting"
+   ],
+   "retender-title:723071-2026": [
+    "furniture"
+   ],
+   "retender-title:724702-2025": [
+    "ict"
+   ],
+   "retender-title:76045-2025": [
+    "cleaning"
+   ],
+   "retender-title:793389-2025": [
+    "cleaning"
+   ],
+   "fitout-new-building:553714-2026": [
+    "health",
+    "furniture"
+   ],
+   "retender-title:643103-2026": [
+    "construction"
+   ],
+   "retender-title:646059-2026": [
+    "construction"
+   ],
+   "retender-title:646138-2026": [
+    "construction"
+   ],
+   "retender-title:665698-2025": [
+    "transport"
+   ],
+   "retender-title:703772-2025": [
+    "cleaning"
+   ],
+   "retender-title:729312-2025": [
+    "transport",
+    "cleaning"
+   ],
+   "retender-title:692241-2025": [
+    "ict"
+   ],
+   "retender-title:745326-2026": [
+    "transport"
+   ],
+   "retender-1m:334415-2026": [
+    "construction"
+   ],
+   "retender-1m:393746-2024": [
+    "ict"
+   ],
+   "retender-1m:541461-2025": [
+    "consulting"
+   ],
+   "retender-1m:574766-2025": [
+    "consulting"
+   ],
+   "retender-1m:586268-2025": [
+    "construction"
+   ],
+   "retender-1m:587283-2025": [
+    "construction"
+   ],
+   "retender-1m:587709-2025": [
+    "construction"
+   ],
+   "retender-1m:587819-2025": [
+    "construction"
+   ],
+   "retender-1m:690013-2025": [
+    "cleaning"
+   ],
+   "retender-1m:694194-2026": [
+    "health"
+   ],
+   "retender-1m:774281-2023": [
+    "ict"
+   ],
+   "retender-title:715964-2026": [
+    "ict",
+    "consulting"
+   ],
+   "retender-1m:645291-2026": [
+    "construction"
+   ],
+   "retender-1m:646165-2026": [
+    "construction"
+   ],
+   "retender-1m:697743-2026": [
+    "construction"
+   ],
+   "retender-1m:778921-2025": [
+    "health"
+   ],
+   "fitout-new-building:570124-2026": [
+    "health",
+    "furniture"
+   ],
+   "retender-1m:590316-2026": [
+    "construction"
+   ],
+   "retender-1m:735200-2025": [
+    "consulting"
+   ],
+   "retender-1m:740180-2025": [
+    "ict"
+   ],
+   "retender-title:734860-2025": [
+    "construction"
+   ],
+   "retender-title:832990-2025": [
+    "cleaning"
+   ],
+   "retender-1m:667816-2025": [
+    "health"
+   ],
+   "retender-title:20408-2026": [
+    "ict"
+   ],
+   "retender-1m:723865-2026": [
+    "cleaning"
+   ],
+   "retender-1m:766829-2025": [
+    "construction"
+   ],
+   "retender-1m:766911-2025": [
+    "construction"
+   ],
+   "retender-title:742126-2026": [
+    "transport"
+   ],
+   "retender-title:742546-2026": [
+    "transport"
+   ],
+   "retender-title:743439-2026": [
+    "transport"
+   ],
+   "retender-title:748154-2026": [
+    "health"
+   ],
+   "retender-title:366016-2026": [
+    "construction"
+   ],
+   "retender-title:782341-2025": [
+    "consulting"
+   ],
+   "retender-title:793616-2025": [
+    "health"
+   ],
+   "fitout-new-building:621245-2026": [
+    "health",
+    "furniture"
+   ],
+   "retender-title:122421-2026": [
+    "cleaning"
+   ],
+   "retender-title:552516-2025": [
+    "furniture"
+   ],
+   "retender-title:594907-2025": [
+    "consulting"
+   ],
+   "retender-title:700972-2026": [
+    "transport"
+   ],
+   "retender-title:701112-2026": [
+    "transport"
+   ],
+   "retender-title:701611-2026": [
+    "transport"
+   ],
+   "retender-title:701637-2026": [
+    "transport"
+   ],
+   "retender-title:701783-2026": [
+    "transport"
+   ],
+   "retender-title:702138-2026": [
+    "transport"
+   ],
+   "retender-title:702647-2026": [
+    "transport"
+   ],
+   "retender-title:703303-2026": [
+    "transport"
+   ],
+   "retender-title:703894-2026": [
+    "transport"
+   ],
+   "retender-title:728077-2025": [
+    "cleaning"
+   ],
+   "retender-title:728127-2025": [
+    "health"
+   ],
+   "retender-title:749991-2025": [
+    "cleaning"
+   ],
+   "retender-title:775042-2023": [
+    "furniture"
+   ],
+   "retender-title:837892-2025": [
+    "cleaning"
+   ],
+   "retender-title:866663-2025": [
+    "cleaning"
+   ],
+   "retender-title:725566-2023": [
+    "ict",
+    "consulting"
+   ],
+   "retender-title:766024-2026": [
+    "transport"
+   ],
+   "retender-title:767498-2026": [
+    "transport"
+   ],
+   "retender-title:814620-2025": [
+    "health"
+   ],
+   "retender-title:8783-2026": [
+    "ict"
+   ],
+   "retender-title:654964-2026": [
+    "transport"
+   ],
+   "retender-title:748582-2025": [
+    "health"
+   ],
+   "retender-1m:191852-2026": [
+    "construction"
+   ],
+   "retender-1m:411111-2026": [
+    "construction"
+   ],
+   "retender-1m:511616-2025": [
+    "construction"
+   ],
+   "retender-1m:643518-2025": [
+    "health"
+   ],
+   "retender-title:759843-2025": [
+    "furniture"
+   ],
+   "retender-1m:141380-2026": [
+    "cleaning"
+   ],
+   "retender-1m:251077-2026": [
+    "transport"
+   ],
+   "retender-1m:251441-2026": [
+    "health"
+   ],
+   "retender-1m:415080-2026": [
+    "construction"
+   ],
+   "retender-1m:660133-2023": [
+    "cleaning"
+   ],
+   "retender-1m:729785-2025": [
+    "health"
+   ],
+   "retender-1m:805570-2025": [
+    "consulting"
+   ],
+   "retender-title:764704-2026": [
+    "transport"
+   ],
+   "retender-title:450585-2026": [
+    "furniture"
+   ],
+   "retender-1m:700444-2024": [
+    "cleaning"
+   ],
+   "retender-title:767440-2026": [
+    "transport"
+   ],
+   "retender-title:811542-2025": [
+    "cleaning"
+   ],
+   "retender-title:837619-2025": [
+    "ict"
+   ],
+   "retender-1m:12147-2026": [
+    "ict"
+   ],
+   "retender-title:765192-2025": [
+    "health"
+   ],
+   "retender-title:823645-2025": [
+    "ict"
+   ],
+   "retender-title:771192-2025": [
+    "health"
+   ],
+   "retender-title:784628-2025": [
+    "health"
+   ],
+   "retender-1m:824357-2025": [
+    "health"
+   ],
+   "retender-1m:832032-2025": [
+    "health"
+   ],
+   "retender-title:834321-2025": [
+    "health"
+   ],
+   "retender-title:767231-2026": [
+    "transport"
+   ],
+   "retender-1m:587200-2025": [
+    "construction"
+   ],
+   "retender-1m:844040-2025": [
+    "construction"
+   ],
+   "retender-title:117709-2026": [
+    "health"
+   ],
+   "retender-title:221474-2025": [
+    "consulting"
+   ],
+   "retender-title:258299-2026": [
+    "health"
+   ],
+   "retender-title:4205-2024": [
+    "health"
+   ],
+   "retender-title:443475-2026": [
+    "construction"
+   ],
+   "retender-title:467352-2024": [
+    "cleaning"
+   ],
+   "retender-title:536557-2025": [
+    "health"
+   ],
+   "retender-title:54-2026": [
+    "health"
+   ],
+   "retender-title:7345-2024": [
+    "health"
+   ],
+   "retender-title:789445-2025": [
+    "health"
+   ],
+   "retender-title:85974-2024": [
+    "health"
+   ],
+   "retender-title:799480-2025": [
+    "health"
+   ],
+   "retender-title:817089-2025": [
+    "health"
+   ],
+   "retender-1m:418873-2026": [
+    "transport"
+   ],
+   "retender-title:393890-2026": [
+    "ict"
+   ],
+   "retender-title:785302-2024": [
+    "consulting"
+   ],
+   "retender-1m:336172-2026": [
+    "construction"
+   ],
+   "retender-1m:695152-2024": [
+    "consulting"
+   ],
+   "retender-1m:1178-2026": [
+    "ict"
+   ],
+   "retender-1m:149754-2026": [
+    "health"
+   ],
+   "inhouse-provider-privatised:656353-2026": [
+    "ict",
+    "consulting"
+   ],
+   "retender-title:834118-2025": [
+    "health"
+   ],
+   "retender-title:846567-2025": [
+    "ict"
+   ],
+   "retender-1m:741746-2026": [
+    "construction"
+   ],
+   "retender-1m:845712-2025": [
+    "ict"
+   ],
+   "retender-title:75391-2026": [
+    "construction"
+   ],
+   "retender-title:11515-2026": [
+    "health"
+   ],
+   "inhouse-provider-privatised:678402-2026": [
+    "ict"
+   ],
+   "retender-1m:20505-2026": [
+    "ict"
+   ],
+   "retender-1m:649350-2024": [
+    "health"
+   ],
+   "retender-1m:679690-2026": [
+    "construction"
+   ],
+   "retender-title:119326-2026": [
+    "energy"
+   ],
+   "retender-title:852582-2025": [
+    "health"
+   ],
+   "fitout-new-building:750152-2026": [
+    "health",
+    "furniture"
+   ],
+   "retender-title:857073-2025": [
+    "health"
+   ],
+   "retender-title:96367-2026": [
+    "cleaning"
+   ],
+   "retender-1m:201257-2026": [
+    "construction"
+   ],
+   "retender-title:25090-2025": [
+    "consulting"
+   ],
+   "retender-1m:445051-2026": [
+    "construction"
+   ],
+   "retender-title:859794-2025": [
+    "health"
+   ],
+   "retender-title:642801-2026": [
+    "transport"
+   ],
+   "retender-1m:9421-2026": [
+    "health"
+   ],
+   "retender-1m:12435-2025": [
+    "consulting"
+   ],
+   "retender-1m:11990-2026": [
+    "consulting"
+   ],
+   "retender-1m:449484-2026": [
+    "construction"
+   ],
+   "retender-1m:453277-2026": [
+    "construction"
+   ],
+   "retender-1m:538231-2024": [
+    "construction"
+   ],
+   "retender-title:225735-2026": [
+    "ict",
+    "consulting"
+   ],
+   "retender-title:11338-2026": [
+    "construction"
+   ],
+   "retender-title:118703-2026": [
+    "construction"
+   ],
+   "retender-title:124265-2026": [
+    "cleaning"
+   ],
+   "retender-title:127551-2024": [
+    "energy"
+   ],
+   "retender-title:130890-2026": [
+    "construction"
+   ],
+   "retender-title:13210-2025": [
+    "cleaning"
+   ],
+   "retender-title:133036-2026": [
+    "cleaning"
+   ],
+   "retender-title:134772-2026": [
+    "transport"
+   ],
+   "retender-title:136632-2024": [
+    "energy"
+   ],
+   "retender-title:150322-2026": [
+    "cleaning"
+   ],
+   "retender-title:162279-2026": [
+    "construction"
+   ],
+   "retender-title:16465-2026": [
+    "health"
+   ],
+   "retender-title:17017-2026": [
+    "cleaning"
+   ],
+   "retender-title:193106-2025": [
+    "cleaning"
+   ],
+   "retender-title:197237-2025": [
+    "energy"
+   ],
+   "retender-title:197752-2026": [
+    "consulting"
+   ],
+   "retender-title:223738-2026": [
+    "ict"
+   ],
+   "retender-title:223747-2026": [
+    "cleaning"
+   ],
+   "retender-title:243556-2024": [
+    "ict"
+   ],
+   "retender-title:262847-2026": [
+    "health"
+   ],
+   "retender-title:26466-2025": [
+    "transport"
+   ],
+   "retender-title:27645-2026": [
+    "transport"
+   ],
+   "retender-title:289483-2026": [
+    "health"
+   ],
+   "retender-title:30631-2026": [
+    "health"
+   ],
+   "retender-title:359565-2026": [
+    "health"
+   ],
+   "retender-title:36217-2026": [
+    "ict"
+   ],
+   "retender-title:37060-2026": [
+    "cleaning"
+   ],
+   "retender-title:372627-2026": [
+    "ict"
+   ],
+   "retender-title:373359-2025": [
+    "ict",
+    "consulting"
+   ],
+   "retender-title:378424-2026": [
+    "consulting"
+   ],
+   "retender-title:378543-2025": [
+    "consulting",
+    "cleaning"
+   ],
+   "retender-title:379302-2026": [
+    "cleaning"
+   ],
+   "retender-title:4184-2025": [
+    "ict"
+   ],
+   "retender-title:421978-2026": [
+    "cleaning"
+   ],
+   "retender-title:440103-2026": [
+    "ict"
+   ],
+   "retender-title:467890-2026": [
+    "consulting"
+   ],
+   "retender-title:525789-2024": [
+    "energy"
+   ],
+   "retender-title:551028-2026": [
+    "ict"
+   ],
+   "retender-title:559576-2025": [
+    "health"
+   ],
+   "retender-title:578914-2026": [
+    "consulting"
+   ],
+   "retender-title:588688-2026": [
+    "energy"
+   ],
+   "retender-title:589311-2024": [
+    "energy"
+   ],
+   "retender-title:590159-2024": [
+    "cleaning"
+   ],
+   "retender-title:595326-2025": [
+    "consulting"
+   ],
+   "retender-title:614980-2025": [
+    "consulting"
+   ],
+   "retender-title:616939-2024": [
+    "ict"
+   ],
+   "retender-title:62268-2026": [
+    "health"
+   ],
+   "retender-title:629989-2025": [
+    "construction"
+   ],
+   "retender-title:63619-2026": [
+    "transport"
+   ],
+   "retender-title:649169-2026": [
+    "health"
+   ],
+   "retender-title:653014-2026": [
+    "cleaning"
+   ],
+   "retender-title:655651-2026": [
+    "energy"
+   ],
+   "retender-title:659252-2024": [
+    "cleaning"
+   ],
+   "retender-title:660331-2024": [
+    "consulting"
+   ],
+   "retender-title:66245-2026": [
+    "cleaning"
+   ],
+   "retender-title:665502-2023": [
+    "energy"
+   ],
+   "retender-title:680112-2024": [
+    "transport"
+   ],
+   "retender-title:691589-2023": [
+    "energy"
+   ],
+   "retender-title:692184-2026": [
+    "ict"
+   ],
+   "retender-title:70257-2026": [
+    "health"
+   ],
+   "retender-title:70548-2026": [
+    "health"
+   ],
+   "retender-title:723796-2025": [
+    "ict"
+   ],
+   "retender-title:747261-2023": [
+    "consulting"
+   ],
+   "retender-title:749514-2026": [
+    "consulting"
+   ],
+   "retender-title:749879-2025": [
+    "cleaning"
+   ],
+   "retender-title:762682-2025": [
+    "cleaning"
+   ],
+   "retender-title:769915-2026": [
+    "transport"
+   ],
+   "retender-title:770537-2026": [
+    "consulting"
+   ],
+   "retender-title:787932-2023": [
+    "ict"
+   ],
+   "retender-title:795367-2025": [
+    "consulting"
+   ],
+   "retender-title:79571-2026": [
+    "cleaning"
+   ],
+   "retender-title:812535-2025": [
+    "consulting"
+   ],
+   "retender-title:832684-2025": [
+    "ict"
+   ],
+   "retender-title:838471-2025": [
+    "furniture"
+   ],
+   "retender-title:849688-2025": [
+    "energy"
+   ],
+   "retender-title:853577-2025": [
+    "cleaning"
+   ],
+   "retender-title:859922-2025": [
+    "consulting"
+   ],
+   "retender-title:865862-2025": [
+    "cleaning"
+   ],
+   "retender-title:866259-2025": [
+    "cleaning"
+   ],
+   "retender-title:95853-2026": [
+    "furniture"
+   ],
+   "fitout-small-buyer:701497-2026": [
+    "health",
+    "furniture"
+   ],
+   "retender-title:143920-2026": [
+    "cleaning"
+   ],
+   "retender-title:618924-2026": [
+    "health"
+   ],
+   "retender-title:680641-2026": [
+    "health"
+   ],
+   "retender-title:774922-2026": [
+    "health"
+   ],
+   "retender-title:612698-2026": [
+    "health"
+   ],
+   "retender-1m:282780-2024": [
+    "energy"
+   ],
+   "retender-1m:334171-2024": [
+    "energy"
+   ],
+   "retender-1m:375987-2024": [
+    "energy"
+   ],
+   "retender-title:549393-2026": [
+    "transport"
+   ],
+   "retender-1m:12056-2026": [
+    "cleaning"
+   ],
+   "retender-1m:128675-2025": [
+    "energy"
+   ],
+   "retender-1m:140414-2024": [
+    "cleaning"
+   ],
+   "retender-1m:186148-2026": [
+    "energy"
+   ],
+   "retender-1m:188353-2025": [
+    "energy"
+   ],
+   "retender-1m:20899-2025": [
+    "ict"
+   ],
+   "retender-1m:237230-2025": [
+    "ict"
+   ],
+   "retender-1m:23925-2024": [
+    "energy"
+   ],
+   "retender-1m:246513-2024": [
+    "cleaning"
+   ],
+   "retender-1m:247007-2024": [
+    "cleaning"
+   ],
+   "retender-1m:248469-2024": [
+    "cleaning"
+   ],
+   "retender-1m:32198-2024": [
+    "energy"
+   ],
+   "retender-1m:394168-2024": [
+    "energy"
+   ],
+   "retender-1m:42516-2024": [
+    "energy"
+   ],
+   "retender-1m:431630-2026": [
+    "consulting"
+   ],
+   "retender-1m:450709-2026": [
+    "ict"
+   ],
+   "retender-1m:465797-2024": [
+    "energy"
+   ],
+   "retender-1m:46782-2026": [
+    "energy"
+   ],
+   "retender-1m:493411-2024": [
+    "energy"
+   ],
+   "retender-1m:547422-2024": [
+    "energy"
+   ],
+   "retender-1m:557868-2026": [
+    "construction"
+   ],
+   "retender-1m:566581-2026": [
+    "consulting",
+    "transport",
+    "cleaning",
+    "furniture"
+   ],
+   "retender-1m:572608-2024": [
+    "ict"
+   ],
+   "retender-1m:58196-2025": [
+    "ict"
+   ],
+   "retender-1m:586316-2024": [
+    "energy"
+   ],
+   "retender-1m:62400-2026": [
+    "health"
+   ],
+   "retender-1m:64691-2026": [
+    "ict"
+   ],
+   "retender-1m:650059-2023": [
+    "health"
+   ],
+   "retender-1m:696717-2026": [
+    "ict"
+   ],
+   "retender-1m:702842-2024": [
+    "cleaning"
+   ],
+   "retender-1m:706231-2026": [
+    "ict"
+   ],
+   "retender-1m:707297-2025": [
+    "transport"
+   ],
+   "retender-1m:728025-2024": [
+    "energy"
+   ],
+   "retender-1m:760935-2026": [
+    "construction"
+   ],
+   "retender-1m:763637-2025": [
+    "health"
+   ],
+   "retender-1m:782487-2024": [
+    "cleaning"
+   ],
+   "retender-1m:784175-2024": [
+    "transport"
+   ],
+   "retender-1m:796594-2025": [
+    "transport"
+   ],
+   "retender-1m:818296-2025": [
+    "cleaning"
+   ],
+   "retender-1m:847456-2025": [
+    "construction"
+   ],
+   "retender-1m:90273-2024": [
+    "energy"
+   ],
+   "retender-1m:90650-2024": [
+    "energy"
+   ],
+   "retender-1m:53615-2024": [
+    "consulting"
+   ],
+   "retender-title:38178-2024": [
+    "ict"
+   ],
+   "retender-title:46548-2026": [
+    "health"
+   ],
+   "retender-title:53089-2026": [
+    "furniture"
+   ],
+   "retender-title:839052-2025": [
+    "consulting"
+   ],
+   "retender-1m:584859-2025": [
+    "construction"
+   ],
+   "retender-title:323732-2024": [
+    "consulting"
+   ],
+   "retender-title:113958-2026": [
+    "health"
+   ],
+   "retender-title:59423-2025": [
+    "ict"
+   ],
+   "retender-1m:46195-2025": [
+    "transport"
+   ],
+   "retender-1m:55625-2025": [
+    "ict"
+   ],
+   "retender-1m:583082-2025": [
+    "construction"
+   ],
+   "retender-title:60434-2026": [
+    "transport"
+   ],
+   "retender-1m:480604-2026": [
+    "ict"
+   ],
+   "retender-title:71827-2026": [
+    "ict"
+   ],
+   "retender-title:62382-2026": [
+    "consulting"
+   ],
+   "retender-title:102495-2026": [
+    "consulting"
+   ],
+   "retender-title:142003-2026": [
+    "ict"
+   ],
+   "retender-title:142944-2026": [
+    "furniture"
+   ],
+   "retender-title:206533-2026": [
+    "cleaning"
+   ],
+   "retender-title:232710-2025": [
+    "cleaning"
+   ],
+   "retender-title:258543-2026": [
+    "energy"
+   ],
+   "retender-title:438372-2026": [
+    "ict"
+   ],
+   "retender-title:471076-2026": [
+    "construction"
+   ],
+   "retender-title:66535-2026": [
+    "health"
+   ],
+   "retender-title:227865-2026": [
+    "construction"
+   ],
+   "retender-title:39473-2026": [
+    "transport"
+   ],
+   "retender-1m:113636-2024": [
+    "consulting"
+   ],
+   "retender-title:724183-2025": [
+    "transport"
+   ],
+   "retender-1m:468466-2026": [
+    "construction"
+   ],
+   "retender-1m:469595-2026": [
+    "construction"
+   ],
+   "retender-1m:472053-2026": [
+    "construction"
+   ],
+   "retender-1m:472140-2026": [
+    "construction"
+   ],
+   "retender-1m:83051-2026": [
+    "health"
+   ],
+   "retender-1m:182335-2024": [
+    "health"
+   ],
+   "retender-1m:307097-2026": [
+    "construction"
+   ],
+   "retender-title:83189-2025": [
+    "construction"
+   ],
+   "retender-title:141829-2026": [
+    "ict"
+   ],
+   "inhouse-law-transition:reg-050d82a7f5": [
+    "ict",
+    "consulting"
+   ],
+   "inhouse-law-transition:reg-0876d2d429": [
+    "ict"
+   ],
+   "inhouse-law-transition:reg-162f9dc8ba": [
+    "ict"
+   ],
+   "inhouse-law-transition:reg-54152561c4": [
+    "ict"
+   ],
+   "inhouse-law-transition:reg-7f2e94c24f": [
+    "ict"
+   ],
+   "inhouse-law-transition:reg-8cd9467ab4": [
+    "ict"
+   ],
+   "inhouse-law-transition:reg-9398473e91": [
+    "ict"
+   ],
+   "inhouse-law-transition:reg-a85196c9e0": [
+    "ict"
+   ],
+   "inhouse-law-transition:reg-d2acb9a207": [
+    "ict"
+   ],
+   "inhouse-law-transition:reg-d6e6db8e52": [
+    "ict",
+    "consulting"
+   ],
+   "inhouse-law-transition:reg-ecbfdbc14d": [
+    "ict"
+   ]
+  }
+ },
+ "definitions": {
+  "proven rules": "beats_chance true (lift >= 1.5 and hits > control_max)",
+  "n_cases / median_lead": "dated cases of proven rules; median of their lead_days",
+  "n_vs / median_vs": "proven-rule cases where Viran's data holds a notice earlier than the tender (viran_earliest_date < tender.date); median lead_vs_viran_days",
+  "n_flags_90 / n_flags_365": "proven-tier flags with window_end >= today and today <= expected_date <= today + 90 / 365 d (Upcoming's chips count the same)",
+  "n_due_14": "proven-tier flags whose first playbook step due today or later is due within 14 d",
+  "k_covered / n_viran_fi": "Viran-set Finnish tenders with a call from 2024-01-01 on, with a signal of a proven rule more than 30 days before the call",
+  "n_beats": "rules with beats_chance = true (lift >= 1.5 and hits > control_max)",
+  "segments": "CPV prefix segments (pipeline/flags.py SEGMENTS); a flag belongs to every segment whose prefix one of its signal notice's CPV codes starts with; register rows via their service class; value = sum of value_eur where the notice states it"
+ },
+ "rules": [
+  {
+   "rule_id": "fitout-new-building",
+   "status": "candidate",
+   "beats_chance": null,
+   "proven": false,
+   "evidence_path": "evidence/backtest-fitout-2026-11-28/results.json"
+  },
+  {
+   "rule_id": "fitout-small-buyer",
+   "status": "candidate",
+   "beats_chance": null,
+   "proven": false,
+   "evidence_path": "evidence/backtest-fitout-2026-11-28/results.json"
+  },
+  {
+   "rule_id": "inhouse-law-transition",
+   "status": "backtested",
+   "beats_chance": true,
+   "proven": true,
+   "evidence_path": "evidence/inhouse-2026-11-28/backtest_register.json"
+  },
+  {
+   "rule_id": "inhouse-provider-privatised",
+   "status": "candidate",
+   "beats_chance": null,
+   "proven": false,
+   "evidence_path": null
+  },
+  {
+   "rule_id": "inhouse-court-ends-inhouse",
+   "status": "candidate",
+   "beats_chance": null,
+   "proven": false,
+   "evidence_path": null
+  },
+  {
+   "rule_id": "miner-reorg-shared-service",
+   "status": "candidate",
+   "beats_chance": null,
+   "proven": false,
+   "evidence_path": null
+  },
+  {
+   "rule_id": "miner-new-building-fitout",
+   "status": "candidate",
+   "beats_chance": null,
+   "proven": false,
+   "evidence_path": null
+  },
+  {
+   "rule_id": "miner-rerun",
+   "status": "backtested",
+   "beats_chance": true,
+   "proven": true,
+   "evidence_path": "evidence/backtest-miner-discontinued-2026-11-28/results.json"
+  },
+  {
+   "rule_id": "miner-pin-to-call",
+   "status": "candidate",
+   "beats_chance": null,
+   "proven": false,
+   "evidence_path": null
+  },
+  {
+   "rule_id": "miner-stated-expiry",
+   "status": "candidate",
+   "beats_chance": null,
+   "proven": false,
+   "evidence_path": null
+  },
+  {
+   "rule_id": "retender-1m",
+   "status": "backtested",
+   "beats_chance": false,
+   "proven": false,
+   "evidence_path": "evidence/backtest-retender-variants-2026-11-28/results.json"
+  },
+  {
+   "rule_id": "retender-title",
+   "status": "candidate",
+   "beats_chance": null,
+   "proven": false,
+   "evidence_path": "evidence/backtest-retender-variants-2026-11-28/results.json"
+  },
+  {
+   "rule_id": "rerun-failed",
+   "status": "backtested",
+   "beats_chance": true,
+   "proven": true,
+   "evidence_path": "evidence/backtest-rerun-2026-11-28/results.json"
+  },
+  {
+   "rule_id": "rerun-single-bid",
+   "status": "candidate",
+   "beats_chance": null,
+   "proven": false,
+   "evidence_path": "evidence/backtest-rerun-2026-11-28/results.json"
+  },
+  {
+   "rule_id": "pin-to-cn",
+   "status": "backtested",
+   "beats_chance": true,
+   "proven": true,
+   "evidence_path": "evidence/backtest-pin-to-cn-2026-11-28/results.json"
+  },
+  {
+   "rule_id": "retender-renewals",
+   "status": "candidate",
+   "beats_chance": null,
+   "proven": false,
+   "evidence_path": "evidence/backtest-retender-variants-2026-11-28/results.json"
+  },
+  {
+   "rule_id": "search-pin-in-it-and-software-same-field",
+   "status": "backtested",
+   "beats_chance": true,
+   "proven": true,
+   "evidence_path": "evidence/rule-search-2026-11-28/final_test.json"
+  },
+  {
+   "rule_id": "search-pin-in-consulting-and-social",
+   "status": "backtested",
+   "beats_chance": true,
+   "proven": true,
+   "evidence_path": "evidence/rule-search-2026-11-28/final_test.json"
+  }
+ ],
+ "cases_counted": [
+  {
+   "case_id": "inhouse-siun-tyoterveys-finance-hr",
+   "rule_id": "inhouse-law-transition",
+   "lead_days": 67,
+   "lead_vs_viran_days": 67,
+   "viran_earliest_date": "2026-04-13",
+   "counted_vs_viran": false,
+   "evidence_path": "evidence/inhouse-2026-11-28/cases_verification.json"
+  },
+  {
+   "case_id": "inhouse-polkka-finance-hr",
+   "rule_id": "inhouse-law-transition",
+   "lead_days": 113,
+   "lead_vs_viran_days": 47,
+   "viran_earliest_date": "2026-03-24",
+   "counted_vs_viran": true,
+   "evidence_path": "evidence/inhouse-2026-11-28/cases_verification.json"
+  },
+  {
+   "case_id": "inhouse-taivassalo-ict",
+   "rule_id": "inhouse-law-transition",
+   "lead_days": 270,
+   "lead_vs_viran_days": 270,
+   "viran_earliest_date": "2026-11-02",
+   "counted_vs_viran": false,
+   "evidence_path": "evidence/inhouse-2026-11-28/cases_verification.json"
+  },
+  {
+   "case_id": "inhouse-sastamala-ict",
+   "rule_id": "inhouse-law-transition",
+   "lead_days": 243,
+   "lead_vs_viran_days": 104,
+   "viran_earliest_date": "2026-05-20",
+   "counted_vs_viran": true,
+   "evidence_path": "evidence/inhouse-2026-11-28/cases_verification.json"
+  },
+  {
+   "case_id": "inhouse-provincia-ict",
+   "rule_id": "inhouse-law-transition",
+   "lead_days": 246,
+   "lead_vs_viran_days": 246,
+   "viran_earliest_date": "2026-10-09",
+   "counted_vs_viran": false,
+   "evidence_path": "evidence/inhouse-2026-11-28/cases_verification.json"
+  },
+  {
+   "case_id": "miner-rerun-ted-fi-280919-2026",
+   "rule_id": "miner-rerun",
+   "lead_days": 56,
+   "lead_vs_viran_days": 56,
+   "viran_earliest_date": "2026-04-24",
+   "counted_vs_viran": false,
+   "evidence_path": "evidence/reasons-clusters.json"
+  },
+  {
+   "case_id": "miner-rerun-ted-fi-363595-2026",
+   "rule_id": "miner-rerun",
+   "lead_days": 56,
+   "lead_vs_viran_days": 56,
+   "viran_earliest_date": "2026-05-28",
+   "counted_vs_viran": false,
+   "evidence_path": "evidence/reasons-clusters.json"
+  },
+  {
+   "case_id": "miner-rerun-ted-fi-16784-2026",
+   "rule_id": "miner-rerun",
+   "lead_days": 206,
+   "lead_vs_viran_days": 205,
+   "viran_earliest_date": "2026-01-11",
+   "counted_vs_viran": true,
+   "evidence_path": "evidence/reasons-clusters.json"
+  },
+  {
+   "case_id": "miner-rerun-hilma-fi-46091-20260409",
+   "rule_id": "miner-rerun",
+   "lead_days": 21,
+   "lead_vs_viran_days": 21,
+   "viran_earliest_date": "2026-04-09",
+   "counted_vs_viran": false,
+   "evidence_path": "evidence/reasons-clusters.json"
+  },
+  {
+   "case_id": "miner-rerun-hilma-fi-49598-20260522-430718-2026",
+   "rule_id": "miner-rerun",
+   "lead_days": 33,
+   "lead_vs_viran_days": 33,
+   "viran_earliest_date": "2026-06-24",
+   "counted_vs_viran": false,
+   "evidence_path": "evidence/backtest-miner-discontinued-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "miner-rerun-hilma-fi-48119-20260505-310248-2026",
+   "rule_id": "miner-rerun",
+   "lead_days": 1,
+   "lead_vs_viran_days": 1,
+   "viran_earliest_date": "2026-05-06",
+   "counted_vs_viran": false,
+   "evidence_path": "evidence/backtest-miner-discontinued-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "miner-rerun-hilma-fi-35975-20251217-hilma-fi-45455-20260404",
+   "rule_id": "miner-rerun",
+   "lead_days": 108,
+   "lead_vs_viran_days": 108,
+   "viran_earliest_date": "2026-04-04",
+   "counted_vs_viran": false,
+   "evidence_path": "evidence/backtest-miner-discontinued-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "miner-rerun-hilma-fi-39053-20260127-hilma-fi-47574-20260504",
+   "rule_id": "miner-rerun",
+   "lead_days": 97,
+   "lead_vs_viran_days": 97,
+   "viran_earliest_date": "2026-05-04",
+   "counted_vs_viran": false,
+   "evidence_path": "evidence/backtest-miner-discontinued-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "miner-rerun-hilma-fi-38963-20260125-hilma-fi-47404-20260426",
+   "rule_id": "miner-rerun",
+   "lead_days": 91,
+   "lead_vs_viran_days": 47,
+   "viran_earliest_date": "2026-03-13",
+   "counted_vs_viran": true,
+   "evidence_path": "evidence/backtest-miner-discontinued-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "miner-rerun-hilma-fi-41306-20260218-331298-2026",
+   "rule_id": "miner-rerun",
+   "lead_days": 86,
+   "lead_vs_viran_days": 86,
+   "viran_earliest_date": "2026-05-15",
+   "counted_vs_viran": false,
+   "evidence_path": "evidence/backtest-miner-discontinued-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "rerun-134494-2025-276506-2025",
+   "rule_id": "rerun-failed",
+   "lead_days": 60,
+   "lead_vs_viran_days": 60,
+   "viran_earliest_date": "2025-04-29",
+   "counted_vs_viran": false,
+   "evidence_path": "evidence/backtest-rerun-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "rerun-267859-2026-424449-2026",
+   "rule_id": "rerun-failed",
+   "lead_days": 60,
+   "lead_vs_viran_days": 60,
+   "viran_earliest_date": "2026-06-19",
+   "counted_vs_viran": false,
+   "evidence_path": "evidence/backtest-rerun-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "rerun-623279-2026-777182-2026",
+   "rule_id": "rerun-failed",
+   "lead_days": 60,
+   "lead_vs_viran_days": 60,
+   "viran_earliest_date": "2026-11-09",
+   "counted_vs_viran": false,
+   "evidence_path": "evidence/backtest-rerun-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "rerun-165688-2024-288971-2024",
+   "rule_id": "rerun-failed",
+   "lead_days": 58,
+   "lead_vs_viran_days": 58,
+   "viran_earliest_date": "2024-05-16",
+   "counted_vs_viran": false,
+   "evidence_path": "evidence/backtest-rerun-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "rerun-765979-2023-87403-2024",
+   "rule_id": "rerun-failed",
+   "lead_days": 56,
+   "lead_vs_viran_days": 56,
+   "viran_earliest_date": "2024-02-12",
+   "counted_vs_viran": false,
+   "evidence_path": "evidence/backtest-rerun-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "rerun-245842-2024-365799-2024",
+   "rule_id": "rerun-failed",
+   "lead_days": 56,
+   "lead_vs_viran_days": 56,
+   "viran_earliest_date": "2024-06-20",
+   "counted_vs_viran": false,
+   "evidence_path": "evidence/backtest-rerun-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "rerun-392537-2024-512591-2024",
+   "rule_id": "rerun-failed",
+   "lead_days": 56,
+   "lead_vs_viran_days": 56,
+   "viran_earliest_date": "2024-08-27",
+   "counted_vs_viran": false,
+   "evidence_path": "evidence/backtest-rerun-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "rerun-511871-2026-640853-2026",
+   "rule_id": "rerun-failed",
+   "lead_days": 56,
+   "lead_vs_viran_days": 56,
+   "viran_earliest_date": "2026-09-17",
+   "counted_vs_viran": false,
+   "evidence_path": "evidence/backtest-rerun-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "pin-1255-2025-819062-2025",
+   "rule_id": "pin-to-cn",
+   "lead_days": 342,
+   "lead_vs_viran_days": 0,
+   "viran_earliest_date": "2025-01-02",
+   "counted_vs_viran": true,
+   "evidence_path": "evidence/backtest-pin-to-cn-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "pin-596201-2023-520453-2024",
+   "rule_id": "pin-to-cn",
+   "lead_days": 332,
+   "lead_vs_viran_days": 0,
+   "viran_earliest_date": "2023-10-03",
+   "counted_vs_viran": true,
+   "evidence_path": "evidence/backtest-pin-to-cn-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "pin-204124-2024-139099-2025",
+   "rule_id": "pin-to-cn",
+   "lead_days": 329,
+   "lead_vs_viran_days": 0,
+   "viran_earliest_date": "2024-04-08",
+   "counted_vs_viran": true,
+   "evidence_path": "evidence/backtest-pin-to-cn-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "search-pin-in-it-and-software-same-field-347815-2025-39762-2026",
+   "rule_id": "search-pin-in-it-and-software-same-field",
+   "lead_days": 235,
+   "lead_vs_viran_days": 235,
+   "viran_earliest_date": "2026-01-20",
+   "counted_vs_viran": false,
+   "evidence_path": "evidence/rule-search-2026-11-28/final_cases.json"
+  },
+  {
+   "case_id": "search-pin-in-it-and-software-same-field-67548-2025-561420-2025",
+   "rule_id": "search-pin-in-it-and-software-same-field",
+   "lead_days": 209,
+   "lead_vs_viran_days": 209,
+   "viran_earliest_date": "2025-08-28",
+   "counted_vs_viran": false,
+   "evidence_path": "evidence/rule-search-2026-11-28/final_cases.json"
+  },
+  {
+   "case_id": "search-pin-in-it-and-software-same-field-412599-2025-11120-2026",
+   "rule_id": "search-pin-in-it-and-software-same-field",
+   "lead_days": 196,
+   "lead_vs_viran_days": 196,
+   "viran_earliest_date": "2026-01-08",
+   "counted_vs_viran": false,
+   "evidence_path": "evidence/rule-search-2026-11-28/final_cases.json"
+  },
+  {
+   "case_id": "search-pin-in-consulting-and-social-116124-2025-769348-2025",
+   "rule_id": "search-pin-in-consulting-and-social",
+   "lead_days": 273,
+   "lead_vs_viran_days": 273,
+   "viran_earliest_date": "2025-11-20",
+   "counted_vs_viran": false,
+   "evidence_path": "evidence/rule-search-2026-11-28/final_cases.json"
+  },
+  {
+   "case_id": "search-pin-in-consulting-and-social-67548-2025-561420-2025",
+   "rule_id": "search-pin-in-consulting-and-social",
+   "lead_days": 209,
+   "lead_vs_viran_days": 209,
+   "viran_earliest_date": "2025-08-28",
+   "counted_vs_viran": false,
+   "evidence_path": "evidence/rule-search-2026-11-28/final_cases.json"
+  },
+  {
+   "case_id": "search-pin-in-consulting-and-social-432610-2025-17496-2026",
+   "rule_id": "search-pin-in-consulting-and-social",
+   "lead_days": 193,
+   "lead_vs_viran_days": 193,
+   "viran_earliest_date": "2026-01-12",
+   "counted_vs_viran": false,
+   "evidence_path": "evidence/rule-search-2026-11-28/final_cases.json"
+  }
+ ],
+ "covered_tenders": [
+  {
+   "ref": "hilma:FI:4598_20240124",
+   "tender_date": "2024-01-24",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2023-11-28",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/722217-2023",
+    "title": "Award notice 722217-2023: 'KESKEYTYSILMOITUS: Yrjönkadun uimahalli, perusparannus, yhteistoiminnallinen projektinjohtourakka', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 57,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "hilma:FI:11921_20240705",
+   "tender_date": "2024-07-05",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2023-11-13",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/688443-2023",
+    "title": "Award notice 688443-2023: 'KESKEYTYSILMOITUS: Taloussuunnittelujärjestelmän hankinta', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 235,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "hilma:FI:13278_20240827",
+   "tender_date": "2024-08-27",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2024-07-02",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/392537-2024",
+    "title": "Award notice 392537-2024: 'Riikinnevan bio- ja kiertotalousterminaalin kentän rakentaminen', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 56,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "342466-2026",
+   "tender_date": "2026-05-19",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2026-02-26",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/135079-2026",
+    "title": "Award notice 135079-2026: 'Leikkauspöydät silmäkirurgiaan', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 82,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "hilma:FI:13903_20240912",
+   "tender_date": "2024-09-12",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2024-06-20",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/365173-2024",
+    "title": "Award notice 365173-2024: 'Istutus-, taimikonhoito- ja raivauspalvelujen hankinta 1.4.2024 alkaviin sopimuksiin', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 84,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "hilma:FI:16569_20241112",
+   "tender_date": "2024-11-12",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2024-09-23",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/571103-2024",
+    "title": "Award notice 571103-2024: 'KESKEYTYSILMOITUS: Espoon kaupungin liikennevalojen ohjaus- ja valvontajärjestelmän toimituksen ja ylläpidon sekä kojevaihtojen hankinta', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 50,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "hilma:FI:16626_20241113",
+   "tender_date": "2024-11-13",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2024-09-30",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/585041-2024",
+    "title": "Award notice 585041-2024: 'Keskeytysilmoitus: Ilmanvaihtosuodattimet 2025-2027', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 44,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "hilma:FI:36926_20251221",
+   "tender_date": "2025-12-21",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2025-01-14",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/24714-2025",
+    "title": "Award notice 24714-2025: 'Oulun vesiliikuntakeskuksen RAK-, GEO- ja PALO-suunnittelutehtävät', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 341,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "hilma:FI:18905_20250110",
+   "tender_date": "2025-01-10",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2024-07-31",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/461761-2024",
+    "title": "Award notice 461761-2024: 'Tarjouskilpailu reittipohjaisista joukkoliikennepalveluista 2023/4', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 163,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "hilma:FI:19081_20250114",
+   "tender_date": "2025-01-14",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2024-09-11",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/546014-2024",
+    "title": "Award notice 546014-2024: 'KESKEYTYSILMOITUS Vatsaelin- ja keuhkosairauksien endoskopiatoiminnan kertakäyttötuotteet', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 125,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "hilma:FI:26466_20250620",
+   "tender_date": "2025-06-20",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2025-01-17",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/33520-2025",
+    "title": "Award notice 33520-2025: 'Työterveyslaitoksen laboratoriotarvikkeiden ja -kemikaalien puitejärjestelyn kilpailutus', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 154,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "hilma:FI:29032_20250831",
+   "tender_date": "2025-08-31",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2025-04-17",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/253911-2025",
+    "title": "Award notice 253911-2025: 'IT- ja Medical-laitteiden sekä muun irtaimiston rahoitus- ja elinkaarihallinnan palvelu', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 136,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "hilma:FI:29900_20250914",
+   "tender_date": "2025-09-14",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2025-01-10",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/15711-2025",
+    "title": "Award notice 15711-2025: 'Istutuspalvelujen hankinta 1.1.2025 alkaviin sopimuksiin', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 247,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "hilma:FI:45455_20260404",
+   "tender_date": "2026-04-04",
+   "signal": {
+    "rule_id": "miner-rerun",
+    "date": "2025-12-17",
+    "source_url": "https://www.hankintailmoitukset.fi/fi/public/procedure/15197/enotice/35975/",
+    "title": "Cancellation notice: 'Hankintakanava ICT-laitteista, -ohjelmistoista ja -palveluista'",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 108,
+    "case_id": "miner-rerun-hilma-fi-35975-20251217-hilma-fi-45455-20260404"
+   }
+  },
+  {
+   "ref": "hilma:FI:36228_20251213",
+   "tender_date": "2025-12-13",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2025-03-10",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/153177-2025",
+    "title": "Award notice 153177-2025: 'Maanmuokkaus-, kunnostusojitus- ja soiden ennallistamispalveluiden hankinta 1.3.2025 alkaviin sopimuksiin', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 278,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "16784-2026",
+   "tender_date": "2026-01-12",
+   "signal": {
+    "rule_id": "miner-rerun",
+    "date": "2025-06-20",
+    "source_url": "https://www.hankintailmoitukset.fi/fi/public/procedure/17747/enotice/26466/",
+    "title": "competition notice hilma:FI:26466_20250620: Työterveyslaitoksen laboratoriotarvikkeiden ja -kemikaalien puitejärjestelyn kilpailutus",
+    "quote": "Työterveyslaitoksen laboratoriotarvikkeiden ja -kemikaalien puitejärjestelyn kilpailutus",
+    "quote_verified": true,
+    "lead_days": 206,
+    "case_id": "miner-rerun-ted-fi-16784-2026"
+   }
+  },
+  {
+   "ref": "206211-2026",
+   "tender_date": "2026-03-25",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2026-01-12",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/17733-2026",
+    "title": "Award notice 17733-2026: 'KESKEYTYSILMOITUS / Kylmävesimittareiden tarkastus', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 72,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "hilma:FI:45014_20260329",
+   "tender_date": "2026-03-29",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2025-08-18",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/536156-2025",
+    "title": "Award notice 536156-2025: 'Rekrytointijärjestelmä, Pohjois-Savon hyvinvointialue', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 223,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "222537-2026",
+   "tender_date": "2026-04-01",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2025-08-11",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/523287-2025",
+    "title": "Award notice 523287-2025: 'KESKEYTYSILMOITUS Sydänkirurgiset implantit ja tarvikkeet', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 233,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "223690-2026",
+   "tender_date": "2026-04-01",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2026-02-06",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/88377-2026",
+    "title": "Award notice 88377-2026: 'KESKEYTYSILMOITUS, Siivouskoneet ja -laitteet ammattikäyttöön', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 54,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "hilma:FI:45684_20260404",
+   "tender_date": "2026-04-04",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2025-12-17",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/837458-2025",
+    "title": "Award notice 837458-2025: 'Hankintakanava ICT-laitteista, -ohjelmistoista ja -palveluista', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 108,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "247101-2026",
+   "tender_date": "2026-04-10",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2026-02-17",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/112365-2026",
+    "title": "Award notice 112365-2026: 'KESKEYTYSILMOITUS: Saukonlaituri ja liittyvät kadut, vaihe 1, kokonaisurakka', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 52,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "245728-2026",
+   "tender_date": "2026-04-10",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2026-02-25",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/134151-2026",
+    "title": "Award notice 134151-2026: 'KESKEYTYSILMOITUS Monitoimilaitteet, optio turvatulostuspalveluille', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 44,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "hilma:FI:46027_20260409",
+   "tender_date": "2026-04-09",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2026-01-09",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/13862-2026",
+    "title": "Award notice 13862-2026: 'Kuorma-auto / Pohjois-Karjalan koulutuskuntayhtymä Riveria', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 90,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "251885-2026",
+   "tender_date": "2026-04-14",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2026-03-13",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/175369-2026",
+    "title": "Award notice 175369-2026: 'KESKEYTYSILMOITUS, Tukipohjalliset sekä ortopediset valmis-, mitta- ja yksilöllisesti valmistettavat jalkineet', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 32,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "280919-2026",
+   "tender_date": "2026-04-24",
+   "signal": {
+    "rule_id": "miner-rerun",
+    "date": "2026-02-27",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/138477-2026",
+    "title": "competition notice ted:FI:138477-2026: Suomi – Kaivinkoneet, kauhakuormaajat ja kaivoskoneet – Pyöräkuormaajakaivurin ja traktorien (2 kpl) hankinta",
+    "quote": "Suomi – Kaivinkoneet, kauhakuormaajat ja kaivoskoneet – Pyöräkuormaajakaivurin ja traktorien (2 kpl) hankinta",
+    "quote_verified": true,
+    "lead_days": 56,
+    "case_id": "miner-rerun-ted-fi-280919-2026"
+   }
+  },
+  {
+   "ref": "hilma:FI:47404_20260426",
+   "tender_date": "2026-04-26",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2025-11-20",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/769539-2025",
+    "title": "Award notice 769539-2025: 'Letkuttomat hybridipumput ja glukoosisensorit jatkuvaan ajantasaiseen sensorointiin', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 157,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "hilma:FI:47574_20260504",
+   "tender_date": "2026-05-04",
+   "signal": {
+    "rule_id": "miner-rerun",
+    "date": "2026-01-27",
+    "source_url": "https://www.hankintailmoitukset.fi/fi/public/procedure/20836/enotice/39053/",
+    "title": "Cancellation notice: 'Siilinjärven vanhan kansakoulu \"bunkkeri\"- rakennuksen sisätilojen purkutyöt'",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 97,
+    "case_id": "miner-rerun-hilma-fi-39053-20260127-hilma-fi-47574-20260504"
+   }
+  },
+  {
+   "ref": "310248-2026",
+   "tender_date": "2026-05-06",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2026-02-25",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/134151-2026",
+    "title": "Award notice 134151-2026: 'KESKEYTYSILMOITUS Monitoimilaitteet, optio turvatulostuspalveluille', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 70,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "315658-2026",
+   "tender_date": "2026-05-07",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2025-11-12",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/750693-2025",
+    "title": "Award notice 750693-2025: 'Kirurginen navigointilaitteisto', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 176,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "312406-2026",
+   "tender_date": "2026-05-07",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2025-12-18",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/841862-2025",
+    "title": "Award notice 841862-2025: 'Hyperspectral measurement system', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 140,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "hilma:FI:48554_20260508",
+   "tender_date": "2026-05-08",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2026-03-24",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/202373-2026",
+    "title": "Award notice 202373-2026: 'Sähköinen kunnallisteknisten rakennustyömaiden projektipankki ja laadunhallintajärjestelmä ajalle 1.4.2026-31.12.2029', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 45,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "331298-2026",
+   "tender_date": "2026-05-15",
+   "signal": {
+    "rule_id": "miner-rerun",
+    "date": "2026-02-18",
+    "source_url": "https://www.hankintailmoitukset.fi/fi/public/procedure/21741/enotice/41306/",
+    "title": "Cancellation notice: 'Kankaisten verhojen yhteishankinta KESKEYTTÄMINEN'",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 86,
+    "case_id": "miner-rerun-hilma-fi-41306-20260218-331298-2026"
+   }
+  },
+  {
+   "ref": "343888-2026",
+   "tender_date": "2026-05-20",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2026-03-16",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/179238-2026",
+    "title": "Award notice 179238-2026: 'Osallistumispyyntö: Fyysisen pääsynhallinnan järjestelmien huolto- ja ylläpitopalvelut', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 65,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "352115-2026",
+   "tender_date": "2026-05-22",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2025-10-22",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/694824-2025",
+    "title": "Award notice 694824-2025: 'Biosuojakaapit', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 212,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "352078-2026",
+   "tender_date": "2026-05-22",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2026-02-26",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/135079-2026",
+    "title": "Award notice 135079-2026: 'Leikkauspöydät silmäkirurgiaan', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 85,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "360917-2026",
+   "tender_date": "2026-05-27",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2025-08-18",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/536156-2025",
+    "title": "Award notice 536156-2025: 'Rekrytointijärjestelmä, Pohjois-Savon hyvinvointialue', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 282,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "363595-2026",
+   "tender_date": "2026-05-28",
+   "signal": {
+    "rule_id": "miner-rerun",
+    "date": "2026-04-02",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/228535-2026",
+    "title": "competition notice ted:FI:228535-2026: Suomi – Korjaus- ja huoltopalvelut – Kelan suurtehoskannereiden huoltopalvelun hankinta",
+    "quote": "Suomi – Korjaus- ja huoltopalvelut – Kelan suurtehoskannereiden huoltopalvelun hankinta",
+    "quote_verified": true,
+    "lead_days": 56,
+    "case_id": "miner-rerun-ted-fi-363595-2026"
+   }
+  },
+  {
+   "ref": "hilma:FI:50252_20260530",
+   "tender_date": "2026-05-30",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2026-04-27",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/287381-2026",
+    "title": "Award notice 287381-2026: 'Tietokonetomografialaitteet', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 33,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "hilma:FI:50274_20260531",
+   "tender_date": "2026-05-31",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2026-04-27",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/287756-2026",
+    "title": "Award notice 287756-2026: 'Keskeytysilmoitus: Integraatioalustan hankinta', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 34,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "hilma:FI:5706_20240218",
+   "tender_date": "2024-02-18",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2023-12-01",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/731671-2023",
+    "title": "Award notice 731671-2023: 'Red Hat -ohjelmistotuotteiden käyttöoikeudet ja niihin liittyvät palvelut', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 79,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "hilma:FI:51889_20260618",
+   "tender_date": "2026-06-18",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2025-08-06",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/514114-2025",
+    "title": "Award notice 514114-2025: 'KESKEYTYSILMOITUS: Opetushallitus - IT-konsultointi 2023-2028 (DPS) - Opintopolku-palvelukokonaisuuden ylläpito- ja jatkokehityspalvelut', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 316,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "41239-2026",
+   "tender_date": "2026-01-20",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2025-12-17",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/837006-2025",
+    "title": "Award notice 837006-2025: 'KESKEYTYSILMOITUS Nesteen ja verensiirron tarvikkeet 2', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 34,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "393296-2026",
+   "tender_date": "2026-06-09",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2026-04-28",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/288458-2026",
+    "title": "Award notice 288458-2026: 'ICT-asiantuntijapalveluiden puitejärjestely 2026-2030', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 42,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "415891-2026",
+   "tender_date": "2026-06-17",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2026-04-28",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/289874-2026",
+    "title": "Award notice 289874-2026: 'Telahiomakoneen modernisointi', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 50,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "430718-2026",
+   "tender_date": "2026-06-24",
+   "signal": {
+    "rule_id": "miner-rerun",
+    "date": "2026-05-22",
+    "source_url": "https://www.hankintailmoitukset.fi/fi/public/procedure/30809/enotice/49598/",
+    "title": "Cancellation notice: 'KESKEYTYSILMOITUS: Ambulanssit'",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 33,
+    "case_id": "miner-rerun-hilma-fi-49598-20260522-430718-2026"
+   }
+  },
+  {
+   "ref": "579913-2026",
+   "tender_date": "2026-08-21",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2026-05-21",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/347712-2026",
+    "title": "Award notice 347712-2026: 'Keskeytysilmoitus: IP-osoitteiden hallintajärjestelmän lisenssien hankinta (Infoblox)', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 92,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "hilma:FI:55508_20260825",
+   "tender_date": "2026-08-25",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2026-04-10",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/244342-2026",
+    "title": "Award notice 244342-2026: 'Ajokoneet 2 kpl, Ähtäri, Tuomarniemi', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 137,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "623647-2026",
+   "tender_date": "2026-09-10",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2026-03-16",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/178645-2026",
+    "title": "Award notice 178645-2026: 'SYK ÅA Vaasa Övningsskola gymnasium, lisärakennuksen purku ja uudisrakennus', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 178,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "hilma:FI:56935_20260913",
+   "tender_date": "2026-09-13",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2026-02-04",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/80925-2026",
+    "title": "Award notice 80925-2026: 'Istutuspalvelujen hankinta 1.1.2026 alkaviin sopimuksiin', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 221,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "697831-2026",
+   "tender_date": "2026-10-09",
+   "signal": {
+    "rule_id": "inhouse-law-transition",
+    "date": "2026-02-05",
+    "source_url": "https://valtioneuvosto.fi/-/1410877/hallitus-esittaa-lisaa-kilpailua-julkisiin-hankintoihin",
+    "title": "Government proposal (press release 5.2.2026): a buyer must own at least 10 % of an in-house company to keep buying from it without tendering",
+    "quote": "Hallitus esittää, että hankintayksikön tulisi jatkossa omistaa vähintään 10 prosenttia yhtiömuotoisesta sidosyksiköstä, jotta hankintayksikkö voisi hyödyntää sidosyksiköitä tarvitsemiensa palvelujen ostamisessa.",
+    "quote_verified": true,
+    "lead_days": 246,
+    "case_id": "inhouse-provincia-ict"
+   }
+  },
+  {
+   "ref": "hilma:FI:59879_20261020",
+   "tender_date": "2026-10-20",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2026-05-06",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/310273-2026",
+    "title": "Award notice 310273-2026: 'Rakennustarvikkeet', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 167,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "763892-2026",
+   "tender_date": "2026-11-04",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2026-09-03",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/607448-2026",
+    "title": "Award notice 607448-2026: 'Remotely Operated Ground (UGV) and Aerial (UAV) Platforms with Ionizing Radiation Measurement Equipment', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 62,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "764371-2026",
+   "tender_date": "2026-11-04",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2026-09-28",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/666794-2026",
+    "title": "Award notice 666794-2026: 'Keskeytysilmoitus: Julkisten hankintojen asiantuntijapalvelut', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 37,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "hilma:FI:61287_20261105",
+   "tender_date": "2026-11-05",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2025-12-05",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/807629-2025",
+    "title": "Award notice 807629-2025: 'Siivoustarvikkeet', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 335,
+    "case_id": null
+   }
+  },
+  {
+   "ref": "788132-2026",
+   "tender_date": "2026-11-12",
+   "signal": {
+    "rule_id": "rerun-failed",
+    "date": "2026-01-26",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/56872-2026",
+    "title": "Award notice 56872-2026: 'KESKEYTYSILMOITUS: Adoben käyttöoikeuksien jakelu- ja hallintapalvelu', a lot closed with no winner",
+    "quote": null,
+    "quote_verified": null,
+    "lead_days": 290,
+    "case_id": null
+   }
+  }
+ ],
+ "flag_files": [
+  "data/derived/flags.json",
+  "evidence/flags-2026-11-28.json"
+ ]
+}

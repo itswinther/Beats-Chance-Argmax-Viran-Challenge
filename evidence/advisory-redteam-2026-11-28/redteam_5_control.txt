@@ -1,0 +1,15 @@
+run_at 2026-11-28T12:18:14
+command .venv/Scripts/python.exe -I evidence/advisory-redteam-2026-11-28/redteam_5_control.py
+
+search rule: r4-5 Open-procedure award of 500k+ ends: same-field call
+  IF a TED award notice of a Finnish buyer B has total value >= EUR 500,000; procedure open; winner chosen in every lot; stated contract end 9..48 months after the notice THEN expect a call for tenders from B (same Y-tunnus) with the same 3-digit CPV and a similar title (title-stem Jaccard >= 0.35) WITHIN 365 days before .. 60 days before the stated contract end
+  [train] as published: n=187 hits=28 control 16.6 lift 1.6867
+     same control, 1000 draws          : n=187 hits=28 control 17.0 lift 1.65  draws>=hits 0/1000
+     fair control (whole window after the award): n=166 hits=21 control 13.8 lift 1.52  draws>=hits 1/1000
+  [test] as published: n=103 hits=24 control 9.6 lift 2.5
+     same control, 1000 draws          : n=103 hits=24 control 10.1 lift 2.39  draws>=hits 0/1000
+     fair control (whole window after the award): n=65 hits=10 control 7.5 lift 1.33  draws>=hits 16/1000
+
+retender-1m (R5 >= 1M, all 2023-25), window -270/+90 around the stated end
+     as published: n=220 hits=39 control 29.9 lift 1.30  draws>=hits 0/1000
+     fair control: n=168 hits=25 control 21.2 lift 1.18  draws>=hits 62/1000

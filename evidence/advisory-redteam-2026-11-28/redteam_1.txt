@@ -1,0 +1,21 @@
+run_at 2026-11-28T11:54:53
+command .venv/Scripts/python.exe -I evidence/advisory-redteam-2026-11-28/redteam_1.py . evidence/advisory-redteam-2026-11-28/redteam_1.txt
+by UI and ADVISORY (read-only import of scripts/backtest/{engine,retender_variants,rerun}.py at commit cdd4e16; MAIN's 'ok: ... recomputes' --check also passed for both)
+
+== retender-1m (R5 >=1M), reproduced with 1000 random-date draws (seeds 10000+) instead of 20
+  all 2023-25    n=220 hits=39 control mean 29.8, 95th pct 34, draws >= hits: 1/1000 -> one-sided p ~ 0.002
+  leakage A, failed procedures counted as 'contract ends': 7 of 220 signals, 5 of 39 hits (e.g. 695052-2023, 166836-2024, 186477-2024, 577064-2024)
+  leakage B, one call counted as the hit for several signals: 37 distinct calls for 39 hits; repeated: {'388333-2025': 2, '611181-2025': 2}
+  round placeholder values (exactly 1/2/5/10 MEUR): 19 of 220 signals, 4 of 39 hits
+  without round values and failed procedures: n=194 hits=30 control 23.3 lift 1.29, draws >= hits 8/1000
+  leakage C, hit call published on/before the award notice: 0
+  variants tested in the same run (rows in results.json): 43
+  test 2025-26   n=71 hits=14 control mean 11.0, 95th pct 13, draws >= hits: 17/1000 -> one-sided p ~ 0.018
+  train 2023-24  n=155 hits=25 control mean 18.8, 95th pct 23, draws >= hits: 9/1000 -> one-sided p ~ 0.010
+
+== rerun-failed, reproduced with 1000 draws
+  n=1623 hits=811 control mean 508.9, draws >= hits 0/1000
+  lead (failure notice -> re-run call): <=7 d 272, <=30 d 540, >=60 d 184, >=90 d 141 of 811
+  re-run call already out 0-120 d BEFORE the failure notice (no warning possible): 382 of 1623
+  one call counted for several signals: 792 distinct calls for 811 hits; max reuse 4
+  sub-rule 'call 60-365 d after the failure notice': n=1623 hits=308 control 428.7 lift 0.72, draws >= hits 1000/1000

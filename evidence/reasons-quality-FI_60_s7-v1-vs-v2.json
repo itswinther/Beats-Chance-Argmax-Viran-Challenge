@@ -1,0 +1,66 @@
+{
+  "what": "Hand audit of verified reasons, same 60 FI tenders (seed 7), miner v1 vs v2b. Label 'weak' = the verified quote describes what is bought, not why now.",
+  "labelled_by": "miner lane (one reader), Sat 2026-11-28 ~11:55; labels are judgement, not measured",
+  "runs": {
+    "v1": {
+      "file": "data/derived/reasons_FI_60_s7.jsonl",
+      "tenders": 60,
+      "verified_reason": 27,
+      "weak": 9,
+      "genuine": 18,
+      "precision": 0.667,
+      "genuine_share_of_60": 0.3,
+      "weak_refs": {
+        "hilma:FI:16557_20241112": "describes the work, not why",
+        "hilma:FI:38027_20200204": "own staff plus a company: no trigger",
+        "ted:FI:542585-2026": "names the current system, not a reason",
+        "hilma:FI:50361_20260529": "quote is the title",
+        "hilma:FI:145595_20240429": "'within the budget' only",
+        "hilma:FI:52552_20260626": "what the devices are for",
+        "ted:FI:167843-2026": "quote restates the purchase",
+        "ted:FI:255356-2026": "purchase schedule, not a reason",
+        "ted:FI:129652-2026": "pilot scope, not a reason"
+      },
+      "cost_usd": 0.055,
+      "dated_upstream": 3
+    },
+    "v2b": {
+      "file": "data/derived/reasons_FI_60_s7_v2b.jsonl",
+      "tenders": 60,
+      "verified_reason": 20,
+      "weak": 1,
+      "genuine": 19,
+      "precision": 0.95,
+      "genuine_share_of_60": 0.317,
+      "weak_refs": {
+        "hilma:FI:16557_20241112": "describes the work, not why"
+      },
+      "cost_usd": 0.0713,
+      "dated_upstream": 3
+    }
+  },
+  "genuine_in_v1_lost_in_v2b": {
+    "ted:FI:314248-2026": "Veikkaus: gambling-system reform (law change), lost",
+    "ted:FI:227795-2026": "Kansallisgalleria: server being retired, lost",
+    "hilma:FI:51243_20260610": "re-tender ('uudelleenkilpailutus'): kept in v2b as previous_procedure, not as trigger"
+  },
+  "new_in_v2b": [
+    "ted:FI:393296-2026",
+    "ted:FI:845399-2025"
+  ],
+  "v2b_previous_procedure_verified": [
+    "hilma:FI:51243_20260610",
+    "ted:FI:591402-2026",
+    "ted:FI:845399-2025"
+  ],
+  "v2b_market_consultation_verified": 7,
+  "changes_v1_to_v2": [
+    "main-spec docs ranked first, boilerplate docs skipped (v1 sorted by length ascending)",
+    "tables of contents and page markers stripped; heads start at a description/background heading",
+    "keyword windows in 12 languages ranked by strength across documents; 12k char budget (v1 9k)",
+    "quotes verified against the original document text, with a de-hyphenation fallback",
+    "prompt: 'what is bought is not a reason'; new types rerun_after_failed_procedure, replacement_or_renewal",
+    "new fields previous_procedure, market_consultation, incumbent_kind",
+    "parameter-bound SQL; resumable append-only output with a cost cap"
+  ]
+}

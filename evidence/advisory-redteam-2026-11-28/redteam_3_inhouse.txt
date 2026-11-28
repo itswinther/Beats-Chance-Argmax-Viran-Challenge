@@ -1,0 +1,16 @@
+run_at 2026-11-28T12:13:32
+command .venv/Scripts/python.exe -I evidence/advisory-redteam-2026-11-28/redteam_3_inhouse.py
+
+[all pairs] n=780 reproduce: hits 96, control 56.9, lift 1.69
+   A 1.9-30.9 (before the register closed): hits 48 vs control 25.6 -> lift 1.88
+   A 1.10-28.11 (after): hits 81 vs control 43.3 -> lift 1.87
+   B same window 1.9-28.11 in 2023/2024/2025: [69, 66, 81] -> lift vs seasonal mean 1.33
+[planned tender] n=290 reproduce: hits 57, control 33.3, lift 1.71
+   A 1.9-30.9 (before the register closed): hits 28 vs control 16.1 -> lift 1.74
+   A 1.10-28.11 (after): hits 49 vs control 25.9 -> lift 1.89
+   B same window 1.9-28.11 in 2023/2024/2025: [42, 41, 45] -> lift vs seasonal mean 1.34
+
+C  difference-in-differences: TED notices by buyers NOT matched to any register buyer, per CPV class used above
+   non-register (buyer, class) pairs (1764): window 304, random-window control 286.6 (lift 1.06), same season 2023-25 [293, 304, 330] (lift 0.98)
+   planned-tender pairs: lift 1.71 / non-register lift 1.06 = 1.61 (diff-in-diff vs random windows)
+   planned-tender pairs, seasonal: lift 1.34 / non-register seasonal 0.98 = 1.36

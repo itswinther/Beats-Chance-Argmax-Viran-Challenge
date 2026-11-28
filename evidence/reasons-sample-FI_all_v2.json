@@ -1,0 +1,71 @@
+{
+  "run_at": "2026-11-28T11:46:45",
+  "command": "python -I -X utf8 pipeline/mine_reasons.py --country FI --limit 0 --tag FI_all_v2 --max-cost 1.2 --workers 8 --reuse data/derived/reasons_FI_60_s7_v2b.jsonl",
+  "model": "anthropic/claude-haiku-5.5",
+  "miner_version": "v2",
+  "tenders": 564,
+  "errors": 0,
+  "with_verified_stated_reason": 208,
+  "share_with_verified_reason": 0.369,
+  "share_95ci_normal_approx": [
+    0.329,
+    0.409
+  ],
+  "llm_said_reason_but_quote_not_verified": 1,
+  "triggers_returned": 266,
+  "triggers_quote_verified": 262,
+  "verified_triggers_by_type": {
+    "new_building_or_renovation": 52,
+    "replacement_or_renewal": 45,
+    "strategy_or_programme": 36,
+    "funding_decision": 35,
+    "other": 29,
+    "rerun_after_failed_procedure": 22,
+    "contract_expiry": 16,
+    "end_of_life_or_capacity": 14,
+    "law_or_regulation": 6,
+    "organisational_change": 5,
+    "previous_procurement": 1,
+    "legal_or_court": 1
+  },
+  "verified_triggers_with_upstream_date": 56,
+  "with_verified_incumbent_or_current_state": 163,
+  "with_reason_or_current_state": 267,
+  "inhouse_incumbents_verified": 4,
+  "inhouse_incumbent_refs": [
+    "hilma:FI:51490_20260614",
+    "ted:FI:376628-2026",
+    "ted:FI:385220-2026",
+    "hilma:FI:48783_20260511"
+  ],
+  "previous_procedure_any_verified": 30,
+  "previous_procedure_failed_verified": 15,
+  "previous_procedure_refs": [
+    "ted:FI:845399-2025",
+    "ted:FI:310248-2026",
+    "ted:FI:223690-2026",
+    "ted:FI:280919-2026",
+    "ted:FI:430718-2026",
+    "ted:FI:619515-2026",
+    "hilma:FI:46720_20260419",
+    "hilma:FI:25761_20250606",
+    "ted:FI:138477-2026",
+    "ted:FI:251885-2026",
+    "hilma:FI:52446_20260625",
+    "hilma:FI:45060_20260329",
+    "ted:FI:16784-2026",
+    "hilma:FI:46091_20260409",
+    "hilma:FI:53337_20260708"
+  ],
+  "market_consultation_verified": 88,
+  "by_country_tenders_verified": {
+    "FI": [
+      564,
+      208
+    ]
+  },
+  "mean_chars_sent": 10973,
+  "cost_usd": 0.684,
+  "output": "data/derived/reasons_FI_all_v2.jsonl",
+  "stopped_early": null
+}

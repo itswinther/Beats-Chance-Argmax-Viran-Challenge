@@ -1,0 +1,208 @@
+{
+ "rules": [
+  {
+   "name": "Contract end 6-24m ahead, same CPV 4 digits, framework",
+   "why": "Framework agreements nearing stated end are re-tendered by the same buyer in the same CPV class, usually 3-9 months before expiry.",
+   "trigger_type": "contract_expiry",
+   "signal": {
+    "kind": "award",
+    "framework": true,
+    "end_months_min": 6,
+    "end_months_max": 30
+   },
+   "anchor": "contract_end",
+   "window": [
+    -300,
+    -30
+   ],
+   "target": {
+    "same_cpv_digits": 4,
+    "title_sim_min": 0.3
+   }
+  },
+  {
+   "name": "Long contract with options ending: call before end",
+   "why": "Contracts with renewal options lapse at a known date, so the buyer must decide on a new tender in the year before the end.",
+   "trigger_type": "contract_expiry",
+   "signal": {
+    "kind": "award",
+    "has_renewal": true,
+    "end_months_min": 9,
+    "end_months_max": 36,
+    "outcome": "awarded"
+   },
+   "anchor": "contract_end",
+   "window": [
+    -330,
+    0
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.35
+   }
+  },
+  {
+   "name": "Municipal IT system award, ends within 2 years",
+   "why": "Municipal information system contracts have fixed terms; the buyer returns to the market for a replacement of the same system before the end.",
+   "trigger_type": "end_of_life_or_capacity",
+   "signal": {
+    "kind": "award",
+    "cpv_prefix": [
+     "48",
+     "72"
+    ],
+    "buyer_kind": [
+     "municipality",
+     "wellbeing_region",
+     "joint_authority"
+    ],
+    "end_months_min": 6,
+    "end_months_max": 30
+   },
+   "anchor": "contract_end",
+   "window": [
+    -330,
+    -30
+   ],
+   "target": {
+    "same_cpv_digits": 2,
+    "title_any": [
+     "järjestelm",
+     "tietojärjestelm",
+     "ohjelmisto",
+     "ylläpito"
+    ]
+   }
+  },
+  {
+   "name": "Single-bidder award leads to retender of same service",
+   "why": "A one-tender award signals weak competition, so the buyer often redesigns and retenders the same service at the next expiry.",
+   "trigger_type": "replacement_or_renewal",
+   "signal": {
+    "kind": "award",
+    "tenders_min": 1,
+    "tenders_max": 1,
+    "outcome": "awarded",
+    "end_months_min": 6,
+    "end_months_max": 30
+   },
+   "anchor": "contract_end",
+   "window": [
+    -330,
+    -30
+   ],
+   "target": {
+    "same_cpv_digits": 4,
+    "title_sim_min": 0.3
+   }
+  },
+  {
+   "name": "No tenders received: rerun same title within a year",
+   "why": "A lot with no tenders is normally re-issued with changed terms, but not immediately because the buyer needs to prepare.",
+   "trigger_type": "rerun_after_failed_procedure",
+   "signal": {
+    "kind": "award",
+    "outcome": "failed",
+    "no_award_reason": [
+     "no-rece",
+     "all-rej",
+     "one-admis"
+    ]
+   },
+   "anchor": "publication",
+   "window": [
+    60,
+    300
+   ],
+   "target": {
+    "title_sim_min": 0.5,
+    "same_cpv_digits": 3
+   }
+  },
+  {
+   "name": "PIN for construction predicts works call in 2-12 months",
+   "why": "A prior information notice for building works tells of a planned project; the call follows once design and funding finish.",
+   "trigger_type": "new_building_or_renovation",
+   "signal": {
+    "kind": "pin",
+    "cpv_prefix": [
+     "45",
+     "71"
+    ]
+   },
+   "anchor": "publication",
+   "window": [
+    60,
+    365
+   ],
+   "target": {
+    "same_cpv_digits": 2
+   }
+  },
+  {
+   "name": "Large works award: later furniture or equipment call",
+   "why": "When a school, daycare or hospital building contract is awarded, furniture and equipment procurements follow once the building nears completion.",
+   "trigger_type": "new_building_or_renovation",
+   "signal": {
+    "kind": "award",
+    "cpv_prefix": [
+     "4521",
+     "4522",
+     "4523"
+    ],
+    "title_any": [
+     "koulu",
+     "päiväkoti",
+     "sairaala",
+     "uudisrakennus",
+     "kampus",
+     "kirjasto",
+     "hyvinvointi"
+    ],
+    "value_min_eur": 2000000
+   },
+   "anchor": "publication",
+   "window": [
+    120,
+    365
+   ],
+   "target": {
+    "cpv_prefix": [
+     "39",
+     "37",
+     "42",
+     "33",
+     "48",
+     "72"
+    ]
+   }
+  },
+  {
+   "name": "Multi-year service award ends: cleaning, meals, transport",
+   "why": "Recurring municipal services (cleaning, catering, transport) are tendered again in the year before multi-year contracts end.",
+   "trigger_type": "contract_expiry",
+   "signal": {
+    "kind": "award",
+    "cpv_prefix": [
+     "90",
+     "55",
+     "60",
+     "15",
+     "98"
+    ],
+    "duration_months_min": 24,
+    "end_months_min": 6,
+    "end_months_max": 30
+   },
+   "anchor": "contract_end",
+   "window": [
+    -300,
+    -30
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.3
+   }
+  }
+ ]
+}

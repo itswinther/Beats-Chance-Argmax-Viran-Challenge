@@ -1,0 +1,10 @@
+PIN notice types: {'pin-only': 2820, 'pin-rtl': 432, 'pin-buyer': 1, 'pin-cfc-standard': 2} CNs: 24592
+(a) CNs 2023-2026 with previous-planning-identifier-lot: 761 / 24592 (3.1%); ids resolving to a fetched PIN by publication-number: 573 / 769; median lag 113 d, IQR [53.5, 113.0, 219.5]
+    id formats: {'pubno': 766, 'uuid': 3}
+(b) pin-only AFTER cpv3: sample=1707 with CN within 365d=1427 (83.6%) median gap=41d
+(b) pin-only BEFORE(control) cpv3: sample=1707 with CN within 365d=1124 (65.8%) median gap=28.0d
+(b) pin-only AFTER cpv5: sample=1707 with CN within 365d=1342 (78.6%) median gap=46.5d
+(b) pin-only BEFORE(control) cpv5: sample=1707 with CN within 365d=981 (57.5%) median gap=29d
+pin-only published 2023-01..2025-11: 2352; explicitly referenced by a later CN: 205 (8.7%)
+CANs (2023-2026) whose procedure-identifier matches a fetched CN: 11184 / 20405; median CN->CAN lag 125.0 d
+CANs whose previous-notice-id-proc is a CN publication-number: 988

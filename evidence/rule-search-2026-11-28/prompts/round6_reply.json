@@ -1,0 +1,189 @@
+{
+ "rules": [
+  {
+   "name": "PIN in health and medical: same-field call later",
+   "why": "Health and medical-supply PINs announce a planned tender, and the buyer usually follows with a call in the same CPV group within a year.",
+   "trigger_type": "other",
+   "signal": {
+    "kind": "pin",
+    "cpv_prefix": [
+     "33",
+     "85"
+    ]
+   },
+   "anchor": "publication",
+   "window": [
+    60,
+    365
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.3
+   }
+  },
+  {
+   "name": "PIN for construction works: later works call same field",
+   "why": "A construction PIN signals a planned building project whose works call follows after design and funding are settled.",
+   "trigger_type": "new_building_or_renovation",
+   "signal": {
+    "kind": "pin",
+    "cpv_prefix": [
+     "45",
+     "71"
+    ]
+   },
+   "anchor": "publication",
+   "window": [
+    90,
+    365
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.3
+   }
+  },
+  {
+   "name": "PIN for transport and energy: same-field call later",
+   "why": "Fuel, energy, vehicle and transport PINs precede the buyer's actual tender in the same field.",
+   "trigger_type": "replacement_or_renewal",
+   "signal": {
+    "kind": "pin",
+    "cpv_prefix": [
+     "09",
+     "34",
+     "60",
+     "65"
+    ]
+   },
+   "anchor": "publication",
+   "window": [
+    60,
+    365
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.3
+   }
+  },
+  {
+   "name": "Municipal PIN: call in same field, 4-12 months",
+   "why": "Municipalities publish PINs when budgets are set; a longer lead of 4-12 months filters out calls that are mere repeats and keeps real planned purchases.",
+   "trigger_type": "strategy_or_programme",
+   "signal": {
+    "kind": "pin",
+    "buyer_kind": [
+     "municipality",
+     "joint_authority"
+    ]
+   },
+   "anchor": "publication",
+   "window": [
+    120,
+    365
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.35
+   }
+  },
+  {
+   "name": "Open award of 200k+ with options ends: same-field call",
+   "why": "Contracts with renewal options are retendered once the last option is used, so the call comes shortly before the stated end.",
+   "trigger_type": "contract_expiry",
+   "signal": {
+    "kind": "award",
+    "outcome": "awarded",
+    "procedure_type": [
+     "open"
+    ],
+    "value_min_eur": 200000,
+    "has_renewal": true,
+    "end_months_min": 9,
+    "end_months_max": 48
+   },
+   "anchor": "contract_end",
+   "window": [
+    -365,
+    -60
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.35
+   }
+  },
+  {
+   "name": "IT service award ends: same-field call before expiry",
+   "why": "IT service and software contracts are retendered before the term ends, so the call comes 2-12 months before the stated end.",
+   "trigger_type": "end_of_life_or_capacity",
+   "signal": {
+    "kind": "award",
+    "outcome": "awarded",
+    "cpv_prefix": [
+     "72",
+     "48"
+    ],
+    "end_months_min": 9,
+    "end_months_max": 48
+   },
+   "anchor": "contract_end",
+   "window": [
+    -365,
+    -60
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.35
+   }
+  },
+  {
+   "name": "Restricted or negotiated award ends: same-field call",
+   "why": "Complex procedures are used for high-stakes purchases, which the buyer repeats on a regular cycle before the contract ends.",
+   "trigger_type": "contract_expiry",
+   "signal": {
+    "kind": "award",
+    "outcome": "awarded",
+    "procedure_type": [
+     "restricted",
+     "neg-w-call",
+     "comp-dial"
+    ],
+    "end_months_min": 9,
+    "end_months_max": 48
+   },
+   "anchor": "contract_end",
+   "window": [
+    -365,
+    -60
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.35
+   }
+  },
+  {
+   "name": "Municipal award of 300k+ ends: same-field call",
+   "why": "Municipal service and supply contracts of meaningful size are retendered on a fixed cycle before the end date.",
+   "trigger_type": "contract_expiry",
+   "signal": {
+    "kind": "award",
+    "outcome": "awarded",
+    "buyer_kind": [
+     "municipality",
+     "joint_authority"
+    ],
+    "value_min_eur": 300000,
+    "end_months_min": 9,
+    "end_months_max": 48
+   },
+   "anchor": "contract_end",
+   "window": [
+    -365,
+    -60
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.35
+   }
+  }
+ ]
+}

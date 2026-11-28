@@ -1,0 +1,5 @@
+eligible awards: 520 rare buyer+CPV8 pairs (<=3 CNs 2023-2026): 250
+cpv5 all : +-30d rule 126/520=24% vs random 24% | +-60d rule 162/520=31% vs random 33% | +-90d rule 208/520=40% vs random 39% | +-183d rule 252/520=48% vs random 49%
+cpv5 rare: +-30d rule 7/250=3% vs random 2% | +-60d rule 9/250=4% vs random 5% | +-90d rule 17/250=7% vs random 6% | +-183d rule 32/250=13% vs random 12%
+cpv8 all : +-30d rule 123/520=24% vs random 24% | +-60d rule 158/520=30% vs random 32% | +-90d rule 203/520=39% vs random 39% | +-183d rule 246/520=47% vs random 48%
+cpv8 rare: +-30d rule 6/250=2% vs random 2% | +-60d rule 7/250=3% vs random 5% | +-90d rule 15/250=6% vs random 6% | +-183d rule 28/250=11% vs random 10%

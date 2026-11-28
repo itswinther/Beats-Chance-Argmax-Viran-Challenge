@@ -1,0 +1,38 @@
+run_at 2026-11-28T11:57:49
+command .venv/Scripts/python.exe -I scripts/backtest/title_retender.py
+inputs data/ted/probe/{can_2023_2025,cn_2023_2026,pin_2023_2026}.json (TED API, buyer-country=FIN)
+
+award notices 2023-2025 (FI, can-standard): 15095; usable: 2840; dropped: {'legacy title': 4470, 'no end date': 7690, 'duplicate': 95}
+calls for tenders with real titles (eForms, from 2023-09-05): 37575 buyer-rows
+observation window for CNs: 2023-10-01 .. 2026-11-27
+
+rule vs control (same awards, random date in the same eligible range, mean of 20 draws)
+      window    T     n  ceiling           rule              control  lift
+    -90/+90d  0.3   649    35.3%   119 =  18.3%   108.8 = 16.8% [99-121]  1.09
+  -183/+183d  0.3   507    35.3%   132 =  26.0%   120.0 = 23.7% [112-126]  1.10
+   -270/+90d  0.3   634    35.6%   169 =  26.7%   147.2 = 23.2% [139-158]  1.15
+    -90/+90d  0.5   649    21.6%    66 =  10.2%    58.7 =  9.0% [51-66]  1.12
+  -183/+183d  0.5   507    22.7%    83 =  16.4%    74.5 = 14.7% [67-82]  1.11
+   -270/+90d  0.5   634    21.8%    95 =  15.0%    82.4 = 13.0% [68-93]  1.15 <- primary
+    -90/+90d  0.8   649    11.2%    29 =   4.5%    22.3 =  3.4% [13-29]  1.30
+  -183/+183d  0.8   507    11.6%    39 =   7.7%    34.0 =  6.7% [30-41]  1.15
+   -270/+90d  0.8   634    11.2%    47 =   7.4%    37.1 =  5.9% [28-46]  1.27
+
+primary: 95/634 hits; control mean 82.4 (min 68, max 93 over 20 draws)
+offset CN date - predicted end (days): median -40, IQR [-105.0, 14.0]
+lead: award notice published -> CN published (days): median 248, IQR [172.0, 455.0]
+hits where a similar-title PIN from the same buyer came before the CN: 5/95; our signal was public a median 159 days before that PIN
+
+top dated cases (signal public on X -> tender published on Y):
+  2025-08-14  534434-2025 -> 2026-04-23  277560-2026  lead  252d  sim 1.00  ['Stara (Helsingin kaupungin rakentamisp | Vuorisuolan hankinta
+  2024-04-18  229268-2024 -> 2025-01-08    8017-2025  lead  265d  sim 1.00  ['Luonnonvarakeskus'] | Valtakunnan metsien inventointi (VMI) - koealojen maastomitt
+  2025-08-14  533050-2025 -> 2026-04-20  267626-2026  lead  249d  sim 1.00  ['Stara (Helsingin kaupungin rakentamisp | Hiekoitussepelin hankinta
+  2024-12-20  782981-2024 -> 2025-06-10  370187-2025  lead  172d  sim 1.00  ['Forssan kaupunki'] | Koulukuljetukset lukuvuosi 2025 - 2026
+  2025-02-03   73525-2025 -> 2025-09-18  611181-2025  lead  227d  sim 1.00  ['Helsingin Seudun Liikenne - kuntayhtym | Junaliikennettä korvaava bussiliikenne
+  2024-08-12  482872-2024 -> 2025-04-16  248010-2025  lead  247d  sim 1.00  ['Stara (Helsingin kaupungin rakentamisp | Hiekoitussepelin hankinta
+  2024-10-14  618216-2024 -> 2025-10-17  683481-2025  lead  368d  sim 1.00  ['Turun kaupunki'] | Puutavara ja rakennuslevyt
+  2025-12-18  841862-2025 -> 2026-05-07  312406-2026  lead  140d  sim 1.00  ['Puolustusvoimien logistiikkalaitos'] | Hyperspectral measurement system
+  2025-12-11  822931-2025 -> 2026-05-27  360451-2026  lead  167d  sim 1.00  ['Aalto University Foundation sr'] | Bioreactors with Control Systems
+  2025-06-27  414922-2025 -> 2026-03-16  178270-2026  lead  262d  sim 1.00  ['Ålands landskapsregering'] | Upphandling av lastbil
+  2024-09-10  543076-2024 -> 2025-05-23  335248-2025  lead  255d  sim 1.00  ['Suomen Meripelastusseura ry'] | Meripelastusveneiden päivityskorjaus
+  2024-09-25  575469-2024 -> 2025-04-23  261083-2025  lead  210d  sim 1.00  ['Sysmän kunta'] | Sysmän kunnan koulukuljetukset

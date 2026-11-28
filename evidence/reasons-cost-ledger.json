@@ -1,0 +1,24 @@
+{
+  "what": "OpenRouter cost per miner output file, summed from each row's usage.cost (miner lane runs only)",
+  "files": {
+    "data/derived/reasons_FI_60_s7_v2.jsonl": {
+      "rows": 60,
+      "cost_usd_in_rows": 0.0705
+    },
+    "data/derived/reasons_FI_60_s7_v2b.jsonl": {
+      "rows": 60,
+      "cost_usd_in_rows": 0.0713
+    },
+    "data/derived/reasons_FI_all_v2.jsonl": {
+      "rows": 564,
+      "cost_usd_in_rows": 0.684
+    },
+    "data/derived/reasons_INTL11x27_v2.jsonl": {
+      "rows": 297,
+      "cost_usd_in_rows": 0.2888
+    }
+  },
+  "reused_rows_cost_counted_twice_usd": 0.0713,
+  "miner_lane_total_usd": 1.0433,
+  "note": "Excludes MAIN's earlier v1 runs (reasons_FI_60_s7.jsonl $0.055, reasons_FI_10_s1.jsonl). Failed calls that returned no usage are not counted (few)."
+}

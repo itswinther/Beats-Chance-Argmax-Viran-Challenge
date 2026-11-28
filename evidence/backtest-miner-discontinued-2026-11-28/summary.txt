@@ -1,0 +1,51 @@
+run_at 2026-11-28T13:22:22
+command .venv/Scripts/python.exe -I scripts/backtest/miner_discontinued.py
+
+signals: 60 Finnish cancellation / discontinuation notices in Viran's set, 60 tenders, 2019-11-11 .. 2026-11-20
+183d/TED + Viran   n= 36 hits  31 =  86.1%  control  11.07 [4-20]  lift 2.8004  draws>=hits 0/1000  median lead 28
+183d/TED only      n= 36 hits  26 =  72.2%  control  10.01 [3-17]  lift 2.5974  draws>=hits 0/1000  median lead 27.0
+60d/TED + Viran    n= 44 hits  26 =  59.1%  control   4.66 [0-12]  lift 5.5794  draws>=hits 0/1000  median lead 23.5
+60d/TED only       n= 44 hits  23 =  52.3%  control   4.32 [0-11]  lift 5.3241  draws>=hits 0/1000  median lead 23
+
+  hit 2023-12-01 hilma:FI:2586_20231201 -> 2024-02-18 hilma:FI:5706_20240218 (79 d) | Red Hat -ohjelmistotuotteiden käyttöoikeudet  -> Red Hat -ohjelmistotuotteiden käyttöoikeudet 
+  hit 2023-12-15 hilma:FI:3170_20231215 -> 2024-01-25 hilma:FI:4604_20240125 (41 d) | Kriisinhallinnan lähtö- ja kotiuttamisterveys -> Kriisinhallinnan lähtö- ja kotiuttamisterveys
+  hit 2023-12-24 hilma:FI:3566_20231224 -> 2024-01-21 hilma:FI:4434_20240121 (28 d) | Kaupunkitekniikan yksikköhintaiset tuotteet p -> Kaupunkitekniikan yksikköhintaiset tuotteet p
+  hit 2023-12-24 hilma:FI:3593_20231224 -> 2024-01-15 26137-2024 (22 d) | 3 T:n ja 1,5 T:n magneettikuvauslaitteiston j -> Natiivikuvauslaitteiden hankinta Ahveniston (
+  hit 2024-05-19 hilma:FI:9848_20240519 -> 2024-06-11 hilma:FI:10850_20240611 (23 d) | Ateria-, siivous- ja käyttäjäpalvelut / Osa k -> Ateria-, siivous- ja käyttäjäpalvelut / Osa k
+  hit 2024-06-16 hilma:FI:11116_20240616 -> 2024-07-07 hilma:FI:11947_20240707 (21 d) | TRASIA Asianhallinta- ja tiedonohjausjärjesje -> TRASIA Asianhallinta- ja tiedonohjausjärjesje
+  hit 2024-09-11 hilma:FI:13859_20240911 -> 2025-01-14 22741-2025 (125 d) | Vatsaelin- ja keuhkosairauksien endoskopiatoi -> Vatsaelin- ja keuhkosairauksien endoskopiatoi
+  hit 2024-09-22 hilma:FI:14354_20240922 -> 2024-11-12 686533-2024 (51 d) | Espoon kaupungin liikennevalojen ohjaus- ja v -> Espoon kaupungin liikennevalojen ohjaus- ja v
+  hit 2025-03-28 hilma:FI:22513_20250328 -> 2025-04-08 227437-2025 (11 d) | Varhaiskasvatuksen toiminnanohjausjärjestelmä -> Varhaiskasvatuksen toiminnanohjausjärjestelmä
+  hit 2025-04-15 hilma:FI:23341_20250415 -> 2025-05-18 hilma:FI:24882_20250518 (33 d) | Työterveyshuoltopalvelut koulutuskuntayhtymä  -> Työterveyshuoltopalvelut koulutuskuntayhtymä 
+  hit 2025-04-17 hilma:FI:23522_20250417 -> 2025-05-11 hilma:FI:24537_20250511 (24 d) | IT- ja Medical-laitteiden sekä muun irtaimist -> IT- ja Medical-laitteiden sekä muun irtaimist
+  hit 2025-05-18 hilma:FI:24917_20250518 -> 2025-05-28 344528-2025 (10 d) | Kirjastoaineistojen kuljetukset 2025-2027 -> Kirjastoaineistojen kuljetukset 2025-2027
+  hit 2025-06-13 hilma:FI:26112_20250613 -> 2025-06-26 412354-2025 (13 d) | CARBONIZATION AND ACTIVATION UNIT -> CARBONIZATION AND ACTIVATION UNIT
+  hit 2025-08-20 hilma:FI:28516_20250820 -> 2025-08-31 hilma:FI:29032_20250831 (11 d) | IT- ja Medical-laitteiden sekä muun irtaimist -> IT- ja medical-laitteiden sekä muun irtaimist
+  hit 2025-12-17 hilma:FI:35975_20251217 -> 2026-04-04 hilma:FI:45455_20260404 (108 d) | Hankintakanava ICT-laitteista, -ohjelmistoist -> Uudelleenkäynnistys: Hankintakanava ICT-laitt
+  hit 2025-12-17 hilma:FI:36559_20251217 -> 2026-01-20 41239-2026 (34 d) | Nesteen ja verensiirron tarvikkeet 2 -> Nesteen ja verensiirron tarvikkeet 2
+  hit 2025-12-24 hilma:FI:37108_20251224 -> 2026-01-23 53011-2026 (30 d) | Jäteastiahankinta, Kiertokapula Oy -> Jäteastiahankinta, Kiertokapula Oy
+  hit 2026-01-25 hilma:FI:38963_20260125 -> 2026-04-26 hilma:FI:47404_20260426 (91 d) | Letkulliset ja letkuttomat hybridipumput ja g -> Letkulliset ja letkuttomat hybridipumput ja g
+  hit 2026-01-27 hilma:FI:39053_20260127 -> 2026-05-04 hilma:FI:47574_20260504 (97 d) | Siilinjärven vanhan kansakoulu "bunkkeri"- ra -> Siilinjärven vanhan kansakoulurakennuksen "Bu
+  hit 2026-02-15 hilma:FI:41075_20260215 -> 2026-03-10 166004-2026 (23 d) | Kone- ja kuljetuspalveluiden dynaaminen hanki -> Kone- ja kuljetuspalveluiden dynaaminen hanki
+  hit 2026-02-17 hilma:FI:41210_20260217 -> 2026-02-18 116763-2026 (1 d) | Saukonlaituri ja liittyvät kadut, vaihe 1, ko -> Saukonlaituri ja liittyvät kadut, vaihe 1, ko
+  hit 2026-02-18 hilma:FI:41306_20260218 -> 2026-05-15 331298-2026 (86 d) | Kankaisten verhojen yhteishankinta KESKEYTTÄM -> Kankaisten verhojen yhteishankinta
+  hit 2026-02-25 hilma:FI:42004_20260225 -> 2026-04-10 245728-2026 (44 d) | Monitoimilaitteet, optio turvatulostuspalvelu -> Monitoimilaitteet, optio turvatulostuspalvelu
+  hit 2026-03-10 hilma:FI:43099_20260310 -> 2026-03-11 169453-2026 (1 d) | Avustusjäänmurtajan hankinta -> Avustusjäänmurtajan hankinta
+  hit 2026-03-11 hilma:FI:43195_20260311 -> 2026-04-10 245728-2026 (30 d) | Monitoimilaitteet, optio turvatulostuspalvelu -> Monitoimilaitteet, optio turvatulostuspalvelu
+  hit 2026-03-15 hilma:FI:43599_20260315 -> 2026-03-16 181475-2026 (1 d) | SYK ÅA Vaasa Övningsskola gymnasium, lisärake -> SYK ÅA Vaasa Övningsskola gymnasium, lisärake
+  hit 2026-04-28 hilma:FI:47584_20260428 -> 2026-04-30 300124-2026 (2 d) | ICT-asiantuntijapalveluiden puitejärjestely 2 -> ICT-asiantuntijapalveluiden puitejärjestely 2
+  hit 2026-05-05 hilma:FI:48119_20260505 -> 2026-05-06 310248-2026 (1 d) | KESKEYTYSILMOITUS_Monitoimilaitteet, optio tu -> Monitoimilaitteet, optio turvatulostuspalvelu
+  hit 2026-05-10 hilma:FI:48567_20260510 -> 2026-06-06 hilma:FI:50913_20260606 (27 d) | JÄLKI-ILMOITUS KESKEYTTÄMISPÄÄTÖKSESTÄ: Ratka -> Ratkaisukehityksen- ja ylläpidon asiantuntija
+  hit 2026-05-12 hilma:FI:48750_20260512 -> 2026-06-09 393296-2026 (28 d) | ICT-asiantuntijapalveluiden puitejärjestely 2 -> ICT-asiantuntijapalveluiden puitejärjestely 2
+  hit 2026-05-22 hilma:FI:49598_20260522 -> 2026-06-24 430718-2026 (33 d) | Ambulanssit -> Ambulanssit
+mined 'rerun' tenders (FI): 31; earlier notice of the same need found for 23 (median 57 d before the re-tender)
+  mined 2023-06-18 hilma:FI:131266_20230618 (competition) -> 2024-08-07 hilma:FI:12608_20240807 (416 d) |  Maatalouslomituspalveluiden hankinta Etelä-Suomen
+  mined 2025-04-18 257060-2025 (competition (TED)) -> 2025-08-31 hilma:FI:29041_20250831 (135 d) | Finavia Oyj - Enterprise Performance Management- j
+  mined 2025-04-08 225287-2025 (competition (TED)) -> 2025-09-21 hilma:FI:30283_20250921 (166 d) | LC-MS/MS-laitteisto Työterveyslaitokselle
+  mined 2025-10-22 696165-2025 (competition (TED)) -> 2025-12-19 ted:FI:845399-2025 (58 d) | Suomi – Hammashoitotarvikkeet – Hammashuollon tarv
+  mined 2026-01-11 hilma:FI:37702_20260111 (prior_info) -> 2026-01-12 ted:FI:16784-2026 (1 d) | Suomi – Laboratoriolaitteet, optiset ja tarkkuusla
+  mined 2025-04-02 hilma:FI:22720_20250402 (competition) -> 2026-02-27 ted:FI:141101-2026 (331 d) | Suomi – Tilausmatkustajaliikenteen palvelut – VR-Y
+  mined 2026-01-13 18923-2026 (competition (TED)) -> 2026-03-11 ted:FI:170832-2026 (57 d) | Suomi – Lääketieteelliset laitteet – Potilassimula
+  mined 2026-02-09 89523-2026 (competition (TED)) -> 2026-03-29 hilma:FI:45060_20260329 (48 d) | Lääkinnällisen kuntoutuksen yksilölliset apuväline
+  mined 2026-01-22 48403-2026 (competition (TED)) -> 2026-04-01 ted:FI:223690-2026 (69 d) | Suomi – Erilaiset puhdistuskoneet – Siivouskoneet 
+  mined 2025-08-14 532326-2025 (competition (TED)) -> 2026-04-01 ted:FI:222537-2026 (230 d) | Suomi – Lääketieteelliset laitteet – Sydänkirurgis

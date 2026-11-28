@@ -1,0 +1,53 @@
+{
+  "made": "2026-11-27T19:47:54+02:00",
+  "inputs": "data/ted/award-notices.json, data/ted/contract-notices.json (see data/ted/meta.json)",
+  "award_notices": 5023,
+  "lots_with_tender_count": 6474,
+  "lots_with_exactly_one_tender": 975,
+  "single_bid_share": 0.1506,
+  "contract_notices": 1790,
+  "contract_notices_with_a_lot_deadline_on_or_after_2026-11-27": 615,
+  "open_by_cpv_division_top10": [
+    [
+      "45",
+      58
+    ],
+    [
+      "71",
+      54
+    ],
+    [
+      "50",
+      47
+    ],
+    [
+      "79",
+      43
+    ],
+    [
+      "90",
+      41
+    ],
+    [
+      "33",
+      41
+    ],
+    [
+      "60",
+      39
+    ],
+    [
+      "72",
+      36
+    ],
+    [
+      "34",
+      29
+    ],
+    [
+      "39",
+      26
+    ]
+  ],
+  "note": "Lots pair received-submissions-type-val with -type-code by index; that pairing is an assumption. Only code=='tenders' counted."
+}

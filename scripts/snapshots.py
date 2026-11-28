@@ -22,12 +22,15 @@ SNAP = ROOT / "data" / "snapshots"
 MANIFEST = SNAP / "manifest.json"
 EMAIL = re.compile(rb"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 BIG = 1_000_000
+# Raw tender / press text that can name officials: never packed or published (owner decision Sat 12:59).
+PRIVATE = ("evidence/inhouse-2026-11-28/ted_fulltext.json", "evidence/inhouse-2026-11-28/scan_hits.jsonl",
+           "evidence/inhouse-2026-11-28/ted_case_notices.json", "evidence/inhouse-2026-11-28/sources/")
 
 
 def targets() -> list[Path]:
     files = sorted((ROOT / "data" / "ted" / "probe").glob("*.json"))
     files += sorted(p for p in (ROOT / "evidence").rglob("*") if p.is_file() and p.stat().st_size > BIG)
-    return files
+    return [p for p in files if not p.relative_to(ROOT).as_posix().startswith(PRIVATE)]
 
 
 def pack() -> int:

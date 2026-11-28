@@ -1,0 +1,3249 @@
+{
+ "r5-3": [
+  {
+   "buyer": [
+    "Sisäministeriö"
+   ],
+   "buyer_id": [
+    "0245992-3"
+   ],
+   "signal": {
+    "notice": "347815-2025",
+    "published": "2025-05-30",
+    "title": "Pelastustoimen sähköinen asiointi",
+    "url": "https://ted.europa.eu/en/notice/-/detail/347815-2025"
+   },
+   "tender": {
+    "notice": "39762-2026",
+    "published": "2026-01-20",
+    "title": "Pelastustoimen sähköinen asiointi",
+    "url": "https://ted.europa.eu/en/notice/-/detail/39762-2026"
+   },
+   "title_similarity": 1.0,
+   "offset_vs_predicted_days": 235,
+   "signal_lead_days": 235,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2026-01-20",
+   "lead_vs_viran_days": 235,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Hansel Oy"
+   ],
+   "buyer_id": [
+    "0988084-1"
+   ],
+   "signal": {
+    "notice": "67548-2025",
+    "published": "2025-01-31",
+    "title": "Kyberturvan ja tietosuojan asiantuntijapalvelut 2025 (00751)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/67548-2025"
+   },
+   "tender": {
+    "notice": "561420-2025",
+    "published": "2025-08-28",
+    "title": "Kyberturvan ja tietosuojan asiantuntijapalvelut 2025 (00751)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/561420-2025"
+   },
+   "title_similarity": 1.0,
+   "offset_vs_predicted_days": 209,
+   "signal_lead_days": 209,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-08-28",
+   "lead_vs_viran_days": 209,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "2M-IT Oy"
+   ],
+   "buyer_id": [
+    "2859795-3"
+   ],
+   "signal": {
+    "notice": "412599-2025",
+    "published": "2025-06-26",
+    "title": "M365 Varmistusratkaisu",
+    "url": "https://ted.europa.eu/en/notice/-/detail/412599-2025"
+   },
+   "tender": {
+    "notice": "11120-2026",
+    "published": "2026-01-08",
+    "title": "M365 Varmistusratkaisu",
+    "url": "https://ted.europa.eu/en/notice/-/detail/11120-2026"
+   },
+   "title_similarity": 1.0,
+   "offset_vs_predicted_days": 196,
+   "signal_lead_days": 196,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2026-01-08",
+   "lead_vs_viran_days": 196,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Oikeusrekisterikeskus"
+   ],
+   "buyer_id": [
+    "2722042-5"
+   ],
+   "signal": {
+    "notice": "373687-2025",
+    "published": "2025-06-11",
+    "title": "Yritystietopalveluiden hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/373687-2025"
+   },
+   "tender": {
+    "notice": "832108-2025",
+    "published": "2025-12-15",
+    "title": "Yritystietopalveluiden hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/832108-2025"
+   },
+   "title_similarity": 1.0,
+   "offset_vs_predicted_days": 187,
+   "signal_lead_days": 187,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-12-15",
+   "lead_vs_viran_days": 187,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Pirkanmaan Jätehuolto Oy"
+   ],
+   "buyer_id": [
+    "0968008-1"
+   ],
+   "signal": {
+    "notice": "552716-2025",
+    "published": "2025-08-25",
+    "title": "Kontaktienhallintajärjestelmän (SaaS) hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/552716-2025"
+   },
+   "tender": {
+    "notice": "122689-2026",
+    "published": "2026-02-20",
+    "title": "Kontaktienhallintajärjestelmän hankinta (SaaS)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/122689-2026"
+   },
+   "title_similarity": 1.0,
+   "offset_vs_predicted_days": 179,
+   "signal_lead_days": 179,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2026-02-20",
+   "lead_vs_viran_days": 179,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Yhteishankintayksikkö Velora Oy"
+   ],
+   "buyer_id": [
+    "3502779-9"
+   ],
+   "signal": {
+    "notice": "646539-2025",
+    "published": "2025-10-02",
+    "title": "Maankäytön kokonaisratkaisu",
+    "url": "https://ted.europa.eu/en/notice/-/detail/646539-2025"
+   },
+   "tender": {
+    "notice": "206505-2026",
+    "published": "2026-03-25",
+    "title": "Maankäytön kokonaisratkaisu",
+    "url": "https://ted.europa.eu/en/notice/-/detail/206505-2026"
+   },
+   "title_similarity": 1.0,
+   "offset_vs_predicted_days": 174,
+   "signal_lead_days": 174,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2026-03-25",
+   "lead_vs_viran_days": 174,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Hansel Oy"
+   ],
+   "buyer_id": [
+    "0988084-1"
+   ],
+   "signal": {
+    "notice": "219673-2025",
+    "published": "2025-04-04",
+    "title": "ICT-palvelut ja ohjelmistot 2026 (00777)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/219673-2025"
+   },
+   "tender": {
+    "notice": "625694-2025",
+    "published": "2025-09-24",
+    "title": "ICT-palvelut ja ohjelmistot 2025 (00777)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/625694-2025"
+   },
+   "title_similarity": 1.0,
+   "offset_vs_predicted_days": 173,
+   "signal_lead_days": 173,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-09-24",
+   "lead_vs_viran_days": 173,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Yhteishankintayksikkö Velora Oy"
+   ],
+   "buyer_id": [
+    "3502779-9"
+   ],
+   "signal": {
+    "notice": "195617-2025",
+    "published": "2025-03-26",
+    "title": "Hankintakanava ICT-laitteista, -ohjelmistoista ja -palveluista",
+    "url": "https://ted.europa.eu/en/notice/-/detail/195617-2025"
+   },
+   "tender": {
+    "notice": "587555-2025",
+    "published": "2025-09-09",
+    "title": "Hankintakanava ICT-laitteista, -ohjelmistoista ja -palveluista",
+    "url": "https://ted.europa.eu/en/notice/-/detail/587555-2025"
+   },
+   "title_similarity": 1.0,
+   "offset_vs_predicted_days": 167,
+   "signal_lead_days": 167,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-09-09",
+   "lead_vs_viran_days": 167,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Terveyden ja hyvinvoinnin laitos"
+   ],
+   "buyer_id": [
+    "2229500-6"
+   ],
+   "signal": {
+    "notice": "228057-2025",
+    "published": "2025-04-09",
+    "title": "Olosuhdevalvontajärjestelmä",
+    "url": "https://ted.europa.eu/en/notice/-/detail/228057-2025"
+   },
+   "tender": {
+    "notice": "619012-2025",
+    "published": "2025-09-22",
+    "title": "Olosuhdevalvontajärjestelmä",
+    "url": "https://ted.europa.eu/en/notice/-/detail/619012-2025"
+   },
+   "title_similarity": 1.0,
+   "offset_vs_predicted_days": 166,
+   "signal_lead_days": 166,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-09-22",
+   "lead_vs_viran_days": 166,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Kansalliskirjasto"
+   ],
+   "buyer_id": [
+    "0313471-7"
+   ],
+   "signal": {
+    "notice": "245656-2025",
+    "published": "2025-04-15",
+    "title": "Kotimaisten e-lehtien hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/245656-2025"
+   },
+   "tender": {
+    "notice": "607097-2025",
+    "published": "2025-09-17",
+    "title": "Kotimaisten e-lehtien hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/607097-2025"
+   },
+   "title_similarity": 1.0,
+   "offset_vs_predicted_days": 155,
+   "signal_lead_days": 155,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-09-17",
+   "lead_vs_viran_days": 155,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Oikeusrekisterikeskus"
+   ],
+   "buyer_id": [
+    "2722042-5"
+   ],
+   "signal": {
+    "notice": "414017-2025",
+    "published": "2025-06-26",
+    "title": "Kyselytyökalun hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/414017-2025"
+   },
+   "tender": {
+    "notice": "771301-2025",
+    "published": "2025-11-20",
+    "title": "Kyselytyökalun hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/771301-2025"
+   },
+   "title_similarity": 1.0,
+   "offset_vs_predicted_days": 147,
+   "signal_lead_days": 147,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-11-20",
+   "lead_vs_viran_days": 147,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Vantaan ja Keravan hyvinvointialue"
+   ],
+   "buyer_id": [
+    "3221356-1"
+   ],
+   "signal": {
+    "notice": "169520-2025",
+    "published": "2025-03-17",
+    "title": "Perheoikeudellisten palveluiden Lastenvalvojien asiakastietojärjestelmän hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/169520-2025"
+   },
+   "tender": {
+    "notice": "444098-2025",
+    "published": "2025-07-08",
+    "title": "Perheoikeudellisten palveluiden Lastenvalvojien asiakastietojärjestelmän hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/444098-2025"
+   },
+   "title_similarity": 1.0,
+   "offset_vs_predicted_days": 113,
+   "signal_lead_days": 113,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-07-08",
+   "lead_vs_viran_days": 113,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Vantaan kaupunki"
+   ],
+   "buyer_id": [
+    "0124610-9"
+   ],
+   "signal": {
+    "notice": "648431-2025",
+    "published": "2025-10-03",
+    "title": "Kulttuuriperintöjärjestelmän hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/648431-2025"
+   },
+   "tender": {
+    "notice": "48700-2026",
+    "published": "2026-01-22",
+    "title": "Kulttuuriperintöjärjestelmän hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/48700-2026"
+   },
+   "title_similarity": 1.0,
+   "offset_vs_predicted_days": 111,
+   "signal_lead_days": 111,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2026-01-22",
+   "lead_vs_viran_days": 111,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Niuvanniemen sairaala",
+    "Vanhan Vaasan sairaala"
+   ],
+   "buyer_id": [
+    "0213383-5",
+    "0244688-2"
+   ],
+   "signal": {
+    "notice": "19446-2025",
+    "published": "2025-01-13",
+    "title": "Valtion mielisairaaloiden potilastietojärjestelmä",
+    "url": "https://ted.europa.eu/en/notice/-/detail/19446-2025"
+   },
+   "tender": {
+    "notice": "257074-2025",
+    "published": "2025-04-18",
+    "title": "Valtion mielisairaaloiden potilastietojärjestelmä",
+    "url": "https://ted.europa.eu/en/notice/-/detail/257074-2025"
+   },
+   "title_similarity": 1.0,
+   "offset_vs_predicted_days": 95,
+   "signal_lead_days": 95,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-04-18",
+   "lead_vs_viran_days": 95,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "European Commission, DG DIGIT - Digital Services",
+    "Court of Justice of the European Union",
+    "EDPS - European Data Protection Supervisor",
+    "EP - European Parliament",
+    "European Court of Auditors",
+    "European External Action Service (EEAS)",
+    "Agence Exécutive du Conseil Européen de la Recherche",
+    "European Education and Culture Executive Agency (EACEA)",
+    "European Innovation Council and SMEs Executive Agency (EISMEA)",
+    "European Research Executive Agency (REA)",
+    "Health and Digital Executive Agency (HaDEA)",
+    "AMLA - Authority for Anti-Money Laundering and Countering the Financing of Terrorism",
+    "Agency for Support for BEREC (BEREC Office)",
+    "Chips Joint Undertaking",
+    "Circular Bio-based Europe Joint Undertaking",
+    "Clean Aviation Joint Undertaking",
+    "Clean Hydrogen Joint Undertaking",
+    "Community Plant Variety Office",
+    "EDCTP3 JU - Global Health EDCTP3 Joint Undertaking",
+    "ESA - Euratom Supply Agency",
+    "EUI - European University Institute",
+    "Eurojust",
+    "European Agency for Safety and Health at Work (EU-OSHA)",
+    "European Border and Coast Guard Agency (FRONTEX)",
+    "European Centre for Disease Prevention and Control",
+    "European Centre for the Development of Vocational Training",
+    "European Chemicals Agency",
+    "European Cybersecurity Industrial, Technology and Research Competence Centre",
+    "European Defence Agency",
+    "European Environment Agency (EEA)",
+    "European Food Safety Authority",
+    "European High-Performance Computing Joint Undertaking",
+    "European Institute for Gender Equality",
+    "European Insurance and Occupational Pensions Authority",
+    "European Investment Bank",
+    "European Investment Fund",
+    "European Labour Authority (ELA)",
+    "European Medicines Agency",
+    "European Public Prosecutor’s Office",
+    "European Securities and Markets Authority",
+    "European Training Foundation (ETF)",
+    "European Union Agency For Law Enforcement Training",
+    "European Union Agency for Asylum",
+    "European Union Agency for Cybersecurity (ENISA)",
+    "European Union Agency for Fundamental Rights",
+    "European Union Agency for Law Enforcement Cooperation",
+    "European Union Agency for Railways",
+    "European Union Agency for the Operational Management of Large-Scale IT Systems in the Area of Freedom, Security and Justice (eu-LISA)",
+    "European Union Aviation Safety Agency",
+    "European Union Drugs Agency",
+    "European Union Intellectual Property Office",
+    "F4E - Fusion for Energy Joint Undertaking",
+    "Innovative Health Initiative Joint Undertaking (IHI JU)",
+    "Office of he Secretary General of the European Schools",
+    "SESAR3 Joint Undertaking",
+    "SNS JU - Smart Networks and Services Joint Undertaking",
+    "Translation Centre for the Bodies of the European Union",
+    "Committee of the Regions of the European Union",
+    "European Economic and Social Committee"
+   ],
+   "buyer_id": [
+    "AMLA",
+    "BEREC_OFFICE",
+    "CAJU",
+    "CBEJU",
+    "CDT",
+    "CEDEFOP",
+    "CEPOL",
+    "CHIPS",
+    "CHJU",
+    "COM",
+    "COR",
+    "CPVO",
+    "CURIA",
+    "EACEA",
+    "EASA",
+    "ECA",
+    "ECCC",
+    "ECDC",
+    "ECHA",
+    "EDA",
+    "EDPS",
+    "EEA",
+    "EEAS",
+    "EESC",
+    "EFSA",
+    "EIB",
+    "EIF",
+    "EIGE",
+    "EIOPA",
+    "EISMEA",
+    "ELA",
+    "EMCDDA",
+    "EMEA",
+    "ENISA",
+    "EP",
+    "EPPO",
+    "ERA",
+    "ERC",
+    "ESA",
+    "ESMA",
+    "ETF",
+    "EUAA",
+    "EUROHPC",
+    "EUROJUST",
+    "EUROPOL",
+    "EURSCHOOL",
+    "FRA",
+    "FRONTEX",
+    "FUSEN",
+    "GHEDCTP3",
+    "HADEA",
+    "IHIJU",
+    "LISA",
+    "OAMI",
+    "OSHA",
+    "REA",
+    "SESAR",
+    "SNSJU",
+    "UF"
+   ],
+   "signal": {
+    "notice": "248904-2025",
+    "published": "2025-04-16",
+    "title": "High-level advice and consultancy services (HACS)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/248904-2025"
+   },
+   "tender": {
+    "notice": "470379-2025",
+    "published": "2025-07-18",
+    "title": "High-level advice and consultancy services (HACS)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/470379-2025"
+   },
+   "title_similarity": 1.0,
+   "offset_vs_predicted_days": 93,
+   "signal_lead_days": 93,
+   "earliest_similar_pin": {
+    "notice": "293087-2025",
+    "published": "2025-05-07",
+    "title": "High-level advice and consultancy services (HACS)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/293087-2025",
+    "kind": "PIN"
+   },
+   "viran_earliest": "2025-05-07",
+   "lead_vs_viran_days": 21,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "2M-IT Oy"
+   ],
+   "buyer_id": [
+    "2859795-3"
+   ],
+   "signal": {
+    "notice": "399146-2025",
+    "published": "2025-06-20",
+    "title": "Tietoliikenneasiantuntijapalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/399146-2025"
+   },
+   "tender": {
+    "notice": "611017-2025",
+    "published": "2025-09-18",
+    "title": "Tietoliikenneasiantuntijapalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/611017-2025"
+   },
+   "title_similarity": 1.0,
+   "offset_vs_predicted_days": 90,
+   "signal_lead_days": 90,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-09-18",
+   "lead_vs_viran_days": 90,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Yleisradio Oy"
+   ],
+   "buyer_id": [
+    "0215438-8"
+   ],
+   "signal": {
+    "notice": "749786-2025",
+    "published": "2025-11-12",
+    "title": "RFI / Real-time HTML5 Graphics System",
+    "url": "https://ted.europa.eu/en/notice/-/detail/749786-2025"
+   },
+   "tender": {
+    "notice": "685978-2026",
+    "published": "2026-10-06",
+    "title": "Real-time HTML5 Graphics Systems",
+    "url": "https://ted.europa.eu/en/notice/-/detail/685978-2026"
+   },
+   "title_similarity": 0.83,
+   "offset_vs_predicted_days": 328,
+   "signal_lead_days": 328,
+   "earliest_similar_pin": {
+    "notice": "452622-2026",
+    "published": "2026-07-01",
+    "title": "Real-time Graphics Controller",
+    "url": "https://ted.europa.eu/en/notice/-/detail/452622-2026",
+    "kind": "call"
+   },
+   "viran_earliest": "2026-07-01",
+   "lead_vs_viran_days": 231,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Poliisiammattikorkeakoulu",
+    "Poliisihallitus"
+   ],
+   "buyer_id": [
+    "2153105-4",
+    "2288666-6"
+   ],
+   "signal": {
+    "notice": "280023-2025",
+    "published": "2025-04-30",
+    "title": "Tietopyyntö ja markkinakartoitus: Poliisin täydennyskoulutuksen haku- ja opintohallintajärjestelmä sekä siihen liittyvät tuki-, ylläpito- ja kehityspalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/280023-2025"
+   },
+   "tender": {
+    "notice": "820624-2025",
+    "published": "2025-12-10",
+    "title": "Poliisin täydennyskoulutuksen haku- ja opintohallintajärjestelmän sekä siihen liittyvien tuki-, ylläpito- ja kehityspalvelujen hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/820624-2025"
+   },
+   "title_similarity": 0.83,
+   "offset_vs_predicted_days": 224,
+   "signal_lead_days": 224,
+   "earliest_similar_pin": {
+    "notice": "503138-2025",
+    "published": "2025-07-31",
+    "title": "Tietopyyntö ja markkinakartoitus: Koulutuksen haku- ja valintajärjestelmä sekä siihen liittyvät ylläpito-, tuki- ja kehityspalvelu",
+    "url": "https://ted.europa.eu/en/notice/-/detail/503138-2025",
+    "kind": "PIN"
+   },
+   "viran_earliest": "2025-07-31",
+   "lead_vs_viran_days": 92,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Helsingin kaupunki, kaupunkiympäristön toimiala"
+   ],
+   "buyer_id": [
+    "0201256-6"
+   ],
+   "signal": {
+    "notice": "739481-2025",
+    "published": "2025-11-07",
+    "title": "TIETOPYYNTÖ: Infrarakentamisen valvonnan ja tilannekuvan sovelluksen hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/739481-2025"
+   },
+   "tender": {
+    "notice": "686250-2026",
+    "published": "2026-10-06",
+    "title": "Infrarakentamisen valvonnan ja tilannekuvan sovelluksen hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/686250-2026"
+   },
+   "title_similarity": 0.8,
+   "offset_vs_predicted_days": 333,
+   "signal_lead_days": 333,
+   "earliest_similar_pin": {
+    "notice": "208998-2026",
+    "published": "2026-03-26",
+    "title": "Tietopyyntö: Infrarakentamisen valvonnan ja tilannekuvan sovelluksen hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/208998-2026",
+    "kind": "market consultation"
+   },
+   "viran_earliest": "2026-03-26",
+   "lead_vs_viran_days": 139,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Elinkeino-, liikenne- ja ympäristökeskusten kehittämis- ja hallintokeskus"
+   ],
+   "buyer_id": [
+    "2296962-1"
+   ],
+   "signal": {
+    "notice": "417558-2025",
+    "published": "2025-06-27",
+    "title": "ENNAKKOILMOITUS: Laajojen kehittämiskokonaisuuksien kehitys- ja asiantuntijapalvelujen hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/417558-2025"
+   },
+   "tender": {
+    "notice": "290624-2026",
+    "published": "2026-04-28",
+    "title": "Laajojen kehittämiskokonaisuuksien kehitys- ja asiantuntijapalvelujen hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/290624-2026"
+   },
+   "title_similarity": 0.8,
+   "offset_vs_predicted_days": 305,
+   "signal_lead_days": 305,
+   "earliest_similar_pin": {
+    "notice": "hilma:FI:47498_20260426",
+    "published": "2026-04-26",
+    "title": "Laajojen kehittämiskokonaisuuksien kehitys- ja asiantuntijapalvelujen hankinta",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/19762/enotice/47498/",
+    "kind": "call"
+   },
+   "viran_earliest": "2026-04-26",
+   "lead_vs_viran_days": 303,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Verohallinto"
+   ],
+   "buyer_id": [
+    "0245458-3"
+   ],
+   "signal": {
+    "notice": "221867-2025",
+    "published": "2025-04-07",
+    "title": "Tietopyyntö: Vero.fi -verkkopalvelukokonaisuuden tekninen haltuunotto sekä sovellustuki-, ylläpito- ja jatkokehityspalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/221867-2025"
+   },
+   "tender": {
+    "notice": "550675-2025",
+    "published": "2025-08-22",
+    "title": "Vero.fi-verkkopalvelukokonaisuuden tekninen haltuunotto sekä sovellustuki-, ylläpito-, pienkehitys- ja jatkokehityspalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/550675-2025"
+   },
+   "title_similarity": 0.8,
+   "offset_vs_predicted_days": 137,
+   "signal_lead_days": 137,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-08-22",
+   "lead_vs_viran_days": 137,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Elinkeino-, liikenne- ja ympäristökeskusten kehittämis- ja hallintokeskus"
+   ],
+   "buyer_id": [
+    "2296962-1"
+   ],
+   "signal": {
+    "notice": "416746-2025",
+    "published": "2025-06-27",
+    "title": "ENNAKKOILMOITUS: Ratkaisukehityksen- ja ylläpidon asiantuntijapalvelujen hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/416746-2025"
+   },
+   "tender": {
+    "notice": "289970-2026",
+    "published": "2026-04-28",
+    "title": "Ratkaisukehityksen- ja ylläpidon asiantuntijapalvelujen hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/289970-2026"
+   },
+   "title_similarity": 0.75,
+   "offset_vs_predicted_days": 305,
+   "signal_lead_days": 305,
+   "earliest_similar_pin": {
+    "notice": "hilma:FI:47499_20260426",
+    "published": "2026-04-26",
+    "title": "Ratkaisukehityksen- ja ylläpidon asiantuntijapalvelujen hankinta",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/19763/enotice/47499/",
+    "kind": "call"
+   },
+   "viran_earliest": "2026-04-26",
+   "lead_vs_viran_days": 303,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Istekki Oy"
+   ],
+   "buyer_id": [
+    "2292633-0"
+   ],
+   "signal": {
+    "notice": "255120-2025",
+    "published": "2025-04-18",
+    "title": "TIETOPYYNTÖ Turvallisen viestinnän palvelu",
+    "url": "https://ted.europa.eu/en/notice/-/detail/255120-2025"
+   },
+   "tender": {
+    "notice": "749823-2025",
+    "published": "2025-11-12",
+    "title": "Turvallisen viestinnän palvelu 2025–2032 (DPS)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/749823-2025"
+   },
+   "title_similarity": 0.75,
+   "offset_vs_predicted_days": 208,
+   "signal_lead_days": 208,
+   "earliest_similar_pin": {
+    "notice": "668151-2025",
+    "published": "2025-10-10",
+    "title": "TIETOPYYNTÖ: DPS Turvallisen viestinnän palvelut 2025 - 2032",
+    "url": "https://ted.europa.eu/en/notice/-/detail/668151-2025",
+    "kind": "PIN"
+   },
+   "viran_earliest": "2025-10-10",
+   "lead_vs_viran_days": 175,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Finnish National Agency for Education"
+   ],
+   "buyer_id": [
+    "2769790-1"
+   ],
+   "signal": {
+    "notice": "333342-2025",
+    "published": "2025-05-23",
+    "title": "Request for information/ Expert services in education related to developing countries (DPS)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/333342-2025"
+   },
+   "tender": {
+    "notice": "575107-2025",
+    "published": "2025-09-03",
+    "title": "Expert services in education related to developing countries (DPS)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/575107-2025"
+   },
+   "title_similarity": 0.75,
+   "offset_vs_predicted_days": 103,
+   "signal_lead_days": 103,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-09-03",
+   "lead_vs_viran_days": 103,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Tampere-talo Oy",
+    "Talo Events Oy"
+   ],
+   "buyer_id": [
+    "0706363-7",
+    "3374395-1"
+   ],
+   "signal": {
+    "notice": "283031-2025",
+    "published": "2025-05-02",
+    "title": "Kutsu markkinavuoropuheluun: Tampere-talo-konsernin lipunmyyntipalvelu ja -järjestelmä",
+    "url": "https://ted.europa.eu/en/notice/-/detail/283031-2025"
+   },
+   "tender": {
+    "notice": "696608-2025",
+    "published": "2025-10-22",
+    "title": "Tampere-talo-konsernin lipunmyyntipalvelu ja -järjestelmä",
+    "url": "https://ted.europa.eu/en/notice/-/detail/696608-2025"
+   },
+   "title_similarity": 0.71,
+   "offset_vs_predicted_days": 173,
+   "signal_lead_days": 173,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-10-22",
+   "lead_vs_viran_days": 173,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Istekki Oy"
+   ],
+   "buyer_id": [
+    "2292633-0"
+   ],
+   "signal": {
+    "notice": "294350-2025",
+    "published": "2025-05-07",
+    "title": "TIETOPYYNTÖ Talous- ja henkilöstösuunnittelujärjestelmä",
+    "url": "https://ted.europa.eu/en/notice/-/detail/294350-2025"
+   },
+   "tender": {
+    "notice": "74212-2026",
+    "published": "2026-02-02",
+    "title": "Talous- ja henkilöstösuunnittelujärjestelmän hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/74212-2026"
+   },
+   "title_similarity": 0.67,
+   "offset_vs_predicted_days": 271,
+   "signal_lead_days": 271,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2026-02-02",
+   "lead_vs_viran_days": 271,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Kansaneläkelaitos"
+   ],
+   "buyer_id": [
+    "0246246-0"
+   ],
+   "signal": {
+    "notice": "385724-2025",
+    "published": "2025-06-16",
+    "title": "Markkinavuoropuhelu: Adobe-käyttöoikeuksien hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/385724-2025"
+   },
+   "tender": {
+    "notice": "114465-2026",
+    "published": "2026-02-18",
+    "title": "Adobe-käyttöoikeuksien hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/114465-2026"
+   },
+   "title_similarity": 0.67,
+   "offset_vs_predicted_days": 247,
+   "signal_lead_days": 247,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2026-02-18",
+   "lead_vs_viran_days": 247,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "HUS Kiinteistöt Oy"
+   ],
+   "buyer_id": [
+    "3469557-6"
+   ],
+   "signal": {
+    "notice": "410989-2025",
+    "published": "2025-06-25",
+    "title": "MARKKINAVUOROPUHELUKUTSU: HUSK Projektipankkijärjestelmän hankinta/ 931517",
+    "url": "https://ted.europa.eu/en/notice/-/detail/410989-2025"
+   },
+   "tender": {
+    "notice": "112423-2026",
+    "published": "2026-02-17",
+    "title": "HUSK Projektipankkijärjestelmän hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/112423-2026"
+   },
+   "title_similarity": 0.67,
+   "offset_vs_predicted_days": 237,
+   "signal_lead_days": 237,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2026-02-17",
+   "lead_vs_viran_days": 237,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "2M-IT Oy"
+   ],
+   "buyer_id": [
+    "2859795-3"
+   ],
+   "signal": {
+    "notice": "133568-2025",
+    "published": "2025-02-28",
+    "title": "Valvonta- ja näkyvyystyökalu",
+    "url": "https://ted.europa.eu/en/notice/-/detail/133568-2025"
+   },
+   "tender": {
+    "notice": "588703-2025",
+    "published": "2025-09-09",
+    "title": "Monitorointi-, valvonta- ja näkyvyystyökalu",
+    "url": "https://ted.europa.eu/en/notice/-/detail/588703-2025"
+   },
+   "title_similarity": 0.67,
+   "offset_vs_predicted_days": 193,
+   "signal_lead_days": 193,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-09-09",
+   "lead_vs_viran_days": 193,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Fimlab Laboratoriot Oy"
+   ],
+   "buyer_id": [
+    "2392519-6"
+   ],
+   "signal": {
+    "notice": "663399-2025",
+    "published": "2025-10-09",
+    "title": "Asiakaspalautteiden käsittelyn ja asiakaskokemusmittauksen mahdollistava ohjelmisto Tietopyyntö/ennakkoilmoitus",
+    "url": "https://ted.europa.eu/en/notice/-/detail/663399-2025"
+   },
+   "tender": {
+    "notice": "240934-2026",
+    "published": "2026-04-09",
+    "title": "Asiakaspalautteiden käsittelyn ja asiakastyytyväisyysmittauksen mahdollistava ohjelmisto",
+    "url": "https://ted.europa.eu/en/notice/-/detail/240934-2026"
+   },
+   "title_similarity": 0.67,
+   "offset_vs_predicted_days": 182,
+   "signal_lead_days": 182,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2026-04-09",
+   "lead_vs_viran_days": 182,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Väylävirasto"
+   ],
+   "buyer_id": [
+    "1010547-1"
+   ],
+   "signal": {
+    "notice": "183661-2025",
+    "published": "2025-03-21",
+    "title": "Kutsu markkinavuoropuheluun: Analytiikan kehittämisen asiantuntijapalvelut, puitesopimus",
+    "url": "https://ted.europa.eu/en/notice/-/detail/183661-2025"
+   },
+   "tender": {
+    "notice": "565034-2025",
+    "published": "2025-08-29",
+    "title": "Analytiikan kehittämisen asiantuntijapalvelut, puitesopimus",
+    "url": "https://ted.europa.eu/en/notice/-/detail/565034-2025"
+   },
+   "title_similarity": 0.67,
+   "offset_vs_predicted_days": 161,
+   "signal_lead_days": 161,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-08-29",
+   "lead_vs_viran_days": 161,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Finnish National Agency for Education"
+   ],
+   "buyer_id": [
+    "2769790-1"
+   ],
+   "signal": {
+    "notice": "309007-2025",
+    "published": "2025-05-14",
+    "title": "Request for information/Regional Teachers Initiative for Africa (RTIA): Technical Expertise for Liberia",
+    "url": "https://ted.europa.eu/en/notice/-/detail/309007-2025"
+   },
+   "tender": {
+    "notice": "574114-2025",
+    "published": "2025-09-03",
+    "title": "Regional Teachers Initiative for Africa (RTIA): Technical Expertise for Lesotho",
+    "url": "https://ted.europa.eu/en/notice/-/detail/574114-2025"
+   },
+   "title_similarity": 0.64,
+   "offset_vs_predicted_days": 112,
+   "signal_lead_days": 112,
+   "earliest_similar_pin": {
+    "notice": "339935-2025",
+    "published": "2025-05-27",
+    "title": "Regional Teachers Initiative for Africa (RTIA): Technical Expertise for Zambia",
+    "url": "https://ted.europa.eu/en/notice/-/detail/339935-2025",
+    "kind": "call"
+   },
+   "viran_earliest": "2025-05-27",
+   "lead_vs_viran_days": 13,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Monetra Oulu Oy",
+    "Monetra Keski-Suomi Oy",
+    "Monetra Pohjois-Savo Oy",
+    "Monetra Pirkanmaa Oy",
+    "Monetra Oy"
+   ],
+   "buyer_id": [
+    "2054342-4",
+    "2454638-2",
+    "2930111-4",
+    "2930116-5",
+    "2930159-5"
+   ],
+   "signal": {
+    "notice": "287549-2025",
+    "published": "2025-05-05",
+    "title": "Tietopyyntö/markkinakartoitus Palkanlaskentajärjestelmän hankinta Monetra-konserni",
+    "url": "https://ted.europa.eu/en/notice/-/detail/287549-2025"
+   },
+   "tender": {
+    "notice": "15711-2026",
+    "published": "2026-01-12",
+    "title": "Palkanlaskentajärjestelmän hankinta Monetra-konserni",
+    "url": "https://ted.europa.eu/en/notice/-/detail/15711-2026"
+   },
+   "title_similarity": 0.6,
+   "offset_vs_predicted_days": 252,
+   "signal_lead_days": 252,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2026-01-12",
+   "lead_vs_viran_days": 252,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "The Digital and Population Data Services Agency (Digi- ja väestötietovirasto, DVV)"
+   ],
+   "buyer_id": [
+    "0245437-2"
+   ],
+   "signal": {
+    "notice": "788732-2025",
+    "published": "2025-11-27",
+    "title": "Prior information notice: Digital identity wallet solution SDK and related services",
+    "url": "https://ted.europa.eu/en/notice/-/detail/788732-2025"
+   },
+   "tender": {
+    "notice": "350802-2026",
+    "published": "2026-05-22",
+    "title": "Digital Identitity Wallet Solution and related services",
+    "url": "https://ted.europa.eu/en/notice/-/detail/350802-2026"
+   },
+   "title_similarity": 0.6,
+   "offset_vs_predicted_days": 176,
+   "signal_lead_days": 176,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2026-05-22",
+   "lead_vs_viran_days": 176,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Väylävirasto"
+   ],
+   "buyer_id": [
+    "1010547-1"
+   ],
+   "signal": {
+    "notice": "360965-2025",
+    "published": "2025-06-04",
+    "title": "Kutsu markkinavuoropuheluun: Väyläviraston toiminnanohjausjärjestelmän sovellusylläpito",
+    "url": "https://ted.europa.eu/en/notice/-/detail/360965-2025"
+   },
+   "tender": {
+    "notice": "611537-2025",
+    "published": "2025-09-18",
+    "title": "Väyläviraston toiminnanohjausjärjestelmän sovellusylläpito",
+    "url": "https://ted.europa.eu/en/notice/-/detail/611537-2025"
+   },
+   "title_similarity": 0.6,
+   "offset_vs_predicted_days": 106,
+   "signal_lead_days": 106,
+   "earliest_similar_pin": {
+    "notice": "465243-2025",
+    "published": "2025-07-16",
+    "title": "Väyläviraston toiminnanohjausjärjestelmän sovellusylläpito",
+    "url": "https://ted.europa.eu/en/notice/-/detail/465243-2025",
+    "kind": "call"
+   },
+   "viran_earliest": "2025-07-16",
+   "lead_vs_viran_days": 42,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Väylävirasto"
+   ],
+   "buyer_id": [
+    "1010547-1"
+   ],
+   "signal": {
+    "notice": "20869-2025",
+    "published": "2025-01-13",
+    "title": "Invitation to market dialogue: Software for railway condition analytics",
+    "url": "https://ted.europa.eu/en/notice/-/detail/20869-2025"
+   },
+   "tender": {
+    "notice": "282725-2025",
+    "published": "2025-05-02",
+    "title": "Software for railway condition analytics",
+    "url": "https://ted.europa.eu/en/notice/-/detail/282725-2025"
+   },
+   "title_similarity": 0.57,
+   "offset_vs_predicted_days": 109,
+   "signal_lead_days": 109,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-05-02",
+   "lead_vs_viran_days": 109,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Helsingin kaupunki, kaupunkiympäristön toimiala"
+   ],
+   "buyer_id": [
+    "0201256-6"
+   ],
+   "signal": {
+    "notice": "307135-2025",
+    "published": "2025-05-13",
+    "title": "TIETOPYYNTÖ: Tilannekuvadatan hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/307135-2025"
+   },
+   "tender": {
+    "notice": "247684-2026",
+    "published": "2026-04-13",
+    "title": "Tilannekuvapalvelun hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/247684-2026"
+   },
+   "title_similarity": 0.5,
+   "offset_vs_predicted_days": 335,
+   "signal_lead_days": 335,
+   "earliest_similar_pin": {
+    "notice": "357178-2025",
+    "published": "2025-06-03",
+    "title": "TIETOPYYNTÖ: Tilannekuvapalvelun hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/357178-2025",
+    "kind": "PIN"
+   },
+   "viran_earliest": "2025-06-03",
+   "lead_vs_viran_days": 21,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Helsingin kaupunki, kaupunkiympäristön toimiala"
+   ],
+   "buyer_id": [
+    "0201256-6"
+   ],
+   "signal": {
+    "notice": "357178-2025",
+    "published": "2025-06-03",
+    "title": "TIETOPYYNTÖ: Tilannekuvapalvelun hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/357178-2025"
+   },
+   "tender": {
+    "notice": "247684-2026",
+    "published": "2026-04-13",
+    "title": "Tilannekuvapalvelun hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/247684-2026"
+   },
+   "title_similarity": 0.5,
+   "offset_vs_predicted_days": 314,
+   "signal_lead_days": 314,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2026-04-13",
+   "lead_vs_viran_days": 314,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Liikenne- ja viestintävirasto"
+   ],
+   "buyer_id": [
+    "2924753-3"
+   ],
+   "signal": {
+    "notice": "361826-2025",
+    "published": "2025-06-04",
+    "title": "Invitation to market dialogue: Procurement of accessibility monitoring tool",
+    "url": "https://ted.europa.eu/en/notice/-/detail/361826-2025"
+   },
+   "tender": {
+    "notice": "71715-2026",
+    "published": "2026-01-30",
+    "title": "Procurement of accessibility monitoring tool",
+    "url": "https://ted.europa.eu/en/notice/-/detail/71715-2026"
+   },
+   "title_similarity": 0.5,
+   "offset_vs_predicted_days": 240,
+   "signal_lead_days": 240,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2026-01-30",
+   "lead_vs_viran_days": 240,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Ruokavirasto"
+   ],
+   "buyer_id": [
+    "2911686-7"
+   ],
+   "signal": {
+    "notice": "87127-2025",
+    "published": "2025-02-07",
+    "title": "Markkinavuoropuhelu: Budjetointi- ja henkilöstösuunnittelujärjestelmä",
+    "url": "https://ted.europa.eu/en/notice/-/detail/87127-2025"
+   },
+   "tender": {
+    "notice": "614674-2025",
+    "published": "2025-09-19",
+    "title": "Hessu - Henkilöstösuunnittelu- ja budjetointijärjestelmä",
+    "url": "https://ted.europa.eu/en/notice/-/detail/614674-2025"
+   },
+   "title_similarity": 0.5,
+   "offset_vs_predicted_days": 224,
+   "signal_lead_days": 224,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-09-19",
+   "lead_vs_viran_days": 224,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Oikeusrekisterikeskus"
+   ],
+   "buyer_id": [
+    "2722042-5"
+   ],
+   "signal": {
+    "notice": "266736-2025",
+    "published": "2025-04-25",
+    "title": "Kutsu markkinavuoropuheluun - Aloitepalveluiden kokonaisuudistus",
+    "url": "https://ted.europa.eu/en/notice/-/detail/266736-2025"
+   },
+   "tender": {
+    "notice": "761370-2025",
+    "published": "2025-11-17",
+    "title": "Aloitepalveluiden kokonaisuudistuksen hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/761370-2025"
+   },
+   "title_similarity": 0.5,
+   "offset_vs_predicted_days": 206,
+   "signal_lead_days": 206,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-11-17",
+   "lead_vs_viran_days": 206,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Länsi-Uudenmaan hyvinvointialue"
+   ],
+   "buyer_id": [
+    "3221347-3"
+   ],
+   "signal": {
+    "notice": "581322-2025",
+    "published": "2025-09-05",
+    "title": "Kutsu markkinavuoropuheluun: Automaation teknologioiden hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/581322-2025"
+   },
+   "tender": {
+    "notice": "199245-2026",
+    "published": "2026-03-23",
+    "title": "Automaatioiden teknologioiden hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/199245-2026"
+   },
+   "title_similarity": 0.5,
+   "offset_vs_predicted_days": 199,
+   "signal_lead_days": 199,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2026-03-23",
+   "lead_vs_viran_days": 199,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Jyväskylän kaupunki"
+   ],
+   "buyer_id": [
+    "0174666-4"
+   ],
+   "signal": {
+    "notice": "266219-2025",
+    "published": "2025-04-24",
+    "title": "HANK ICT-konsultointipalvelut / MARKKINAKARTOITUS",
+    "url": "https://ted.europa.eu/en/notice/-/detail/266219-2025"
+   },
+   "tender": {
+    "notice": "694802-2025",
+    "published": "2025-10-22",
+    "title": "ICT-konsultointipalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/694802-2025"
+   },
+   "title_similarity": 0.5,
+   "offset_vs_predicted_days": 181,
+   "signal_lead_days": 181,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-10-22",
+   "lead_vs_viran_days": 181,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Poliisiammattikorkeakoulu",
+    "Poliisihallitus",
+    "Pelastusopisto"
+   ],
+   "buyer_id": [
+    "0909306-3",
+    "2153105-4",
+    "2288666-6"
+   ],
+   "signal": {
+    "notice": "503138-2025",
+    "published": "2025-07-31",
+    "title": "Tietopyyntö ja markkinakartoitus: Koulutuksen haku- ja valintajärjestelmä sekä siihen liittyvät ylläpito-, tuki- ja kehityspalvelu",
+    "url": "https://ted.europa.eu/en/notice/-/detail/503138-2025"
+   },
+   "tender": {
+    "notice": "820624-2025",
+    "published": "2025-12-10",
+    "title": "Poliisin täydennyskoulutuksen haku- ja opintohallintajärjestelmän sekä siihen liittyvien tuki-, ylläpito- ja kehityspalvelujen hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/820624-2025"
+   },
+   "title_similarity": 0.5,
+   "offset_vs_predicted_days": 132,
+   "signal_lead_days": 132,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-12-10",
+   "lead_vs_viran_days": 132,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Porin kaupunki"
+   ],
+   "buyer_id": [
+    "0137323-9"
+   ],
+   "signal": {
+    "notice": "651690-2025",
+    "published": "2025-10-06",
+    "title": "Pysäköinninvalvontajärjestelmän hankinta (ennakko)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/651690-2025"
+   },
+   "tender": {
+    "notice": "20665-2026",
+    "published": "2026-01-13",
+    "title": "Pysäköinninvalvontajärjestelmän hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/20665-2026"
+   },
+   "title_similarity": 0.5,
+   "offset_vs_predicted_days": 99,
+   "signal_lead_days": 99,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2026-01-13",
+   "lead_vs_viran_days": 99,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Helsingin Seudun Liikenne - kuntayhtymä"
+   ],
+   "buyer_id": [
+    "2274586-3"
+   ],
+   "signal": {
+    "notice": "100052-2025",
+    "published": "2025-02-14",
+    "title": "Invitation for market dialog: solution for driver terminal as part of HSL information system",
+    "url": "https://ted.europa.eu/en/notice/-/detail/100052-2025"
+   },
+   "tender": {
+    "notice": "431544-2025",
+    "published": "2025-07-03",
+    "title": "Solution for vehicle system as part of HSL information system",
+    "url": "https://ted.europa.eu/en/notice/-/detail/431544-2025"
+   },
+   "title_similarity": 0.45,
+   "offset_vs_predicted_days": 139,
+   "signal_lead_days": 139,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-07-03",
+   "lead_vs_viran_days": 139,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Istekki Oy"
+   ],
+   "buyer_id": [
+    "2292633-0"
+   ],
+   "signal": {
+    "notice": "279408-2025",
+    "published": "2025-04-30",
+    "title": "TIETOPYYNTÖ Asianhallintajärjestelmän ja erillisrekisterisovelluksen hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/279408-2025"
+   },
+   "tender": {
+    "notice": "29429-2026",
+    "published": "2026-01-15",
+    "title": "Asianhallintajärjestelmä ja Dokumenttienhallintajärjestelmä erillisrekisterien hallintaan",
+    "url": "https://ted.europa.eu/en/notice/-/detail/29429-2026"
+   },
+   "title_similarity": 0.4,
+   "offset_vs_predicted_days": 260,
+   "signal_lead_days": 260,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2026-01-15",
+   "lead_vs_viran_days": 260,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Kymenlaakson hyvinvointialue"
+   ],
+   "buyer_id": [
+    "3221311-5"
+   ],
+   "signal": {
+    "notice": "538099-2025",
+    "published": "2025-08-19",
+    "title": "Tietopyyntö: Verkkosivujen julkaisujärjestelmä ja sen ylläpito",
+    "url": "https://ted.europa.eu/en/notice/-/detail/538099-2025"
+   },
+   "tender": {
+    "notice": "84924-2026",
+    "published": "2026-02-05",
+    "title": "Verkkosivujen julkaisujärjestelmän hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/84924-2026"
+   },
+   "title_similarity": 0.4,
+   "offset_vs_predicted_days": 170,
+   "signal_lead_days": 170,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2026-02-05",
+   "lead_vs_viran_days": 170,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Istekki Oy"
+   ],
+   "buyer_id": [
+    "2292633-0"
+   ],
+   "signal": {
+    "notice": "339945-2025",
+    "published": "2025-05-27",
+    "title": "TIETOPYYNTÖ: Riskienhallintajärjestelmän ja vaaratapahtumien ilmoitusjärjestelmän hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/339945-2025"
+   },
+   "tender": {
+    "notice": "256731-2026",
+    "published": "2026-04-15",
+    "title": "Riskienhallintajärjestelmän hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/256731-2026"
+   },
+   "title_similarity": 0.33,
+   "offset_vs_predicted_days": 323,
+   "signal_lead_days": 323,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2026-04-15",
+   "lead_vs_viran_days": 323,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Valtion tieto- ja viestintätekniikkakeskus Valtori"
+   ],
+   "buyer_id": [
+    "2574261-7"
+   ],
+   "signal": {
+    "notice": "474230-2025",
+    "published": "2025-07-21",
+    "title": "VMware -käyttöoikeuksien jakelu- ja hallintapalvelu sekä siihen liittyvät erillispalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/474230-2025"
+   },
+   "tender": {
+    "notice": "261801-2026",
+    "published": "2026-04-16",
+    "title": "WithSecure -käyttöoikeuksien jakelu- ja hallintapalvelu",
+    "url": "https://ted.europa.eu/en/notice/-/detail/261801-2026"
+   },
+   "title_similarity": 0.33,
+   "offset_vs_predicted_days": 269,
+   "signal_lead_days": 269,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2026-04-16",
+   "lead_vs_viran_days": 269,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Eduskunnan kanslia"
+   ],
+   "buyer_id": [
+    "0245977-1"
+   ],
+   "signal": {
+    "notice": "405913-2025",
+    "published": "2025-06-25",
+    "title": "Tietopyyntö: Palvelunhallintajärjestelmän (ITSM) hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/405913-2025"
+   },
+   "tender": {
+    "notice": "183669-2026",
+    "published": "2026-03-17",
+    "title": "Palvelunhallintajärjestelmän hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/183669-2026"
+   },
+   "title_similarity": 0.33,
+   "offset_vs_predicted_days": 265,
+   "signal_lead_days": 265,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2026-03-17",
+   "lead_vs_viran_days": 265,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Itä-Uudenmaan hyvinvointialue"
+   ],
+   "buyer_id": [
+    "3221339-3"
+   ],
+   "signal": {
+    "notice": "45140-2025",
+    "published": "2025-01-22",
+    "title": "Tietopyyntö - Arkistointi- ja migraatioratkaisun hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/45140-2025"
+   },
+   "tender": {
+    "notice": "629523-2025",
+    "published": "2025-09-26",
+    "title": "Arkistointiratkaisun hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/629523-2025"
+   },
+   "title_similarity": 0.33,
+   "offset_vs_predicted_days": 247,
+   "signal_lead_days": 247,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-09-26",
+   "lead_vs_viran_days": 247,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Laurea-ammattikorkeakoulu Oy"
+   ],
+   "buyer_id": [
+    "1046216-1"
+   ],
+   "signal": {
+    "notice": "106625-2025",
+    "published": "2025-02-17",
+    "title": "HR- ja palkanlaskentajärjestelmien hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/106625-2025"
+   },
+   "tender": {
+    "notice": "630855-2025",
+    "published": "2025-09-26",
+    "title": "Palkanlaskentajärjestelmä SaaS-palveluna",
+    "url": "https://ted.europa.eu/en/notice/-/detail/630855-2025"
+   },
+   "title_similarity": 0.33,
+   "offset_vs_predicted_days": 221,
+   "signal_lead_days": 221,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-09-26",
+   "lead_vs_viran_days": 221,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Tuomi Logistiikka Oy"
+   ],
+   "buyer_id": [
+    "2722581-6"
+   ],
+   "signal": {
+    "notice": "158912-2025",
+    "published": "2025-03-12",
+    "title": "Kutsu markkinavuoropuheluun: Hyllytyspalvelun toiminnanohjausjärjestelmä",
+    "url": "https://ted.europa.eu/en/notice/-/detail/158912-2025"
+   },
+   "tender": {
+    "notice": "574222-2025",
+    "published": "2025-09-03",
+    "title": "Tuomi Logistiikka Oy:n hyllytyspalvelun toiminnanohjausjärjestelmä",
+    "url": "https://ted.europa.eu/en/notice/-/detail/574222-2025"
+   },
+   "title_similarity": 0.33,
+   "offset_vs_predicted_days": 175,
+   "signal_lead_days": 175,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-09-03",
+   "lead_vs_viran_days": 175,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Puolustusvoimien logistiikkalaitos"
+   ],
+   "buyer_id": [
+    "0952029-9"
+   ],
+   "signal": {
+    "notice": "30556-2025",
+    "published": "2025-01-16",
+    "title": "TIETOPYYNTÖ Sähköpostijärjestelmä",
+    "url": "https://ted.europa.eu/en/notice/-/detail/30556-2025"
+   },
+   "tender": {
+    "notice": "327930-2025",
+    "published": "2025-05-21",
+    "title": "OSALLISTUMISHAKEMUSPYYNTÖ Sähköpostijärjestelmä",
+    "url": "https://ted.europa.eu/en/notice/-/detail/327930-2025"
+   },
+   "title_similarity": 0.33,
+   "offset_vs_predicted_days": 125,
+   "signal_lead_days": 125,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-05-21",
+   "lead_vs_viran_days": 125,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Länsi-Uudenmaan hyvinvointialue"
+   ],
+   "buyer_id": [
+    "3221347-3"
+   ],
+   "signal": {
+    "notice": "541616-2025",
+    "published": "2025-08-19",
+    "title": "Kutsu markkinavuoropuheluun: Ostolaskujärjestelmän hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/541616-2025"
+   },
+   "tender": {
+    "notice": "834421-2025",
+    "published": "2025-12-16",
+    "title": "Ostolaskujärjestelmän hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/834421-2025"
+   },
+   "title_similarity": 0.33,
+   "offset_vs_predicted_days": 119,
+   "signal_lead_days": 119,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-12-16",
+   "lead_vs_viran_days": 119,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Aalto University Foundation sr"
+   ],
+   "buyer_id": [
+    "2228357-4"
+   ],
+   "signal": {
+    "notice": "302542-2025",
+    "published": "2025-05-13",
+    "title": "REQUEST FOR INFORMATION – Salesforce development services",
+    "url": "https://ted.europa.eu/en/notice/-/detail/302542-2025"
+   },
+   "tender": {
+    "notice": "525829-2025",
+    "published": "2025-08-11",
+    "title": "Software development services",
+    "url": "https://ted.europa.eu/en/notice/-/detail/525829-2025"
+   },
+   "title_similarity": 0.33,
+   "offset_vs_predicted_days": 90,
+   "signal_lead_days": 90,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-08-11",
+   "lead_vs_viran_days": 90,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Hämeen ammattikorkeakoulu Oy"
+   ],
+   "buyer_id": [
+    "2617489-3"
+   ],
+   "signal": {
+    "notice": "37904-2025",
+    "published": "2025-01-20",
+    "title": "Microsoft O365 -asiantuntijapalveluiden hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/37904-2025"
+   },
+   "tender": {
+    "notice": "248584-2025",
+    "published": "2025-04-16",
+    "title": "Microsoft -asiantuntijapalveluiden hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/248584-2025"
+   },
+   "title_similarity": 1.0,
+   "offset_vs_predicted_days": 86,
+   "signal_lead_days": 86,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-04-16",
+   "lead_vs_viran_days": 86,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Gasgrid Finland Oy"
+   ],
+   "buyer_id": [
+    "3007894-1"
+   ],
+   "signal": {
+    "notice": "140004-2025",
+    "published": "2025-03-04",
+    "title": "Kaasun siirtoverkoston ala-asemauusinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/140004-2025"
+   },
+   "tender": {
+    "notice": "332821-2025",
+    "published": "2025-05-23",
+    "title": "Kaasun siirtoverkoston ala-asemauusinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/332821-2025"
+   },
+   "title_similarity": 1.0,
+   "offset_vs_predicted_days": 80,
+   "signal_lead_days": 80,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-05-23",
+   "lead_vs_viran_days": 80,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Istekki Oy"
+   ],
+   "buyer_id": [
+    "2292633-0"
+   ],
+   "signal": {
+    "notice": "139982-2025",
+    "published": "2025-03-03",
+    "title": "Citrix-lisenssit",
+    "url": "https://ted.europa.eu/en/notice/-/detail/139982-2025"
+   },
+   "tender": {
+    "notice": "322825-2025",
+    "published": "2025-05-20",
+    "title": "Citrix-lisenssien hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/322825-2025"
+   },
+   "title_similarity": 1.0,
+   "offset_vs_predicted_days": 78,
+   "signal_lead_days": 78,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-05-20",
+   "lead_vs_viran_days": 78,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Väylävirasto"
+   ],
+   "buyer_id": [
+    "1010547-1"
+   ],
+   "signal": {
+    "notice": "73549-2025",
+    "published": "2025-02-03",
+    "title": "Digiroad-palvelukokonaisuuden hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/73549-2025"
+   },
+   "tender": {
+    "notice": "244941-2025",
+    "published": "2025-04-15",
+    "title": "Digiroad-palvelukokonaisuuden hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/244941-2025"
+   },
+   "title_similarity": 1.0,
+   "offset_vs_predicted_days": 71,
+   "signal_lead_days": 71,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-04-15",
+   "lead_vs_viran_days": 71,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Vakka-Suomen Laskenta Oy"
+   ],
+   "buyer_id": [
+    "3517401-9"
+   ],
+   "signal": {
+    "notice": "181772-2025",
+    "published": "2025-03-20",
+    "title": "Talous- ja henkilöstöhallinnon järjestelmät",
+    "url": "https://ted.europa.eu/en/notice/-/detail/181772-2025"
+   },
+   "tender": {
+    "notice": "344576-2025",
+    "published": "2025-05-28",
+    "title": "Talous- ja henkilöstöhallinnon järjestelmät",
+    "url": "https://ted.europa.eu/en/notice/-/detail/344576-2025"
+   },
+   "title_similarity": 1.0,
+   "offset_vs_predicted_days": 69,
+   "signal_lead_days": 69,
+   "earliest_similar_pin": {
+    "notice": "280727-2025",
+    "published": "2025-04-30",
+    "title": "Talous- ja henkilöstöhallinnon järjestelmät",
+    "url": "https://ted.europa.eu/en/notice/-/detail/280727-2025",
+    "kind": "call"
+   },
+   "viran_earliest": "2025-04-30",
+   "lead_vs_viran_days": 41,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Stara (Helsingin kaupungin rakentamispalveluliikelaitos)"
+   ],
+   "buyer_id": [
+    "0201256-6"
+   ],
+   "signal": {
+    "notice": "233484-2025",
+    "published": "2025-04-10",
+    "title": "Yleisten katualueiden kuvantaminen ja kuvantamisen analyysi",
+    "url": "https://ted.europa.eu/en/notice/-/detail/233484-2025"
+   },
+   "tender": {
+    "notice": "395332-2025",
+    "published": "2025-06-18",
+    "title": "Yleisten katualueiden kuvantamis- ja analyysijärjestelmä",
+    "url": "https://ted.europa.eu/en/notice/-/detail/395332-2025"
+   },
+   "title_similarity": 1.0,
+   "offset_vs_predicted_days": 69,
+   "signal_lead_days": 69,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-06-18",
+   "lead_vs_viran_days": 69,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "2M-IT Oy"
+   ],
+   "buyer_id": [
+    "2859795-3"
+   ],
+   "signal": {
+    "notice": "385335-2025",
+    "published": "2025-06-16",
+    "title": "HR- ja palkkajärjestelmä sekä palkkapalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/385335-2025"
+   },
+   "tender": {
+    "notice": "537876-2025",
+    "published": "2025-08-19",
+    "title": "HR- ja palkkajärjestelmä sekä palkkapalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/537876-2025"
+   },
+   "title_similarity": 1.0,
+   "offset_vs_predicted_days": 64,
+   "signal_lead_days": 64,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-08-19",
+   "lead_vs_viran_days": 64,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Istekki Oy"
+   ],
+   "buyer_id": [
+    "2292633-0"
+   ],
+   "signal": {
+    "notice": "668151-2025",
+    "published": "2025-10-10",
+    "title": "TIETOPYYNTÖ: DPS Turvallisen viestinnän palvelut 2025 - 2032",
+    "url": "https://ted.europa.eu/en/notice/-/detail/668151-2025"
+   },
+   "tender": {
+    "notice": "822740-2025",
+    "published": "2025-12-11",
+    "title": "Turvallisen viestinnän palvelu 2025–2032 (DPS)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/822740-2025"
+   },
+   "title_similarity": 0.75,
+   "offset_vs_predicted_days": 62,
+   "signal_lead_days": 62,
+   "earliest_similar_pin": {
+    "notice": "749823-2025",
+    "published": "2025-11-12",
+    "title": "Turvallisen viestinnän palvelu 2025–2032 (DPS)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/749823-2025",
+    "kind": "call"
+   },
+   "viran_earliest": "2025-11-12",
+   "lead_vs_viran_days": 33,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Valtion talous- ja henkilöstöhallinnon palvelukeskus"
+   ],
+   "buyer_id": [
+    "2272612-8"
+   ],
+   "signal": {
+    "notice": "340417-2025",
+    "published": "2025-05-27",
+    "title": "HR Master -järjestelmä SaaS-palveluna",
+    "url": "https://ted.europa.eu/en/notice/-/detail/340417-2025"
+   },
+   "tender": {
+    "notice": "549460-2025",
+    "published": "2025-08-22",
+    "title": "HR Master -järjestelmänä toimiva ratkaisu SaaS-palveluna",
+    "url": "https://ted.europa.eu/en/notice/-/detail/549460-2025"
+   },
+   "title_similarity": 0.67,
+   "offset_vs_predicted_days": 87,
+   "signal_lead_days": 87,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-08-22",
+   "lead_vs_viran_days": 87,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Oikeusrekisterikeskus"
+   ],
+   "buyer_id": [
+    "2722042-5"
+   ],
+   "signal": {
+    "notice": "580024-2025",
+    "published": "2025-09-05",
+    "title": "Tietopyyntö - Lainvalmistelun digityövälineiden hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/580024-2025"
+   },
+   "tender": {
+    "notice": "795605-2025",
+    "published": "2025-12-01",
+    "title": "Lainvalmistelun digityövälineiden hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/795605-2025"
+   },
+   "title_similarity": 0.67,
+   "offset_vs_predicted_days": 87,
+   "signal_lead_days": 87,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-12-01",
+   "lead_vs_viran_days": 87,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Suomen evankelis-luterilainen kirkko"
+   ],
+   "buyer_id": [
+    "0118950-3"
+   ],
+   "signal": {
+    "notice": "543337-2025",
+    "published": "2025-08-20",
+    "title": "Kutsu markkinavuoropuheluun, Datan hallinnan ja analysoinnin palveluiden hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/543337-2025"
+   },
+   "tender": {
+    "notice": "716911-2025",
+    "published": "2025-10-30",
+    "title": "Datan hallinnan ja analysoinnin palvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/716911-2025"
+   },
+   "title_similarity": 0.67,
+   "offset_vs_predicted_days": 71,
+   "signal_lead_days": 71,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-10-30",
+   "lead_vs_viran_days": 71,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Pohjanmaan liitto kuntayhtymä"
+   ],
+   "buyer_id": [
+    "0970063-6"
+   ],
+   "signal": {
+    "notice": "774101-2025",
+    "published": "2025-11-21",
+    "title": "Kutsu markkinavuoropuheluun, Pohjanmaan liiton talous- ja palkkahallinnon palvelut sekä optiona HR -palvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/774101-2025"
+   },
+   "tender": {
+    "notice": "61356-2026",
+    "published": "2026-01-28",
+    "title": "Pohjanmaan liiton talous- ja palkkahallinnon palvelut sekä henkilöstöhallinnon palvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/61356-2026"
+   },
+   "title_similarity": 0.6,
+   "offset_vs_predicted_days": 68,
+   "signal_lead_days": 68,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2026-01-28",
+   "lead_vs_viran_days": 68,
+   "rule": "r5-3",
+   "signal_kind": "pin"
+  }
+ ],
+ "r7-2": [
+  {
+   "buyer": [
+    "Finnpilot Pilotage Oy"
+   ],
+   "buyer_id": [
+    "2375854-3"
+   ],
+   "signal": {
+    "notice": "116124-2025",
+    "published": "2025-02-20",
+    "title": "Merenkulun laivasimulaattoripalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/116124-2025"
+   },
+   "tender": {
+    "notice": "769348-2025",
+    "published": "2025-11-20",
+    "title": "Merenkulun laivasimulaattoripalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/769348-2025"
+   },
+   "title_similarity": 1.0,
+   "offset_vs_predicted_days": 273,
+   "signal_lead_days": 273,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-11-20",
+   "lead_vs_viran_days": 273,
+   "rule": "r7-2",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Hansel Oy"
+   ],
+   "buyer_id": [
+    "0988084-1"
+   ],
+   "signal": {
+    "notice": "67548-2025",
+    "published": "2025-01-31",
+    "title": "Kyberturvan ja tietosuojan asiantuntijapalvelut 2025 (00751)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/67548-2025"
+   },
+   "tender": {
+    "notice": "561420-2025",
+    "published": "2025-08-28",
+    "title": "Kyberturvan ja tietosuojan asiantuntijapalvelut 2025 (00751)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/561420-2025"
+   },
+   "title_similarity": 1.0,
+   "offset_vs_predicted_days": 209,
+   "signal_lead_days": 209,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-08-28",
+   "lead_vs_viran_days": 209,
+   "rule": "r7-2",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Hansel Oy"
+   ],
+   "buyer_id": [
+    "0988084-1"
+   ],
+   "signal": {
+    "notice": "525652-2025",
+    "published": "2025-08-11",
+    "title": "PUHTAUSPALVELUT 2026 (00746) (DPS)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/525652-2025"
+   },
+   "tender": {
+    "notice": "132296-2026",
+    "published": "2026-02-25",
+    "title": "Puhtauspalvelut 2026 (00746)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/132296-2026"
+   },
+   "title_similarity": 1.0,
+   "offset_vs_predicted_days": 198,
+   "signal_lead_days": 198,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2026-02-25",
+   "lead_vs_viran_days": 198,
+   "rule": "r7-2",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "TeeSe Botnia Oy Ab"
+   ],
+   "buyer_id": [
+    "2859365-3"
+   ],
+   "signal": {
+    "notice": "432610-2025",
+    "published": "2025-07-03",
+    "title": "Lakiasiantuntijapalvelujen yhteishankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/432610-2025"
+   },
+   "tender": {
+    "notice": "17496-2026",
+    "published": "2026-01-12",
+    "title": "Lakiasiantuntijapalvelujen yhteishankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/17496-2026"
+   },
+   "title_similarity": 1.0,
+   "offset_vs_predicted_days": 193,
+   "signal_lead_days": 193,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2026-01-12",
+   "lead_vs_viran_days": 193,
+   "rule": "r7-2",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Sosiaali- ja terveysministeriö"
+   ],
+   "buyer_id": [
+    "0244685-8"
+   ],
+   "signal": {
+    "notice": "312418-2025",
+    "published": "2025-05-15",
+    "title": "Sosiaali- ja terveydenhuollon ohjauksen tuen konsulttipalveluiden hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/312418-2025"
+   },
+   "tender": {
+    "notice": "662929-2025",
+    "published": "2025-10-09",
+    "title": "Sosiaali- ja terveydenhuollon ohjauksen tuen konsulttipalveluiden hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/662929-2025"
+   },
+   "title_similarity": 1.0,
+   "offset_vs_predicted_days": 147,
+   "signal_lead_days": 147,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-10-09",
+   "lead_vs_viran_days": 147,
+   "rule": "r7-2",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Monetra Keski-Suomi Oy",
+    "Monetra Oulu Oy",
+    "Monetra Pohjois-Savo Oy",
+    "Monetra Pirkanmaa Oy",
+    "Monetra Oy"
+   ],
+   "buyer_id": [
+    "2054342-4",
+    "2930111-4",
+    "2930116-5",
+    "2930159-5",
+    "FI24546382"
+   ],
+   "signal": {
+    "notice": "760612-2025",
+    "published": "2025-11-17",
+    "title": "Tietopyyntö - Perintäpalveluiden hankinta Monetra-konsernille osaksi taloushallinnon palvelukokonaisuutta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/760612-2025"
+   },
+   "tender": {
+    "notice": "321898-2026",
+    "published": "2026-05-11",
+    "title": "Monetra E60/2025 Perintäpalveluiden hankinta Monetra-konsernille osaksi taloushallinnon palvelukokonaisuutta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/321898-2026"
+   },
+   "title_similarity": 0.86,
+   "offset_vs_predicted_days": 175,
+   "signal_lead_days": 175,
+   "earliest_similar_pin": {
+    "notice": "764015-2025",
+    "published": "2025-11-18",
+    "title": "Tietopyyntö - Perintäpalveluiden hankinta Monetra-konsernille osaksi taloushallinnon palvelukokonaisuutta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/764015-2025",
+    "kind": "PIN"
+   },
+   "viran_earliest": "2025-11-18",
+   "lead_vs_viran_days": 1,
+   "rule": "r7-2",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Finnish National Agency for Education"
+   ],
+   "buyer_id": [
+    "2769790-1"
+   ],
+   "signal": {
+    "notice": "333342-2025",
+    "published": "2025-05-23",
+    "title": "Request for information/ Expert services in education related to developing countries (DPS)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/333342-2025"
+   },
+   "tender": {
+    "notice": "575107-2025",
+    "published": "2025-09-03",
+    "title": "Expert services in education related to developing countries (DPS)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/575107-2025"
+   },
+   "title_similarity": 0.75,
+   "offset_vs_predicted_days": 103,
+   "signal_lead_days": 103,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-09-03",
+   "lead_vs_viran_days": 103,
+   "rule": "r7-2",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Väylävirasto"
+   ],
+   "buyer_id": [
+    "1010547-1"
+   ],
+   "signal": {
+    "notice": "519971-2025",
+    "published": "2025-08-08",
+    "title": "Kutsu markkinavuoropuheluun: Ratatekninen oppimiskeskus (ROK) koulutuspalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/519971-2025"
+   },
+   "tender": {
+    "notice": "797103-2025",
+    "published": "2025-12-02",
+    "title": "Ratatekninen oppimiskeskus (ROK) koulutuspalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/797103-2025"
+   },
+   "title_similarity": 0.67,
+   "offset_vs_predicted_days": 116,
+   "signal_lead_days": 116,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-12-02",
+   "lead_vs_viran_days": 116,
+   "rule": "r7-2",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Finnvera Oyj"
+   ],
+   "buyer_id": [
+    "1484332-4"
+   ],
+   "signal": {
+    "notice": "11909-2025",
+    "published": "2025-01-09",
+    "title": "Request for information/market survey: Environmental and Social Due Diligence Assessments, Climate Change Risk Reviews, and Advisory Services",
+    "url": "https://ted.europa.eu/en/notice/-/detail/11909-2025"
+   },
+   "tender": {
+    "notice": "257160-2025",
+    "published": "2025-04-18",
+    "title": "Environmental and Social Due Diligence Assessments, climate change or biodiversity risk reviews, and lender advisory services",
+    "url": "https://ted.europa.eu/en/notice/-/detail/257160-2025"
+   },
+   "title_similarity": 0.65,
+   "offset_vs_predicted_days": 99,
+   "signal_lead_days": 99,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-04-18",
+   "lead_vs_viran_days": 99,
+   "rule": "r7-2",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Finnish National Agency for Education"
+   ],
+   "buyer_id": [
+    "2769790-1"
+   ],
+   "signal": {
+    "notice": "309007-2025",
+    "published": "2025-05-14",
+    "title": "Request for information/Regional Teachers Initiative for Africa (RTIA): Technical Expertise for Liberia",
+    "url": "https://ted.europa.eu/en/notice/-/detail/309007-2025"
+   },
+   "tender": {
+    "notice": "574114-2025",
+    "published": "2025-09-03",
+    "title": "Regional Teachers Initiative for Africa (RTIA): Technical Expertise for Lesotho",
+    "url": "https://ted.europa.eu/en/notice/-/detail/574114-2025"
+   },
+   "title_similarity": 0.64,
+   "offset_vs_predicted_days": 112,
+   "signal_lead_days": 112,
+   "earliest_similar_pin": {
+    "notice": "339935-2025",
+    "published": "2025-05-27",
+    "title": "Regional Teachers Initiative for Africa (RTIA): Technical Expertise for Zambia",
+    "url": "https://ted.europa.eu/en/notice/-/detail/339935-2025",
+    "kind": "call"
+   },
+   "viran_earliest": "2025-05-27",
+   "lead_vs_viran_days": 13,
+   "rule": "r7-2",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Luonnonvarakeskus"
+   ],
+   "buyer_id": [
+    "0244629-2"
+   ],
+   "signal": {
+    "notice": "621082-2025",
+    "published": "2025-09-23",
+    "title": "MARKKINAKARTOITUS Tilastotiedonkeruupalveluiden hankinta 2026-2029",
+    "url": "https://ted.europa.eu/en/notice/-/detail/621082-2025"
+   },
+   "tender": {
+    "notice": "97648-2026",
+    "published": "2026-02-11",
+    "title": "Tilastotiedonkeruupalveluiden hankinta 2026-2029",
+    "url": "https://ted.europa.eu/en/notice/-/detail/97648-2026"
+   },
+   "title_similarity": 0.5,
+   "offset_vs_predicted_days": 141,
+   "signal_lead_days": 141,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2026-02-11",
+   "lead_vs_viran_days": 141,
+   "rule": "r7-2",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "HUS-yhtymä"
+   ],
+   "buyer_id": [
+    "1567535-0"
+   ],
+   "signal": {
+    "notice": "367337-2025",
+    "published": "2025-06-06",
+    "title": "Tietopyyntö / Perintäpalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/367337-2025"
+   },
+   "tender": {
+    "notice": "657262-2025",
+    "published": "2025-10-07",
+    "title": "Perintäpalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/657262-2025"
+   },
+   "title_similarity": 0.5,
+   "offset_vs_predicted_days": 123,
+   "signal_lead_days": 123,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-10-07",
+   "lead_vs_viran_days": 123,
+   "rule": "r7-2",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Keski-Suomen hyvinvointialue"
+   ],
+   "buyer_id": [
+    "3221318-2"
+   ],
+   "signal": {
+    "notice": "762669-2025",
+    "published": "2025-11-18",
+    "title": "Tietopyyntö/ Kutsu vuoropuheluun: Erikoislääkäreiden, lääkäreiden ja hammaslääkäreiden rekrytointi- ja suorahakupalvelun hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/762669-2025"
+   },
+   "tender": {
+    "notice": "191688-2026",
+    "published": "2026-03-19",
+    "title": "Lääkärien ja erikoislääkärien rekrytointi- ja suorahakupalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/191688-2026"
+   },
+   "title_similarity": 0.5,
+   "offset_vs_predicted_days": 121,
+   "signal_lead_days": 121,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2026-03-19",
+   "lead_vs_viran_days": 121,
+   "rule": "r7-2",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Leijona Catering Oy"
+   ],
+   "buyer_id": [
+    "2449777-9"
+   ],
+   "signal": {
+    "notice": "146497-2025",
+    "published": "2025-03-06",
+    "title": "Tietopyyntö: Henkilöstövuokrauspalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/146497-2025"
+   },
+   "tender": {
+    "notice": "418972-2025",
+    "published": "2025-06-30",
+    "title": "Henkilöstönvuokrauspalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/418972-2025"
+   },
+   "title_similarity": 0.5,
+   "offset_vs_predicted_days": 116,
+   "signal_lead_days": 116,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-06-30",
+   "lead_vs_viran_days": 116,
+   "rule": "r7-2",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "HUS-yhtymä"
+   ],
+   "buyer_id": [
+    "1567535-0"
+   ],
+   "signal": {
+    "notice": "311614-2025",
+    "published": "2025-05-15",
+    "title": "Tietopyyntö / Statistikkopalvelu",
+    "url": "https://ted.europa.eu/en/notice/-/detail/311614-2025"
+   },
+   "tender": {
+    "notice": "579666-2025",
+    "published": "2025-09-05",
+    "title": "Statistiikkapalvelu",
+    "url": "https://ted.europa.eu/en/notice/-/detail/579666-2025"
+   },
+   "title_similarity": 0.5,
+   "offset_vs_predicted_days": 113,
+   "signal_lead_days": 113,
+   "earliest_similar_pin": {
+    "notice": "320222-2025",
+    "published": "2025-05-19",
+    "title": "Tietopyyntö / Statistikkopalvelu",
+    "url": "https://ted.europa.eu/en/notice/-/detail/320222-2025",
+    "kind": "PIN"
+   },
+   "viran_earliest": "2025-05-19",
+   "lead_vs_viran_days": 4,
+   "rule": "r7-2",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Pirkanmaan hyvinvointialue"
+   ],
+   "buyer_id": [
+    "3221308-6"
+   ],
+   "signal": {
+    "notice": "61648-2025",
+    "published": "2025-01-29",
+    "title": "Tietopyyntö: Hautauspalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/61648-2025"
+   },
+   "tender": {
+    "notice": "295143-2025",
+    "published": "2025-05-08",
+    "title": "Hautauspalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/295143-2025"
+   },
+   "title_similarity": 0.5,
+   "offset_vs_predicted_days": 99,
+   "signal_lead_days": 99,
+   "earliest_similar_pin": {
+    "notice": "248537-2025",
+    "published": "2025-04-16",
+    "title": "Tietopyyntö: Hautauspalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/248537-2025",
+    "kind": "PIN"
+   },
+   "viran_earliest": "2025-04-16",
+   "lead_vs_viran_days": 77,
+   "rule": "r7-2",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Valtiokonttori"
+   ],
+   "buyer_id": [
+    "0245440-1"
+   ],
+   "signal": {
+    "notice": "21650-2025",
+    "published": "2025-01-13",
+    "title": "Arvokuljetukset valtion kirjanpitoyksiköille",
+    "url": "https://ted.europa.eu/en/notice/-/detail/21650-2025"
+   },
+   "tender": {
+    "notice": "275925-2025",
+    "published": "2025-04-29",
+    "title": "Arvokuljetukset",
+    "url": "https://ted.europa.eu/en/notice/-/detail/275925-2025"
+   },
+   "title_similarity": 0.33,
+   "offset_vs_predicted_days": 106,
+   "signal_lead_days": 106,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-04-29",
+   "lead_vs_viran_days": 106,
+   "rule": "r7-2",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Kansaneläkelaitos"
+   ],
+   "buyer_id": [
+    "0246246-0"
+   ],
+   "signal": {
+    "notice": "268740-2025",
+    "published": "2025-04-25",
+    "title": "Perustoimeentulotuella huomioitavat muutto- ja varastointipalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/268740-2025"
+   },
+   "tender": {
+    "notice": "508943-2025",
+    "published": "2025-08-04",
+    "title": "Kelan perustoimeentulotukena korvattavat muuttopalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/508943-2025"
+   },
+   "title_similarity": 0.33,
+   "offset_vs_predicted_days": 101,
+   "signal_lead_days": 101,
+   "earliest_similar_pin": {
+    "notice": "hilma:FI:27876_20250803",
+    "published": "2025-08-03",
+    "title": "Kelan perustoimeentulotukena korvattavat muuttopalvelut",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/18613/enotice/27876/",
+    "kind": "call"
+   },
+   "viran_earliest": "2025-08-03",
+   "lead_vs_viran_days": 100,
+   "rule": "r7-2",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "HUS-yhtymä"
+   ],
+   "buyer_id": [
+    "1567535-0"
+   ],
+   "signal": {
+    "notice": "346327-2025",
+    "published": "2025-05-28",
+    "title": "Tieteellisen englannin kielentarkastuskilpailutus",
+    "url": "https://ted.europa.eu/en/notice/-/detail/346327-2025"
+   },
+   "tender": {
+    "notice": "551750-2025",
+    "published": "2025-08-25",
+    "title": "Tieteellisen englannin kielentarkastuskilpailutus",
+    "url": "https://ted.europa.eu/en/notice/-/detail/551750-2025"
+   },
+   "title_similarity": 1.0,
+   "offset_vs_predicted_days": 89,
+   "signal_lead_days": 89,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-08-25",
+   "lead_vs_viran_days": 89,
+   "rule": "r7-2",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Tampereen kaupunki"
+   ],
+   "buyer_id": [
+    "0211675-2"
+   ],
+   "signal": {
+    "notice": "600257-2025",
+    "published": "2025-09-15",
+    "title": "Sisäisen tarkastuksen palveluhankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/600257-2025"
+   },
+   "tender": {
+    "notice": "805964-2025",
+    "published": "2025-12-04",
+    "title": "Sisäisen tarkastuksen palveluhankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/805964-2025"
+   },
+   "title_similarity": 1.0,
+   "offset_vs_predicted_days": 80,
+   "signal_lead_days": 80,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-12-04",
+   "lead_vs_viran_days": 80,
+   "rule": "r7-2",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Stara (Helsingin kaupungin rakentamispalveluliikelaitos)"
+   ],
+   "buyer_id": [
+    "0201256-6"
+   ],
+   "signal": {
+    "notice": "597892-2025",
+    "published": "2025-09-12",
+    "title": "Maanrakentamisen työkonepalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/597892-2025"
+   },
+   "tender": {
+    "notice": "792514-2025",
+    "published": "2025-11-28",
+    "title": "Maanrakentamisen työkonepalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/792514-2025"
+   },
+   "title_similarity": 1.0,
+   "offset_vs_predicted_days": 77,
+   "signal_lead_days": 77,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-11-28",
+   "lead_vs_viran_days": 77,
+   "rule": "r7-2",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Suomen Ilmailumuseosäätiö sr"
+   ],
+   "buyer_id": [
+    "1442039-9"
+   ],
+   "signal": {
+    "notice": "151064-2025",
+    "published": "2025-03-07",
+    "title": "Uusi Ilmailumuseo -hanke - Näyttelysuunnittelu / New Aviation Museum - Exhibition Design",
+    "url": "https://ted.europa.eu/en/notice/-/detail/151064-2025"
+   },
+   "tender": {
+    "notice": "324293-2025",
+    "published": "2025-05-20",
+    "title": "Uusi Ilmailumuseo -hanke - Näyttelysuunnittelu / New Aviation Museum - Exhibition Design",
+    "url": "https://ted.europa.eu/en/notice/-/detail/324293-2025"
+   },
+   "title_similarity": 1.0,
+   "offset_vs_predicted_days": 74,
+   "signal_lead_days": 74,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-05-20",
+   "lead_vs_viran_days": 74,
+   "rule": "r7-2",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "2M-IT Oy"
+   ],
+   "buyer_id": [
+    "2859795-3"
+   ],
+   "signal": {
+    "notice": "385335-2025",
+    "published": "2025-06-16",
+    "title": "HR- ja palkkajärjestelmä sekä palkkapalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/385335-2025"
+   },
+   "tender": {
+    "notice": "537876-2025",
+    "published": "2025-08-19",
+    "title": "HR- ja palkkajärjestelmä sekä palkkapalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/537876-2025"
+   },
+   "title_similarity": 1.0,
+   "offset_vs_predicted_days": 64,
+   "signal_lead_days": 64,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-08-19",
+   "lead_vs_viran_days": 64,
+   "rule": "r7-2",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Metsähallitus"
+   ],
+   "buyer_id": [
+    "0116726-7"
+   ],
+   "signal": {
+    "notice": "576632-2025",
+    "published": "2025-09-04",
+    "title": "TIETOPYYNTÖ - Laji- ja luontotyyppi-inventointien asiantuntijapalveluiden puitejärjestely",
+    "url": "https://ted.europa.eu/en/notice/-/detail/576632-2025"
+   },
+   "tender": {
+    "notice": "762971-2025",
+    "published": "2025-11-18",
+    "title": "Laji- ja luontotyyppi-inventointien asiantuntijapalveluiden puitejärjestely",
+    "url": "https://ted.europa.eu/en/notice/-/detail/762971-2025"
+   },
+   "title_similarity": 0.8,
+   "offset_vs_predicted_days": 75,
+   "signal_lead_days": 75,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-11-18",
+   "lead_vs_viran_days": 75,
+   "rule": "r7-2",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Elinkeino-, liikenne- ja ympäristökeskusten kehittämis- ja hallintokeskus"
+   ],
+   "buyer_id": [
+    "2296962-1"
+   ],
+   "signal": {
+    "notice": "438353-2025",
+    "published": "2025-07-07",
+    "title": "Tietopyyntö: Siviilipalveluslain mukaiset täydennyspalveluskoulutusjaksot",
+    "url": "https://ted.europa.eu/en/notice/-/detail/438353-2025"
+   },
+   "tender": {
+    "notice": "593790-2025",
+    "published": "2025-09-11",
+    "title": "Tarjouspyyntö Siviilipalveluslain mukaiset täydennyspalveluskoulutusjaksot",
+    "url": "https://ted.europa.eu/en/notice/-/detail/593790-2025"
+   },
+   "title_similarity": 0.75,
+   "offset_vs_predicted_days": 66,
+   "signal_lead_days": 66,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2025-09-11",
+   "lead_vs_viran_days": 66,
+   "rule": "r7-2",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Tampereen kaupunki"
+   ],
+   "buyer_id": [
+    "0211675-2"
+   ],
+   "signal": {
+    "notice": "759451-2025",
+    "published": "2025-11-17",
+    "title": "Ennakkoilmoitus ja markkinavuoropuhelu: Innovaatiohubin ja kiihdyttämöohjelman kehittäminen Tampereelle",
+    "url": "https://ted.europa.eu/en/notice/-/detail/759451-2025"
+   },
+   "tender": {
+    "notice": "91028-2026",
+    "published": "2026-02-09",
+    "title": "Innovaatiohubin ja kiihdyttämöohjelman kehittäminen Tampereelle",
+    "url": "https://ted.europa.eu/en/notice/-/detail/91028-2026"
+   },
+   "title_similarity": 0.67,
+   "offset_vs_predicted_days": 84,
+   "signal_lead_days": 84,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2026-02-09",
+   "lead_vs_viran_days": 84,
+   "rule": "r7-2",
+   "signal_kind": "pin"
+  },
+  {
+   "buyer": [
+    "Pohjanmaan liitto kuntayhtymä"
+   ],
+   "buyer_id": [
+    "0970063-6"
+   ],
+   "signal": {
+    "notice": "774101-2025",
+    "published": "2025-11-21",
+    "title": "Kutsu markkinavuoropuheluun, Pohjanmaan liiton talous- ja palkkahallinnon palvelut sekä optiona HR -palvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/774101-2025"
+   },
+   "tender": {
+    "notice": "61356-2026",
+    "published": "2026-01-28",
+    "title": "Pohjanmaan liiton talous- ja palkkahallinnon palvelut sekä henkilöstöhallinnon palvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/61356-2026"
+   },
+   "title_similarity": 0.6,
+   "offset_vs_predicted_days": 68,
+   "signal_lead_days": 68,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2026-01-28",
+   "lead_vs_viran_days": 68,
+   "rule": "r7-2",
+   "signal_kind": "pin"
+  }
+ ],
+ "r4-5": [
+  {
+   "buyer": [
+    "Vantaan kaupunki",
+    "Fintraffic Tie Oy"
+   ],
+   "buyer_id": [
+    "0124610-9",
+    "2945247-3"
+   ],
+   "signal": {
+    "notice": "124048-2025",
+    "published": "2025-02-25",
+    "title": "Vantaan liikennevalojen ja katuverkon liikenteenhallintalaitteiden kunnossapitopalvelu 2025-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/124048-2025"
+   },
+   "tender": {
+    "notice": "591572-2026",
+    "published": "2026-08-27",
+    "title": "Vantaan liikennevalojen ja katuverkon liikenteenhallintalaitteiden kunnossapito 2027-2028 (optio 2030)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/591572-2026"
+   },
+   "title_similarity": 0.8,
+   "offset_vs_predicted_days": -126,
+   "signal_lead_days": 548,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2026-08-27",
+   "lead_vs_viran_days": 548,
+   "rule": "r4-5",
+   "signal_kind": "award"
+  },
+  {
+   "buyer": [
+    "Vantaan ja Keravan hyvinvointialue"
+   ],
+   "buyer_id": [
+    "3221356-1"
+   ],
+   "signal": {
+    "notice": "14035-2025",
+    "published": "2025-01-09",
+    "title": "JÄLKI-ILMOITUS: Toimeentulotukiasiakkaiden hautauspalvelujen hankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/14035-2025"
+   },
+   "tender": {
+    "notice": "281769-2026",
+    "published": "2026-04-24",
+    "title": "Toimeentulotukiasiakkaiden hautauspalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/281769-2026"
+   },
+   "title_similarity": 0.67,
+   "offset_vs_predicted_days": -251,
+   "signal_lead_days": 470,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2026-04-24",
+   "lead_vs_viran_days": 470,
+   "rule": "r4-5",
+   "signal_kind": "award"
+  },
+  {
+   "buyer": [
+    "Tampereen Vuokratalosäätiö sr"
+   ],
+   "buyer_id": [
+    "0155666-8"
+   ],
+   "signal": {
+    "notice": "330407-2025",
+    "published": "2025-05-22",
+    "title": "VTS Orivedenkatu 13 perusparannus Tampere",
+    "url": "https://ted.europa.eu/en/notice/-/detail/330407-2025"
+   },
+   "tender": {
+    "notice": "319636-2026",
+    "published": "2026-05-11",
+    "title": "VTS Orivedenkatu 15 rakennusurakka - Tampere",
+    "url": "https://ted.europa.eu/en/notice/-/detail/319636-2026"
+   },
+   "title_similarity": 0.6,
+   "offset_vs_predicted_days": -172,
+   "signal_lead_days": 354,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2026-05-11",
+   "lead_vs_viran_days": 354,
+   "rule": "r4-5",
+   "signal_kind": "award"
+  },
+  {
+   "buyer": [
+    "Helsingin kaupunki, kaupunkiympäristön toimiala"
+   ],
+   "buyer_id": [
+    "0201256-6"
+   ],
+   "signal": {
+    "notice": "520534-2025",
+    "published": "2025-08-08",
+    "title": "JÄLKI-ILMOITUS: Päiväkoti Tuuli, korvaava uudisrakennus, kokonaisurakka",
+    "url": "https://ted.europa.eu/en/notice/-/detail/520534-2025"
+   },
+   "tender": {
+    "notice": "454264-2026",
+    "published": "2026-07-02",
+    "title": "Kontulan päiväkoti, korvaava uudisrakennus, kokonaisurakka",
+    "url": "https://ted.europa.eu/en/notice/-/detail/454264-2026"
+   },
+   "title_similarity": 0.57,
+   "offset_vs_predicted_days": -60,
+   "signal_lead_days": 328,
+   "earliest_similar_pin": {
+    "notice": "293531-2026",
+    "published": "2026-04-29",
+    "title": "0426 ENNAKKOILMOITUS: Päiväkoti Kontula, korvaava uudisrakennus, kokonaisurakka",
+    "url": "https://ted.europa.eu/en/notice/-/detail/293531-2026",
+    "kind": "PIN"
+   },
+   "viran_earliest": "2026-04-29",
+   "lead_vs_viran_days": 264,
+   "rule": "r4-5",
+   "signal_kind": "award"
+  },
+  {
+   "buyer": [
+    "Pohjois-Karjalan hankintatoimi",
+    "Polkka - Pohjois-Karjalan tukipalvelut oy"
+   ],
+   "buyer_id": [
+    "0242746-2",
+    "2775939-1"
+   ],
+   "signal": {
+    "notice": "840622-2025",
+    "published": "2025-12-17",
+    "title": "Ruokakuljetukset Pohjois-Karjalan alueella, Polkka - Pohjois-Karjalan tukipalvelut oy",
+    "url": "https://ted.europa.eu/en/notice/-/detail/840622-2025"
+   },
+   "tender": {
+    "notice": "559415-2026",
+    "published": "2026-08-12",
+    "title": "Ruokakuljetukset välillä Joensuu - Lieksa, Polkka - Pohjois-Karjalan tukipalvelut oy",
+    "url": "https://ted.europa.eu/en/notice/-/detail/559415-2026"
+   },
+   "title_similarity": 0.56,
+   "offset_vs_predicted_days": -141,
+   "signal_lead_days": 238,
+   "earliest_similar_pin": {
+    "notice": "444730-2026",
+    "published": "2026-06-29",
+    "title": "Ruokakuljetukset Liperin alueella, Polkka - Pohjois-Karjalan tukipalvelut oy",
+    "url": "https://ted.europa.eu/en/notice/-/detail/444730-2026",
+    "kind": "call"
+   },
+   "viran_earliest": "2026-06-29",
+   "lead_vs_viran_days": 194,
+   "rule": "r4-5",
+   "signal_kind": "award"
+  },
+  {
+   "buyer": [
+    "Metsähallitus Metsätalous Oy"
+   ],
+   "buyer_id": [
+    "2752751-5"
+   ],
+   "signal": {
+    "notice": "442877-2025",
+    "published": "2025-07-08",
+    "title": "Metsänviljelysiementen hankinta vuonna 2025 alkaviin sopimuksiin, Lappi",
+    "url": "https://ted.europa.eu/en/notice/-/detail/442877-2025"
+   },
+   "tender": {
+    "notice": "694943-2026",
+    "published": "2026-10-08",
+    "title": "Metsänviljelysiementen hankinta 1.1.2027 alkaviin sopimuksiin",
+    "url": "https://ted.europa.eu/en/notice/-/detail/694943-2026"
+   },
+   "title_similarity": 0.5,
+   "offset_vs_predicted_days": -84,
+   "signal_lead_days": 457,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2026-10-08",
+   "lead_vs_viran_days": 457,
+   "rule": "r4-5",
+   "signal_kind": "award"
+  },
+  {
+   "buyer": [
+    "Kiertokapula Oy"
+   ],
+   "buyer_id": [
+    "0919068-0"
+   ],
+   "signal": {
+    "notice": "530472-2025",
+    "published": "2025-08-13",
+    "title": "Kiertoasemien sekajätteiden kuljetus ja käsittely",
+    "url": "https://ted.europa.eu/en/notice/-/detail/530472-2025"
+   },
+   "tender": {
+    "notice": "407851-2026",
+    "published": "2026-06-15",
+    "title": "Sekajätteen käsittelypalvelu",
+    "url": "https://ted.europa.eu/en/notice/-/detail/407851-2026"
+   },
+   "title_similarity": 0.5,
+   "offset_vs_predicted_days": -199,
+   "signal_lead_days": 306,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2026-06-15",
+   "lead_vs_viran_days": 306,
+   "rule": "r4-5",
+   "signal_kind": "award"
+  },
+  {
+   "buyer": [
+    "TVT Asunnot Oy"
+   ],
+   "buyer_id": [
+    "0872109-9"
+   ],
+   "signal": {
+    "notice": "623949-2025",
+    "published": "2025-09-24",
+    "title": "KVR-urakka, TVT Asunnot Oy Saarenmaankatu 10",
+    "url": "https://ted.europa.eu/en/notice/-/detail/623949-2025"
+   },
+   "tender": {
+    "notice": "476422-2026",
+    "published": "2026-07-10",
+    "title": "KVR-urakka, TVT Pääskysillankatu 4",
+    "url": "https://ted.europa.eu/en/notice/-/detail/476422-2026"
+   },
+   "title_similarity": 0.5,
+   "offset_vs_predicted_days": -82,
+   "signal_lead_days": 289,
+   "earliest_similar_pin": {
+    "notice": "252243-2026",
+    "published": "2026-04-14",
+    "title": "TVT Asunnot Oy Pihkalankatu 7 ja 9 KVR-urakka",
+    "url": "https://ted.europa.eu/en/notice/-/detail/252243-2026",
+    "kind": "call"
+   },
+   "viran_earliest": "2026-04-14",
+   "lead_vs_viran_days": 202,
+   "rule": "r4-5",
+   "signal_kind": "award"
+  },
+  {
+   "buyer": [
+    "Kotkan kaupunki"
+   ],
+   "buyer_id": [
+    "0160225-7"
+   ],
+   "signal": {
+    "notice": "529014-2025",
+    "published": "2025-08-13",
+    "title": "Karhulan uusi päiväkoti, LVIA-urakka",
+    "url": "https://ted.europa.eu/en/notice/-/detail/529014-2025"
+   },
+   "tender": {
+    "notice": "71933-2026",
+    "published": "2026-02-02",
+    "title": "Karhulan Koulukeskuksen liikuntahalli, LVIA-urakka",
+    "url": "https://ted.europa.eu/en/notice/-/detail/71933-2026"
+   },
+   "title_similarity": 0.43,
+   "offset_vs_predicted_days": -232,
+   "signal_lead_days": 173,
+   "earliest_similar_pin": null,
+   "viran_earliest": "2026-02-02",
+   "lead_vs_viran_days": 173,
+   "rule": "r4-5",
+   "signal_kind": "award"
+  },
+  {
+   "buyer": [
+    "Väylävirasto"
+   ],
+   "buyer_id": [
+    "1010547-1"
+   ],
+   "signal": {
+    "notice": "119251-2025",
+    "published": "2025-02-21",
+    "title": "Tieomaisuudenhallinnan kehittämisen asiantuntijapalveluiden puitesopimus 2025-2026(-2028)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/119251-2025"
+   },
+   "tender": {
+    "notice": "298037-2026",
+    "published": "2026-04-30",
+    "title": "Kustannushallinnan asiantuntijapalveluiden puitesopimus",
+    "url": "https://ted.europa.eu/en/notice/-/detail/298037-2026"
+   },
+   "title_similarity": 0.4,
+   "offset_vs_predicted_days": -245,
+   "signal_lead_days": 433,
+   "earliest_similar_pin": {
+    "notice": "176066-2026",
+    "published": "2026-03-13",
+    "title": "Liikennejärjestelmän asiantuntijapalvelut, puitesopimus",
+    "url": "https://ted.europa.eu/en/notice/-/detail/176066-2026",
+    "kind": "call"
+   },
+   "viran_earliest": "2026-03-13",
+   "lead_vs_viran_days": 385,
+   "rule": "r4-5",
+   "signal_kind": "award"
+  }
+ ],
+ "r4-7": []
+}

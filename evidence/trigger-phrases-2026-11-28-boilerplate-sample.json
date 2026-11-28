@@ -1,0 +1,162 @@
+{
+ "run_at": "2026-11-28T11:15:01",
+ "method": "first 15 documents matching the pattern among tenders with hash(tender_id)%7=3, 90 chars of context each side",
+ "input": "data/viran/documents.parquet",
+ "samples": {
+  "markkinaoikeu": [
+   {
+    "tender_id": "01a18e2c-3824-7b9c-b3f4-7eceb6a75c5e",
+    "filename": "TarjouspyyntoRaportti399690.pdf",
+    "context": "tus hyväksytään VI.4) Muutoksenhakumenettelyt VI.4.1) Muutoksenhakuelin Virallinen nimi Markkinaoikeus Postiosoite Radanrakentajantie 5 Postitoimipaikka Helsinki Postinumero"
+   },
+   {
+    "tender_id": "01a18e2c-3824-7b9c-b3f4-7eceb6a75c5e",
+    "filename": "HilmaIlmoitus_399690.pdf",
+    "context": "tus hyväksytään VI.4) Muutoksenhakumenettelyt VI.4.1) Muutoksenhakuelin Virallinen nimi Markkinaoikeus Postiosoite Radanrakentajantie 5 Postitoimipaikka Helsinki Postinumero"
+   },
+   {
+    "tender_id": "01a18e2c-3824-7b9c-b3f4-7eceb6a75c5e",
+    "filename": "Liite 1 DPSn kohde ja ehdot.docx",
+    "context": "sopimuksessa tarkoitetusta hankinnasta tai hankintaan johtaneesta menettelystä valitetaan markkinaoikeuteen Hankintasopimuksen allekirjoittamisen jälkeen, HUSilla on oikeus irtisan"
+   },
+   {
+    "tender_id": "01a18e2e-c3e4-7ed7-b99d-c67d6e061054",
+    "filename": "Liite 8 Sopimus yhteishankintaan osallistumisesta.pdf",
+    "context": "aista korvausvelvollisuutta, mikäli Asiakkaan sisäisestä kilpailutuksesta tehdään valitus markkinaoikeuteen. Hanselilla on oikeus keskeyttää yhteishankinta ennen sen hankintailmoit"
+   },
+   {
+    "tender_id": "01a18e2e-c3e4-7ed7-b99d-c67d6e061054",
+    "filename": "Liite 3 Hankinnan ehdot.pdf",
+    "context": "sopimuksessa tarkoitetusta hankinnasta tai hankintaan johtaneesta menettelystä valitetaan markkinaoikeuteen hankintasopimuksen allekirjoittamisen jälkeen, Asiakkaalla on oikeus irt"
+   },
+   {
+    "tender_id": "01a18e2e-c3e4-7ed7-b99d-c67d6e061054",
+    "filename": "HilmaIlmoitus_527506.pdf",
+    "context": "in, Verovirasto, Keskushallinto...) Yleiset tiedot Organisaation virallinen nimi (suomi): Markkinaoikeus Organisaation tunniste: 3006157-6 Osoite Postiosoite: Radanrakentajantie 5 "
+   },
+   {
+    "tender_id": "01a18e2e-cc3e-770c-bdd5-1ab8cee623fc",
+    "filename": "HilmaIlmoitus_481786.pdf",
+    "context": " Taxation office, Central administration...) Overall information Official name (English): Markkinaoikeus Identifier of the organisation: 3006157-6 Address Postal address: Radanrake"
+   },
+   {
+    "tender_id": "01a18e2e-e8ec-773f-bc0b-29c9dd2511a9",
+    "filename": "skm.fi.zip",
+    "context": "in, Verovirasto, Keskushallinto...) Yleiset tiedot Organisaation virallinen nimi (suomi): Markkinaoikeus Organisaation tunniste: 3006157-6 Osoite Postiosoite: Radanrakentajantie 5 "
+   },
+   {
+    "tender_id": "01a18e2f-01b7-7049-bcfe-e451a4a29a4e",
+    "filename": "HilmaIlmoitus_477786.pdf",
+    "context": "in, Verovirasto, Keskushallinto...) Yleiset tiedot Organisaation virallinen nimi (suomi): Markkinaoikeus Organisaation tunniste: 3006157-6 Osoite Postiosoite: Radanrakentajantie 5 "
+   },
+   {
+    "tender_id": "01a18e2f-42b6-7453-b458-17510b12d421",
+    "filename": "HilmaIlmoitus_489065.pdf",
+    "context": "in, Verovirasto, Keskushallinto...) Yleiset tiedot Organisaation virallinen nimi (suomi): Markkinaoikeus Organisaation tunniste: 3006157-6 Osoite Postiosoite: Radanrakentajantie 5 "
+   },
+   {
+    "tender_id": "01a18e2f-61c2-7acb-8203-9cf96c1c9227",
+    "filename": "HilmaIlmoitus_562603.pdf",
+    "context": "in, Verovirasto, Keskushallinto...) Yleiset tiedot Organisaation virallinen nimi (suomi): Markkinaoikeus Organisaation tunniste: 3006157-6 Osoite Postiosoite: Radanrakentajantie 5 "
+   },
+   {
+    "tender_id": "01a18e2f-61c2-7acb-8203-9cf96c1c9227",
+    "filename": "Liite 4 Sopimusluonnos.pdf",
+    "context": "gin käräjäoikeuden ollessa ensimmäinen oikeusaste. Mikäli asia kuuluu sisältönsä puolesta Markkinaoikeuden toimivaltaan, ratkaistaan asia Markkinaoikeudessa. Edellä sanottu ei estä"
+   },
+   {
+    "tender_id": "01a18e2f-b0f1-7d5a-b4fc-3bf181d45da2",
+    "filename": "LC-MS-MS-tarjouspyynnön eForms-lomake 19.9.2025.pdf",
+    "context": "in, Verovirasto, Keskushallinto...) Yleiset tiedot Organisaation virallinen nimi (suomi): Markkinaoikeus Organisaation tunniste: 3006157-6 Osoite Postiosoite: Radanrakentajantie 5 "
+   },
+   {
+    "tender_id": "01a18e2f-b0f1-7d5a-b4fc-3bf181d45da2",
+    "filename": "Allekirjoitettu hankintapäätös LC-MS MS-laitteistosta 1.12.2025 (ID 193713).pdf",
+    "context": "tayksiköltä oikaisua (jäljempänä hankintaoikaisu). Asia voidaan myös saattaa valituksella markkinaoikeuden käsiteltäväksi. Hankintaa koskevasta asiasta voi tehdä hankintayksikölle "
+   },
+   {
+    "tender_id": "01a18e2f-bfbc-7a77-b599-f099b825aeec",
+    "filename": "Liite_2_2_Hankintapaatos_Liite_Valitusosoitus_ja_oikaisuohje_Pilvitra.pdf",
+    "context": "alla hankintayksiköltä oikaisua (hankintaoikaisu). Asia voidaan myös saattaa valituksella markkinaoikeuden käsiteltäväksi, mikäli hankinnan arvo ylittää julkisista hankinnoista ja "
+   }
+  ],
+  "voimassa oleva": [
+   {
+    "tender_id": "01a18ded-0b89-7450-9962-5dd6db9d34d1",
+    "filename": "Miljøskjema_nordisk__Flerspråklig___4_.xlsx",
+    "context": "meroa • FSC (FSC-C/FSC-P/FSC-P 123456) • PEFC (PEFC/12-34-5678) • Blue Angel (päivätty ja voimassa oleva lisenssitodistus on liitettävä mukaan) • Hyvä ympäristövalinta (päivätty ja"
+   },
+   {
+    "tender_id": "01a18e2c-3824-7b9c-b3f4-7eceb6a75c5e",
+    "filename": "Liite 3 JYSE2014 Tavarat HUS-poikkeukset 2022-04.pdf",
+    "context": "etaan seuraavaa: 5.2 Hinta ei sisällä arvonlisäveroa. Toimittaja laskuttaa arvonlisäveron voimassa olevan lain mukaisesti. Kohdan 5.7 sijaan sovelletaan seuraavaa: 5.7 Toimittajall"
+   },
+   {
+    "tender_id": "01a18e2c-3824-7b9c-b3f4-7eceb6a75c5e",
+    "filename": "TarjouspyyntoRaportti399690.pdf",
+    "context": "lpailutuksen perusteella tehty hankintasopimus voi jatkua määräaikaisena tai toistaiseksi voimassa olevana myös dynaamisen hankintajärjestelmän päättymisen jälkeen. II.2.10) Tietoa"
+   },
+   {
+    "tender_id": "01a18e2c-3824-7b9c-b3f4-7eceb6a75c5e",
+    "filename": "HilmaIlmoitus_399690.pdf",
+    "context": "lpailutuksen perusteella tehty hankintasopimus voi jatkua määräaikaisena tai toistaiseksi voimassa olevana myös dynaamisen hankintajärjestelmän päättymisen jälkeen. II.2.10) Tietoa"
+   },
+   {
+    "tender_id": "01a18e2c-3824-7b9c-b3f4-7eceb6a75c5e",
+    "filename": "Liite 6 JYSE 2014 Palvelut 2022-04.pdf",
+    "context": "e sovittu. Hinta ei sisällä arvonlisäveroa. 9.2 Palveluntuottaja laskuttaa arvonlisäveron voimassa olevan lain mukaisesti. 9.3 Hinta sisältää kaikki palvelun tuottamisesta aiheutuv"
+   },
+   {
+    "tender_id": "01a18e2c-3824-7b9c-b3f4-7eceb6a75c5e",
+    "filename": "Liite 7 Code of Conduct - vastuullisuuden vähimmäisvelvoitteet.pdf",
+    "context": "öntekijöiden suojelua, työehtoja ja työoloja koskeva, tavaran tai palvelun tuotantomaassa voimassa oleva lainsäädäntö, mukaan lukien minimipalkkoja ja sosiaalista hyvinvointia kosk"
+   },
+   {
+    "tender_id": "01a18e2c-3824-7b9c-b3f4-7eceb6a75c5e",
+    "filename": "Liite 4 JYSE2014 Palvelut HUS-poikkeukset 2022-04.pdf",
+    "context": "16.4 16.5 9.2 Hinta ei sisällä arvonlisäveroa. Palveluntuottaja laskuttaa arvonlisäveron voimassa olevan lain mukaisesti. Kohdan 9.7 sijaan sovelletaan seuraavaa: Korvattavat koh"
+   },
+   {
+    "tender_id": "01a18e2c-3824-7b9c-b3f4-7eceb6a75c5e",
+    "filename": "Liite 1 DPSn kohde ja ehdot.docx",
+    "context": " ja tietoturvallisuus 14.1. Toimittaja vastaa siitä, että tuote tai palvelu on kulloinkin voimassa olevan tietosuojalainsäädännön ja sopimuksen vaatimusten mukainen, ottaen erityis"
+   },
+   {
+    "tender_id": "01a18e2c-3824-7b9c-b3f4-7eceb6a75c5e",
+    "filename": "Liite 5 JYSE 2014 Tavarat 2022-04.pdf",
+    "context": "sin ole sovittu. Hinta ei sisällä arvonlisäveroa. 5.2 Toimittaja laskuttaa arvonlisäveron voimassa olevan lain mukaisesti. 5.3 Hinta sisältää kaikki tavaran ja palvelun tuottamises"
+   },
+   {
+    "tender_id": "01a18e2d-74c8-7a5b-a4f3-34706262eeb3",
+    "filename": "Liite 2.1 Hankinnan kohteen vähimmäisvaatimukset (palautettava).docx",
+    "context": "alla. [merged] Kyllä ☐\\nEi ☐ 9. Sähköverkostoon kytkettävien laitteiden tulee täyttää voimassa olevat Työ- ja elinkeinoministeriön määräykset sähkölaitteistojen turvallisuudest"
+   },
+   {
+    "tender_id": "01a18e2d-74c8-7a5b-a4f3-34706262eeb3",
+    "filename": "Liite 7 JYSE 2014 Palvelut_ huhtikuu 2022 päivitysversio.pdf",
+    "context": "e sovittu. Hinta ei sisällä arvonlisäveroa. 9.2 Palveluntuottaja laskuttaa arvonlisäveron voimassa olevan lain mukaisesti. 9.3 Hinta sisältää kaikki palvelun tuottamisesta aiheutuv"
+   },
+   {
+    "tender_id": "01a18e2d-74c8-7a5b-a4f3-34706262eeb3",
+    "filename": "Tarjouspyyntö Laboratoriolaitteet.pdf",
+    "context": " • Analyysivaaka (1) • Tuotannon vaaka (1) • Vuosihuollot kaikille vaaoille (toistaiseksi voimassa olevana) Osa-alue 5 • Mikrobiologinen suojakaappi, luokka II (2 +1 optiolaite) • "
+   },
+   {
+    "tender_id": "01a18e2d-74c8-7a5b-a4f3-34706262eeb3",
+    "filename": "Liite 5 Sopimusluonnos huoltopalvelut.pdf",
+    "context": "ilaajan kanssa ennen matkaa kirjallisesti. Varaosat toimittaja on oikeutettu veloittamaan voimassa olevan hinnastonsa mukaisesti. Sopimuksen hinnat on ilmoitettu ilman arvonlisäver"
+   },
+   {
+    "tender_id": "01a18e2d-74c8-7a5b-a4f3-34706262eeb3",
+    "filename": "Liite 1 hankinnan kuvaus.pdf",
+    "context": " • Analyysivaaka (1) • Tuotannon vaaka (1) • Vuosihuollot kaikille vaaoille (toistaiseksi voimassa olevana) Osa-alue 5 • Mikrobiologinen suojakaappi, luokka II (2 +1 optiolaite) • "
+   },
+   {
+    "tender_id": "01a18e2d-74c8-7a5b-a4f3-34706262eeb3",
+    "filename": "Liite 4 Sopimusluonnos laboratoriolaitteet.pdf",
+    "context": "mittaja vastaa kaikista kustannuksista takuuaikana. Hinta sisältää tarjousajan päättyessä voimassa olevat Toimittajan suoritettavaksi tulevat välilliset verot ja maksut. Hintaan si"
+   }
+  ]
+ },
+ "reading": "All 15 markkinaoikeu hits are appeal instructions or the Market Court address block; all 15 voimassa oleva hits are VAT/law/validity boilerplate. None states a reason for the purchase."
+}

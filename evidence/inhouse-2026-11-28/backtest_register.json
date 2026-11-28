@@ -1,0 +1,300 @@
+{
+ "run_at": "2026-11-28T13:07:40",
+ "inputs": [
+  "register_raw.json",
+  "ted_fi_calls_2023_2026.json"
+ ],
+ "register_dataset_last_refresh_utc": "2026-11-23T11:30:03.75",
+ "window": [
+  "2026-10-01",
+  "2026-11-28"
+ ],
+ "control_range": [
+  "2023-01-01",
+  "2025-06-01"
+ ],
+ "n_control_windows": 30,
+ "seed": 7,
+ "class_cpv": {
+  "ICT-palvelut (CPV 48, 72)": [
+   "48",
+   "72"
+  ],
+  "ICT-tjänster (CPV 48, 72)": [
+   "48",
+   "72"
+  ],
+  "Taloushallinto (CPV 66, 79)": [
+   "792",
+   "4844",
+   "4845"
+  ],
+  "Ekonomiförvaltning (CPV 66, 79)": [
+   "792",
+   "4844",
+   "4845"
+  ],
+  "Henkilöstöhallinto (CPV 79)": [
+   "79211",
+   "7963",
+   "4845"
+  ],
+  "Personalförvaltning (CPV 79)": [
+   "79211",
+   "7963",
+   "4845"
+  ],
+  "Jätehuolto (CPV 90)": [
+   "905"
+  ],
+  "Avfallshantering (CPV 90)": [
+   "905"
+  ],
+  "Ruokapalvelut (CPV 55)": [
+   "55",
+   "158"
+  ],
+  "Pesulapalvelut (CPV 98)": [
+   "9831"
+  ],
+  "Kiinteistö- ja toimitilapalvelut (CPV 70, 71)": [
+   "70",
+   "5070",
+   "5071"
+  ],
+  "Siivous- ja puhtauspalvelut (CPV 90)": [
+   "909"
+  ],
+  "Logistiikka ja kuljetus (CPV 60, 63)": [
+   "60",
+   "63"
+  ],
+  "Laboratorio- ja kuvantamispalvelut (CPV 71, 85)": [
+   "851",
+   "7190"
+  ]
+ },
+ "summary": {
+  "register_rows": 3311,
+  "buyers": 482,
+  "inhouse_providers": 124,
+  "value_eur_sum": 2112117239,
+  "rows_planned_tender": 818,
+  "rows_planned_tender_target_by_2027": 59,
+  "value_eur_planned_tender_target_by_2027": 30543796,
+  "pairs_cpv_mappable": 780,
+  "buyers_matched_to_any_ted_notice": 371,
+  "buyers_in_pairs": 451
+ },
+ "results": {
+  "all_pairs": {
+   "population": "register (buyer, service) pairs, CPV-mappable class",
+   "n": 780,
+   "hits": 87,
+   "control_mean": 45.8,
+   "lift": 1.9,
+   "control_hits": [
+    44,
+    30,
+    51,
+    54,
+    33,
+    40,
+    62,
+    28,
+    41,
+    44,
+    52,
+    35,
+    44,
+    46,
+    38,
+    42,
+    70,
+    61,
+    37,
+    56,
+    44,
+    33,
+    64,
+    35,
+    62,
+    42,
+    38,
+    51,
+    49,
+    48
+   ],
+   "volume_baseline_other_services": {
+    "hits": 407,
+    "control_mean": 318.1,
+    "lift": 1.279
+   },
+   "lift_over_volume_baseline": 1.486,
+   "seasonal": {
+    "hits_by_year": {
+     "2023": 59,
+     "2024": 52,
+     "2025": 69
+    },
+    "mean": 60,
+    "lift": 1.45
+   },
+   "did_seasonal": {
+    "expected": 55.86,
+    "lift": 1.557,
+    "expected_max": 64.239
+   },
+   "did_random": {
+    "lift": 1.85
+   }
+  },
+  "planned_tender": {
+   "population": "pairs whose planned replacement is 'Kilpailutus' (tender)",
+   "n": 290,
+   "hits": 53,
+   "control_mean": 27.467,
+   "lift": 1.93,
+   "control_hits": [
+    28,
+    16,
+    33,
+    30,
+    20,
+    25,
+    36,
+    20,
+    26,
+    25,
+    33,
+    23,
+    23,
+    27,
+    23,
+    27,
+    40,
+    35,
+    24,
+    33,
+    28,
+    23,
+    35,
+    23,
+    36,
+    27,
+    21,
+    30,
+    27,
+    27
+   ],
+   "volume_baseline_other_services": {
+    "hits": 165,
+    "control_mean": 136.7,
+    "lift": 1.207
+   },
+   "lift_over_volume_baseline": 1.599,
+   "seasonal": {
+    "hits_by_year": {
+     "2023": 37,
+     "2024": 30,
+     "2025": 38
+    },
+    "mean": 35,
+    "lift": 1.514
+   },
+   "did_seasonal": {
+    "expected": 32.585,
+    "lift": 1.627,
+    "expected_max": 35.378
+   },
+   "did_random": {
+    "lift": 1.879
+   }
+  },
+  "planned_tender_by_2027": {
+   "population": "pairs planning a tender with target date <= 2027-12-31",
+   "n": 29,
+   "hits": 15,
+   "control_mean": 5.367,
+   "lift": 2.795,
+   "control_hits": [
+    8,
+    2,
+    7,
+    7,
+    4,
+    4,
+    7,
+    4,
+    3,
+    6,
+    6,
+    4,
+    5,
+    6,
+    4,
+    4,
+    7,
+    7,
+    4,
+    9,
+    4,
+    4,
+    7,
+    4,
+    7,
+    4,
+    2,
+    7,
+    7,
+    7
+   ],
+   "volume_baseline_other_services": {
+    "hits": 19,
+    "control_mean": 17.2,
+    "lift": 1.105
+   },
+   "lift_over_volume_baseline": 2.529,
+   "seasonal": {
+    "hits_by_year": {
+     "2023": 7,
+     "2024": 7,
+     "2025": 3
+    },
+    "mean": 5.667,
+    "lift": 2.647
+   },
+   "did_seasonal": {
+    "expected": 5.276,
+    "lift": 2.843,
+    "expected_max": 6.517
+   },
+   "did_random": {
+    "lift": 2.721
+   }
+  }
+ },
+ "non_register": {
+  "pairs": 1816,
+  "window_hits": 237,
+  "seasonal_hits": {
+   "2023": 241,
+   "2024": 256,
+   "2025": 267
+  },
+  "seasonal_lift": 0.931,
+  "random_control_mean": 230.767,
+  "random_lift": 1.027
+ },
+ "contract_backtest": {
+  "population": "State Treasury in-house register, (buyer, service) pairs planning a tender (register snapshot 2026-11-23)",
+  "n": 290,
+  "hits": 53,
+  "control_mean": 35,
+  "lift": 1.514,
+  "window": "TED call/PIN by the buyer with the service's CPV, 2026-10-01..2026-11-28 (after the register closed 30.9.2026) vs the same calendar window in 2023, 2024, 2025",
+  "median_lead_days": null,
+  "control_max": 38.0,
+  "base_rate": "seasonal control [37, 30, 38]; buyers not on the register, same classes: 0.931 vs season, 1.027 vs random windows; difference-in-differences 1.627 (seasonal) to 1.879 (random windows); plain random-window lift 1.93"
+ }
+}

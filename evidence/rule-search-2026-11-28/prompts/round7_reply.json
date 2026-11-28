@@ -1,0 +1,179 @@
+{
+ "rules": [
+  {
+   "name": "PIN in maintenance and environment: same-field call",
+   "why": "Notices of planned maintenance, cleaning or environmental services are usually followed by a call for the same service once the market consultation ends.",
+   "trigger_type": "replacement_or_renewal",
+   "signal": {
+    "kind": "pin",
+    "cpv_prefix": [
+     "50",
+     "90"
+    ]
+   },
+   "anchor": "publication",
+   "window": [
+    60,
+    365
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.3
+   }
+  },
+  {
+   "name": "PIN in consulting and social services: same-field call",
+   "why": "Buyers announce business, education and social services in advance when they are redesigning a service, and the call for tenders follows within the year.",
+   "trigger_type": "strategy_or_programme",
+   "signal": {
+    "kind": "pin",
+    "cpv_prefix": [
+     "79",
+     "80",
+     "98"
+    ]
+   },
+   "anchor": "publication",
+   "window": [
+    60,
+    365
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.3
+   }
+  },
+  {
+   "name": "PIN in vehicles and equipment: same-field call",
+   "why": "Notices for vehicles, machinery and technical equipment reflect fleet or equipment replacement plans, and the purchase call follows once funding is set.",
+   "trigger_type": "end_of_life_or_capacity",
+   "signal": {
+    "kind": "pin",
+    "cpv_prefix": [
+     "34",
+     "42",
+     "31",
+     "30"
+    ]
+   },
+   "anchor": "publication",
+   "window": [
+    60,
+    365
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.3
+   }
+  },
+  {
+   "name": "PIN in food and supplies: call in same field later",
+   "why": "Buyers announce food, catering and general supply needs ahead of renewing the supply chain, and the call for the same goods follows.",
+   "trigger_type": "contract_expiry",
+   "signal": {
+    "kind": "pin",
+    "cpv_prefix": [
+     "15",
+     "55",
+     "39"
+    ]
+   },
+   "anchor": "publication",
+   "window": [
+    60,
+    365
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.3
+   }
+  },
+  {
+   "name": "Other-type buyer PIN: same-field call later",
+   "why": "Smaller or unclassified public bodies that publish a prior information notice tend to follow it with a call on the same subject.",
+   "trigger_type": "other",
+   "signal": {
+    "kind": "pin",
+    "buyer_kind": [
+     "other"
+    ]
+   },
+   "anchor": "publication",
+   "window": [
+    60,
+    365
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.3
+   }
+  },
+  {
+   "name": "PIN with a close-title call 3-12 months later",
+   "why": "A prior information notice with a nearly identical later call title is the buyer's own announcement of the procurement.",
+   "trigger_type": "strategy_or_programme",
+   "signal": {
+    "kind": "pin"
+   },
+   "anchor": "publication",
+   "window": [
+    90,
+    365
+   ],
+   "target": {
+    "same_cpv_digits": 2,
+    "title_sim_min": 0.5
+   }
+  },
+  {
+   "name": "Failed for funding or single bid: rerun in 2-12 months",
+   "why": "A procedure stopped for lack of funds, a buyer revision or a single admissible bid is often rerun after the budget or the requirements are reworked.",
+   "trigger_type": "rerun_after_failed_procedure",
+   "signal": {
+    "kind": "award",
+    "outcome": "failed",
+    "no_award_reason": [
+     "ins-fund",
+     "rev-buyer",
+     "rev-body",
+     "one-admis"
+    ]
+   },
+   "anchor": "publication",
+   "window": [
+    60,
+    365
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.4
+   }
+  },
+  {
+   "name": "Design services call leads to a works call",
+   "why": "A municipal call for design or engineering services (CPV 71) means a construction project is under way, and the works call follows once the plans are ready.",
+   "trigger_type": "new_building_or_renovation",
+   "signal": {
+    "kind": "cn",
+    "cpv_prefix": [
+     "71"
+    ],
+    "buyer_kind": [
+     "municipality",
+     "wellbeing_region",
+     "education"
+    ]
+   },
+   "anchor": "publication",
+   "window": [
+    90,
+    365
+   ],
+   "target": {
+    "cpv_prefix": [
+     "45"
+    ]
+   }
+  }
+ ]
+}

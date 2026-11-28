@@ -48,3 +48,17 @@ data/derived/reasons_*.jsonl
 # Build cache and generated segment map
 data/derived/cache/
 data/derived/segments.json
+
+# Packed into data/snapshots/ (restored by scripts/get_data.sh)
+evidence/backtest-rerun-2026-11-28/cases.json
+evidence/backtest-rerun-2026-11-28/input_can_results.json
+evidence/backtest-retender-variants-2026-11-28/input_can_modif.json
+evidence/backtest-retender-variants-2026-11-28/input_can_values.json
+evidence/inhouse-2026-11-28/register_querydata_page0.json
+evidence/inhouse-2026-11-28/register_raw.json
+evidence/inhouse-2026-11-28/ted_fi_calls_2023_2026.json
+# Raw tender/press text that can name officials: never published
+evidence/inhouse-2026-11-28/ted_fulltext.json
+evidence/inhouse-2026-11-28/scan_hits.jsonl
+evidence/inhouse-2026-11-28/ted_case_notices.json
+evidence/inhouse-2026-11-28/sources/

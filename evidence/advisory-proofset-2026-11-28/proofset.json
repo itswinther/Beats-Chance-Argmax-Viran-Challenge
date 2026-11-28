@@ -1,0 +1,219 @@
+{
+ "fetched_at": "2026-11-28T12:35:11",
+ "ted_notices_checked": [
+  "11255-2024",
+  "207825-2024",
+  "210810-2025",
+  "215109-2026",
+  "248174-2026",
+  "267626-2026",
+  "367882-2026",
+  "385220-2026",
+  "533050-2025",
+  "688870-2026",
+  "731061-2025",
+  "757560-2026",
+  "779282-2024",
+  "791579-2024"
+ ],
+ "cases": [
+  {
+   "case_id": "inhouse-taivassalo-ict",
+   "rule_id": "inhouse-law-transition",
+   "X": "2026-06-16",
+   "signal_source": "https://valtioneuvosto.fi/-/1410877/uusi-hankintalaki-voimaan-lisaa-kilpailua-julkisiin-hankintoihin",
+   "signal_title": "Procurement law amendment confirmed 16.6.2026 (in force 18.6.2026): existing in-house contracts below the 10 % ownership rule may run only until 30.6.2027 (exceptions to 2030)",
+   "quote": "Olemassa olevia sidosyksiköitä voidaan hyödyntää omistusosuudesta riippumatta 30.6.2027 saakka.",
+   "Y": "2026-11-02",
+   "tender_ref": "ted:FI:757560-2026",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/757560-2026",
+   "buyer": "Taivassalon kunta",
+   "buyer_id": "0139991-4",
+   "lead_days": 139,
+   "first_notice_viran": "2026-11-02",
+   "first_notice_ref": "ted:FI:757560-2026",
+   "lead_before_viran_days": 139,
+   "live_checks": [
+    "Y 757560-2026 cn-standard 2026-11-02",
+    "X is a non-TED source (date checked in its saved copy)"
+   ],
+   "status": "OK"
+  },
+  {
+   "case_id": "inhouse-sastamala-ict",
+   "rule_id": "inhouse-law-transition",
+   "X": "2026-06-16",
+   "signal_source": "https://valtioneuvosto.fi/-/1410877/uusi-hankintalaki-voimaan-lisaa-kilpailua-julkisiin-hankintoihin",
+   "signal_title": "Procurement law amendment confirmed 16.6.2026 (in force 18.6.2026): existing in-house contracts below the 10 % ownership rule may run only until 30.6.2027 (exceptions to 2030)",
+   "quote": "Olemassa olevia sidosyksiköitä voidaan hyödyntää omistusosuudesta riippumatta 30.6.2027 saakka.",
+   "Y": "2026-10-06",
+   "tender_ref": "ted:FI:688870-2026",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/688870-2026",
+   "buyer": "Sastamalan kaupunki Sastamalan Vuokratalot Oy Sastamalan kaupunki Sastamalan Vesi liikelaitos Punkalaitumen kunta Suomen kirjainstituutin säätiö Sastamalan Ruoka- ja Puhtauspalvelut Oy Servi Punkalaitumen Vuokra-asunnot Oy Kiinteistö Oy Sastamalan Palvelukiinteistöt Kiinteistö Oy Sastamalan Uima- ja Liikuntakeskus Sastamalan Lämpö Oy",
+   "buyer_id": "0144411-3",
+   "lead_days": 112,
+   "first_notice_viran": "2026-10-06",
+   "first_notice_ref": "ted:FI:688870-2026",
+   "lead_before_viran_days": 112,
+   "live_checks": [
+    "Y 688870-2026 cn-standard 2026-10-06",
+    "X is a non-TED source (date checked in its saved copy)"
+   ],
+   "status": "OK"
+  },
+  {
+   "case_id": "inhouse-polkka-finance-hr",
+   "rule_id": "inhouse-law-transition",
+   "X": "2026-02-05",
+   "signal_source": "https://valtioneuvosto.fi/-/1410877/hallitus-esittaa-lisaa-kilpailua-julkisiin-hankintoihin",
+   "signal_title": "Government proposal (press release 5.2.2026): a buyer must own at least 10 % of an in-house company to keep buying from it without tendering",
+   "quote": "Hallitus esittää, että hankintayksikön tulisi jatkossa omistaa vähintään 10 prosenttia yhtiömuotoisesta sidosyksiköstä, jotta hankintayksikkö voisi hyödyntää sidosyksiköitä tarvitsemiensa palvelujen ostamisessa.",
+   "Y": "2026-05-29",
+   "tender_ref": "ted:FI:367882-2026",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/367882-2026",
+   "buyer": "Pohjois-Karjalan hankintatoimi Polkka - Pohjois-Karjalan tukipalvelut oy",
+   "buyer_id": "0242746-2",
+   "lead_days": 113,
+   "first_notice_viran": "2026-03-24",
+   "first_notice_ref": "ted:FI:200932-2026 (pmc, checked live 12:37)",
+   "lead_before_viran_days": 47,
+   "live_checks": [
+    "Y 367882-2026 cn-standard 2026-05-29",
+    "X is a non-TED source (date checked in its saved copy)"
+   ],
+   "status": "CHECK: case says no Viran date; market consultation 200932-2026 on 24.3.2026 -> 47 d"
+  },
+  {
+   "case_id": "inhouse-kauniainen-payroll",
+   "rule_id": "inhouse-provider-privatised",
+   "X": "2025-06-23",
+   "signal_source": "https://www.inderes.fi/releases/sisapiiritieto-administer-ja-numera-palvelut-ovat-sopineet-sarastian-kunta-asiakkaiden-talous-palkka-ja-ohjelmistoliiketoiminnan-ostamisesta",
+   "signal_title": "Administer Oyj (listed, private) agrees to buy Sarastia's municipal-customer finance, payroll and software business from in-house company Numera Palvelut: its customers lose their in-house supplier",
+   "quote": "Asiakaskuntaan lukeutuu yli 100 kaupunkia ja kuntaa, suurista pieniin.",
+   "Y": "2026-06-04",
+   "tender_ref": "ted:FI:385220-2026",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/385220-2026",
+   "buyer": "Kauniaisten kaupunki",
+   "buyer_id": "0203026-2",
+   "lead_days": 346,
+   "first_notice_viran": "2026-03-30",
+   "first_notice_ref": "ted:FI:215109-2026",
+   "lead_before_viran_days": 280,
+   "live_checks": [
+    "Y 385220-2026 cn-standard 2026-06-04",
+    "X is a non-TED source (date checked in its saved copy)"
+   ],
+   "status": "CHECK: case says 346 d before Viran; corrected 280 d"
+  },
+  {
+   "case_id": "inhouse-vantaa-kerava-payroll",
+   "rule_id": "inhouse-court-ends-inhouse",
+   "X": "2024-03-15",
+   "signal_source": "https://www.kkv.fi/uploads/sites/2/paatos-nro-154-2024.pdf",
+   "signal_title": "Market Court MAO 154/2024 (15.3.2024): Vantaa-Kerava wellbeing county had no control over Sarastia Oy, so its in-house HR/payroll contracts must end 12 months after the ruling is final",
+   "quote": "Markkinaoikeus määrää Vantaan ja Keravan hyvinvointialueen ja Sarastia Oy:n välillä 20.1.2023 allekirjoitetut Vantaan ja Keravan hyvinvointialueen hallituksen 14.12.2022 tekemään päätökseen § 271 perustuvat henkilöstöhallinon tukipalveluja koskevat sopimukset päättymään 12 kuukauden kuluttua tämän markkinaoikeuden päätöksen lainvoimaiseksi tulosta.",
+   "Y": "2024-12-19",
+   "tender_ref": "ted:FI:779282-2024",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/779282-2024",
+   "buyer": "Vantaan ja Keravan hyvinvointialue",
+   "buyer_id": "3221356-1",
+   "lead_days": 279,
+   "first_notice_viran": "2024-12-19",
+   "first_notice_ref": "ted:FI:779282-2024",
+   "lead_before_viran_days": 279,
+   "live_checks": [
+    "Y 779282-2024 cn-standard 2024-12-19",
+    "X is a non-TED source (date checked in its saved copy)"
+   ],
+   "status": "OK"
+  },
+  {
+   "case_id": "inhouse-siun-tyoterveys-finance-hr",
+   "rule_id": "inhouse-law-transition",
+   "X": "2026-02-05",
+   "signal_source": "https://valtioneuvosto.fi/-/1410877/hallitus-esittaa-lisaa-kilpailua-julkisiin-hankintoihin",
+   "signal_title": "Government proposal (press release 5.2.2026): a buyer must own at least 10 % of an in-house company to keep buying from it without tendering",
+   "quote": "Hallitus esittää, että hankintayksikön tulisi jatkossa omistaa vähintään 10 prosenttia yhtiömuotoisesta sidosyksiköstä, jotta hankintayksikkö voisi hyödyntää sidosyksiköitä tarvitsemiensa palvelujen ostamisessa.",
+   "Y": "2026-04-13",
+   "tender_ref": "ted:FI:248174-2026",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/248174-2026",
+   "buyer": "Pohjois-Karjalan hankintatoimi Siun työterveys Oy",
+   "buyer_id": "0242746-2",
+   "lead_days": 67,
+   "first_notice_viran": "2026-04-13",
+   "first_notice_ref": "ted:FI:248174-2026",
+   "lead_before_viran_days": 67,
+   "live_checks": [
+    "Y 248174-2026 cn-standard 2026-04-13",
+    "X is a non-TED source (date checked in its saved copy)"
+   ],
+   "status": "CHECK: case says 119 d before Viran; corrected 67 d"
+  },
+  {
+   "case_id": "fitout-207825-2024-210810-2025",
+   "rule_id": "fitout-new-building",
+   "X": "2024-04-09",
+   "signal_source": "https://ted.europa.eu/en/notice/-/detail/207825-2024",
+   "signal_title": "Call for tenders, building construction: 'Kerava-Sipoo Liikuntahallien yleisurheilu- ja sisäpelihallin sekä jalkapallohallin rakennusurakka (KVR-urakkana)' (CPV 45000000, 45212220, 45000000)",
+   "quote": null,
+   "Y": "2025-04-02",
+   "tender_ref": "ted:210810-2025",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/210810-2025",
+   "buyer": "Kerava-Sipoo Liikuntahallit Oy",
+   "buyer_id": "3307983-5",
+   "lead_days": 358,
+   "first_notice_viran": "2025-04-02",
+   "first_notice_ref": "ted:210810-2025",
+   "lead_before_viran_days": 358,
+   "live_checks": [
+    "Y 210810-2025 cn-standard 2025-04-02",
+    "X 207825-2024 cn-standard 2024-04-09"
+   ],
+   "status": "OK"
+  },
+  {
+   "case_id": "retender-533050-2025-267626-2026",
+   "rule_id": "retender-1m",
+   "X": "2025-08-14",
+   "signal_source": "https://ted.europa.eu/en/notice/-/detail/533050-2025",
+   "signal_title": "Award notice: 'Hiekoitussepelin hankinta', contract ends 2026-04-30, value EUR 1,000,000",
+   "quote": null,
+   "Y": "2026-04-20",
+   "tender_ref": "ted:267626-2026",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/267626-2026",
+   "buyer": "Stara (Helsingin kaupungin rakentamispalveluliikelaitos)",
+   "buyer_id": "0201256-6",
+   "lead_days": 249,
+   "first_notice_viran": "2026-04-20",
+   "first_notice_ref": "ted:267626-2026",
+   "lead_before_viran_days": 249,
+   "live_checks": [
+    "Y 267626-2026 cn-standard 2026-04-20",
+    "X 533050-2025 can-standard 2025-08-14"
+   ],
+   "status": "OK"
+  },
+  {
+   "case_id": "rerun-11255-2024-791579-2024",
+   "rule_id": "rerun-failed",
+   "X": "2024-01-08",
+   "signal_source": "https://ted.europa.eu/en/notice/-/detail/11255-2024",
+   "signal_title": "Award notice: 'Ratatöiden rakennuttamispalvelut 2024-2028, puitejärjestely' had a lot closed without a winner (tch-pr-error)",
+   "quote": null,
+   "Y": "2024-12-23",
+   "tender_ref": "ted:791579-2024",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/791579-2024",
+   "buyer": "Väylävirasto",
+   "buyer_id": "1010547-1",
+   "lead_days": 350,
+   "first_notice_viran": "2024-12-23",
+   "first_notice_ref": "ted:791579-2024",
+   "lead_before_viran_days": 350,
+   "live_checks": [
+    "Y 791579-2024 cn-standard 2024-12-23",
+    "X 11255-2024 can-standard 2024-01-08"
+   ],
+   "status": "OK"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+== can_2026: 5310 notices
+  duration-period-value-lot                  1448  27.3%
+  contract-duration-start-date-lot           3175  59.8%
+  contract-duration-end-date-lot             2306  43.4%
+  contract-duration-period-oth-lot            854  16.1%
+  contract-conclusion-date                   4389  82.7%
+  winner-decision-date                       2321  43.7%
+  renewal-maximum-lot                        1162  21.9%
+  renewal-description-lot                     715  13.5%
+  option-description-lot                      645  12.1%
+  previous-notice-id-proc                    4110  77.4%
+  previous-planning-identifier-lot            204   3.8%
+  procedure-identifier                       5310 100.0%
+  buyer-identifier                           5310 100.0%
+  buyer-profile                                 0   0.0%
+  document-url-lot                              0   0.0%
+  framework-agreement-lot != none            1069  20.1%
+  computable end (end-date OR duration)     3748  70.6%
+  units: {'DAY': 84, 'MONTH': 1214, 'YEAR': 153, 'WEEK': 3}
+  oth: {'UNLIMITED': 732, 'UNKNOWN': 129}
+  framework values: {'none': 4196, 'fa-wo-rc': 508, 'fa-mix': 325, 'fa-w-rc': 242}
+  misaligned value/unit lengths: 0; duration vs cpv lengths differ: 1448; start vs end lengths differ: 3
+Traceback (most recent call last):
+  File "C:\Users\casim\AppData\Local\Temp\claude\0b1af016fd6a0ddf\f7d6628c-01cc-441c-8a89-26cfff245601\scratchpad\probe\q1_fields.py", line 32, in <module>
+    if ex: print("  renewal example:", ex[0]["publication-number"], ex[0]["renewal-maximum-lot"][:3], (ex[0].get("renewal-description-lot") or [None])[:1])
+                                                                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+KeyError: slice(None, 1, None)

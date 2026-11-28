@@ -1,0 +1,195 @@
+{
+ "rules": [
+  {
+   "name": "PIN in construction and real estate: close-title call",
+   "why": "A prior information notice for building or property work is usually followed by a call with almost the same title once the budget is approved.",
+   "trigger_type": "new_building_or_renovation",
+   "signal": {
+    "kind": "pin",
+    "cpv_prefix": [
+     "45",
+     "71",
+     "70"
+    ]
+   },
+   "anchor": "publication",
+   "window": [
+    90,
+    365
+   ],
+   "target": {
+    "same_cpv_digits": 2,
+    "title_sim_min": 0.5
+   }
+  },
+  {
+   "name": "PIN in energy, fuel and utilities: same-field call",
+   "why": "Energy and fuel buyers announce market plans in a PIN and then tender the same supply or service within a year.",
+   "trigger_type": "replacement_or_renewal",
+   "signal": {
+    "kind": "pin",
+    "cpv_prefix": [
+     "09",
+     "65",
+     "76",
+     "31"
+    ]
+   },
+   "anchor": "publication",
+   "window": [
+    60,
+    365
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.3
+   }
+  },
+  {
+   "name": "Municipal PIN in social and health: same-field call",
+   "why": "Municipalities signal care and social service purchases in a PIN, and the tender follows after council decisions.",
+   "trigger_type": "strategy_or_programme",
+   "signal": {
+    "kind": "pin",
+    "cpv_prefix": [
+     "85",
+     "80",
+     "98"
+    ],
+    "buyer_kind": [
+     "municipality",
+     "joint_authority",
+     "wellbeing_region"
+    ]
+   },
+   "anchor": "publication",
+   "window": [
+    60,
+    365
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.3
+   }
+  },
+  {
+   "name": "PIN with close title, 4-12 months, state and company",
+   "why": "State and company buyers publishing a PIN generally tender a near-identical title after market dialogue.",
+   "trigger_type": "other",
+   "signal": {
+    "kind": "pin",
+    "buyer_kind": [
+     "state",
+     "company",
+     "other"
+    ]
+   },
+   "anchor": "publication",
+   "window": [
+    90,
+    365
+   ],
+   "target": {
+    "title_sim_min": 0.5
+   }
+  },
+  {
+   "name": "Failed lot with no tenders: rerun in same CPV 4 digits",
+   "why": "A lot that got no tenders is rerun with changed terms, but not instantly, so the window starts after 60 days.",
+   "trigger_type": "rerun_after_failed_procedure",
+   "signal": {
+    "kind": "award",
+    "outcome": "failed",
+    "no_award_reason": [
+     "no-rece",
+     "one-admis",
+     "all-rej"
+    ]
+   },
+   "anchor": "publication",
+   "window": [
+    60,
+    365
+   ],
+   "target": {
+    "same_cpv_digits": 4,
+    "title_sim_min": 0.4
+   }
+  },
+  {
+   "name": "PIN in IT: call on software or systems with similar title",
+   "why": "An IT PIN reveals a planned system replacement; the later call often carries the system words in its title.",
+   "trigger_type": "end_of_life_or_capacity",
+   "signal": {
+    "kind": "pin",
+    "cpv_prefix": [
+     "48",
+     "72",
+     "30"
+    ]
+   },
+   "anchor": "publication",
+   "window": [
+    60,
+    365
+   ],
+   "target": {
+    "same_cpv_digits": 2,
+    "title_sim_min": 0.4
+   }
+  },
+  {
+   "name": "Long framework award ends: same-field call before end",
+   "why": "Multi-year frameworks of 36+ months must be retendered before the stated end, so the end date predicts the new call.",
+   "trigger_type": "contract_expiry",
+   "signal": {
+    "kind": "award",
+    "framework": true,
+    "duration_months_min": 36,
+    "end_months_min": 6,
+    "end_months_max": 30
+   },
+   "anchor": "contract_end",
+   "window": [
+    -365,
+    -30
+   ],
+   "target": {
+    "same_cpv_digits": 3
+   }
+  },
+  {
+   "name": "Building works award: later furniture or IT call",
+   "why": "A completed building award later requires furniture, equipment or IT fit-out purchased by the same owner.",
+   "trigger_type": "new_building_or_renovation",
+   "signal": {
+    "kind": "award",
+    "cpv_prefix": [
+     "45"
+    ],
+    "value_min_eur": 2000000,
+    "buyer_kind": [
+     "municipality",
+     "state",
+     "education",
+     "wellbeing_region"
+    ]
+   },
+   "anchor": "publication",
+   "window": [
+    90,
+    365
+   ],
+   "target": {
+    "cpv_prefix": [
+     "39",
+     "30",
+     "48",
+     "72",
+     "32",
+     "33"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,472 @@
+{
+ "fi_tenders_in_viran": 1615,
+ "candidates_reviewed": 99,
+ "current_provider_replaced": 4,
+ "labelled": {
+  "01a18e30-cd10-7c4b-b63c-a975033da6fb": {
+   "provider": "Sarastia Oy",
+   "service": "payroll + HR system",
+   "label": "call 2026-06-04 (case)"
+  },
+  "01a18e30-cd10-7b95-9bae-36a915128087": {
+   "provider": "Meita (Meidän IT ja talous Oy)",
+   "service": "finance + HR",
+   "label": "re-tender 2026-06-04 (case)"
+  },
+  "01a18e34-8e0b-7812-bae0-5dad4bf6a9b3": {
+   "provider": "Meita (Meidän IT ja talous Oy)",
+   "service": "ICT services",
+   "label": "PIN 2026-10-09 (case)"
+  },
+  "01a18e34-6d2e-7b3c-b802-15854221cde9": {
+   "provider": "Sarastia Oy",
+   "service": "finance + HR",
+   "label": "direct award for transition 2026-09-23; call pending (forward flag)"
+  }
+ },
+ "labelled_but_not_in_candidates": [],
+ "candidates": {
+  "01a18e2c-4266-7eec-9e8a-9a84702f8971": [
+   "sarastia"
+  ],
+  "01a18e2c-e665-732a-920e-b3b32e530e5c": [
+   "reg:Salpakierto Oy"
+  ],
+  "01a18e2c-f836-7859-beac-89608b54a11e": [
+   "reg:Numera Palvelut Oy"
+  ],
+  "01a18e2d-6e55-7458-bbf6-c2ae0781fb28": [
+   "reg:Numera Palvelut Oy"
+  ],
+  "01a18e2d-acac-7770-9fd6-0f4b468cae13": [
+   "tuomi_logistiikka"
+  ],
+  "01a18e2d-fc11-7034-865e-c6bb077004e8": [
+   "reg:Polkka - Pohjois-Karjalan tukipalvelut oy"
+  ],
+  "01a18e2e-7113-7b31-9378-f51df120507e": [
+   "fi_sidosyksikko"
+  ],
+  "01a18e2e-b956-7bbe-852c-ebde16f4c0da": [
+   "tuomi_logistiikka"
+  ],
+  "01a18e2e-cc3d-7fab-b0ad-1f21e6198cb5": [
+   "istekki"
+  ],
+  "01a18e2e-dfd2-7e63-ad91-b41f09cc94a8": [
+   "fi_sidosyksikko",
+   "reg:SK Hankintapalvelut Oy",
+   "reg:TAYS Sydänkeskus Oy"
+  ],
+  "01a18e2f-0c08-7a59-8212-40777e6fa452": [
+   "reg:Servica Oy",
+   "servica"
+  ],
+  "01a18e2f-1561-7ece-96e5-1e72eaeb06fc": [
+   "tuomi_logistiikka"
+  ],
+  "01a18e2f-1e88-765f-9944-ae999386e50a": [
+   "reg:Numera Palvelut Oy",
+   "sarastia"
+  ],
+  "01a18e2f-1e8b-7841-a396-5ff87439e9aa": [
+   "sarastia"
+  ],
+  "01a18e2f-1e8d-7fa2-8976-e9acfe9c444c": [
+   "sarastia"
+  ],
+  "01a18e2f-1e8e-75b8-bfa6-b01758ad2a55": [
+   "2m_it",
+   "istekki",
+   "reg:Istekki Oy",
+   "reg:Servica Oy",
+   "reg:Tiera Oy",
+   "reg:Vaasan seudun Matkailu Oy",
+   "servica",
+   "tiera"
+  ],
+  "01a18e2f-2853-7bf0-a700-7328370ff59d": [
+   "fi_sidosyksikko",
+   "reg:SK Hankintapalvelut Oy",
+   "reg:TAYS Sydänkeskus Oy"
+  ],
+  "01a18e2f-30a4-7e71-9293-0daebbf178ee": [
+   "sarastia"
+  ],
+  "01a18e2f-42b8-711e-b837-d6b69da7ddee": [
+   "fi_sidosyksikko",
+   "reg:Monetra Keski-Suomi Oy",
+   "reg:Monetra Pirkanmaa Oy",
+   "reg:PPE-Köökki Oy",
+   "reg:PPP-Köökki Oy"
+  ],
+  "01a18e2f-42b8-7a38-b44c-14b228738a48": [
+   "sarastia"
+  ],
+  "01a18e2f-4cac-734e-b164-a4bb66e46d8a": [
+   "fi_sidosyksikko"
+  ],
+  "01a18e2f-4caf-7230-9095-168eb3062d02": [
+   "tuomi_logistiikka"
+  ],
+  "01a18e2f-6b16-7d77-ae4a-68ea8d6ae6c9": [
+   "reg:Saimaan Tukipalvelut Oy"
+  ],
+  "01a18e2f-6b17-7776-8e5b-d0f6dc8a9610": [
+   "reg:Riikinvoima Oy"
+  ],
+  "01a18e2f-8938-7e6c-b068-2b0b6c081730": [
+   "tuomi_logistiikka"
+  ],
+  "01a18e2f-cec8-75fc-8faf-741dc50e54eb": [
+   "reg:Polkka - Pohjois-Karjalan tukipalvelut oy"
+  ],
+  "01a18e2f-e99a-70ad-a6ca-c4f94060b2ce": [
+   "reg:Servica Oy",
+   "servica"
+  ],
+  "01a18e30-2598-78e2-a7a0-f7f7fe06f5fa": [
+   "monetra"
+  ],
+  "01a18e30-259d-77c0-8bcd-bae6e1bc3ef0": [
+   "reg:Ab Stormossen Oy",
+   "reg:Botniarosk Oy Ab",
+   "reg:Jätekukko Oy",
+   "reg:Keräämö Oy",
+   "reg:Kierrätysyhtiö Rippee Oy",
+   "reg:Kiertokaari Oy",
+   "reg:Kymenlaakson Jäte Oy",
+   "reg:Lounais-Suomen Jätehuolto Oy",
+   "reg:Napapiirin Residuum Oy",
+   "reg:Salpakierto Oy",
+   "reg:Sammakkokangas Oy",
+   "reg:Vestia Oy"
+  ],
+  "01a18e30-38ee-7535-bc79-835e5449e9d3": [
+   "istekki",
+   "reg:Istekki Oy",
+   "tuomi_logistiikka"
+  ],
+  "01a18e30-4057-76f3-a7c0-cc3e7294f8dd": [
+   "istekki",
+   "reg:Istekki Oy",
+   "tuomi_logistiikka"
+  ],
+  "01a18e30-4057-792f-b621-bfef9d2d5f1f": [
+   "fi_sidosyksikko",
+   "istekki",
+   "monetra",
+   "reg:Istekki Oy",
+   "reg:Järviseudun Työterveys Oy",
+   "reg:Mestar Kuopio Oy",
+   "reg:Sakupe Oy",
+   "reg:Servica Oy",
+   "servica"
+  ],
+  "01a18e30-405a-7c24-80ae-429b318174a5": [
+   "tuomi_logistiikka"
+  ],
+  "01a18e30-405c-715a-ab14-8ada9f3508b3": [
+   "istekki",
+   "reg:Esko Systems Oy",
+   "reg:Istekki Oy",
+   "reg:Numera Palvelut Oy",
+   "reg:PPP-Köökki Oy",
+   "reg:UNA Oy"
+  ],
+  "01a18e30-49d2-7a9e-88a0-aaea72c42673": [
+   "fi_sidosyksikko",
+   "istekki",
+   "monetra",
+   "reg:Istekki Oy",
+   "reg:Järviseudun Työterveys Oy",
+   "reg:Mestar Kuopio Oy",
+   "reg:Sakupe Oy",
+   "reg:Servica Oy",
+   "servica"
+  ],
+  "01a18e30-509d-720e-805c-d720ebbf22f9": [
+   "kaarea"
+  ],
+  "01a18e30-50a0-7cab-91af-01f2129feb75": [
+   "hyvil",
+   "sarastia"
+  ],
+  "01a18e30-50a2-7cfe-9b54-79d96699cd51": [
+   "sansia"
+  ],
+  "01a18e30-590a-7756-9e5e-1d5e0cb524ca": [
+   "fi_sidosyksikko"
+  ],
+  "01a18e30-689c-78ba-8e91-9573584c492e": [
+   "reg:UNA Oy"
+  ],
+  "01a18e30-689e-71e3-ba1b-5225a09b1d51": [
+   "fi_sidosyksikko"
+  ],
+  "01a18e30-68a1-7337-841d-81eba375b34c": [
+   "reg:Pirkanmaan Voimia Oy",
+   "voimia"
+  ],
+  "01a18e30-6f8e-7ddc-8aaf-7b921a3ae101": [
+   "fi_sidosyksikko",
+   "istekki"
+  ],
+  "01a18e30-6f90-7868-95ab-e7440e9c47b4": [
+   "fi_sidosyksikko",
+   "reg:Meidän IT ja talous Oy",
+   "sarastia"
+  ],
+  "01a18e30-777d-702c-ab84-084a2d859139": [
+   "fi_sidosyksikko"
+  ],
+  "01a18e30-7780-76ae-8fd5-6c28251aa6a3": [
+   "reg:Servica Oy",
+   "servica"
+  ],
+  "01a18e30-7783-75ad-841c-ed8f5f0b11ab": [
+   "reg:Polkka - Pohjois-Karjalan tukipalvelut oy"
+  ],
+  "01a18e30-7784-7675-bcbf-38e1cf5a18a2": [
+   "reg:Servica Oy",
+   "servica"
+  ],
+  "01a18e30-7786-7471-b7a3-5ad387566e6c": [
+   "tuomi_logistiikka"
+  ],
+  "01a18e30-7e26-748b-8e88-8ec033f29328": [
+   "reg:UNA Oy"
+  ],
+  "01a18e30-8692-79d8-8aec-4b6a7db05a86": [
+   "2m_it",
+   "fi_sidosyksikko",
+   "istekki",
+   "monetra",
+   "reg:2M-IT Oy",
+   "reg:Certia Oy",
+   "reg:Istekki Oy",
+   "reg:Järvinet Oy",
+   "reg:Kaakkois-Suomen Tieto Oy",
+   "reg:Kiertokapula Oy",
+   "reg:Kymijoen Ravintopalvelut Oy",
+   "reg:LapIT Oy",
+   "reg:Lappica Oy",
+   "reg:Meidän IT ja talous Oy",
+   "reg:Mico Botnia Oy Ab",
+   "reg:Monetra Oy",
+   "reg:Monetra Pohjois-Savo Oy",
+   "reg:Pirkanmaan Voimia Oy",
+   "reg:Prizztech Oy",
+   "reg:Riikinvoima Oy",
+   "reg:Saimaan Tukipalvelut Oy",
+   "reg:Savon ICT-palvelut Oy",
+   "reg:Servica Oy",
+   "reg:Suupohjan Seutupalvelukeskus Oy",
+   "reg:Tempore henkilöstöpalvelut Oy",
+   "reg:Tiera Oy",
+   "sansia",
+   "sarastia",
+   "servica",
+   "tiera",
+   "tuomi_logistiikka",
+   "voimia"
+  ],
+  "01a18e30-8693-7619-9eb7-174e7d481441": [
+   "reg:Järviseudun Työterveys Oy"
+  ],
+  "01a18e30-8694-7553-a5d0-9669820cce23": [
+   "sarastia"
+  ],
+  "01a18e30-8694-76cd-9f80-01a420a5a234": [
+   "reg:Meidän IT ja talous Oy"
+  ],
+  "01a18e30-8695-7357-b2be-efd9557c9045": [
+   "tuomi_logistiikka"
+  ],
+  "01a18e30-8697-757c-aa53-fd2c131dad4d": [
+   "fi_sidosyksikko",
+   "istekki",
+   "monetra",
+   "reg:Istekki Oy",
+   "reg:Järviseudun Työterveys Oy",
+   "reg:Meidän IT ja talous Oy",
+   "reg:Mestar Kuopio Oy",
+   "reg:Sakupe Oy",
+   "reg:Servica Oy",
+   "servica"
+  ],
+  "01a18e30-8dfd-7509-8c87-fe3217c605fb": [
+   "monetra"
+  ],
+  "01a18e30-963d-7b96-93e4-3dc96ad9fd64": [
+   "fi_sidosyksikko"
+  ],
+  "01a18e30-963d-7d9d-b369-19229a477cea": [
+   "reg:Alerte Ab Oy",
+   "reg:TeeSe Botnia Oy Ab"
+  ],
+  "01a18e30-9e5c-755f-9a0f-7f2f5b27cb49": [
+   "fi_sidosyksikko"
+  ],
+  "01a18e30-9e5d-7c8a-9a6e-c120980eac28": [
+   "reg:Saimaan Tukipalvelut Oy"
+  ],
+  "01a18e30-9e5e-71d7-b244-a8b58ee26ff9": [
+   "fimlab",
+   "reg:Fimlab Laboratoriot Oy",
+   "reg:Pirkanmaan Voimia Oy",
+   "reg:SK Hankintapalvelut Oy",
+   "reg:TAYS Sydänkeskus Oy",
+   "voimia"
+  ],
+  "01a18e30-9e5f-7381-83eb-43d470399c24": [
+   "meita"
+  ],
+  "01a18e30-a696-7789-87a0-db53b3ec272c": [
+   "sarastia"
+  ],
+  "01a18e30-a699-7921-ab98-8a9e52734999": [
+   "fimlab",
+   "istekki",
+   "kaarea",
+   "reg:Certia Oy",
+   "reg:DigiFinland Oy",
+   "reg:Istekki Oy",
+   "reg:Kiertokapula Oy",
+   "reg:Savon ICT-palvelut Oy",
+   "reg:Servica Oy",
+   "servica"
+  ],
+  "01a18e30-a69c-7dc8-9eb3-e44f1e28fdc5": [
+   "reg:Järviseudun Työterveys Oy"
+  ],
+  "01a18e30-ae5e-7b30-a4a5-69615536d820": [
+   "fi_sidosyksikko"
+  ],
+  "01a18e30-ae62-74ad-b5c9-d24e9a2c6497": [
+   "istekki",
+   "reg:Istekki Oy",
+   "tuomi_logistiikka"
+  ],
+  "01a18e30-b52b-7dac-bb1d-835fc6697800": [
+   "reg:TeeSe Botnia Oy Ab"
+  ],
+  "01a18e30-b52c-77ec-a3e9-abcaa7f2abf4": [
+   "fimlab",
+   "reg:Fimlab Laboratoriot Oy"
+  ],
+  "01a18e30-bdcb-7e4e-bb1a-02ab778a0a17": [
+   "tuomi_logistiikka"
+  ],
+  "01a18e30-bdd0-78d5-b1d1-c7585c6ecfe5": [
+   "sarastia"
+  ],
+  "01a18e30-bdd0-79e4-a07a-19acf7984f0f": [
+   "reg:TeeSe Botnia Oy Ab"
+  ],
+  "01a18e30-c467-75d7-b9c9-d74ebd6dd9c3": [
+   "reg:Servica Oy",
+   "servica"
+  ],
+  "01a18e30-cd0a-7814-90df-fdb6a319a6ed": [
+   "reg:Polkka - Pohjois-Karjalan tukipalvelut oy"
+  ],
+  "01a18e30-cd0a-7fdc-97b9-1d9ecf784302": [
+   "2m_it"
+  ],
+  "01a18e30-cd0d-79bd-8d3b-242a828595e3": [
+   "istekki",
+   "reg:Istekki Oy",
+   "tuomi_logistiikka"
+  ],
+  "01a18e30-cd10-7b95-9bae-36a915128087": [
+   "meita",
+   "reg:Siun työterveys Oy"
+  ],
+  "01a18e30-cd10-7c4b-b63c-a975033da6fb": [
+   "sarastia"
+  ],
+  "01a18e33-0d0e-7b19-8238-61183d433b3a": [
+   "fi_sidosyksikko"
+  ],
+  "01a18e33-d940-7059-b57b-1ee844c5495b": [
+   "reg:Servica Oy",
+   "servica"
+  ],
+  "01a18e33-f26d-7d04-b786-3a4e8702d55f": [
+   "istekki",
+   "reg:Istekki Oy",
+   "tuomi_logistiikka"
+  ],
+  "01a18e33-fbc0-70e1-9a53-f0fb7f847735": [
+   "fi_sidosyksikko"
+  ],
+  "01a18e33-fbc3-7951-a5cc-5db770d33b1d": [
+   "tuomi_logistiikka"
+  ],
+  "01a18e33-fbc5-7cfc-8b26-e5daaa13cded": [
+   "reg:Esko Systems Oy",
+   "reg:Kiertokaari Oy",
+   "reg:Kuntien Hetapalvelut Oy",
+   "reg:Monetra Keski-Suomi Oy",
+   "reg:Monetra Oy",
+   "reg:Monetra Pirkanmaa Oy",
+   "reg:Monetra Pohjois-Savo Oy",
+   "reg:PPE-Köökki Oy",
+   "reg:PPP-Köökki Oy"
+  ],
+  "01a18e34-1123-7c51-89ee-34c9f430043f": [
+   "monetra",
+   "reg:Monetra Oy"
+  ],
+  "01a18e34-1cda-7743-9d2a-1e05aeb32843": [
+   "sansia"
+  ],
+  "01a18e34-2bf6-725e-bdf6-4194c9aee49c": [
+   "monetra",
+   "reg:Monetra Oulu Oy"
+  ],
+  "01a18e34-2bf7-7350-8b10-b19e56c11d5d": [
+   "istekki",
+   "reg:Istekki Oy",
+   "tuomi_logistiikka"
+  ],
+  "01a18e34-3fa1-715d-8dfa-4b4f0dd3f96e": [
+   "reg:TeeSe Botnia Oy Ab"
+  ],
+  "01a18e34-49d8-72cb-b329-59d467fc22e9": [
+   "istekki",
+   "reg:Istekki Oy",
+   "tuomi_logistiikka"
+  ],
+  "01a18e34-5c39-78c6-a30d-29a0fefce17c": [
+   "monetra"
+  ],
+  "01a18e34-6d2e-7b3c-b802-15854221cde9": [
+   "fi_sidosyksikko",
+   "reg:Numera Palvelut Oy",
+   "sarastia"
+  ],
+  "01a18e34-6d33-7b38-900f-c253a859e570": [
+   "monetra",
+   "reg:Monetra Oulu Oy"
+  ],
+  "01a18e34-6d35-744f-b860-16f91343fb23": [
+   "2m_it",
+   "reg:2M-IT Oy"
+  ],
+  "01a18e34-7e86-79b5-b21a-e8ab215e85c1": [
+   "monetra"
+  ],
+  "01a18e34-8e09-781c-810e-c9b4af09ca7e": [
+   "monetra",
+   "reg:Monetra Oulu Oy"
+  ],
+  "01a18e34-8e0b-7812-bae0-5dad4bf6a9b3": [
+   "reg:Meidän IT ja talous Oy"
+  ],
+  "01a1f794-8161-776f-b473-f6847ec9b562": [
+   "fi_sidosyksikko"
+  ]
+ }
+}

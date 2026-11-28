@@ -1,0 +1,56 @@
+Trigger clusters from 861 mined tenders (564 FI, 297 other); 309 with a verified reason or failed previous procedure. Share = tenders in cluster / mined.
+rank cluster                            n  share   FI  oth dated  datable source to watch
+1    replacement_end_of_life           83   9.6%   57   26    14  no  the award notice for the current system (its year) and vendor end-of-support dates
+       - hilma:FI:19687_20250128 (2025-01-28) "Www.kansallismuseo.fi-sivusto on uudistettu edellisen kerran vuonna 2018." https://www.hankintailmoitukset.fi/fi/public/procedure/13530/enotice/19687/
+       - hilma:FI:43732_20260320 (2026-03-20) "Urakassa ilmanvaihtokoneiden nykyiset AC-puhaltimet uusitaan EC-puhallinseiniksi laitoksen toimintavarmuuden parantamiseksi." https://www.hankintailmoitukset.fi/fi/public/procedure/29155/enotice/43732/
+2    new_building                      73   8.5%   52   21    15  yes municipal investment decision, building permit, or the construction contract award notice
+       - hilma:FI:30283_20250921 (2025-09-21) "Työterveyslaitos muuttaa nykyisistä toimitiloista Topeliuksenkadulta uusiin tiloihin keväällä 2026 Panuntielle." https://www.hankintailmoitukset.fi/fi/public/procedure/20206/enotice/30283/
+       - hilma:FI:42300_20260227 (2026-02-27) "Teuvo Pakkalan koulun peruskorjaus valmistuu syksyllä 2026." https://www.hankintailmoitukset.fi/fi/public/procedure/28185/enotice/42300/
+3    strategy_or_programme             59   6.9%   36   23     4  no  published strategies, programme decisions, project plans (council minutes)
+       - hilma:FI:19687_20250128 (2025-01-28) "Suomen kansallismuseon toiminta on muuttunut ja kehittynyt vuoden 2018 jälkeen ja on herännyt uusia tarpeita palvella erilaisia kohderyhmiä " https://www.hankintailmoitukset.fi/fi/public/procedure/13530/enotice/19687/
+       - hilma:FI:50913_20260606 (2026-06-06) "Vuonna 2023 käynnistyi Palkkaturvajärjestelmän uudistushanke, jonka tavoitteena on modernisoida ja uudistaa arkkitehtuuri ja parantaa käsitt" https://www.hankintailmoitukset.fi/fi/public/procedure/33825/enotice/50913/
+4    rerun                             36   4.2%   31    5     7  yes TED/national notice of the earlier procedure (cancellation or 'not awarded' result) and the buyer's procurement decision
+       - hilma:FI:12608_20240807 (2024-08-07) "Ostopalvelulla tuotettua lomituspalvelua maatalousyrittäjien lomituspalvelujen toteuttamiseksi tarvitaan lisää." https://www.hankintailmoitukset.fi/fi/public/procedure/9166/enotice/12608/
+       - hilma:FI:30283_20250921 (2025-09-21) "Tästä hankinnasta julkaistiin hankintailmoitus keväällä, mutta hankinta jouduttiin harmillisesti keskeyttämään." https://www.hankintailmoitukset.fi/fi/public/procedure/20206/enotice/30283/
+5    contract_expiry                   28   3.3%   17   11    16  yes previous award notice (TED/Hilma) with contract duration or end date
+       - hilma:FI:41727_20260222 (2026-02-22) "Hankinta korvaa 5.8.2026 päättyvät vanhat sopimukset." https://www.hankintailmoitukset.fi/fi/public/procedure/27826/enotice/41727/
+       - hilma:FI:54910_20260816 (2026-08-16) "The Customer's current SAP SuccessFactors subscription agreement expires on 30 September 2026." https://www.hankintailmoitukset.fi/fi/public/procedure/35972/enotice/54910/
+6    budget_or_investment_programme    27   3.1%   20    7     5  yes council/board budget and investment programme (minutes, published annually)
+       - ted:FI:236446-2026 (2026-04-08) "Tämä tarjouspyyntö on ehdollinen siten, että hankinta toteutetaan, mikäli sille on varattu riittävä määräraha vuosien 2026 ja 2027 talousarv" https://ted.europa.eu/en/notice/-/detail/236446-2026
+       - ted:FI:38472-2026 (2026-01-19) "Keusotella on kohteeseen lainanottovaltuutus 16Me saatu vuodelle 2024." https://ted.europa.eu/en/notice/-/detail/38472-2026
+7    eu_or_grant_funding               22   2.6%   14    8     4  yes funding decision registers (kohesio.ec.europa.eu, national EU-fund portals, Business Finland, ministry grant decisions)
+       - catalonia:ES:300844207 (2026-07-27) "Aquesta contractació compta amb el suport del Servei català de la Salut en el marc dels ajuts PERT." https://contractaciopublica.cat/ca/detall-publicacio/68e0089b-844e-4ad5-9de8-012cf58add4a/300844207
+       - ezamowienia:PL:2026/BZP 00410355/01 (2026-08-27) "realizowanego na podstawie umowy nr FENX.06.01-IP.03-0001/23-00/1374/2024/17 zawartej w dniu 27.03.2024 roku" https://ezamowienia.gov.pl/mo-client-board/bzp/notice-details/08df042a-da37-0265-ab56-9400012f2316
+8    earlier_notice                    17   2.0%   12    5     2  yes TED prior information notices and market consultation notices (Viran already tracks these; here as the buyer's own words)
+       - hilma:FI:56961_20260913 (2026-09-13) "Fintraffic Tie Oy on aiemmin 21.4.2026" https://www.hankintailmoitukset.fi/fi/public/procedure/37141/enotice/56961/
+       - ted:FI:591402-2026 (2026-08-27) "Hankinnasta on julkaistu ennakkoilmoitus huhtikuussa 2026, jonka yhteydessä hankintayksikkö on toteuttanut markkinavuoropuhelun." https://ted.europa.eu/en/notice/-/detail/591402-2026
+9    organisational_change             10   1.2%    4    6     4  yes council or government decisions on the reorganisation
+       - ted:FI:305322-2026 (2026-05-05) "Valtioneuvostoon perustetaan 1.7.2026 lukien uusi valtioneuvoston viestintäosasto, joka huolehtii" https://ted.europa.eu/en/notice/-/detail/305322-2026
+       - ted:FI:328169-2026 (2026-05-13) "Valtioneuvostoon perustetaan 1.7.2026 lukien uusi valtioneuvoston viestintäosasto, joka huolehtii valtioneuvoston ja sen ministeriöiden vies" https://ted.europa.eu/en/notice/-/detail/328169-2026
+10   law_or_reform                      9   1.0%    7    2     4  yes legislation and rulings (Finlex, EUR-Lex, government bills, Market Court / KKV decisions)
+       - hilma:FI:1810_20231112 (2023-11-12) "According to Section 32 of the Finnish Tobacco Act (549/2016), the retail packages of tobacco products must bear a unique identifier intende" https://www.hankintailmoitukset.fi/fi/public/procedure/1590/enotice/1810/
+       - ted:FI:340804-2026 (2026-05-19) "Aluevaltuuston 9.12.2025 tekemästä vuoden 2026 talousarviosta ja toisen vaiheen palveluverkosta on tehty aluevalituksia." https://ted.europa.eu/en/notice/-/detail/340804-2026
+11   other                             25   2.9%   20    5     0  no  none identified
+       - hilma:FI:101770_20220525 (2022-05-25) "HUS pyrkii tällä dynaamisella hankintajärjestelmällä hankkimaan sellaisia terveydenhuollon ja sen tukitoimintojen laitteita ja laitesidonnai" https://www.hankintailmoitukset.fi/fi/public/procurement/71195/notice/101770/overview
+       - hilma:FI:16557_20241112 (2024-11-12) "Maanmittauslaitos hankkii metsuripalveluja maanmittaustoimituksissa muodostuvien uusien metsärajojen avaamiseen." https://www.hankintailmoitukset.fi/fi/public/procedure/11632/enotice/16557/
+
+In-house incumbents (verified quote): 6
+  hilma:FI:51490_20260614 Istekki Oy (provides maintenance and technical upkeep of Pirha's equipment; does not appear to supply the device being tendered) https://www.hankintailmoitukset.fi/fi/public/procedure/34144/enotice/51490/
+  ted:FI:376628-2026 Istekki Oy (provides maintenance and upkeep of Coxa Oy's devices under outsourcing) https://ted.europa.eu/en/notice/-/detail/376628-2026
+  hilma:FI:51024_20200717 Sysmän kunta's own staff (about 95 full-time agricultural relief workers) https://www.hankintailmoitukset.fi/fi/notice/51024
+  ted:FI:385220-2026 Sarastia Oy (HR and payroll system; part of the payroll service is also bought from Sarastia). Payroll is otherwise done by the city's own four payroll clerks (3.6 FTE). https://ted.europa.eu/en/notice/-/detail/385220-2026
+  hilma:FI:48783_20260511 Istekki Oy https://www.hankintailmoitukset.fi/fi/public/procedure/32493/enotice/48783/
+  ted:IE:696405-2026 Council's own in-house Community Wardens (enforcement in Clane, Kilcock and Sallins only) https://ted.europa.eu/en/notice/-/detail/696405-2026
+
+Assignment rules (pass 1: first cluster whose types contain the trigger type, the EU cluster also needs its regex; pass 2: first regex hit over upstream_event + quote):
+  rerun: types=['rerun_after_failed_procedure'] regex=keskeyt|hylät|uudelleenkilpailu|uudelleen kilpailu|re-?tender|re-?run|cancel|annul|no (valid )?(bids|tenders)|single (bid|tender)|unsuccessful|aiemp\w* hankin|previous (procurement|procedure|tender)|earlier (procurement|procedure|tender)|avbr|avlys|aufgehoben|infructueu|desiert|unieważn|deserta
+  earlier_notice: types=[] regex=ennakkoilmoitu|prior information|\bpin\b|markkinavuoropuhel|markkinakartoit|market (dialogue|consultation|survey)|\brfi\b|tietopyyn|förhandsannons|marknadsdialog|markedsdialog|veiledende kunngjøring|vorinformation|markterkundung|avis de préinformation|sourcing|anuncio previo|consulta preliminar|replaces? (the )?(earlier|previous) notice|korvaa .*aiemman
+  contract_expiry: types=['contract_expiry'] regex=contract (ends|expires|expiring|end)|current contract|existing contract|framework (agreement )?(ends|expires)|sopimus päätty|sopimuskausi päätty|löper ut|utløper|läuft aus|arrive à échéance|vence el contrato
+  new_building: types=['new_building_or_renovation'] regex=new (building|school|hospital|daycare|campus|wing)|construction of|renovation|refurbish|extension of the|uudisrakennu|peruskorja|laajennu|nybygg|ombygg|neubau|sanierung|construction neuve|réhabilitation|obra nueva|nieuwbouw
+  eu_or_grant_funding: types=['funding_decision'] regex=\beu\b|european|erdf|efre|feder|esf|jtf|just transition|rrf|recovery and resilience|next ?generation|pnrr|\bprr\b|\bkpo\b|interreg|horizon|\bcef\b|ccei|cohesion|structural fund|grant|subsid|avustus|tilskud|bidrag|förder|business finland|leader|maaseuturahasto|rahasto
+  budget_or_investment_programme: types=['funding_decision'] regex=budget|investment (programme|program|plan)|investointi|talousarvio|capital plan
+  law_or_reform: types=['law_or_regulation', 'legal_or_court'] regex=\blaw\b|\bact\b|directive|regulation|decree|legislat|\breform|ruling|\bcourt\b|\blaki|\blain\b|asetus|\blag\b|gesetz|\bloi\b|\bley\b|nis2|gdpr
+  organisational_change: types=['organisational_change'] regex=merger|merge|reorganis|new (unit|organisation|authority|agency)|wellbeing services county|hyvinvointialue|yhdisty|fusion
+  replacement_end_of_life: types=['end_of_life_or_capacity', 'replacement_or_renewal'] regex=replac|renew|end of (life|support)|obsolete|outdated|worn|decommission|korva|vanhen|ersätt|erstatt|ersetz|remplac|sustitu
+  strategy_or_programme: types=['strategy_or_programme'] regex=strateg|programme|program|roadmap|tiekartta|agenda|project|hanke
+  other: types=[] regex=.

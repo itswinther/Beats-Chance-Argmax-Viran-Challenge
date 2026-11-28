@@ -1,0 +1,3896 @@
+[
+ {
+  "buyer": [
+   "Turun kaupunki"
+  ],
+  "buyer_id": [
+   "0204819-8"
+  ],
+  "signal": {
+   "notice": "618216-2024",
+   "published": "2024-10-14",
+   "title": "Puutavara ja rakennuslevyt",
+   "url": "https://ted.europa.eu/en/notice/-/detail/618216-2024"
+  },
+  "tender": {
+   "notice": "683481-2025",
+   "published": "2025-10-17",
+   "title": "Puutavara ja rakennuslevyt",
+   "url": "https://ted.europa.eu/en/notice/-/detail/683481-2025"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -14,
+  "signal_lead_days": 368,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2025-10-17",
+  "lead_vs_viran_days": 368,
+  "predicted_end": "2025-10-31",
+  "how": "end-date",
+  "value_eur": 300000.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -14
+ },
+ {
+  "buyer": [
+   "Pargas stad"
+  ],
+  "buyer_id": [
+   "0136082-5"
+  ],
+  "signal": {
+   "notice": "337296-2024",
+   "published": "2024-06-07",
+   "title": "Köp av platser inom småbarnspedagogik och förskoleundervisning",
+   "url": "https://ted.europa.eu/en/notice/-/detail/337296-2024"
+  },
+  "tender": {
+   "notice": "614064-2026",
+   "published": "2026-09-07",
+   "title": "Köp av platser inom småbarnspedagogik och förskoleundervisning",
+   "url": "https://ted.europa.eu/en/notice/-/detail/614064-2026"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": 39,
+  "signal_lead_days": 822,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2026-09-07",
+  "lead_vs_viran_days": 822,
+  "predicted_end": "2026-07-30",
+  "how": "end-date",
+  "value_eur": 7127698.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": 39
+ },
+ {
+  "buyer": [
+   "Pargas stad"
+  ],
+  "buyer_id": [
+   "0136082-5"
+  ],
+  "signal": {
+   "notice": "337296-2024",
+   "published": "2024-06-07",
+   "title": "Köp av platser inom småbarnspedagogik och förskoleundervisning",
+   "url": "https://ted.europa.eu/en/notice/-/detail/337296-2024"
+  },
+  "tender": {
+   "notice": "614064-2026",
+   "published": "2026-09-07",
+   "title": "Köp av platser inom småbarnspedagogik och förskoleundervisning",
+   "url": "https://ted.europa.eu/en/notice/-/detail/614064-2026"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": 39,
+  "signal_lead_days": 822,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2026-09-07",
+  "lead_vs_viran_days": 822,
+  "predicted_end": "2026-07-30",
+  "how": "end-date",
+  "value_eur": 7127698.0,
+  "variant": "R6/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": 39
+ },
+ {
+  "buyer": [
+   "Pargas stad"
+  ],
+  "buyer_id": [
+   "0136082-5"
+  ],
+  "signal": {
+   "notice": "337296-2024",
+   "published": "2024-06-07",
+   "title": "Köp av platser inom småbarnspedagogik och förskoleundervisning",
+   "url": "https://ted.europa.eu/en/notice/-/detail/337296-2024"
+  },
+  "tender": {
+   "notice": "614064-2026",
+   "published": "2026-09-07",
+   "title": "Köp av platser inom småbarnspedagogik och förskoleundervisning",
+   "url": "https://ted.europa.eu/en/notice/-/detail/614064-2026"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": 39,
+  "signal_lead_days": 822,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2026-09-07",
+  "lead_vs_viran_days": 822,
+  "predicted_end": "2026-07-30",
+  "how": "end-date",
+  "value_eur": 7127698.0,
+  "variant": "R6/>=1M-noround/all 2023-25",
+  "cn_minus_predicted_end_days": 39
+ },
+ {
+  "buyer": [
+   "Pargas stad"
+  ],
+  "buyer_id": [
+   "0136082-5"
+  ],
+  "signal": {
+   "notice": "337296-2024",
+   "published": "2024-06-07",
+   "title": "Köp av platser inom småbarnspedagogik och förskoleundervisning",
+   "url": "https://ted.europa.eu/en/notice/-/detail/337296-2024"
+  },
+  "tender": {
+   "notice": "614064-2026",
+   "published": "2026-09-07",
+   "title": "Köp av platser inom småbarnspedagogik och förskoleundervisning",
+   "url": "https://ted.europa.eu/en/notice/-/detail/614064-2026"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": 39,
+  "signal_lead_days": 822,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2026-09-07",
+  "lead_vs_viran_days": 822,
+  "predicted_end": "2026-07-30",
+  "how": "end-date",
+  "value_eur": 7127698.0,
+  "variant": "R5/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": 39
+ },
+ {
+  "buyer": [
+   "Tampereen kaupunki"
+  ],
+  "buyer_id": [
+   "0211675-2"
+  ],
+  "signal": {
+   "notice": "89030-2025",
+   "published": "2025-02-10",
+   "title": "Joukkoliikennepalvelut 2_2024, K83",
+   "url": "https://ted.europa.eu/en/notice/-/detail/89030-2025"
+  },
+  "tender": {
+   "notice": "595353-2026",
+   "published": "2026-08-28",
+   "title": "Joukkoliikenteen hankinta 2/2026",
+   "url": "https://ted.europa.eu/en/notice/-/detail/595353-2026"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": 42,
+  "signal_lead_days": 564,
+  "earliest_similar_pin": {
+   "notice": "334244-2025",
+   "published": "2025-05-23",
+   "title": "Joukkoliikennepalvelut 1_2025 K87,K88,K89",
+   "url": "https://ted.europa.eu/en/notice/-/detail/334244-2025",
+   "kind": "call"
+  },
+  "viran_earliest": "2025-05-23",
+  "lead_vs_viran_days": 102,
+  "predicted_end": "2026-07-17",
+  "how": "start+duration",
+  "value_eur": 110000.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": 42
+ },
+ {
+  "buyer": [
+   "Etelä-Pohjanmaan hyvinvointialue",
+   "Kokkaamo Ateriapalvelut Oy"
+  ],
+  "buyer_id": [
+   "3221323-8",
+   "3329087-6"
+  ],
+  "signal": {
+   "notice": "770803-2024",
+   "published": "2024-12-17",
+   "title": "Perunoiden hankinta kaudelle 1.12.2024 -30.11.2025",
+   "url": "https://ted.europa.eu/en/notice/-/detail/770803-2024"
+  },
+  "tender": {
+   "notice": "648482-2025",
+   "published": "2025-10-03",
+   "title": "Perunoiden hankinta kaudelle 1.12.2025 -30.11.2026",
+   "url": "https://ted.europa.eu/en/notice/-/detail/648482-2025"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -58,
+  "signal_lead_days": 290,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2025-10-03",
+  "lead_vs_viran_days": 290,
+  "predicted_end": "2025-11-30",
+  "how": "end-date",
+  "value_eur": 300000.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -58
+ },
+ {
+  "buyer": [
+   "Lahden kaupunki"
+  ],
+  "buyer_id": [
+   "0149669-3"
+  ],
+  "signal": {
+   "notice": "109487-2024",
+   "published": "2024-02-21",
+   "title": "Joukkoliikenteen tarjouskilpailu 2/2023, kohde 10",
+   "url": "https://ted.europa.eu/en/notice/-/detail/109487-2024"
+  },
+  "tender": {
+   "notice": "238189-2026",
+   "published": "2026-04-08",
+   "title": "Joukkoliikenteen tarjouskilpailu, kohde 18",
+   "url": "https://ted.europa.eu/en/notice/-/detail/238189-2026"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -60,
+  "signal_lead_days": 777,
+  "earliest_similar_pin": {
+   "notice": "334783-2024",
+   "published": "2024-06-06",
+   "title": "Joukkoliikenteen tarjouskilpailu 1/2024, kohde 2",
+   "url": "https://ted.europa.eu/en/notice/-/detail/334783-2024",
+   "kind": "call"
+  },
+  "viran_earliest": "2024-06-06",
+  "lead_vs_viran_days": 106,
+  "predicted_end": "2026-06-07",
+  "how": "end-date",
+  "value_eur": 3622013.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -60
+ },
+ {
+  "buyer": [
+   "Lahden kaupunki"
+  ],
+  "buyer_id": [
+   "0149669-3"
+  ],
+  "signal": {
+   "notice": "109487-2024",
+   "published": "2024-02-21",
+   "title": "Joukkoliikenteen tarjouskilpailu 2/2023, kohde 10",
+   "url": "https://ted.europa.eu/en/notice/-/detail/109487-2024"
+  },
+  "tender": {
+   "notice": "238189-2026",
+   "published": "2026-04-08",
+   "title": "Joukkoliikenteen tarjouskilpailu, kohde 18",
+   "url": "https://ted.europa.eu/en/notice/-/detail/238189-2026"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -60,
+  "signal_lead_days": 777,
+  "earliest_similar_pin": {
+   "notice": "334783-2024",
+   "published": "2024-06-06",
+   "title": "Joukkoliikenteen tarjouskilpailu 1/2024, kohde 2",
+   "url": "https://ted.europa.eu/en/notice/-/detail/334783-2024",
+   "kind": "call"
+  },
+  "viran_earliest": "2024-06-06",
+  "lead_vs_viran_days": 106,
+  "predicted_end": "2026-06-07",
+  "how": "end-date",
+  "value_eur": 3622013.0,
+  "variant": "R6/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -60
+ },
+ {
+  "buyer": [
+   "Lahden kaupunki"
+  ],
+  "buyer_id": [
+   "0149669-3"
+  ],
+  "signal": {
+   "notice": "109487-2024",
+   "published": "2024-02-21",
+   "title": "Joukkoliikenteen tarjouskilpailu 2/2023, kohde 10",
+   "url": "https://ted.europa.eu/en/notice/-/detail/109487-2024"
+  },
+  "tender": {
+   "notice": "238189-2026",
+   "published": "2026-04-08",
+   "title": "Joukkoliikenteen tarjouskilpailu, kohde 18",
+   "url": "https://ted.europa.eu/en/notice/-/detail/238189-2026"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -60,
+  "signal_lead_days": 777,
+  "earliest_similar_pin": {
+   "notice": "334783-2024",
+   "published": "2024-06-06",
+   "title": "Joukkoliikenteen tarjouskilpailu 1/2024, kohde 2",
+   "url": "https://ted.europa.eu/en/notice/-/detail/334783-2024",
+   "kind": "call"
+  },
+  "viran_earliest": "2024-06-06",
+  "lead_vs_viran_days": 106,
+  "predicted_end": "2026-06-07",
+  "how": "end-date",
+  "value_eur": 3622013.0,
+  "variant": "R6/>=1M-noround/all 2023-25",
+  "cn_minus_predicted_end_days": -60
+ },
+ {
+  "buyer": [
+   "Lahden kaupunki"
+  ],
+  "buyer_id": [
+   "0149669-3"
+  ],
+  "signal": {
+   "notice": "109487-2024",
+   "published": "2024-02-21",
+   "title": "Joukkoliikenteen tarjouskilpailu 2/2023, kohde 10",
+   "url": "https://ted.europa.eu/en/notice/-/detail/109487-2024"
+  },
+  "tender": {
+   "notice": "238189-2026",
+   "published": "2026-04-08",
+   "title": "Joukkoliikenteen tarjouskilpailu, kohde 18",
+   "url": "https://ted.europa.eu/en/notice/-/detail/238189-2026"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -60,
+  "signal_lead_days": 777,
+  "earliest_similar_pin": {
+   "notice": "334783-2024",
+   "published": "2024-06-06",
+   "title": "Joukkoliikenteen tarjouskilpailu 1/2024, kohde 2",
+   "url": "https://ted.europa.eu/en/notice/-/detail/334783-2024",
+   "kind": "call"
+  },
+  "viran_earliest": "2024-06-06",
+  "lead_vs_viran_days": 106,
+  "predicted_end": "2026-06-07",
+  "how": "end-date",
+  "value_eur": 3622013.0,
+  "variant": "R5/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -60
+ },
+ {
+  "buyer": [
+   "Stara (Helsingin kaupungin rakentamispalveluliikelaitos)"
+  ],
+  "buyer_id": [
+   "0201256-6"
+  ],
+  "signal": {
+   "notice": "293814-2024",
+   "published": "2024-05-17",
+   "title": "Kasvualustat",
+   "url": "https://ted.europa.eu/en/notice/-/detail/293814-2024"
+  },
+  "tender": {
+   "notice": "51902-2026",
+   "published": "2026-01-23",
+   "title": "Kasvualustat",
+   "url": "https://ted.europa.eu/en/notice/-/detail/51902-2026"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -66,
+  "signal_lead_days": 616,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2026-01-23",
+  "lead_vs_viran_days": 616,
+  "predicted_end": "2026-03-30",
+  "how": "end-date",
+  "value_eur": 1000000.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -66
+ },
+ {
+  "buyer": [
+   "Stara (Helsingin kaupungin rakentamispalveluliikelaitos)"
+  ],
+  "buyer_id": [
+   "0201256-6"
+  ],
+  "signal": {
+   "notice": "293814-2024",
+   "published": "2024-05-17",
+   "title": "Kasvualustat",
+   "url": "https://ted.europa.eu/en/notice/-/detail/293814-2024"
+  },
+  "tender": {
+   "notice": "51902-2026",
+   "published": "2026-01-23",
+   "title": "Kasvualustat",
+   "url": "https://ted.europa.eu/en/notice/-/detail/51902-2026"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -66,
+  "signal_lead_days": 616,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2026-01-23",
+  "lead_vs_viran_days": 616,
+  "predicted_end": "2026-03-30",
+  "how": "end-date",
+  "value_eur": 1000000.0,
+  "variant": "R6/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -66
+ },
+ {
+  "buyer": [
+   "Stara (Helsingin kaupungin rakentamispalveluliikelaitos)"
+  ],
+  "buyer_id": [
+   "0201256-6"
+  ],
+  "signal": {
+   "notice": "293814-2024",
+   "published": "2024-05-17",
+   "title": "Kasvualustat",
+   "url": "https://ted.europa.eu/en/notice/-/detail/293814-2024"
+  },
+  "tender": {
+   "notice": "51902-2026",
+   "published": "2026-01-23",
+   "title": "Kasvualustat",
+   "url": "https://ted.europa.eu/en/notice/-/detail/51902-2026"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -66,
+  "signal_lead_days": 616,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2026-01-23",
+  "lead_vs_viran_days": 616,
+  "predicted_end": "2026-03-30",
+  "how": "end-date",
+  "value_eur": 1000000.0,
+  "variant": "R5/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -66
+ },
+ {
+  "buyer": [
+   "Stara (Helsingin kaupungin rakentamispalveluliikelaitos)"
+  ],
+  "buyer_id": [
+   "0201256-6"
+  ],
+  "signal": {
+   "notice": "395447-2024",
+   "published": "2024-07-03",
+   "title": "Maalit ja maalaustarvikkeet",
+   "url": "https://ted.europa.eu/en/notice/-/detail/395447-2024"
+  },
+  "tender": {
+   "notice": "197841-2026",
+   "published": "2026-03-23",
+   "title": "Maalit ja maalaustarvikkeet",
+   "url": "https://ted.europa.eu/en/notice/-/detail/197841-2026"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -69,
+  "signal_lead_days": 628,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2026-03-23",
+  "lead_vs_viran_days": 628,
+  "predicted_end": "2026-05-31",
+  "how": "end-date",
+  "value_eur": 300000.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -69
+ },
+ {
+  "buyer": [
+   "Stara (Helsingin kaupungin rakentamispalveluliikelaitos)"
+  ],
+  "buyer_id": [
+   "0201256-6"
+  ],
+  "signal": {
+   "notice": "560899-2025",
+   "published": "2025-08-28",
+   "title": "Monivuotiset kasvit",
+   "url": "https://ted.europa.eu/en/notice/-/detail/560899-2025"
+  },
+  "tender": {
+   "notice": "263214-2026",
+   "published": "2026-04-17",
+   "title": "Monivuotiset kasvit",
+   "url": "https://ted.europa.eu/en/notice/-/detail/263214-2026"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -74,
+  "signal_lead_days": 232,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2026-04-17",
+  "lead_vs_viran_days": 232,
+  "predicted_end": "2026-06-30",
+  "how": "end-date",
+  "value_eur": 500000.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -74
+ },
+ {
+  "buyer": [
+   "Pelkosenniemen kunta",
+   "Pelkosenniemen Vuokratalot Oy"
+  ],
+  "buyer_id": [
+   "0191866-5",
+   "0848438-8"
+  ],
+  "signal": {
+   "notice": "762747-2023",
+   "published": "2023-12-15",
+   "title": "Sähköenergian hankinta",
+   "url": "https://ted.europa.eu/en/notice/-/detail/762747-2023"
+  },
+  "tender": {
+   "notice": "670534-2025",
+   "published": "2025-10-13",
+   "title": "Sähköenergian hankinta",
+   "url": "https://ted.europa.eu/en/notice/-/detail/670534-2025"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -79,
+  "signal_lead_days": 668,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2025-10-13",
+  "lead_vs_viran_days": 668,
+  "predicted_end": "2025-12-31",
+  "how": "end-date",
+  "value_eur": 220000.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -79
+ },
+ {
+  "buyer": [
+   "Helsingin kaupungin rakentamispalveluliikelaitos Stara"
+  ],
+  "buyer_id": [
+   "0201256-6"
+  ],
+  "signal": {
+   "notice": "56627-2025",
+   "published": "2025-01-27",
+   "title": "Pakettiautot",
+   "url": "https://ted.europa.eu/en/notice/-/detail/56627-2025"
+  },
+  "tender": {
+   "notice": "645439-2025",
+   "published": "2025-10-02",
+   "title": "Pakettiautot",
+   "url": "https://ted.europa.eu/en/notice/-/detail/645439-2025"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -90,
+  "signal_lead_days": 248,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2025-10-02",
+  "lead_vs_viran_days": 248,
+  "predicted_end": "2025-12-31",
+  "how": "end-date",
+  "value_eur": 2000000.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -90
+ },
+ {
+  "buyer": [
+   "Helsingin kaupungin rakentamispalveluliikelaitos Stara"
+  ],
+  "buyer_id": [
+   "0201256-6"
+  ],
+  "signal": {
+   "notice": "56627-2025",
+   "published": "2025-01-27",
+   "title": "Pakettiautot",
+   "url": "https://ted.europa.eu/en/notice/-/detail/56627-2025"
+  },
+  "tender": {
+   "notice": "645439-2025",
+   "published": "2025-10-02",
+   "title": "Pakettiautot",
+   "url": "https://ted.europa.eu/en/notice/-/detail/645439-2025"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -90,
+  "signal_lead_days": 248,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2025-10-02",
+  "lead_vs_viran_days": 248,
+  "predicted_end": "2025-12-31",
+  "how": "end-date",
+  "value_eur": 2000000.0,
+  "variant": "R6/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -90
+ },
+ {
+  "buyer": [
+   "Helsingin kaupungin rakentamispalveluliikelaitos Stara"
+  ],
+  "buyer_id": [
+   "0201256-6"
+  ],
+  "signal": {
+   "notice": "56627-2025",
+   "published": "2025-01-27",
+   "title": "Pakettiautot",
+   "url": "https://ted.europa.eu/en/notice/-/detail/56627-2025"
+  },
+  "tender": {
+   "notice": "645439-2025",
+   "published": "2025-10-02",
+   "title": "Pakettiautot",
+   "url": "https://ted.europa.eu/en/notice/-/detail/645439-2025"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -90,
+  "signal_lead_days": 248,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2025-10-02",
+  "lead_vs_viran_days": 248,
+  "predicted_end": "2025-12-31",
+  "how": "end-date",
+  "value_eur": 2000000.0,
+  "variant": "R5/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -90
+ },
+ {
+  "buyer": [
+   "Helsingin kaupungin rakentamispalveluliikelaitos Stara"
+  ],
+  "buyer_id": [
+   "0201256-6"
+  ],
+  "signal": {
+   "notice": "51469-2024",
+   "published": "2024-01-25",
+   "title": "Maanrakennuskiviainesten hankinta",
+   "url": "https://ted.europa.eu/en/notice/-/detail/51469-2024"
+  },
+  "tender": {
+   "notice": "556792-2024",
+   "published": "2024-09-17",
+   "title": "Maanrakennuskiviainesten hankinta",
+   "url": "https://ted.europa.eu/en/notice/-/detail/556792-2024"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -105,
+  "signal_lead_days": 236,
+  "earliest_similar_pin": {
+   "notice": "297747-2024",
+   "published": "2024-05-22",
+   "title": "Maanrakennuskiviainesten hankinta",
+   "url": "https://ted.europa.eu/en/notice/-/detail/297747-2024",
+   "kind": "PIN"
+  },
+  "viran_earliest": "2024-05-22",
+  "lead_vs_viran_days": 118,
+  "predicted_end": "2024-12-31",
+  "how": "end-date",
+  "value_eur": 5000000.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -105
+ },
+ {
+  "buyer": [
+   "Helsingin kaupungin rakentamispalveluliikelaitos Stara"
+  ],
+  "buyer_id": [
+   "0201256-6"
+  ],
+  "signal": {
+   "notice": "51469-2024",
+   "published": "2024-01-25",
+   "title": "Maanrakennuskiviainesten hankinta",
+   "url": "https://ted.europa.eu/en/notice/-/detail/51469-2024"
+  },
+  "tender": {
+   "notice": "556792-2024",
+   "published": "2024-09-17",
+   "title": "Maanrakennuskiviainesten hankinta",
+   "url": "https://ted.europa.eu/en/notice/-/detail/556792-2024"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -105,
+  "signal_lead_days": 236,
+  "earliest_similar_pin": {
+   "notice": "297747-2024",
+   "published": "2024-05-22",
+   "title": "Maanrakennuskiviainesten hankinta",
+   "url": "https://ted.europa.eu/en/notice/-/detail/297747-2024",
+   "kind": "PIN"
+  },
+  "viran_earliest": "2024-05-22",
+  "lead_vs_viran_days": 118,
+  "predicted_end": "2024-12-31",
+  "how": "end-date",
+  "value_eur": 5000000.0,
+  "variant": "R6/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -105
+ },
+ {
+  "buyer": [
+   "Helsingin kaupungin rakentamispalveluliikelaitos Stara"
+  ],
+  "buyer_id": [
+   "0201256-6"
+  ],
+  "signal": {
+   "notice": "51469-2024",
+   "published": "2024-01-25",
+   "title": "Maanrakennuskiviainesten hankinta",
+   "url": "https://ted.europa.eu/en/notice/-/detail/51469-2024"
+  },
+  "tender": {
+   "notice": "556792-2024",
+   "published": "2024-09-17",
+   "title": "Maanrakennuskiviainesten hankinta",
+   "url": "https://ted.europa.eu/en/notice/-/detail/556792-2024"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -105,
+  "signal_lead_days": 236,
+  "earliest_similar_pin": {
+   "notice": "297747-2024",
+   "published": "2024-05-22",
+   "title": "Maanrakennuskiviainesten hankinta",
+   "url": "https://ted.europa.eu/en/notice/-/detail/297747-2024",
+   "kind": "PIN"
+  },
+  "viran_earliest": "2024-05-22",
+  "lead_vs_viran_days": 118,
+  "predicted_end": "2024-12-31",
+  "how": "end-date",
+  "value_eur": 5000000.0,
+  "variant": "R5/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -105
+ },
+ {
+  "buyer": [
+   "Meri-Lapin kuntapalvelut Oy"
+  ],
+  "buyer_id": [
+   "3313879-4"
+  ],
+  "signal": {
+   "notice": "526205-2025",
+   "published": "2025-08-12",
+   "title": "TUOREET LEIPÄ- JA LEIPOMOTUOTTEET",
+   "url": "https://ted.europa.eu/en/notice/-/detail/526205-2025"
+  },
+  "tender": {
+   "notice": "251878-2026",
+   "published": "2026-04-14",
+   "title": "TUOREET LEIPÄ- JA LEIPOMOTUOTTEET",
+   "url": "https://ted.europa.eu/en/notice/-/detail/251878-2026"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -108,
+  "signal_lead_days": 245,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2026-04-14",
+  "lead_vs_viran_days": 245,
+  "predicted_end": "2026-07-31",
+  "how": "end-date",
+  "value_eur": 200000.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -108
+ },
+ {
+  "buyer": [
+   "Helsingin kaupungin rakentamispalveluliikelaitos (Stara)"
+  ],
+  "buyer_id": [
+   "0201256-6"
+  ],
+  "signal": {
+   "notice": "772473-2023",
+   "published": "2023-12-20",
+   "title": "Puutavara ja rakennuslevyt",
+   "url": "https://ted.europa.eu/en/notice/-/detail/772473-2023"
+  },
+  "tender": {
+   "notice": "548272-2024",
+   "published": "2024-09-12",
+   "title": "Puutavarat ja rakennuslevyt",
+   "url": "https://ted.europa.eu/en/notice/-/detail/548272-2024"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -110,
+  "signal_lead_days": 267,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2024-09-12",
+  "lead_vs_viran_days": 267,
+  "predicted_end": "2024-12-31",
+  "how": "end-date",
+  "value_eur": 70000.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -110
+ },
+ {
+  "buyer": [
+   "Kiertokapula Oy"
+  ],
+  "buyer_id": [
+   "0919068-0"
+  ],
+  "signal": {
+   "notice": "116899-2024",
+   "published": "2024-02-26",
+   "title": "Astiapalvelu",
+   "url": "https://ted.europa.eu/en/notice/-/detail/116899-2024"
+  },
+  "tender": {
+   "notice": "538510-2024",
+   "published": "2024-09-09",
+   "title": "Astiapalvelu",
+   "url": "https://ted.europa.eu/en/notice/-/detail/538510-2024"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -113,
+  "signal_lead_days": 196,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2024-09-09",
+  "lead_vs_viran_days": 196,
+  "predicted_end": "2024-12-31",
+  "how": "end-date",
+  "value_eur": 894460.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -113
+ },
+ {
+  "buyer": [
+   "HUS Group, the joint authority for Helsinki and Uusimaa",
+   "Varsinais-Suomen hyvinvointialue",
+   "Pohjois-Pohjanmaan hyvinvointialue",
+   "Pirkanmaan hyvinvointialue"
+  ],
+  "buyer_id": [
+   "1567535-0",
+   "3221065-1",
+   "3221308-6",
+   "3221326-2"
+  ],
+  "signal": {
+   "notice": "87231-2025",
+   "published": "2025-02-10",
+   "title": "CAR-T-soluterapiavalmisteet hankintakaudelle 1.1.2025 – 31.12.2025",
+   "url": "https://ted.europa.eu/en/notice/-/detail/87231-2025"
+  },
+  "tender": {
+   "notice": "564444-2025",
+   "published": "2025-08-29",
+   "title": "CAR-T-soluterapiavalmisteet hankintakaudelle 1.1.2026 – 31.12.2027",
+   "url": "https://ted.europa.eu/en/notice/-/detail/564444-2025"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -124,
+  "signal_lead_days": 200,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2025-08-29",
+  "lead_vs_viran_days": 200,
+  "predicted_end": "2025-12-31",
+  "how": "end-date",
+  "value_eur": 33000000.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -124
+ },
+ {
+  "buyer": [
+   "HUS Group, the joint authority for Helsinki and Uusimaa",
+   "Varsinais-Suomen hyvinvointialue",
+   "Pohjois-Pohjanmaan hyvinvointialue",
+   "Pirkanmaan hyvinvointialue"
+  ],
+  "buyer_id": [
+   "1567535-0",
+   "3221065-1",
+   "3221308-6",
+   "3221326-2"
+  ],
+  "signal": {
+   "notice": "87231-2025",
+   "published": "2025-02-10",
+   "title": "CAR-T-soluterapiavalmisteet hankintakaudelle 1.1.2025 – 31.12.2025",
+   "url": "https://ted.europa.eu/en/notice/-/detail/87231-2025"
+  },
+  "tender": {
+   "notice": "564444-2025",
+   "published": "2025-08-29",
+   "title": "CAR-T-soluterapiavalmisteet hankintakaudelle 1.1.2026 – 31.12.2027",
+   "url": "https://ted.europa.eu/en/notice/-/detail/564444-2025"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -124,
+  "signal_lead_days": 200,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2025-08-29",
+  "lead_vs_viran_days": 200,
+  "predicted_end": "2025-12-31",
+  "how": "end-date",
+  "value_eur": 33000000.0,
+  "variant": "R6/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -124
+ },
+ {
+  "buyer": [
+   "HUS Group, the joint authority for Helsinki and Uusimaa",
+   "Varsinais-Suomen hyvinvointialue",
+   "Pohjois-Pohjanmaan hyvinvointialue",
+   "Pirkanmaan hyvinvointialue"
+  ],
+  "buyer_id": [
+   "1567535-0",
+   "3221065-1",
+   "3221308-6",
+   "3221326-2"
+  ],
+  "signal": {
+   "notice": "87231-2025",
+   "published": "2025-02-10",
+   "title": "CAR-T-soluterapiavalmisteet hankintakaudelle 1.1.2025 – 31.12.2025",
+   "url": "https://ted.europa.eu/en/notice/-/detail/87231-2025"
+  },
+  "tender": {
+   "notice": "564444-2025",
+   "published": "2025-08-29",
+   "title": "CAR-T-soluterapiavalmisteet hankintakaudelle 1.1.2026 – 31.12.2027",
+   "url": "https://ted.europa.eu/en/notice/-/detail/564444-2025"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -124,
+  "signal_lead_days": 200,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2025-08-29",
+  "lead_vs_viran_days": 200,
+  "predicted_end": "2025-12-31",
+  "how": "end-date",
+  "value_eur": 33000000.0,
+  "variant": "R6/>=1M-noround/all 2023-25",
+  "cn_minus_predicted_end_days": -124
+ },
+ {
+  "buyer": [
+   "HUS Group, the joint authority for Helsinki and Uusimaa",
+   "Varsinais-Suomen hyvinvointialue",
+   "Pohjois-Pohjanmaan hyvinvointialue",
+   "Pirkanmaan hyvinvointialue"
+  ],
+  "buyer_id": [
+   "1567535-0",
+   "3221065-1",
+   "3221308-6",
+   "3221326-2"
+  ],
+  "signal": {
+   "notice": "87231-2025",
+   "published": "2025-02-10",
+   "title": "CAR-T-soluterapiavalmisteet hankintakaudelle 1.1.2025 – 31.12.2025",
+   "url": "https://ted.europa.eu/en/notice/-/detail/87231-2025"
+  },
+  "tender": {
+   "notice": "564444-2025",
+   "published": "2025-08-29",
+   "title": "CAR-T-soluterapiavalmisteet hankintakaudelle 1.1.2026 – 31.12.2027",
+   "url": "https://ted.europa.eu/en/notice/-/detail/564444-2025"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -124,
+  "signal_lead_days": 200,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2025-08-29",
+  "lead_vs_viran_days": 200,
+  "predicted_end": "2025-12-31",
+  "how": "end-date",
+  "value_eur": 33000000.0,
+  "variant": "R5/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -124
+ },
+ {
+  "buyer": [
+   "HSY Helsingin seudun ympäristöpalvelut -kuntayhtymä"
+  ],
+  "buyer_id": [
+   "2274241-9"
+  ],
+  "signal": {
+   "notice": "431171-2024",
+   "published": "2024-07-18",
+   "title": "Jätevedenpuhdistuksessa käytettävä vaahdonestokemikaali 2024 - 2026, TP 26/24",
+   "url": "https://ted.europa.eu/en/notice/-/detail/431171-2024"
+  },
+  "tender": {
+   "notice": "171877-2026",
+   "published": "2026-03-12",
+   "title": "Jätevedenpuhdistuksessa käytettävä vaahdonestokemikaali 2026 - 2028, TP 8/26",
+   "url": "https://ted.europa.eu/en/notice/-/detail/171877-2026"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -126,
+  "signal_lead_days": 602,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2026-03-12",
+  "lead_vs_viran_days": 602,
+  "predicted_end": "2026-07-16",
+  "how": "start+duration",
+  "value_eur": 6000000.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -126
+ },
+ {
+  "buyer": [
+   "HSY Helsingin seudun ympäristöpalvelut -kuntayhtymä"
+  ],
+  "buyer_id": [
+   "2274241-9"
+  ],
+  "signal": {
+   "notice": "431171-2024",
+   "published": "2024-07-18",
+   "title": "Jätevedenpuhdistuksessa käytettävä vaahdonestokemikaali 2024 - 2026, TP 26/24",
+   "url": "https://ted.europa.eu/en/notice/-/detail/431171-2024"
+  },
+  "tender": {
+   "notice": "171877-2026",
+   "published": "2026-03-12",
+   "title": "Jätevedenpuhdistuksessa käytettävä vaahdonestokemikaali 2026 - 2028, TP 8/26",
+   "url": "https://ted.europa.eu/en/notice/-/detail/171877-2026"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -126,
+  "signal_lead_days": 602,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2026-03-12",
+  "lead_vs_viran_days": 602,
+  "predicted_end": "2026-07-16",
+  "how": "start+duration",
+  "value_eur": 6000000.0,
+  "variant": "R6/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -126
+ },
+ {
+  "buyer": [
+   "HSY Helsingin seudun ympäristöpalvelut -kuntayhtymä"
+  ],
+  "buyer_id": [
+   "2274241-9"
+  ],
+  "signal": {
+   "notice": "431171-2024",
+   "published": "2024-07-18",
+   "title": "Jätevedenpuhdistuksessa käytettävä vaahdonestokemikaali 2024 - 2026, TP 26/24",
+   "url": "https://ted.europa.eu/en/notice/-/detail/431171-2024"
+  },
+  "tender": {
+   "notice": "171877-2026",
+   "published": "2026-03-12",
+   "title": "Jätevedenpuhdistuksessa käytettävä vaahdonestokemikaali 2026 - 2028, TP 8/26",
+   "url": "https://ted.europa.eu/en/notice/-/detail/171877-2026"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -126,
+  "signal_lead_days": 602,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2026-03-12",
+  "lead_vs_viran_days": 602,
+  "predicted_end": "2026-07-16",
+  "how": "start+duration",
+  "value_eur": 6000000.0,
+  "variant": "R6/>=1M-noround/all 2023-25",
+  "cn_minus_predicted_end_days": -126
+ },
+ {
+  "buyer": [
+   "HSY Helsingin seudun ympäristöpalvelut -kuntayhtymä"
+  ],
+  "buyer_id": [
+   "2274241-9"
+  ],
+  "signal": {
+   "notice": "431171-2024",
+   "published": "2024-07-18",
+   "title": "Jätevedenpuhdistuksessa käytettävä vaahdonestokemikaali 2024 - 2026, TP 26/24",
+   "url": "https://ted.europa.eu/en/notice/-/detail/431171-2024"
+  },
+  "tender": {
+   "notice": "171877-2026",
+   "published": "2026-03-12",
+   "title": "Jätevedenpuhdistuksessa käytettävä vaahdonestokemikaali 2026 - 2028, TP 8/26",
+   "url": "https://ted.europa.eu/en/notice/-/detail/171877-2026"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -126,
+  "signal_lead_days": 602,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2026-03-12",
+  "lead_vs_viran_days": 602,
+  "predicted_end": "2026-07-16",
+  "how": "start+duration",
+  "value_eur": 6000000.0,
+  "variant": "R5/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -126
+ },
+ {
+  "buyer": [
+   "HSY Helsingin seudun ympäristöpalvelut -kuntayhtymä"
+  ],
+  "buyer_id": [
+   "2274241-9"
+  ],
+  "signal": {
+   "notice": "398536-2024",
+   "published": "2024-07-04",
+   "title": "Valurautaiset vesijohtoputket ja -putkiyhteet 2024 - 2026, TP 14/24",
+   "url": "https://ted.europa.eu/en/notice/-/detail/398536-2024"
+  },
+  "tender": {
+   "notice": "89249-2026",
+   "published": "2026-02-06",
+   "title": "Valurautaiset vesijohtoputket ja -putkiyhteet 2026 - 2028, TP 3/26",
+   "url": "https://ted.europa.eu/en/notice/-/detail/89249-2026"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -133,
+  "signal_lead_days": 582,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2026-02-06",
+  "lead_vs_viran_days": 582,
+  "predicted_end": "2026-06-19",
+  "how": "start+duration",
+  "value_eur": 6600000.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -133
+ },
+ {
+  "buyer": [
+   "HSY Helsingin seudun ympäristöpalvelut -kuntayhtymä"
+  ],
+  "buyer_id": [
+   "2274241-9"
+  ],
+  "signal": {
+   "notice": "398536-2024",
+   "published": "2024-07-04",
+   "title": "Valurautaiset vesijohtoputket ja -putkiyhteet 2024 - 2026, TP 14/24",
+   "url": "https://ted.europa.eu/en/notice/-/detail/398536-2024"
+  },
+  "tender": {
+   "notice": "89249-2026",
+   "published": "2026-02-06",
+   "title": "Valurautaiset vesijohtoputket ja -putkiyhteet 2026 - 2028, TP 3/26",
+   "url": "https://ted.europa.eu/en/notice/-/detail/89249-2026"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -133,
+  "signal_lead_days": 582,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2026-02-06",
+  "lead_vs_viran_days": 582,
+  "predicted_end": "2026-06-19",
+  "how": "start+duration",
+  "value_eur": 6600000.0,
+  "variant": "R6/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -133
+ },
+ {
+  "buyer": [
+   "HSY Helsingin seudun ympäristöpalvelut -kuntayhtymä"
+  ],
+  "buyer_id": [
+   "2274241-9"
+  ],
+  "signal": {
+   "notice": "398536-2024",
+   "published": "2024-07-04",
+   "title": "Valurautaiset vesijohtoputket ja -putkiyhteet 2024 - 2026, TP 14/24",
+   "url": "https://ted.europa.eu/en/notice/-/detail/398536-2024"
+  },
+  "tender": {
+   "notice": "89249-2026",
+   "published": "2026-02-06",
+   "title": "Valurautaiset vesijohtoputket ja -putkiyhteet 2026 - 2028, TP 3/26",
+   "url": "https://ted.europa.eu/en/notice/-/detail/89249-2026"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -133,
+  "signal_lead_days": 582,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2026-02-06",
+  "lead_vs_viran_days": 582,
+  "predicted_end": "2026-06-19",
+  "how": "start+duration",
+  "value_eur": 6600000.0,
+  "variant": "R6/>=1M-noround/all 2023-25",
+  "cn_minus_predicted_end_days": -133
+ },
+ {
+  "buyer": [
+   "HSY Helsingin seudun ympäristöpalvelut -kuntayhtymä"
+  ],
+  "buyer_id": [
+   "2274241-9"
+  ],
+  "signal": {
+   "notice": "398536-2024",
+   "published": "2024-07-04",
+   "title": "Valurautaiset vesijohtoputket ja -putkiyhteet 2024 - 2026, TP 14/24",
+   "url": "https://ted.europa.eu/en/notice/-/detail/398536-2024"
+  },
+  "tender": {
+   "notice": "89249-2026",
+   "published": "2026-02-06",
+   "title": "Valurautaiset vesijohtoputket ja -putkiyhteet 2026 - 2028, TP 3/26",
+   "url": "https://ted.europa.eu/en/notice/-/detail/89249-2026"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -133,
+  "signal_lead_days": 582,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2026-02-06",
+  "lead_vs_viran_days": 582,
+  "predicted_end": "2026-06-19",
+  "how": "start+duration",
+  "value_eur": 6600000.0,
+  "variant": "R5/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -133
+ },
+ {
+  "buyer": [
+   "Pirkanmaan hyvinvointialue"
+  ],
+  "buyer_id": [
+   "3221308-6"
+  ],
+  "signal": {
+   "notice": "102564-2024",
+   "published": "2024-02-19",
+   "title": "Radioaktiivisten lääkevalmisteiden hankinta kaudelle 1.2.2024 - 31.1.2026",
+   "url": "https://ted.europa.eu/en/notice/-/detail/102564-2024"
+  },
+  "tender": {
+   "notice": "605560-2025",
+   "published": "2025-09-17",
+   "title": "Radioaktiivisten lääkevalmisteiden hankinta kaudella 1.2.2026–31.1.2028",
+   "url": "https://ted.europa.eu/en/notice/-/detail/605560-2025"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -136,
+  "signal_lead_days": 576,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2025-09-17",
+  "lead_vs_viran_days": 576,
+  "predicted_end": "2026-01-31",
+  "how": "end-date",
+  "value_eur": 4500000.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -136
+ },
+ {
+  "buyer": [
+   "Pirkanmaan hyvinvointialue"
+  ],
+  "buyer_id": [
+   "3221308-6"
+  ],
+  "signal": {
+   "notice": "102564-2024",
+   "published": "2024-02-19",
+   "title": "Radioaktiivisten lääkevalmisteiden hankinta kaudelle 1.2.2024 - 31.1.2026",
+   "url": "https://ted.europa.eu/en/notice/-/detail/102564-2024"
+  },
+  "tender": {
+   "notice": "605560-2025",
+   "published": "2025-09-17",
+   "title": "Radioaktiivisten lääkevalmisteiden hankinta kaudella 1.2.2026–31.1.2028",
+   "url": "https://ted.europa.eu/en/notice/-/detail/605560-2025"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -136,
+  "signal_lead_days": 576,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2025-09-17",
+  "lead_vs_viran_days": 576,
+  "predicted_end": "2026-01-31",
+  "how": "end-date",
+  "value_eur": 4500000.0,
+  "variant": "R6/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -136
+ },
+ {
+  "buyer": [
+   "Pirkanmaan hyvinvointialue"
+  ],
+  "buyer_id": [
+   "3221308-6"
+  ],
+  "signal": {
+   "notice": "102564-2024",
+   "published": "2024-02-19",
+   "title": "Radioaktiivisten lääkevalmisteiden hankinta kaudelle 1.2.2024 - 31.1.2026",
+   "url": "https://ted.europa.eu/en/notice/-/detail/102564-2024"
+  },
+  "tender": {
+   "notice": "605560-2025",
+   "published": "2025-09-17",
+   "title": "Radioaktiivisten lääkevalmisteiden hankinta kaudella 1.2.2026–31.1.2028",
+   "url": "https://ted.europa.eu/en/notice/-/detail/605560-2025"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -136,
+  "signal_lead_days": 576,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2025-09-17",
+  "lead_vs_viran_days": 576,
+  "predicted_end": "2026-01-31",
+  "how": "end-date",
+  "value_eur": 4500000.0,
+  "variant": "R6/>=1M-noround/all 2023-25",
+  "cn_minus_predicted_end_days": -136
+ },
+ {
+  "buyer": [
+   "Pirkanmaan hyvinvointialue"
+  ],
+  "buyer_id": [
+   "3221308-6"
+  ],
+  "signal": {
+   "notice": "102564-2024",
+   "published": "2024-02-19",
+   "title": "Radioaktiivisten lääkevalmisteiden hankinta kaudelle 1.2.2024 - 31.1.2026",
+   "url": "https://ted.europa.eu/en/notice/-/detail/102564-2024"
+  },
+  "tender": {
+   "notice": "605560-2025",
+   "published": "2025-09-17",
+   "title": "Radioaktiivisten lääkevalmisteiden hankinta kaudella 1.2.2026–31.1.2028",
+   "url": "https://ted.europa.eu/en/notice/-/detail/605560-2025"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -136,
+  "signal_lead_days": 576,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2025-09-17",
+  "lead_vs_viran_days": 576,
+  "predicted_end": "2026-01-31",
+  "how": "end-date",
+  "value_eur": 4500000.0,
+  "variant": "R5/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -136
+ },
+ {
+  "buyer": [
+   "Tampereen ev.lut. seurakuntayhtymä",
+   "Ikaalisten seurakunta",
+   "Kangasalan seurakunta",
+   "Ylöjärven seurakunta"
+  ],
+  "buyer_id": [
+   "0133047-4",
+   "0158175-9",
+   "0205424-8",
+   "0206114-9"
+  ],
+  "signal": {
+   "notice": "158540-2024",
+   "published": "2024-03-15",
+   "title": "Jätehuollon palvelut",
+   "url": "https://ted.europa.eu/en/notice/-/detail/158540-2024"
+  },
+  "tender": {
+   "notice": "316245-2025",
+   "published": "2025-05-16",
+   "title": "Jätehuollon palvelut",
+   "url": "https://ted.europa.eu/en/notice/-/detail/316245-2025"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -198,
+  "signal_lead_days": 427,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2025-05-16",
+  "lead_vs_viran_days": 427,
+  "predicted_end": "2025-11-30",
+  "how": "end-date",
+  "value_eur": 400000.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -198
+ },
+ {
+  "buyer": [
+   "Pohjois-Pohjanmaan hyvinvointialue",
+   "Kainuun hyvinvointialue",
+   "Keski-Pohjanmaan hyvinvointialue Soite",
+   "Lapin hyvinvointialue"
+  ],
+  "buyer_id": [
+   "3221325-4",
+   "3221326-2",
+   "3221331-8",
+   "3221332-6"
+  ],
+  "signal": {
+   "notice": "61474-2024",
+   "published": "2024-01-30",
+   "title": "Monoklonaaliset vasta-aineet ajalle 1.1-31.12.2024 + optiovuosi 2025",
+   "url": "https://ted.europa.eu/en/notice/-/detail/61474-2024"
+  },
+  "tender": {
+   "notice": "270945-2024",
+   "published": "2024-05-07",
+   "title": "Monoklonaaliset vasta-aineet ajalle 1.1.-31.12.2025 + optiovuosi 2026",
+   "url": "https://ted.europa.eu/en/notice/-/detail/270945-2024"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -238,
+  "signal_lead_days": 98,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2024-05-07",
+  "lead_vs_viran_days": 98,
+  "predicted_end": "2024-12-31",
+  "how": "end-date",
+  "value_eur": 30000000.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -238
+ },
+ {
+  "buyer": [
+   "Pohjois-Pohjanmaan hyvinvointialue",
+   "Kainuun hyvinvointialue",
+   "Keski-Pohjanmaan hyvinvointialue Soite",
+   "Lapin hyvinvointialue"
+  ],
+  "buyer_id": [
+   "3221325-4",
+   "3221326-2",
+   "3221331-8",
+   "3221332-6"
+  ],
+  "signal": {
+   "notice": "61474-2024",
+   "published": "2024-01-30",
+   "title": "Monoklonaaliset vasta-aineet ajalle 1.1-31.12.2024 + optiovuosi 2025",
+   "url": "https://ted.europa.eu/en/notice/-/detail/61474-2024"
+  },
+  "tender": {
+   "notice": "270945-2024",
+   "published": "2024-05-07",
+   "title": "Monoklonaaliset vasta-aineet ajalle 1.1.-31.12.2025 + optiovuosi 2026",
+   "url": "https://ted.europa.eu/en/notice/-/detail/270945-2024"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -238,
+  "signal_lead_days": 98,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2024-05-07",
+  "lead_vs_viran_days": 98,
+  "predicted_end": "2024-12-31",
+  "how": "end-date",
+  "value_eur": 30000000.0,
+  "variant": "R6/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -238
+ },
+ {
+  "buyer": [
+   "Pohjois-Pohjanmaan hyvinvointialue",
+   "Kainuun hyvinvointialue",
+   "Keski-Pohjanmaan hyvinvointialue Soite",
+   "Lapin hyvinvointialue"
+  ],
+  "buyer_id": [
+   "3221325-4",
+   "3221326-2",
+   "3221331-8",
+   "3221332-6"
+  ],
+  "signal": {
+   "notice": "61474-2024",
+   "published": "2024-01-30",
+   "title": "Monoklonaaliset vasta-aineet ajalle 1.1-31.12.2024 + optiovuosi 2025",
+   "url": "https://ted.europa.eu/en/notice/-/detail/61474-2024"
+  },
+  "tender": {
+   "notice": "270945-2024",
+   "published": "2024-05-07",
+   "title": "Monoklonaaliset vasta-aineet ajalle 1.1.-31.12.2025 + optiovuosi 2026",
+   "url": "https://ted.europa.eu/en/notice/-/detail/270945-2024"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -238,
+  "signal_lead_days": 98,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2024-05-07",
+  "lead_vs_viran_days": 98,
+  "predicted_end": "2024-12-31",
+  "how": "end-date",
+  "value_eur": 30000000.0,
+  "variant": "R6/>=1M-noround/all 2023-25",
+  "cn_minus_predicted_end_days": -238
+ },
+ {
+  "buyer": [
+   "Pohjois-Pohjanmaan hyvinvointialue",
+   "Kainuun hyvinvointialue",
+   "Keski-Pohjanmaan hyvinvointialue Soite",
+   "Lapin hyvinvointialue"
+  ],
+  "buyer_id": [
+   "3221325-4",
+   "3221326-2",
+   "3221331-8",
+   "3221332-6"
+  ],
+  "signal": {
+   "notice": "61474-2024",
+   "published": "2024-01-30",
+   "title": "Monoklonaaliset vasta-aineet ajalle 1.1-31.12.2024 + optiovuosi 2025",
+   "url": "https://ted.europa.eu/en/notice/-/detail/61474-2024"
+  },
+  "tender": {
+   "notice": "270945-2024",
+   "published": "2024-05-07",
+   "title": "Monoklonaaliset vasta-aineet ajalle 1.1.-31.12.2025 + optiovuosi 2026",
+   "url": "https://ted.europa.eu/en/notice/-/detail/270945-2024"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -238,
+  "signal_lead_days": 98,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2024-05-07",
+  "lead_vs_viran_days": 98,
+  "predicted_end": "2024-12-31",
+  "how": "end-date",
+  "value_eur": 30000000.0,
+  "variant": "R5/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -238
+ },
+ {
+  "buyer": [
+   "Kauhavan kaupunki"
+  ],
+  "buyer_id": [
+   "0208852-8"
+  ],
+  "signal": {
+   "notice": "718779-2023",
+   "published": "2023-11-27",
+   "title": "Kauhavan kaupungin kiinteistöjen talvikunnossapito",
+   "url": "https://ted.europa.eu/en/notice/-/detail/718779-2023"
+  },
+  "tender": {
+   "notice": "262629-2025",
+   "published": "2025-04-23",
+   "title": "Kauhavan kaupungin kiinteistöjen talvikunnossapito 2025 - 2028 + optio 2028 - 2029",
+   "url": "https://ted.europa.eu/en/notice/-/detail/262629-2025"
+  },
+  "title_similarity": 0.8,
+  "offset_vs_predicted_days": -8,
+  "signal_lead_days": 513,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2025-04-23",
+  "lead_vs_viran_days": 513,
+  "predicted_end": "2025-05-01",
+  "how": "end-date",
+  "value_eur": 130472.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -8
+ },
+ {
+  "buyer": [
+   "Oulun Sivakka Oy"
+  ],
+  "buyer_id": [
+   "0510438-6"
+  ],
+  "signal": {
+   "notice": "411024-2024",
+   "published": "2024-07-10",
+   "title": "Oulun Sivakka Oy / Järvitie 10 perusparannuksen LVIA-urakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/411024-2024"
+  },
+  "tender": {
+   "notice": "671740-2025",
+   "published": "2025-10-13",
+   "title": "Oulun Sivakka Oy / Maahisentie 2 perusparannuksen LVIA-urakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/671740-2025"
+  },
+  "title_similarity": 0.71,
+  "offset_vs_predicted_days": -77,
+  "signal_lead_days": 460,
+  "earliest_similar_pin": {
+   "notice": "260799-2025",
+   "published": "2025-04-23",
+   "title": "Oulun Sivakka Oy / Suokulaisentie 12, LVIA-urakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/260799-2025",
+   "kind": "call"
+  },
+  "viran_earliest": "2025-04-23",
+  "lead_vs_viran_days": 287,
+  "predicted_end": "2025-12-29",
+  "how": "end-date",
+  "value_eur": 9146340.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -77
+ },
+ {
+  "buyer": [
+   "Oulun Sivakka Oy"
+  ],
+  "buyer_id": [
+   "0510438-6"
+  ],
+  "signal": {
+   "notice": "411024-2024",
+   "published": "2024-07-10",
+   "title": "Oulun Sivakka Oy / Järvitie 10 perusparannuksen LVIA-urakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/411024-2024"
+  },
+  "tender": {
+   "notice": "671740-2025",
+   "published": "2025-10-13",
+   "title": "Oulun Sivakka Oy / Maahisentie 2 perusparannuksen LVIA-urakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/671740-2025"
+  },
+  "title_similarity": 0.71,
+  "offset_vs_predicted_days": -77,
+  "signal_lead_days": 460,
+  "earliest_similar_pin": {
+   "notice": "260799-2025",
+   "published": "2025-04-23",
+   "title": "Oulun Sivakka Oy / Suokulaisentie 12, LVIA-urakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/260799-2025",
+   "kind": "call"
+  },
+  "viran_earliest": "2025-04-23",
+  "lead_vs_viran_days": 287,
+  "predicted_end": "2025-12-29",
+  "how": "end-date",
+  "value_eur": 9146340.0,
+  "variant": "R6/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -77
+ },
+ {
+  "buyer": [
+   "Oulun Sivakka Oy"
+  ],
+  "buyer_id": [
+   "0510438-6"
+  ],
+  "signal": {
+   "notice": "411024-2024",
+   "published": "2024-07-10",
+   "title": "Oulun Sivakka Oy / Järvitie 10 perusparannuksen LVIA-urakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/411024-2024"
+  },
+  "tender": {
+   "notice": "671740-2025",
+   "published": "2025-10-13",
+   "title": "Oulun Sivakka Oy / Maahisentie 2 perusparannuksen LVIA-urakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/671740-2025"
+  },
+  "title_similarity": 0.71,
+  "offset_vs_predicted_days": -77,
+  "signal_lead_days": 460,
+  "earliest_similar_pin": {
+   "notice": "260799-2025",
+   "published": "2025-04-23",
+   "title": "Oulun Sivakka Oy / Suokulaisentie 12, LVIA-urakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/260799-2025",
+   "kind": "call"
+  },
+  "viran_earliest": "2025-04-23",
+  "lead_vs_viran_days": 287,
+  "predicted_end": "2025-12-29",
+  "how": "end-date",
+  "value_eur": 9146340.0,
+  "variant": "R6/>=1M-noround/all 2023-25",
+  "cn_minus_predicted_end_days": -77
+ },
+ {
+  "buyer": [
+   "Oulun Sivakka Oy"
+  ],
+  "buyer_id": [
+   "0510438-6"
+  ],
+  "signal": {
+   "notice": "411024-2024",
+   "published": "2024-07-10",
+   "title": "Oulun Sivakka Oy / Järvitie 10 perusparannuksen LVIA-urakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/411024-2024"
+  },
+  "tender": {
+   "notice": "671740-2025",
+   "published": "2025-10-13",
+   "title": "Oulun Sivakka Oy / Maahisentie 2 perusparannuksen LVIA-urakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/671740-2025"
+  },
+  "title_similarity": 0.71,
+  "offset_vs_predicted_days": -77,
+  "signal_lead_days": 460,
+  "earliest_similar_pin": {
+   "notice": "260799-2025",
+   "published": "2025-04-23",
+   "title": "Oulun Sivakka Oy / Suokulaisentie 12, LVIA-urakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/260799-2025",
+   "kind": "call"
+  },
+  "viran_earliest": "2025-04-23",
+  "lead_vs_viran_days": 287,
+  "predicted_end": "2025-12-29",
+  "how": "end-date",
+  "value_eur": 9146340.0,
+  "variant": "R5/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -77
+ },
+ {
+  "buyer": [
+   "Lahden kaupunki"
+  ],
+  "buyer_id": [
+   "0149669-3"
+  ],
+  "signal": {
+   "notice": "76397-2024",
+   "published": "2024-02-06",
+   "title": "Joukkoliikenteen suorahankinta 1/2024, kohde 2",
+   "url": "https://ted.europa.eu/en/notice/-/detail/76397-2024"
+  },
+  "tender": {
+   "notice": "375383-2025",
+   "published": "2025-06-11",
+   "title": "Joukkoliikenteen tarjouskilpailu 3/2025, kohde 7",
+   "url": "https://ted.europa.eu/en/notice/-/detail/375383-2025"
+  },
+  "title_similarity": 0.67,
+  "offset_vs_predicted_days": -55,
+  "signal_lead_days": 491,
+  "earliest_similar_pin": {
+   "notice": "334783-2024",
+   "published": "2024-06-06",
+   "title": "Joukkoliikenteen tarjouskilpailu 1/2024, kohde 2",
+   "url": "https://ted.europa.eu/en/notice/-/detail/334783-2024",
+   "kind": "call"
+  },
+  "viran_earliest": "2024-06-06",
+  "lead_vs_viran_days": 121,
+  "predicted_end": "2025-08-05",
+  "how": "end-date",
+  "value_eur": 2789718.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -55
+ },
+ {
+  "buyer": [
+   "Lahden kaupunki"
+  ],
+  "buyer_id": [
+   "0149669-3"
+  ],
+  "signal": {
+   "notice": "76397-2024",
+   "published": "2024-02-06",
+   "title": "Joukkoliikenteen suorahankinta 1/2024, kohde 2",
+   "url": "https://ted.europa.eu/en/notice/-/detail/76397-2024"
+  },
+  "tender": {
+   "notice": "375383-2025",
+   "published": "2025-06-11",
+   "title": "Joukkoliikenteen tarjouskilpailu 3/2025, kohde 7",
+   "url": "https://ted.europa.eu/en/notice/-/detail/375383-2025"
+  },
+  "title_similarity": 0.67,
+  "offset_vs_predicted_days": -55,
+  "signal_lead_days": 491,
+  "earliest_similar_pin": {
+   "notice": "334783-2024",
+   "published": "2024-06-06",
+   "title": "Joukkoliikenteen tarjouskilpailu 1/2024, kohde 2",
+   "url": "https://ted.europa.eu/en/notice/-/detail/334783-2024",
+   "kind": "call"
+  },
+  "viran_earliest": "2024-06-06",
+  "lead_vs_viran_days": 121,
+  "predicted_end": "2025-08-05",
+  "how": "end-date",
+  "value_eur": 2789718.0,
+  "variant": "R6/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -55
+ },
+ {
+  "buyer": [
+   "Lahden kaupunki"
+  ],
+  "buyer_id": [
+   "0149669-3"
+  ],
+  "signal": {
+   "notice": "76397-2024",
+   "published": "2024-02-06",
+   "title": "Joukkoliikenteen suorahankinta 1/2024, kohde 2",
+   "url": "https://ted.europa.eu/en/notice/-/detail/76397-2024"
+  },
+  "tender": {
+   "notice": "375383-2025",
+   "published": "2025-06-11",
+   "title": "Joukkoliikenteen tarjouskilpailu 3/2025, kohde 7",
+   "url": "https://ted.europa.eu/en/notice/-/detail/375383-2025"
+  },
+  "title_similarity": 0.67,
+  "offset_vs_predicted_days": -55,
+  "signal_lead_days": 491,
+  "earliest_similar_pin": {
+   "notice": "334783-2024",
+   "published": "2024-06-06",
+   "title": "Joukkoliikenteen tarjouskilpailu 1/2024, kohde 2",
+   "url": "https://ted.europa.eu/en/notice/-/detail/334783-2024",
+   "kind": "call"
+  },
+  "viran_earliest": "2024-06-06",
+  "lead_vs_viran_days": 121,
+  "predicted_end": "2025-08-05",
+  "how": "end-date",
+  "value_eur": 2789718.0,
+  "variant": "R6/>=1M-noround/all 2023-25",
+  "cn_minus_predicted_end_days": -55
+ },
+ {
+  "buyer": [
+   "Lahden kaupunki"
+  ],
+  "buyer_id": [
+   "0149669-3"
+  ],
+  "signal": {
+   "notice": "76397-2024",
+   "published": "2024-02-06",
+   "title": "Joukkoliikenteen suorahankinta 1/2024, kohde 2",
+   "url": "https://ted.europa.eu/en/notice/-/detail/76397-2024"
+  },
+  "tender": {
+   "notice": "375383-2025",
+   "published": "2025-06-11",
+   "title": "Joukkoliikenteen tarjouskilpailu 3/2025, kohde 7",
+   "url": "https://ted.europa.eu/en/notice/-/detail/375383-2025"
+  },
+  "title_similarity": 0.67,
+  "offset_vs_predicted_days": -55,
+  "signal_lead_days": 491,
+  "earliest_similar_pin": {
+   "notice": "334783-2024",
+   "published": "2024-06-06",
+   "title": "Joukkoliikenteen tarjouskilpailu 1/2024, kohde 2",
+   "url": "https://ted.europa.eu/en/notice/-/detail/334783-2024",
+   "kind": "call"
+  },
+  "viran_earliest": "2024-06-06",
+  "lead_vs_viran_days": 121,
+  "predicted_end": "2025-08-05",
+  "how": "end-date",
+  "value_eur": 2789718.0,
+  "variant": "R5/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -55
+ },
+ {
+  "buyer": [
+   "Oulun Sivakka Oy"
+  ],
+  "buyer_id": [
+   "0510438-6"
+  ],
+  "signal": {
+   "notice": "412998-2024",
+   "published": "2024-07-10",
+   "title": "Oulun Sivakka Oy / Järvitie 10 perusparannuksen rakennusurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/412998-2024"
+  },
+  "tender": {
+   "notice": "671176-2025",
+   "published": "2025-10-13",
+   "title": "Oulun Sivakka Oy / Maahisentie 2 perusparannuksen rakennusurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/671176-2025"
+  },
+  "title_similarity": 0.67,
+  "offset_vs_predicted_days": -77,
+  "signal_lead_days": 460,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2025-10-13",
+  "lead_vs_viran_days": 460,
+  "predicted_end": "2025-12-29",
+  "how": "end-date",
+  "value_eur": 9146340.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -77
+ },
+ {
+  "buyer": [
+   "Oulun Sivakka Oy"
+  ],
+  "buyer_id": [
+   "0510438-6"
+  ],
+  "signal": {
+   "notice": "413418-2024",
+   "published": "2024-07-10",
+   "title": "Oulun Sivakka Oy / Järvitie 10 perusparannuksen sähköurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/413418-2024"
+  },
+  "tender": {
+   "notice": "670311-2025",
+   "published": "2025-10-13",
+   "title": "Oulun Sivakka Oy / Maahisentie 2 perusparannuksen sähköurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/670311-2025"
+  },
+  "title_similarity": 0.67,
+  "offset_vs_predicted_days": -77,
+  "signal_lead_days": 460,
+  "earliest_similar_pin": {
+   "notice": "262071-2025",
+   "published": "2025-04-23",
+   "title": "Oulun Sivakka Oy / Suokulaisentie 12 - Sähköurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/262071-2025",
+   "kind": "call"
+  },
+  "viran_earliest": "2025-04-23",
+  "lead_vs_viran_days": 287,
+  "predicted_end": "2025-12-29",
+  "how": "end-date",
+  "value_eur": 9146340.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -77
+ },
+ {
+  "buyer": [
+   "Oulun Sivakka Oy"
+  ],
+  "buyer_id": [
+   "0510438-6"
+  ],
+  "signal": {
+   "notice": "412998-2024",
+   "published": "2024-07-10",
+   "title": "Oulun Sivakka Oy / Järvitie 10 perusparannuksen rakennusurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/412998-2024"
+  },
+  "tender": {
+   "notice": "671176-2025",
+   "published": "2025-10-13",
+   "title": "Oulun Sivakka Oy / Maahisentie 2 perusparannuksen rakennusurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/671176-2025"
+  },
+  "title_similarity": 0.67,
+  "offset_vs_predicted_days": -77,
+  "signal_lead_days": 460,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2025-10-13",
+  "lead_vs_viran_days": 460,
+  "predicted_end": "2025-12-29",
+  "how": "end-date",
+  "value_eur": 9146340.0,
+  "variant": "R6/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -77
+ },
+ {
+  "buyer": [
+   "Oulun Sivakka Oy"
+  ],
+  "buyer_id": [
+   "0510438-6"
+  ],
+  "signal": {
+   "notice": "413418-2024",
+   "published": "2024-07-10",
+   "title": "Oulun Sivakka Oy / Järvitie 10 perusparannuksen sähköurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/413418-2024"
+  },
+  "tender": {
+   "notice": "670311-2025",
+   "published": "2025-10-13",
+   "title": "Oulun Sivakka Oy / Maahisentie 2 perusparannuksen sähköurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/670311-2025"
+  },
+  "title_similarity": 0.67,
+  "offset_vs_predicted_days": -77,
+  "signal_lead_days": 460,
+  "earliest_similar_pin": {
+   "notice": "262071-2025",
+   "published": "2025-04-23",
+   "title": "Oulun Sivakka Oy / Suokulaisentie 12 - Sähköurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/262071-2025",
+   "kind": "call"
+  },
+  "viran_earliest": "2025-04-23",
+  "lead_vs_viran_days": 287,
+  "predicted_end": "2025-12-29",
+  "how": "end-date",
+  "value_eur": 9146340.0,
+  "variant": "R6/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -77
+ },
+ {
+  "buyer": [
+   "Oulun Sivakka Oy"
+  ],
+  "buyer_id": [
+   "0510438-6"
+  ],
+  "signal": {
+   "notice": "412998-2024",
+   "published": "2024-07-10",
+   "title": "Oulun Sivakka Oy / Järvitie 10 perusparannuksen rakennusurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/412998-2024"
+  },
+  "tender": {
+   "notice": "671176-2025",
+   "published": "2025-10-13",
+   "title": "Oulun Sivakka Oy / Maahisentie 2 perusparannuksen rakennusurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/671176-2025"
+  },
+  "title_similarity": 0.67,
+  "offset_vs_predicted_days": -77,
+  "signal_lead_days": 460,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2025-10-13",
+  "lead_vs_viran_days": 460,
+  "predicted_end": "2025-12-29",
+  "how": "end-date",
+  "value_eur": 9146340.0,
+  "variant": "R6/>=1M-noround/all 2023-25",
+  "cn_minus_predicted_end_days": -77
+ },
+ {
+  "buyer": [
+   "Oulun Sivakka Oy"
+  ],
+  "buyer_id": [
+   "0510438-6"
+  ],
+  "signal": {
+   "notice": "413418-2024",
+   "published": "2024-07-10",
+   "title": "Oulun Sivakka Oy / Järvitie 10 perusparannuksen sähköurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/413418-2024"
+  },
+  "tender": {
+   "notice": "670311-2025",
+   "published": "2025-10-13",
+   "title": "Oulun Sivakka Oy / Maahisentie 2 perusparannuksen sähköurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/670311-2025"
+  },
+  "title_similarity": 0.67,
+  "offset_vs_predicted_days": -77,
+  "signal_lead_days": 460,
+  "earliest_similar_pin": {
+   "notice": "262071-2025",
+   "published": "2025-04-23",
+   "title": "Oulun Sivakka Oy / Suokulaisentie 12 - Sähköurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/262071-2025",
+   "kind": "call"
+  },
+  "viran_earliest": "2025-04-23",
+  "lead_vs_viran_days": 287,
+  "predicted_end": "2025-12-29",
+  "how": "end-date",
+  "value_eur": 9146340.0,
+  "variant": "R6/>=1M-noround/all 2023-25",
+  "cn_minus_predicted_end_days": -77
+ },
+ {
+  "buyer": [
+   "Oulun Sivakka Oy"
+  ],
+  "buyer_id": [
+   "0510438-6"
+  ],
+  "signal": {
+   "notice": "412998-2024",
+   "published": "2024-07-10",
+   "title": "Oulun Sivakka Oy / Järvitie 10 perusparannuksen rakennusurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/412998-2024"
+  },
+  "tender": {
+   "notice": "671176-2025",
+   "published": "2025-10-13",
+   "title": "Oulun Sivakka Oy / Maahisentie 2 perusparannuksen rakennusurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/671176-2025"
+  },
+  "title_similarity": 0.67,
+  "offset_vs_predicted_days": -77,
+  "signal_lead_days": 460,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2025-10-13",
+  "lead_vs_viran_days": 460,
+  "predicted_end": "2025-12-29",
+  "how": "end-date",
+  "value_eur": 9146340.0,
+  "variant": "R5/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -77
+ },
+ {
+  "buyer": [
+   "Oulun Sivakka Oy"
+  ],
+  "buyer_id": [
+   "0510438-6"
+  ],
+  "signal": {
+   "notice": "413418-2024",
+   "published": "2024-07-10",
+   "title": "Oulun Sivakka Oy / Järvitie 10 perusparannuksen sähköurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/413418-2024"
+  },
+  "tender": {
+   "notice": "670311-2025",
+   "published": "2025-10-13",
+   "title": "Oulun Sivakka Oy / Maahisentie 2 perusparannuksen sähköurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/670311-2025"
+  },
+  "title_similarity": 0.67,
+  "offset_vs_predicted_days": -77,
+  "signal_lead_days": 460,
+  "earliest_similar_pin": {
+   "notice": "262071-2025",
+   "published": "2025-04-23",
+   "title": "Oulun Sivakka Oy / Suokulaisentie 12 - Sähköurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/262071-2025",
+   "kind": "call"
+  },
+  "viran_earliest": "2025-04-23",
+  "lead_vs_viran_days": 287,
+  "predicted_end": "2025-12-29",
+  "how": "end-date",
+  "value_eur": 9146340.0,
+  "variant": "R5/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -77
+ },
+ {
+  "buyer": [
+   "Puolustuskiinteistöt"
+  ],
+  "buyer_id": [
+   "3169414-8"
+  ],
+  "signal": {
+   "notice": "673483-2023",
+   "published": "2023-11-06",
+   "title": "Ulkoaluetyöt Rovaniemi",
+   "url": "https://ted.europa.eu/en/notice/-/detail/673483-2023"
+  },
+  "tender": {
+   "notice": "69374-2025",
+   "published": "2025-01-31",
+   "title": "PK Ulkoalueiden hoitotyöt Rovaniemi",
+   "url": "https://ted.europa.eu/en/notice/-/detail/69374-2025"
+  },
+  "title_similarity": 0.67,
+  "offset_vs_predicted_days": -89,
+  "signal_lead_days": 452,
+  "earliest_similar_pin": {
+   "notice": "792095-2024",
+   "published": "2024-12-24",
+   "title": "PK Ulkoalueiden hoitotyöt Rissala",
+   "url": "https://ted.europa.eu/en/notice/-/detail/792095-2024",
+   "kind": "call"
+  },
+  "viran_earliest": "2024-12-24",
+  "lead_vs_viran_days": 414,
+  "predicted_end": "2025-04-30",
+  "how": "end-date",
+  "value_eur": 680000.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -89
+ },
+ {
+  "buyer": [
+   "Espoon Asunnot Oy"
+  ],
+  "buyer_id": [
+   "1565281-0"
+  ],
+  "signal": {
+   "notice": "488208-2024",
+   "published": "2024-08-13",
+   "title": "Espoon Asunnot Oy / Niittykummuntie 1 Rakennusurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/488208-2024"
+  },
+  "tender": {
+   "notice": "388333-2025",
+   "published": "2025-06-16",
+   "title": "Espoon Asunnot Oy / Savikuja 2 Rakennusurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/388333-2025"
+  },
+  "title_similarity": 0.6,
+  "offset_vs_predicted_days": 17,
+  "signal_lead_days": 307,
+  "earliest_similar_pin": {
+   "notice": "546275-2024",
+   "published": "2024-09-11",
+   "title": "Espoon Asunnot Oy / Seiliniitty 4 Rakennusurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/546275-2024",
+   "kind": "call"
+  },
+  "viran_earliest": "2024-09-11",
+  "lead_vs_viran_days": 29,
+  "predicted_end": "2025-05-30",
+  "how": "end-date",
+  "value_eur": 19810645.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": 17
+ },
+ {
+  "buyer": [
+   "Espoon Asunnot Oy"
+  ],
+  "buyer_id": [
+   "1565281-0"
+  ],
+  "signal": {
+   "notice": "488208-2024",
+   "published": "2024-08-13",
+   "title": "Espoon Asunnot Oy / Niittykummuntie 1 Rakennusurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/488208-2024"
+  },
+  "tender": {
+   "notice": "388333-2025",
+   "published": "2025-06-16",
+   "title": "Espoon Asunnot Oy / Savikuja 2 Rakennusurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/388333-2025"
+  },
+  "title_similarity": 0.6,
+  "offset_vs_predicted_days": 17,
+  "signal_lead_days": 307,
+  "earliest_similar_pin": {
+   "notice": "546275-2024",
+   "published": "2024-09-11",
+   "title": "Espoon Asunnot Oy / Seiliniitty 4 Rakennusurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/546275-2024",
+   "kind": "call"
+  },
+  "viran_earliest": "2024-09-11",
+  "lead_vs_viran_days": 29,
+  "predicted_end": "2025-05-30",
+  "how": "end-date",
+  "value_eur": 19810645.0,
+  "variant": "R6/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": 17
+ },
+ {
+  "buyer": [
+   "Espoon Asunnot Oy"
+  ],
+  "buyer_id": [
+   "1565281-0"
+  ],
+  "signal": {
+   "notice": "488208-2024",
+   "published": "2024-08-13",
+   "title": "Espoon Asunnot Oy / Niittykummuntie 1 Rakennusurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/488208-2024"
+  },
+  "tender": {
+   "notice": "388333-2025",
+   "published": "2025-06-16",
+   "title": "Espoon Asunnot Oy / Savikuja 2 Rakennusurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/388333-2025"
+  },
+  "title_similarity": 0.6,
+  "offset_vs_predicted_days": 17,
+  "signal_lead_days": 307,
+  "earliest_similar_pin": {
+   "notice": "546275-2024",
+   "published": "2024-09-11",
+   "title": "Espoon Asunnot Oy / Seiliniitty 4 Rakennusurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/546275-2024",
+   "kind": "call"
+  },
+  "viran_earliest": "2024-09-11",
+  "lead_vs_viran_days": 29,
+  "predicted_end": "2025-05-30",
+  "how": "end-date",
+  "value_eur": 19810645.0,
+  "variant": "R6/>=1M-noround/all 2023-25",
+  "cn_minus_predicted_end_days": 17
+ },
+ {
+  "buyer": [
+   "Espoon Asunnot Oy"
+  ],
+  "buyer_id": [
+   "1565281-0"
+  ],
+  "signal": {
+   "notice": "488208-2024",
+   "published": "2024-08-13",
+   "title": "Espoon Asunnot Oy / Niittykummuntie 1 Rakennusurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/488208-2024"
+  },
+  "tender": {
+   "notice": "388333-2025",
+   "published": "2025-06-16",
+   "title": "Espoon Asunnot Oy / Savikuja 2 Rakennusurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/388333-2025"
+  },
+  "title_similarity": 0.6,
+  "offset_vs_predicted_days": 17,
+  "signal_lead_days": 307,
+  "earliest_similar_pin": {
+   "notice": "546275-2024",
+   "published": "2024-09-11",
+   "title": "Espoon Asunnot Oy / Seiliniitty 4 Rakennusurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/546275-2024",
+   "kind": "call"
+  },
+  "viran_earliest": "2024-09-11",
+  "lead_vs_viran_days": 29,
+  "predicted_end": "2025-05-30",
+  "how": "end-date",
+  "value_eur": 19810645.0,
+  "variant": "R5/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": 17
+ },
+ {
+  "buyer": [
+   "Espoon Asunnot Oy"
+  ],
+  "buyer_id": [
+   "1565281-0"
+  ],
+  "signal": {
+   "notice": "485687-2024",
+   "published": "2024-08-13",
+   "title": "Espoon Asunnot Oy / Gräsanportti 2 Rakennusurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/485687-2024"
+  },
+  "tender": {
+   "notice": "388333-2025",
+   "published": "2025-06-16",
+   "title": "Espoon Asunnot Oy / Savikuja 2 Rakennusurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/388333-2025"
+  },
+  "title_similarity": 0.6,
+  "offset_vs_predicted_days": 18,
+  "signal_lead_days": 307,
+  "earliest_similar_pin": {
+   "notice": "546275-2024",
+   "published": "2024-09-11",
+   "title": "Espoon Asunnot Oy / Seiliniitty 4 Rakennusurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/546275-2024",
+   "kind": "call"
+  },
+  "viran_earliest": "2024-09-11",
+  "lead_vs_viran_days": 29,
+  "predicted_end": "2025-05-29",
+  "how": "end-date",
+  "value_eur": 1870392.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": 18
+ },
+ {
+  "buyer": [
+   "Espoon Asunnot Oy"
+  ],
+  "buyer_id": [
+   "1565281-0"
+  ],
+  "signal": {
+   "notice": "485687-2024",
+   "published": "2024-08-13",
+   "title": "Espoon Asunnot Oy / Gräsanportti 2 Rakennusurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/485687-2024"
+  },
+  "tender": {
+   "notice": "388333-2025",
+   "published": "2025-06-16",
+   "title": "Espoon Asunnot Oy / Savikuja 2 Rakennusurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/388333-2025"
+  },
+  "title_similarity": 0.6,
+  "offset_vs_predicted_days": 18,
+  "signal_lead_days": 307,
+  "earliest_similar_pin": {
+   "notice": "546275-2024",
+   "published": "2024-09-11",
+   "title": "Espoon Asunnot Oy / Seiliniitty 4 Rakennusurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/546275-2024",
+   "kind": "call"
+  },
+  "viran_earliest": "2024-09-11",
+  "lead_vs_viran_days": 29,
+  "predicted_end": "2025-05-29",
+  "how": "end-date",
+  "value_eur": 1870392.0,
+  "variant": "R6/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": 18
+ },
+ {
+  "buyer": [
+   "Espoon Asunnot Oy"
+  ],
+  "buyer_id": [
+   "1565281-0"
+  ],
+  "signal": {
+   "notice": "485687-2024",
+   "published": "2024-08-13",
+   "title": "Espoon Asunnot Oy / Gräsanportti 2 Rakennusurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/485687-2024"
+  },
+  "tender": {
+   "notice": "388333-2025",
+   "published": "2025-06-16",
+   "title": "Espoon Asunnot Oy / Savikuja 2 Rakennusurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/388333-2025"
+  },
+  "title_similarity": 0.6,
+  "offset_vs_predicted_days": 18,
+  "signal_lead_days": 307,
+  "earliest_similar_pin": {
+   "notice": "546275-2024",
+   "published": "2024-09-11",
+   "title": "Espoon Asunnot Oy / Seiliniitty 4 Rakennusurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/546275-2024",
+   "kind": "call"
+  },
+  "viran_earliest": "2024-09-11",
+  "lead_vs_viran_days": 29,
+  "predicted_end": "2025-05-29",
+  "how": "end-date",
+  "value_eur": 1870392.0,
+  "variant": "R6/>=1M-noround/all 2023-25",
+  "cn_minus_predicted_end_days": 18
+ },
+ {
+  "buyer": [
+   "Espoon Asunnot Oy"
+  ],
+  "buyer_id": [
+   "1565281-0"
+  ],
+  "signal": {
+   "notice": "485687-2024",
+   "published": "2024-08-13",
+   "title": "Espoon Asunnot Oy / Gräsanportti 2 Rakennusurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/485687-2024"
+  },
+  "tender": {
+   "notice": "388333-2025",
+   "published": "2025-06-16",
+   "title": "Espoon Asunnot Oy / Savikuja 2 Rakennusurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/388333-2025"
+  },
+  "title_similarity": 0.6,
+  "offset_vs_predicted_days": 18,
+  "signal_lead_days": 307,
+  "earliest_similar_pin": {
+   "notice": "546275-2024",
+   "published": "2024-09-11",
+   "title": "Espoon Asunnot Oy / Seiliniitty 4 Rakennusurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/546275-2024",
+   "kind": "call"
+  },
+  "viran_earliest": "2024-09-11",
+  "lead_vs_viran_days": 29,
+  "predicted_end": "2025-05-29",
+  "how": "end-date",
+  "value_eur": 1870392.0,
+  "variant": "R5/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": 18
+ },
+ {
+  "buyer": [
+   "Espoon Asunnot Oy"
+  ],
+  "buyer_id": [
+   "1565281-0"
+  ],
+  "signal": {
+   "notice": "710114-2024",
+   "published": "2024-11-21",
+   "title": "Espoon Asunnot Oy / Ruutikatu 9 peruskorjaus",
+   "url": "https://ted.europa.eu/en/notice/-/detail/710114-2024"
+  },
+  "tender": {
+   "notice": "594124-2025",
+   "published": "2025-09-11",
+   "title": "Espoon Asunnot Oy / Soukankuja 10-12 peruskorjaus",
+   "url": "https://ted.europa.eu/en/notice/-/detail/594124-2025"
+  },
+  "title_similarity": 0.6,
+  "offset_vs_predicted_days": -50,
+  "signal_lead_days": 294,
+  "earliest_similar_pin": {
+   "notice": "791298-2024",
+   "published": "2024-12-23",
+   "title": "Espoon Asunnot Oy / Konstaapelinkatu 3 peruskorjaus",
+   "url": "https://ted.europa.eu/en/notice/-/detail/791298-2024",
+   "kind": "call"
+  },
+  "viran_earliest": "2024-12-23",
+  "lead_vs_viran_days": 32,
+  "predicted_end": "2025-10-31",
+  "how": "end-date",
+  "value_eur": 4751430.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -50
+ },
+ {
+  "buyer": [
+   "Espoon Asunnot Oy"
+  ],
+  "buyer_id": [
+   "1565281-0"
+  ],
+  "signal": {
+   "notice": "710114-2024",
+   "published": "2024-11-21",
+   "title": "Espoon Asunnot Oy / Ruutikatu 9 peruskorjaus",
+   "url": "https://ted.europa.eu/en/notice/-/detail/710114-2024"
+  },
+  "tender": {
+   "notice": "594124-2025",
+   "published": "2025-09-11",
+   "title": "Espoon Asunnot Oy / Soukankuja 10-12 peruskorjaus",
+   "url": "https://ted.europa.eu/en/notice/-/detail/594124-2025"
+  },
+  "title_similarity": 0.6,
+  "offset_vs_predicted_days": -50,
+  "signal_lead_days": 294,
+  "earliest_similar_pin": {
+   "notice": "791298-2024",
+   "published": "2024-12-23",
+   "title": "Espoon Asunnot Oy / Konstaapelinkatu 3 peruskorjaus",
+   "url": "https://ted.europa.eu/en/notice/-/detail/791298-2024",
+   "kind": "call"
+  },
+  "viran_earliest": "2024-12-23",
+  "lead_vs_viran_days": 32,
+  "predicted_end": "2025-10-31",
+  "how": "end-date",
+  "value_eur": 4751430.0,
+  "variant": "R6/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -50
+ },
+ {
+  "buyer": [
+   "Espoon Asunnot Oy"
+  ],
+  "buyer_id": [
+   "1565281-0"
+  ],
+  "signal": {
+   "notice": "710114-2024",
+   "published": "2024-11-21",
+   "title": "Espoon Asunnot Oy / Ruutikatu 9 peruskorjaus",
+   "url": "https://ted.europa.eu/en/notice/-/detail/710114-2024"
+  },
+  "tender": {
+   "notice": "594124-2025",
+   "published": "2025-09-11",
+   "title": "Espoon Asunnot Oy / Soukankuja 10-12 peruskorjaus",
+   "url": "https://ted.europa.eu/en/notice/-/detail/594124-2025"
+  },
+  "title_similarity": 0.6,
+  "offset_vs_predicted_days": -50,
+  "signal_lead_days": 294,
+  "earliest_similar_pin": {
+   "notice": "791298-2024",
+   "published": "2024-12-23",
+   "title": "Espoon Asunnot Oy / Konstaapelinkatu 3 peruskorjaus",
+   "url": "https://ted.europa.eu/en/notice/-/detail/791298-2024",
+   "kind": "call"
+  },
+  "viran_earliest": "2024-12-23",
+  "lead_vs_viran_days": 32,
+  "predicted_end": "2025-10-31",
+  "how": "end-date",
+  "value_eur": 4751430.0,
+  "variant": "R6/>=1M-noround/all 2023-25",
+  "cn_minus_predicted_end_days": -50
+ },
+ {
+  "buyer": [
+   "Espoon Asunnot Oy"
+  ],
+  "buyer_id": [
+   "1565281-0"
+  ],
+  "signal": {
+   "notice": "710114-2024",
+   "published": "2024-11-21",
+   "title": "Espoon Asunnot Oy / Ruutikatu 9 peruskorjaus",
+   "url": "https://ted.europa.eu/en/notice/-/detail/710114-2024"
+  },
+  "tender": {
+   "notice": "594124-2025",
+   "published": "2025-09-11",
+   "title": "Espoon Asunnot Oy / Soukankuja 10-12 peruskorjaus",
+   "url": "https://ted.europa.eu/en/notice/-/detail/594124-2025"
+  },
+  "title_similarity": 0.6,
+  "offset_vs_predicted_days": -50,
+  "signal_lead_days": 294,
+  "earliest_similar_pin": {
+   "notice": "791298-2024",
+   "published": "2024-12-23",
+   "title": "Espoon Asunnot Oy / Konstaapelinkatu 3 peruskorjaus",
+   "url": "https://ted.europa.eu/en/notice/-/detail/791298-2024",
+   "kind": "call"
+  },
+  "viran_earliest": "2024-12-23",
+  "lead_vs_viran_days": 32,
+  "predicted_end": "2025-10-31",
+  "how": "end-date",
+  "value_eur": 4751430.0,
+  "variant": "R5/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -50
+ },
+ {
+  "buyer": [
+   "Kulttuurin ja vapaa-ajan toimiala, Helsingin kaupunki"
+  ],
+  "buyer_id": [
+   "0201256-6"
+  ],
+  "signal": {
+   "notice": "345746-2024",
+   "published": "2024-06-12",
+   "title": "Jäänhoitokoneiden hankinta kulttuurin ja vapaa-ajan toimialalle",
+   "url": "https://ted.europa.eu/en/notice/-/detail/345746-2024"
+  },
+  "tender": {
+   "notice": "419597-2026",
+   "published": "2026-06-18",
+   "title": "Pysäköinninvalvonnan hankinta käyttöoikeussopimuksena, kulttuurin ja vapaa-ajan toimiala",
+   "url": "https://ted.europa.eu/en/notice/-/detail/419597-2026"
+  },
+  "title_similarity": 0.57,
+  "offset_vs_predicted_days": 30,
+  "signal_lead_days": 736,
+  "earliest_similar_pin": {
+   "notice": "135755-2025",
+   "published": "2025-02-28",
+   "title": "Kulttuurin ja vapaa-ajan toimialan Wordpress palveluiden hankinta",
+   "url": "https://ted.europa.eu/en/notice/-/detail/135755-2025",
+   "kind": "call"
+  },
+  "viran_earliest": "2025-02-28",
+  "lead_vs_viran_days": 261,
+  "predicted_end": "2026-05-19",
+  "how": "start+duration",
+  "value_eur": 385969.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": 30
+ },
+ {
+  "buyer": [
+   "Ålands landskapsregering"
+  ],
+  "buyer_id": [
+   "0145076-7"
+  ],
+  "signal": {
+   "notice": "506024-2024",
+   "published": "2024-08-23",
+   "title": "Vägprojektering för infrastrukturprojekt i landskapet Åland 2024-2026 + option (2027 + 2028)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/506024-2024"
+  },
+  "tender": {
+   "notice": "280280-2026",
+   "published": "2026-04-23",
+   "title": "Mätningstjänster för infrastrukturprojekt i landskapet Åland",
+   "url": "https://ted.europa.eu/en/notice/-/detail/280280-2026"
+  },
+  "title_similarity": 0.57,
+  "offset_vs_predicted_days": -56,
+  "signal_lead_days": 608,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2026-04-23",
+  "lead_vs_viran_days": 608,
+  "predicted_end": "2026-06-18",
+  "how": "end-date",
+  "value_eur": 180000.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -56
+ },
+ {
+  "buyer": [
+   "Itä-Suomen yliopisto"
+  ],
+  "buyer_id": [
+   "2285733-9"
+  ],
+  "signal": {
+   "notice": "226679-2024",
+   "published": "2024-04-17",
+   "title": "Itä-Suomen yliopisto,Tietokoneet iPadOS/MacOS 2021-2025 (DPS)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/226679-2024"
+  },
+  "tender": {
+   "notice": "321652-2025",
+   "published": "2025-05-19",
+   "title": "Itä-Suomen yliopisto -Tietokoneiden esiasennus",
+   "url": "https://ted.europa.eu/en/notice/-/detail/321652-2025"
+  },
+  "title_similarity": 0.57,
+  "offset_vs_predicted_days": -134,
+  "signal_lead_days": 397,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2025-05-19",
+  "lead_vs_viran_days": 397,
+  "predicted_end": "2025-09-30",
+  "how": "end-date",
+  "value_eur": 750000.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -134
+ },
+ {
+  "buyer": [
+   "Pohjois-Karjalan hyvinvointialue"
+  ],
+  "buyer_id": [
+   "3221317-4"
+  ],
+  "signal": {
+   "notice": "235156-2024",
+   "published": "2024-04-22",
+   "title": "Pohjois-Karjalan hyvinvointialueen maksuliikennepalveluiden hankinta - Siun sote",
+   "url": "https://ted.europa.eu/en/notice/-/detail/235156-2024"
+  },
+  "tender": {
+   "notice": "829491-2025",
+   "published": "2025-12-15",
+   "title": "Ommelaineet - Pohjois-Karjalan hyvinvointialue Siun sote (osittainen uudelleen kilpailutus)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/829491-2025"
+  },
+  "title_similarity": 0.56,
+  "offset_vs_predicted_days": -16,
+  "signal_lead_days": 602,
+  "earliest_similar_pin": {
+   "notice": "552902-2024",
+   "published": "2024-09-16",
+   "title": "Polttoaineen jakelukontit Pohjois-Karjalan hyvinvointialueelle, Siun Sote",
+   "url": "https://ted.europa.eu/en/notice/-/detail/552902-2024",
+   "kind": "call"
+  },
+  "viran_earliest": "2024-09-16",
+  "lead_vs_viran_days": 147,
+  "predicted_end": "2025-12-31",
+  "how": "end-date",
+  "value_eur": 611934.2,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -16
+ },
+ {
+  "buyer": [
+   "Pirkanmaan hyvinvointialue"
+  ],
+  "buyer_id": [
+   "3221308-6"
+  ],
+  "signal": {
+   "notice": "31850-2025",
+   "published": "2025-01-16",
+   "title": "Yhdyskuntajätteen ja sekalaisen potilasjätteen kuljetus ja käsittely",
+   "url": "https://ted.europa.eu/en/notice/-/detail/31850-2025"
+  },
+  "tender": {
+   "notice": "653859-2025",
+   "published": "2025-10-06",
+   "title": "Pirkanmaan hyvinvointialueen toimipisteiden (pl. sairaalat) yhdyskuntajätteen ja sekalaisen potilasjätteen kuljetus ja käsittely",
+   "url": "https://ted.europa.eu/en/notice/-/detail/653859-2025"
+  },
+  "title_similarity": 0.56,
+  "offset_vs_predicted_days": -117,
+  "signal_lead_days": 263,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2025-10-06",
+  "lead_vs_viran_days": 263,
+  "predicted_end": "2026-01-31",
+  "how": "end-date",
+  "value_eur": 260000.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -117
+ },
+ {
+  "buyer": [
+   "Valtion tieto- ja viestintätekniikkakeskus Valtori"
+  ],
+  "buyer_id": [
+   "2574261-7"
+  ],
+  "signal": {
+   "notice": "330769-2024",
+   "published": "2024-06-05",
+   "title": "Jälki-ilmoitus: Adobe -käyttöoikeuksien jakelu- ja hallintapalvelu",
+   "url": "https://ted.europa.eu/en/notice/-/detail/330769-2024"
+  },
+  "tender": {
+   "notice": "261801-2026",
+   "published": "2026-04-16",
+   "title": "WithSecure -käyttöoikeuksien jakelu- ja hallintapalvelu",
+   "url": "https://ted.europa.eu/en/notice/-/detail/261801-2026"
+  },
+  "title_similarity": 0.5,
+  "offset_vs_predicted_days": -13,
+  "signal_lead_days": 680,
+  "earliest_similar_pin": {
+   "notice": "506321-2024",
+   "published": "2024-08-23",
+   "title": "Atlassian -käyttöoikeuksien jakelu- ja hallintapalvelu",
+   "url": "https://ted.europa.eu/en/notice/-/detail/506321-2024",
+   "kind": "call"
+  },
+  "viran_earliest": "2024-08-23",
+  "lead_vs_viran_days": 79,
+  "predicted_end": "2026-04-29",
+  "how": "start+duration",
+  "value_eur": 737100.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -13
+ },
+ {
+  "buyer": [
+   "Espoon Asunnot Oy"
+  ],
+  "buyer_id": [
+   "1565281-0"
+  ],
+  "signal": {
+   "notice": "474538-2024",
+   "published": "2024-08-07",
+   "title": "Espoon Asunnot Oy / Asuinrakennuskohteiden rakennesuunnittelun (uudis- ja korjausrakentaminen) puitejärjestely",
+   "url": "https://ted.europa.eu/en/notice/-/detail/474538-2024"
+  },
+  "tender": {
+   "notice": "322774-2026",
+   "published": "2026-05-11",
+   "title": "Espoon Asunnot Oy / Rakennusautomaation (RAU) huolto- ja korjaus hankintasopimus",
+   "url": "https://ted.europa.eu/en/notice/-/detail/322774-2026"
+  },
+  "title_similarity": 0.5,
+  "offset_vs_predicted_days": -19,
+  "signal_lead_days": 642,
+  "earliest_similar_pin": {
+   "notice": "148365-2026",
+   "published": "2026-03-03",
+   "title": "Espoon Asunnot Oy / Parvekelasien huolto ja korjaus",
+   "url": "https://ted.europa.eu/en/notice/-/detail/148365-2026",
+   "kind": "call"
+  },
+  "viran_earliest": "2026-03-03",
+  "lead_vs_viran_days": 573,
+  "predicted_end": "2026-05-30",
+  "how": "end-date",
+  "value_eur": 1500000.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -19
+ },
+ {
+  "buyer": [
+   "Espoon Asunnot Oy"
+  ],
+  "buyer_id": [
+   "1565281-0"
+  ],
+  "signal": {
+   "notice": "474538-2024",
+   "published": "2024-08-07",
+   "title": "Espoon Asunnot Oy / Asuinrakennuskohteiden rakennesuunnittelun (uudis- ja korjausrakentaminen) puitejärjestely",
+   "url": "https://ted.europa.eu/en/notice/-/detail/474538-2024"
+  },
+  "tender": {
+   "notice": "322774-2026",
+   "published": "2026-05-11",
+   "title": "Espoon Asunnot Oy / Rakennusautomaation (RAU) huolto- ja korjaus hankintasopimus",
+   "url": "https://ted.europa.eu/en/notice/-/detail/322774-2026"
+  },
+  "title_similarity": 0.5,
+  "offset_vs_predicted_days": -19,
+  "signal_lead_days": 642,
+  "earliest_similar_pin": {
+   "notice": "148365-2026",
+   "published": "2026-03-03",
+   "title": "Espoon Asunnot Oy / Parvekelasien huolto ja korjaus",
+   "url": "https://ted.europa.eu/en/notice/-/detail/148365-2026",
+   "kind": "call"
+  },
+  "viran_earliest": "2026-03-03",
+  "lead_vs_viran_days": 573,
+  "predicted_end": "2026-05-30",
+  "how": "end-date",
+  "value_eur": 1500000.0,
+  "variant": "R6/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -19
+ },
+ {
+  "buyer": [
+   "Espoon Asunnot Oy"
+  ],
+  "buyer_id": [
+   "1565281-0"
+  ],
+  "signal": {
+   "notice": "474538-2024",
+   "published": "2024-08-07",
+   "title": "Espoon Asunnot Oy / Asuinrakennuskohteiden rakennesuunnittelun (uudis- ja korjausrakentaminen) puitejärjestely",
+   "url": "https://ted.europa.eu/en/notice/-/detail/474538-2024"
+  },
+  "tender": {
+   "notice": "322774-2026",
+   "published": "2026-05-11",
+   "title": "Espoon Asunnot Oy / Rakennusautomaation (RAU) huolto- ja korjaus hankintasopimus",
+   "url": "https://ted.europa.eu/en/notice/-/detail/322774-2026"
+  },
+  "title_similarity": 0.5,
+  "offset_vs_predicted_days": -19,
+  "signal_lead_days": 642,
+  "earliest_similar_pin": {
+   "notice": "148365-2026",
+   "published": "2026-03-03",
+   "title": "Espoon Asunnot Oy / Parvekelasien huolto ja korjaus",
+   "url": "https://ted.europa.eu/en/notice/-/detail/148365-2026",
+   "kind": "call"
+  },
+  "viran_earliest": "2026-03-03",
+  "lead_vs_viran_days": 573,
+  "predicted_end": "2026-05-30",
+  "how": "end-date",
+  "value_eur": 1500000.0,
+  "variant": "R6/>=1M-noround/all 2023-25",
+  "cn_minus_predicted_end_days": -19
+ },
+ {
+  "buyer": [
+   "Espoon Asunnot Oy"
+  ],
+  "buyer_id": [
+   "1565281-0"
+  ],
+  "signal": {
+   "notice": "474538-2024",
+   "published": "2024-08-07",
+   "title": "Espoon Asunnot Oy / Asuinrakennuskohteiden rakennesuunnittelun (uudis- ja korjausrakentaminen) puitejärjestely",
+   "url": "https://ted.europa.eu/en/notice/-/detail/474538-2024"
+  },
+  "tender": {
+   "notice": "322774-2026",
+   "published": "2026-05-11",
+   "title": "Espoon Asunnot Oy / Rakennusautomaation (RAU) huolto- ja korjaus hankintasopimus",
+   "url": "https://ted.europa.eu/en/notice/-/detail/322774-2026"
+  },
+  "title_similarity": 0.5,
+  "offset_vs_predicted_days": -19,
+  "signal_lead_days": 642,
+  "earliest_similar_pin": {
+   "notice": "148365-2026",
+   "published": "2026-03-03",
+   "title": "Espoon Asunnot Oy / Parvekelasien huolto ja korjaus",
+   "url": "https://ted.europa.eu/en/notice/-/detail/148365-2026",
+   "kind": "call"
+  },
+  "viran_earliest": "2026-03-03",
+  "lead_vs_viran_days": 573,
+  "predicted_end": "2026-05-30",
+  "how": "end-date",
+  "value_eur": 1500000.0,
+  "variant": "R5/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -19
+ },
+ {
+  "buyer": [
+   "Helsingin kaupungin rakentamispalveluliikelaitos Stara"
+  ],
+  "buyer_id": [
+   "0201256-6"
+  ],
+  "signal": {
+   "notice": "21357-2025",
+   "published": "2025-01-13",
+   "title": "Maanrakennuskiviainesten hankinta",
+   "url": "https://ted.europa.eu/en/notice/-/detail/21357-2025"
+  },
+  "tender": {
+   "notice": "792514-2025",
+   "published": "2025-11-28",
+   "title": "Maanrakentamisen työkonepalvelut",
+   "url": "https://ted.europa.eu/en/notice/-/detail/792514-2025"
+  },
+  "title_similarity": 0.5,
+  "offset_vs_predicted_days": -33,
+  "signal_lead_days": 319,
+  "earliest_similar_pin": {
+   "notice": "313798-2025",
+   "published": "2025-05-15",
+   "title": "Maanrakennuskiviainesten hankinta",
+   "url": "https://ted.europa.eu/en/notice/-/detail/313798-2025",
+   "kind": "PIN"
+  },
+  "viran_earliest": "2025-05-15",
+  "lead_vs_viran_days": 122,
+  "predicted_end": "2025-12-31",
+  "how": "end-date",
+  "value_eur": 2500000.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -33
+ },
+ {
+  "buyer": [
+   "Helsingin kaupungin rakentamispalveluliikelaitos Stara"
+  ],
+  "buyer_id": [
+   "0201256-6"
+  ],
+  "signal": {
+   "notice": "21357-2025",
+   "published": "2025-01-13",
+   "title": "Maanrakennuskiviainesten hankinta",
+   "url": "https://ted.europa.eu/en/notice/-/detail/21357-2025"
+  },
+  "tender": {
+   "notice": "792514-2025",
+   "published": "2025-11-28",
+   "title": "Maanrakentamisen työkonepalvelut",
+   "url": "https://ted.europa.eu/en/notice/-/detail/792514-2025"
+  },
+  "title_similarity": 0.5,
+  "offset_vs_predicted_days": -33,
+  "signal_lead_days": 319,
+  "earliest_similar_pin": {
+   "notice": "313798-2025",
+   "published": "2025-05-15",
+   "title": "Maanrakennuskiviainesten hankinta",
+   "url": "https://ted.europa.eu/en/notice/-/detail/313798-2025",
+   "kind": "PIN"
+  },
+  "viran_earliest": "2025-05-15",
+  "lead_vs_viran_days": 122,
+  "predicted_end": "2025-12-31",
+  "how": "end-date",
+  "value_eur": 2500000.0,
+  "variant": "R6/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -33
+ },
+ {
+  "buyer": [
+   "Helsingin kaupungin rakentamispalveluliikelaitos Stara"
+  ],
+  "buyer_id": [
+   "0201256-6"
+  ],
+  "signal": {
+   "notice": "21357-2025",
+   "published": "2025-01-13",
+   "title": "Maanrakennuskiviainesten hankinta",
+   "url": "https://ted.europa.eu/en/notice/-/detail/21357-2025"
+  },
+  "tender": {
+   "notice": "792514-2025",
+   "published": "2025-11-28",
+   "title": "Maanrakentamisen työkonepalvelut",
+   "url": "https://ted.europa.eu/en/notice/-/detail/792514-2025"
+  },
+  "title_similarity": 0.5,
+  "offset_vs_predicted_days": -33,
+  "signal_lead_days": 319,
+  "earliest_similar_pin": {
+   "notice": "313798-2025",
+   "published": "2025-05-15",
+   "title": "Maanrakennuskiviainesten hankinta",
+   "url": "https://ted.europa.eu/en/notice/-/detail/313798-2025",
+   "kind": "PIN"
+  },
+  "viran_earliest": "2025-05-15",
+  "lead_vs_viran_days": 122,
+  "predicted_end": "2025-12-31",
+  "how": "end-date",
+  "value_eur": 2500000.0,
+  "variant": "R6/>=1M-noround/all 2023-25",
+  "cn_minus_predicted_end_days": -33
+ },
+ {
+  "buyer": [
+   "Helsingin kaupungin rakentamispalveluliikelaitos Stara"
+  ],
+  "buyer_id": [
+   "0201256-6"
+  ],
+  "signal": {
+   "notice": "21357-2025",
+   "published": "2025-01-13",
+   "title": "Maanrakennuskiviainesten hankinta",
+   "url": "https://ted.europa.eu/en/notice/-/detail/21357-2025"
+  },
+  "tender": {
+   "notice": "792514-2025",
+   "published": "2025-11-28",
+   "title": "Maanrakentamisen työkonepalvelut",
+   "url": "https://ted.europa.eu/en/notice/-/detail/792514-2025"
+  },
+  "title_similarity": 0.5,
+  "offset_vs_predicted_days": -33,
+  "signal_lead_days": 319,
+  "earliest_similar_pin": {
+   "notice": "313798-2025",
+   "published": "2025-05-15",
+   "title": "Maanrakennuskiviainesten hankinta",
+   "url": "https://ted.europa.eu/en/notice/-/detail/313798-2025",
+   "kind": "PIN"
+  },
+  "viran_earliest": "2025-05-15",
+  "lead_vs_viran_days": 122,
+  "predicted_end": "2025-12-31",
+  "how": "end-date",
+  "value_eur": 2500000.0,
+  "variant": "R5/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -33
+ },
+ {
+  "buyer": [
+   "Väylävirasto"
+  ],
+  "buyer_id": [
+   "1010547-1"
+  ],
+  "signal": {
+   "notice": "561967-2025",
+   "published": "2025-08-28",
+   "title": "Kouvola-Luumäki rakennusurakka 1 (RU1)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/561967-2025"
+  },
+  "tender": {
+   "notice": "316594-2026",
+   "published": "2026-05-08",
+   "title": "OSALLISTUMISHAKEMUKSET Kouvola- Luumäki eteläisen raiteen rakennusurakka 3 (RU3)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/316594-2026"
+  },
+  "title_similarity": 0.5,
+  "offset_vs_predicted_days": -33,
+  "signal_lead_days": 253,
+  "earliest_similar_pin": {
+   "notice": "109117-2026",
+   "published": "2026-02-16",
+   "title": "OSALLISTUMISHAKEMUKSET Kouvola-Luumäki eteläisen raiteen rakennusurakka 2 (RU2)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/109117-2026",
+   "kind": "call"
+  },
+  "viran_earliest": "2026-02-16",
+  "lead_vs_viran_days": 172,
+  "predicted_end": "2026-06-10",
+  "how": "start+duration",
+  "value_eur": 8584669.23,
+  "variant": "R5/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -33
+ },
+ {
+  "buyer": [
+   "Tampereen Tilapalvelut Oy"
+  ],
+  "buyer_id": [
+   "2863261-6"
+  ],
+  "signal": {
+   "notice": "711196-2024",
+   "published": "2024-11-21",
+   "title": "Ilmanvaihtolaitteiden suodattimien hankinta (sähköinen huutokauppa)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/711196-2024"
+  },
+  "tender": {
+   "notice": "117865-2026",
+   "published": "2026-02-19",
+   "title": "Ilmanvaihtolaitteiden suodattimet",
+   "url": "https://ted.europa.eu/en/notice/-/detail/117865-2026"
+  },
+  "title_similarity": 0.5,
+  "offset_vs_predicted_days": 50,
+  "signal_lead_days": 455,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2026-02-19",
+  "lead_vs_viran_days": 455,
+  "predicted_end": "2025-12-31",
+  "how": "end-date",
+  "value_eur": 273000.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": 50
+ },
+ {
+  "buyer": [
+   "Virtain kaupunki"
+  ],
+  "buyer_id": [
+   "0206333-9"
+  ],
+  "signal": {
+   "notice": "774152-2023",
+   "published": "2023-12-20",
+   "title": "Virtain kaupungin ruokakuljetukset",
+   "url": "https://ted.europa.eu/en/notice/-/detail/774152-2023"
+  },
+  "tender": {
+   "notice": "120624-2026",
+   "published": "2026-02-20",
+   "title": "Virtain kaupungin IT-palvelut",
+   "url": "https://ted.europa.eu/en/notice/-/detail/120624-2026"
+  },
+  "title_similarity": 0.5,
+  "offset_vs_predicted_days": 51,
+  "signal_lead_days": 793,
+  "earliest_similar_pin": {
+   "notice": "123005-2025",
+   "published": "2025-02-24",
+   "title": "Koulukuljetukset - Virtain kaupunki",
+   "url": "https://ted.europa.eu/en/notice/-/detail/123005-2025",
+   "kind": "call"
+  },
+  "viran_earliest": "2025-02-24",
+  "lead_vs_viran_days": 432,
+  "predicted_end": "2025-12-31",
+  "how": "end-date",
+  "value_eur": 330000.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": 51
+ },
+ {
+  "buyer": [
+   "Ministry of Social Affairs and Health"
+  ],
+  "buyer_id": [
+   "0244685-8"
+  ],
+  "signal": {
+   "notice": "479898-2024",
+   "published": "2024-08-09",
+   "title": "Measles, Mumps, Rubella and Varicella (MMRV) combination Vaccine 2024-2026 and (2026-2027, 2027-2028)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/479898-2024"
+  },
+  "tender": {
+   "notice": "261983-2026",
+   "published": "2026-04-16",
+   "title": "Measles, mumps and rubella (MMR) vaccine 2027-2028 (2029, 2030)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/261983-2026"
+  },
+  "title_similarity": 0.5,
+  "offset_vs_predicted_days": -62,
+  "signal_lead_days": 615,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2026-04-16",
+  "lead_vs_viran_days": 615,
+  "predicted_end": "2026-06-17",
+  "how": "start+duration",
+  "value_eur": 10710144.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -62
+ },
+ {
+  "buyer": [
+   "Ministry of Social Affairs and Health"
+  ],
+  "buyer_id": [
+   "0244685-8"
+  ],
+  "signal": {
+   "notice": "479898-2024",
+   "published": "2024-08-09",
+   "title": "Measles, Mumps, Rubella and Varicella (MMRV) combination Vaccine 2024-2026 and (2026-2027, 2027-2028)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/479898-2024"
+  },
+  "tender": {
+   "notice": "261983-2026",
+   "published": "2026-04-16",
+   "title": "Measles, mumps and rubella (MMR) vaccine 2027-2028 (2029, 2030)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/261983-2026"
+  },
+  "title_similarity": 0.5,
+  "offset_vs_predicted_days": -62,
+  "signal_lead_days": 615,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2026-04-16",
+  "lead_vs_viran_days": 615,
+  "predicted_end": "2026-06-17",
+  "how": "start+duration",
+  "value_eur": 10710144.0,
+  "variant": "R6/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -62
+ },
+ {
+  "buyer": [
+   "Ministry of Social Affairs and Health"
+  ],
+  "buyer_id": [
+   "0244685-8"
+  ],
+  "signal": {
+   "notice": "479898-2024",
+   "published": "2024-08-09",
+   "title": "Measles, Mumps, Rubella and Varicella (MMRV) combination Vaccine 2024-2026 and (2026-2027, 2027-2028)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/479898-2024"
+  },
+  "tender": {
+   "notice": "261983-2026",
+   "published": "2026-04-16",
+   "title": "Measles, mumps and rubella (MMR) vaccine 2027-2028 (2029, 2030)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/261983-2026"
+  },
+  "title_similarity": 0.5,
+  "offset_vs_predicted_days": -62,
+  "signal_lead_days": 615,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2026-04-16",
+  "lead_vs_viran_days": 615,
+  "predicted_end": "2026-06-17",
+  "how": "start+duration",
+  "value_eur": 10710144.0,
+  "variant": "R6/>=1M-noround/all 2023-25",
+  "cn_minus_predicted_end_days": -62
+ },
+ {
+  "buyer": [
+   "Ministry of Social Affairs and Health"
+  ],
+  "buyer_id": [
+   "0244685-8"
+  ],
+  "signal": {
+   "notice": "479898-2024",
+   "published": "2024-08-09",
+   "title": "Measles, Mumps, Rubella and Varicella (MMRV) combination Vaccine 2024-2026 and (2026-2027, 2027-2028)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/479898-2024"
+  },
+  "tender": {
+   "notice": "261983-2026",
+   "published": "2026-04-16",
+   "title": "Measles, mumps and rubella (MMR) vaccine 2027-2028 (2029, 2030)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/261983-2026"
+  },
+  "title_similarity": 0.5,
+  "offset_vs_predicted_days": -62,
+  "signal_lead_days": 615,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2026-04-16",
+  "lead_vs_viran_days": 615,
+  "predicted_end": "2026-06-17",
+  "how": "start+duration",
+  "value_eur": 10710144.0,
+  "variant": "R5/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -62
+ },
+ {
+  "buyer": [
+   "Stara (Helsingin kaupungin rakentamispalveluliikelaitos)"
+  ],
+  "buyer_id": [
+   "0201256-6"
+  ],
+  "signal": {
+   "notice": "770097-2024",
+   "published": "2024-12-17",
+   "title": "Puutavarat ja rakennuslevyt",
+   "url": "https://ted.europa.eu/en/notice/-/detail/770097-2024"
+  },
+  "tender": {
+   "notice": "175430-2026",
+   "published": "2026-03-13",
+   "title": "Rakennesuunnittelupalvelujen puitejärjestely 2026-2028 (2028-2030)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/175430-2026"
+  },
+  "title_similarity": 0.5,
+  "offset_vs_predicted_days": 72,
+  "signal_lead_days": 451,
+  "earliest_similar_pin": {
+   "notice": "288828-2025",
+   "published": "2025-05-06",
+   "title": "Rakennusten Lämpökuvauksen puitejärjestely sopimuskaudelle 2025 - 2027 (2027-2029)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/288828-2025",
+   "kind": "call"
+  },
+  "viran_earliest": "2025-05-06",
+  "lead_vs_viran_days": 140,
+  "predicted_end": "2025-12-31",
+  "how": "end-date",
+  "value_eur": 700000.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": 72
+ },
+ {
+  "buyer": [
+   "Tampereen Tilapalvelut Oy"
+  ],
+  "buyer_id": [
+   "2863261-6"
+  ],
+  "signal": {
+   "notice": "77609-2024",
+   "published": "2024-02-06",
+   "title": "Tampereen Lyseon lukio perusparannus rakennus- ja talotekniikkaurakat",
+   "url": "https://ted.europa.eu/en/notice/-/detail/77609-2024"
+  },
+  "tender": {
+   "notice": "64745-2026",
+   "published": "2026-01-29",
+   "title": "Tampereen taidemuseo laajennus ja perusparannus rakennus- ja talotekniikkaurakat",
+   "url": "https://ted.europa.eu/en/notice/-/detail/64745-2026"
+  },
+  "title_similarity": 0.5,
+  "offset_vs_predicted_days": 77,
+  "signal_lead_days": 723,
+  "earliest_similar_pin": {
+   "notice": "612137-2025",
+   "published": "2025-09-18",
+   "title": "Tampereen taidemuseo laajennus ja perusparannus rakennus- ja talotekniikkaurakat",
+   "url": "https://ted.europa.eu/en/notice/-/detail/612137-2025",
+   "kind": "PIN"
+  },
+  "viran_earliest": "2025-09-18",
+  "lead_vs_viran_days": 590,
+  "predicted_end": "2025-11-13",
+  "how": "end-date",
+  "value_eur": 15383945.0,
+  "variant": "R5/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": 77
+ },
+ {
+  "buyer": [
+   "Tuomi Logistiikka Oy",
+   "Tampereen Infra Oy",
+   "Tampereen Tilapalvelut Oy",
+   "Tampereen kaupunki",
+   "Tampereen Vesi Oy"
+  ],
+  "buyer_id": [
+   "0211675-2",
+   "2722581-6",
+   "2863261-6",
+   "3022425-9",
+   "3381716-4"
+  ],
+  "signal": {
+   "notice": "396391-2024",
+   "published": "2024-07-03",
+   "title": "Rakenneteräkset",
+   "url": "https://ted.europa.eu/en/notice/-/detail/396391-2024"
+  },
+  "tender": {
+   "notice": "119606-2025",
+   "published": "2025-02-24",
+   "title": "Rakennustekniset työt",
+   "url": "https://ted.europa.eu/en/notice/-/detail/119606-2025"
+  },
+  "title_similarity": 0.5,
+  "offset_vs_predicted_days": -96,
+  "signal_lead_days": 236,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2025-02-24",
+  "lead_vs_viran_days": 236,
+  "predicted_end": "2025-05-31",
+  "how": "end-date",
+  "value_eur": 700000.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -96
+ },
+ {
+  "buyer": [
+   "Helsingin kaupunki, kaupunkiympäristön toimiala"
+  ],
+  "buyer_id": [
+   "0201256-6"
+  ],
+  "signal": {
+   "notice": "3961-2024",
+   "published": "2024-01-03",
+   "title": "LPK Pelimanni ja Tiuku, kokonaisurakka, uudisrakennus",
+   "url": "https://ted.europa.eu/en/notice/-/detail/3961-2024"
+  },
+  "tender": {
+   "notice": "679236-2024",
+   "published": "2024-11-07",
+   "title": "LPK Perhonen uudisrakennus, kokonaisurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/679236-2024"
+  },
+  "title_similarity": 0.5,
+  "offset_vs_predicted_days": -113,
+  "signal_lead_days": 309,
+  "earliest_similar_pin": {
+   "notice": "257924-2024",
+   "published": "2024-04-30",
+   "title": "LPK Perhonen uudisrakennus, kokonaisurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/257924-2024",
+   "kind": "call"
+  },
+  "viran_earliest": "2024-04-30",
+  "lead_vs_viran_days": 118,
+  "predicted_end": "2025-02-28",
+  "how": "end-date",
+  "value_eur": 8251000.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -113
+ },
+ {
+  "buyer": [
+   "Helsingin kaupunki, kaupunkiympäristön toimiala"
+  ],
+  "buyer_id": [
+   "0201256-6"
+  ],
+  "signal": {
+   "notice": "3961-2024",
+   "published": "2024-01-03",
+   "title": "LPK Pelimanni ja Tiuku, kokonaisurakka, uudisrakennus",
+   "url": "https://ted.europa.eu/en/notice/-/detail/3961-2024"
+  },
+  "tender": {
+   "notice": "679236-2024",
+   "published": "2024-11-07",
+   "title": "LPK Perhonen uudisrakennus, kokonaisurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/679236-2024"
+  },
+  "title_similarity": 0.5,
+  "offset_vs_predicted_days": -113,
+  "signal_lead_days": 309,
+  "earliest_similar_pin": {
+   "notice": "257924-2024",
+   "published": "2024-04-30",
+   "title": "LPK Perhonen uudisrakennus, kokonaisurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/257924-2024",
+   "kind": "call"
+  },
+  "viran_earliest": "2024-04-30",
+  "lead_vs_viran_days": 118,
+  "predicted_end": "2025-02-28",
+  "how": "end-date",
+  "value_eur": 8251000.0,
+  "variant": "R6/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -113
+ },
+ {
+  "buyer": [
+   "Helsingin kaupunki, kaupunkiympäristön toimiala"
+  ],
+  "buyer_id": [
+   "0201256-6"
+  ],
+  "signal": {
+   "notice": "3961-2024",
+   "published": "2024-01-03",
+   "title": "LPK Pelimanni ja Tiuku, kokonaisurakka, uudisrakennus",
+   "url": "https://ted.europa.eu/en/notice/-/detail/3961-2024"
+  },
+  "tender": {
+   "notice": "679236-2024",
+   "published": "2024-11-07",
+   "title": "LPK Perhonen uudisrakennus, kokonaisurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/679236-2024"
+  },
+  "title_similarity": 0.5,
+  "offset_vs_predicted_days": -113,
+  "signal_lead_days": 309,
+  "earliest_similar_pin": {
+   "notice": "257924-2024",
+   "published": "2024-04-30",
+   "title": "LPK Perhonen uudisrakennus, kokonaisurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/257924-2024",
+   "kind": "call"
+  },
+  "viran_earliest": "2024-04-30",
+  "lead_vs_viran_days": 118,
+  "predicted_end": "2025-02-28",
+  "how": "end-date",
+  "value_eur": 8251000.0,
+  "variant": "R6/>=1M-noround/all 2023-25",
+  "cn_minus_predicted_end_days": -113
+ },
+ {
+  "buyer": [
+   "Helsingin kaupunki, kaupunkiympäristön toimiala"
+  ],
+  "buyer_id": [
+   "0201256-6"
+  ],
+  "signal": {
+   "notice": "3961-2024",
+   "published": "2024-01-03",
+   "title": "LPK Pelimanni ja Tiuku, kokonaisurakka, uudisrakennus",
+   "url": "https://ted.europa.eu/en/notice/-/detail/3961-2024"
+  },
+  "tender": {
+   "notice": "679236-2024",
+   "published": "2024-11-07",
+   "title": "LPK Perhonen uudisrakennus, kokonaisurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/679236-2024"
+  },
+  "title_similarity": 0.5,
+  "offset_vs_predicted_days": -113,
+  "signal_lead_days": 309,
+  "earliest_similar_pin": {
+   "notice": "257924-2024",
+   "published": "2024-04-30",
+   "title": "LPK Perhonen uudisrakennus, kokonaisurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/257924-2024",
+   "kind": "call"
+  },
+  "viran_earliest": "2024-04-30",
+  "lead_vs_viran_days": 118,
+  "predicted_end": "2025-02-28",
+  "how": "end-date",
+  "value_eur": 8251000.0,
+  "variant": "R5/>=1M/all 2023-25",
+  "cn_minus_predicted_end_days": -113
+ },
+ {
+  "buyer": [
+   "Helsingin kaupunki, kasvatuksen ja koulutuksen toimiala"
+  ],
+  "buyer_id": [
+   "0201256-6"
+  ],
+  "signal": {
+   "notice": "486246-2024",
+   "published": "2024-08-13",
+   "title": "KASKO 19-24 / Monitoimikoneen hankinta Stadin ammatti- ja aikuisopistolle 2024",
+   "url": "https://ted.europa.eu/en/notice/-/detail/486246-2024"
+  },
+  "tender": {
+   "notice": "189981-2025",
+   "published": "2025-03-25",
+   "title": "KASKO 25-25 Nosturiauton hankinta Stadin Ammattiopistolle 2025",
+   "url": "https://ted.europa.eu/en/notice/-/detail/189981-2025"
+  },
+  "title_similarity": 0.5,
+  "offset_vs_predicted_days": -128,
+  "signal_lead_days": 224,
+  "earliest_similar_pin": {
+   "notice": "129799-2025",
+   "published": "2025-02-27",
+   "title": "KASKO 25-25 Nosturiauton hankinta Stadin Ammattiopistolle 2025",
+   "url": "https://ted.europa.eu/en/notice/-/detail/129799-2025",
+   "kind": "call"
+  },
+  "viran_earliest": "2025-02-27",
+  "lead_vs_viran_days": 198,
+  "predicted_end": "2025-07-31",
+  "how": "end-date",
+  "value_eur": 303200.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -128
+ },
+ {
+  "buyer": [
+   "Elinkeino-, liikenne- ja ympäristökeskusten sekä työ- ja elinkeinotoimistojen kehittämis- ja hallintokeskus"
+  ],
+  "buyer_id": [
+   "2296962-1"
+  ],
+  "signal": {
+   "notice": "535859-2024",
+   "published": "2024-09-06",
+   "title": "PIRELY 2024/1 tarjouskilpailu reittipohjaisista joukkoliikennepalveluista yhteysvälillä Pälkäne - Valkeakoski",
+   "url": "https://ted.europa.eu/en/notice/-/detail/535859-2024"
+  },
+  "tender": {
+   "notice": "185319-2025",
+   "published": "2025-03-21",
+   "title": "PIRELY 2025/1 tarjouskilpailu Pälkäneen ja Tampereen välisistä reittipohjaisista joukkoliikennepalveluista",
+   "url": "https://ted.europa.eu/en/notice/-/detail/185319-2025"
+  },
+  "title_similarity": 0.5,
+  "offset_vs_predicted_days": -132,
+  "signal_lead_days": 196,
+  "earliest_similar_pin": {
+   "notice": "127284-2025",
+   "published": "2025-02-26",
+   "title": "PIRELY 2025/1 tarjouskilpailu Pälkäneen ja Tampereen välisistä reittipohjaisista joukkoliikennepalveluista",
+   "url": "https://ted.europa.eu/en/notice/-/detail/127284-2025",
+   "kind": "call"
+  },
+  "viran_earliest": "2025-02-26",
+  "lead_vs_viran_days": 173,
+  "predicted_end": "2025-07-31",
+  "how": "end-date",
+  "value_eur": 147257.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -132
+ },
+ {
+  "buyer": [
+   "Puolustusvoimat"
+  ],
+  "buyer_id": [
+   "0952029-9"
+  ],
+  "signal": {
+   "notice": "111083-2024",
+   "published": "2024-02-22",
+   "title": "SUORAHANKINTAILMOITUS - HF-SPEKTRITUTKIMUSPALVELUN HANKINTA",
+   "url": "https://ted.europa.eu/en/notice/-/detail/111083-2024"
+  },
+  "tender": {
+   "notice": "414481-2024",
+   "published": "2024-07-11",
+   "title": "Spektrofotometri",
+   "url": "https://ted.europa.eu/en/notice/-/detail/414481-2024"
+  },
+  "title_similarity": 0.5,
+  "offset_vs_predicted_days": -173,
+  "signal_lead_days": 140,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2024-07-11",
+  "lead_vs_viran_days": 140,
+  "predicted_end": "2024-12-31",
+  "how": "end-date",
+  "value_eur": 210000.0,
+  "variant": "R6/E/all 2023-25",
+  "cn_minus_predicted_end_days": -173
+ },
+ {
+  "buyer": [
+   "Tervolan kunta"
+  ],
+  "buyer_id": [
+   "0193249-1"
+  ],
+  "signal": {
+   "notice": "675849-2023",
+   "published": "2023-11-07",
+   "title": "Kunnan jääkenttien talvikunnossapito",
+   "url": "https://ted.europa.eu/en/notice/-/detail/675849-2023"
+  },
+  "tender": {
+   "notice": "613660-2025",
+   "published": "2025-09-19",
+   "title": "Kunnan jääkenttien talvikunnossapito",
+   "url": "https://ted.europa.eu/en/notice/-/detail/613660-2025"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -223,
+  "signal_lead_days": 682,
+  "earliest_similar_pin": null,
+  "viran_earliest": "2025-09-19",
+  "lead_vs_viran_days": 682,
+  "predicted_end": "2026-04-30",
+  "stated_end": "2025-04-30",
+  "renewals": 1,
+  "variant": "R3/E+R-own/all 2023-25",
+  "cn_minus_predicted_end_days": -223
+ },
+ {
+  "buyer": [
+   "Kuntien Hankintapalvelut KuHa Oy",
+   "Lempäälän kunta"
+  ],
+  "buyer_id": [
+   "0150783-1",
+   "2397232-0"
+  ],
+  "signal": {
+   "notice": "730902-2023",
+   "published": "2023-12-01",
+   "title": "Lempäälän kunnan koulukuljetukset",
+   "url": "https://ted.europa.eu/en/notice/-/detail/730902-2023"
+  },
+  "tender": {
+   "notice": "238247-2026",
+   "published": "2026-04-08",
+   "title": "Lempäälän kunnan kiviainekset",
+   "url": "https://ted.europa.eu/en/notice/-/detail/238247-2026"
+  },
+  "title_similarity": 0.5,
+  "offset_vs_predicted_days": -114,
+  "signal_lead_days": 859,
+  "earliest_similar_pin": {
+   "notice": "672423-2024",
+   "published": "2024-11-05",
+   "title": "Lempäälän kunnan katuvalotyöt 2025",
+   "url": "https://ted.europa.eu/en/notice/-/detail/672423-2024",
+   "kind": "call"
+  },
+  "viran_earliest": "2024-11-05",
+  "lead_vs_viran_days": 340,
+  "predicted_end": "2026-07-31",
+  "stated_end": "2024-07-31",
+  "renewals": 2,
+  "variant": "R3/E+R-own/all 2023-25",
+  "cn_minus_predicted_end_days": -114
+ },
+ {
+  "buyer": [
+   "Tuomi Logistiikka Oy",
+   "Pirkanmaan hyvinvointialue",
+   "Fimlab Laboratoriot Oy"
+  ],
+  "buyer_id": [
+   "2392519-6",
+   "2722581-6",
+   "3221308-6"
+  ],
+  "signal": {
+   "notice": "97173-2024",
+   "published": "2024-02-15",
+   "title": "Leasingautot",
+   "url": "https://ted.europa.eu/en/notice/-/detail/97173-2024"
+  },
+  "tender": {
+   "notice": "751285-2025",
+   "published": "2025-11-12",
+   "title": "Leasingautot",
+   "url": "https://ted.europa.eu/en/notice/-/detail/751285-2025"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -49,
+  "signal_lead_days": 636,
+  "earliest_similar_pin": {
+   "notice": "721084-2025",
+   "published": "2025-10-31",
+   "title": "Leasingautot",
+   "url": "https://ted.europa.eu/en/notice/-/detail/721084-2025",
+   "kind": "call"
+  },
+  "viran_earliest": "2025-10-31",
+  "lead_vs_viran_days": 624,
+  "predicted_end": "2025-12-31",
+  "stated_end": "2024-12-31",
+  "renewals": 1,
+  "variant": "R3/E+R-own/all 2023-25",
+  "cn_minus_predicted_end_days": -49
+ },
+ {
+  "buyer": [
+   "Tuomi Logistiikka Oy",
+   "Tampereen Infra Oy",
+   "Tampereen Tilapalvelut Oy",
+   "Tampereen kaupunki",
+   "Tampereen Vesi Oy"
+  ],
+  "buyer_id": [
+   "0211675-2",
+   "2722581-6",
+   "2863261-6",
+   "3022425-9",
+   "3381716-4"
+  ],
+  "signal": {
+   "notice": "396391-2024",
+   "published": "2024-07-03",
+   "title": "Rakenneteräkset",
+   "url": "https://ted.europa.eu/en/notice/-/detail/396391-2024"
+  },
+  "tender": {
+   "notice": "312428-2026",
+   "published": "2026-05-07",
+   "title": "Rakennushankkeiden rakennesuunnittelu",
+   "url": "https://ted.europa.eu/en/notice/-/detail/312428-2026"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -24,
+  "signal_lead_days": 673,
+  "earliest_similar_pin": {
+   "notice": "568971-2024",
+   "published": "2024-09-23",
+   "title": "Rakennushankkeen tietomallikoordinaattori",
+   "url": "https://ted.europa.eu/en/notice/-/detail/568971-2024",
+   "kind": "call"
+  },
+  "viran_earliest": "2024-09-23",
+  "lead_vs_viran_days": 82,
+  "predicted_end": "2026-05-31",
+  "stated_end": "2025-05-31",
+  "renewals": 1,
+  "variant": "R3/E+R-own/all 2023-25",
+  "cn_minus_predicted_end_days": -24
+ }
+]

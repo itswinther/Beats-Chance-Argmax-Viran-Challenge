@@ -1,0 +1,17 @@
+{
+  "run_at": "2026-11-28T11:09:12",
+  "command": "python -I pipeline/mine_reasons.py --country FI --limit 10 --seed 1",
+  "model": "anthropic/claude-haiku-5.5",
+  "tenders": 10,
+  "errors": 0,
+  "with_verified_stated_reason": 2,
+  "share_with_verified_reason": 0.2,
+  "llm_said_reason_but_quote_not_verified": 0,
+  "verified_triggers_by_type": {
+    "funding_decision": 2,
+    "end_of_life_or_capacity": 1
+  },
+  "verified_triggers_with_upstream_date": 0,
+  "cost_usd": 0.0083,
+  "output": "data/derived/reasons_FI_10_s1.jsonl"
+}

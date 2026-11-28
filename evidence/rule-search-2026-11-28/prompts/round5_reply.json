@@ -1,0 +1,185 @@
+{
+ "rules": [
+  {
+   "name": "Municipal PIN: same-field call in 3-12 months",
+   "why": "Municipalities announcing plans in a prior information notice usually follow with a tender in the same field, and a later window removes quick coincidental calls.",
+   "trigger_type": "strategy_or_programme",
+   "signal": {
+    "kind": "pin",
+    "buyer_kind": [
+     "municipality"
+    ]
+   },
+   "anchor": "publication",
+   "window": [
+    90,
+    365
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.3
+   }
+  },
+  {
+   "name": "PIN for works: same-field call from education buyers",
+   "why": "Schools and universities that publish a PIN tend to follow with a call in the same CPV group once funding is settled.",
+   "trigger_type": "new_building_or_renovation",
+   "signal": {
+    "kind": "pin",
+    "buyer_kind": [
+     "education"
+    ],
+    "cpv_prefix": [
+     "45",
+     "71"
+    ]
+   },
+   "anchor": "publication",
+   "window": [
+    60,
+    365
+   ],
+   "target": {
+    "same_cpv_digits": 2,
+    "title_sim_min": 0.25
+   }
+  },
+  {
+   "name": "PIN in IT and software: same-field call later",
+   "why": "IT PINs signal system replacement, and the later call usually carries a similar system title.",
+   "trigger_type": "replacement_or_renewal",
+   "signal": {
+    "kind": "pin",
+    "cpv_prefix": [
+     "48",
+     "72"
+    ]
+   },
+   "anchor": "publication",
+   "window": [
+    60,
+    365
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.3
+   }
+  },
+  {
+   "name": "Closed award of 1M+ framework ends: same-field call",
+   "why": "Large frameworks have a fixed end date and the buyer must retender before it, so a call follows in the same field.",
+   "trigger_type": "contract_expiry",
+   "signal": {
+    "kind": "award",
+    "outcome": "awarded",
+    "framework": true,
+    "value_min_eur": 1000000,
+    "end_months_min": 9,
+    "end_months_max": 48
+   },
+   "anchor": "contract_end",
+   "window": [
+    -365,
+    -60
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.3
+   }
+  },
+  {
+   "name": "Wellbeing-area service award ends: same-field call",
+   "why": "Wellbeing regions run long social and health service contracts and retender them before the end date.",
+   "trigger_type": "contract_expiry",
+   "signal": {
+    "kind": "award",
+    "outcome": "awarded",
+    "buyer_kind": [
+     "wellbeing_region"
+    ],
+    "end_months_min": 9,
+    "end_months_max": 48
+   },
+   "anchor": "contract_end",
+   "window": [
+    -365,
+    -60
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.3
+   }
+  },
+  {
+   "name": "Waste and environment award ends: repeat call",
+   "why": "Waste collection and environmental service contracts are periodic and retendered before expiry, often with near-identical titles.",
+   "trigger_type": "contract_expiry",
+   "signal": {
+    "kind": "award",
+    "outcome": "awarded",
+    "cpv_prefix": [
+     "90"
+    ],
+    "end_months_min": 9,
+    "end_months_max": 48
+   },
+   "anchor": "contract_end",
+   "window": [
+    -365,
+    -60
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.3
+   }
+  },
+  {
+   "name": "Transport award with options ends: same-field call",
+   "why": "Transport and passenger services run on fixed terms with option periods, so the buyer retenders when options run out.",
+   "trigger_type": "contract_expiry",
+   "signal": {
+    "kind": "award",
+    "outcome": "awarded",
+    "cpv_prefix": [
+     "60"
+    ],
+    "has_renewal": true,
+    "end_months_min": 9,
+    "end_months_max": 48
+   },
+   "anchor": "contract_end",
+   "window": [
+    -365,
+    -60
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.3
+   }
+  },
+  {
+   "name": "State buyer award of 500k+ ends: same-field call",
+   "why": "State agencies replace large expiring contracts through a new call in the same field, planned well before the end date.",
+   "trigger_type": "contract_expiry",
+   "signal": {
+    "kind": "award",
+    "outcome": "awarded",
+    "buyer_kind": [
+     "state"
+    ],
+    "value_min_eur": 500000,
+    "end_months_min": 9,
+    "end_months_max": 48
+   },
+   "anchor": "contract_end",
+   "window": [
+    -365,
+    -60
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.3
+   }
+  }
+ ]
+}

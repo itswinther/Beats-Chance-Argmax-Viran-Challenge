@@ -1,0 +1,72 @@
+== can_2026: 5310 notices
+  duration-period-value-lot                  1448  27.3%
+  contract-duration-start-date-lot           3175  59.8%
+  contract-duration-end-date-lot             2306  43.4%
+  contract-duration-period-oth-lot            854  16.1%
+  contract-conclusion-date                   4389  82.7%
+  winner-decision-date                       2321  43.7%
+  renewal-maximum-lot                        1162  21.9%
+  renewal-description-lot                     715  13.5%
+  option-description-lot                      645  12.1%
+  previous-notice-id-proc                    4110  77.4%
+  previous-planning-identifier-lot            204   3.8%
+  procedure-identifier                       5310 100.0%
+  buyer-identifier                           5310 100.0%
+  buyer-profile                                 0   0.0%
+  document-url-lot                              0   0.0%
+  framework-agreement-lot != none            1069  20.1%
+  computable end (end-date OR duration)     3748  70.6%
+  units: {'DAY': 84, 'MONTH': 1214, 'YEAR': 153, 'WEEK': 3}
+  oth: {'UNLIMITED': 732, 'UNKNOWN': 129}
+  framework values: {'none': 4196, 'fa-wo-rc': 508, 'fa-mix': 325, 'fa-w-rc': 242}
+  misaligned value/unit lengths: 0; duration vs cpv lengths differ: 1448; start vs end lengths differ: 3
+  renewal example: 497-2026 ['1'] {'fin': ['Hankintasopimuksen kesto sis‰lt‰‰ optio ajalle 1.1.2031-31.12.2032. Option lunastuksesta ilmoitetaan 30.11.2030 menness‰.']}
+== can_2023_2025: 15095 notices
+  duration-period-value-lot                  1195   7.9%
+  contract-duration-start-date-lot           2219  14.7%
+  contract-duration-end-date-lot             2007  13.3%
+  contract-duration-period-oth-lot            574   3.8%
+  contract-conclusion-date                   8249  54.6%
+  winner-decision-date                       4175  27.7%
+  renewal-maximum-lot                        1374   9.1%
+  renewal-description-lot                    1013   6.7%
+  option-description-lot                      905   6.0%
+  previous-notice-id-proc                    8881  58.8%
+  previous-planning-identifier-lot            336   2.2%
+  procedure-identifier                      10625  70.4%
+  buyer-identifier                          15080  99.9%
+  buyer-profile                                18   0.1%
+  document-url-lot                              0   0.0%
+  framework-agreement-lot != none            1931  12.8%
+  computable end (end-date OR duration)     3157  20.9%
+  units: {'MONTH': 782, 'YEAR': 179, 'DAY': 38}
+  oth: {'UNLIMITED': 500, 'UNKNOWN': 76}
+  framework values: {'none': 8631, 'fa-mix': 608, 'fa-wo-rc': 1136, 'fa-w-rc': 215}
+  misaligned value/unit lengths: 201; duration vs cpv lengths differ: 1195; start vs end lengths differ: 2
+  buyer-profile example: 737584-2023 ['http://www.elering.ee']
+  renewal example: 632724-2023 ['0'] {'fin': ['Hankintaan ei sis‰lly optioita.']}
+== cn_2023_2026: 24592 notices
+  duration-period-value-lot                  7143  29.0%
+  contract-duration-start-date-lot          11541  46.9%
+  contract-duration-end-date-lot            10038  40.8%
+  contract-duration-period-oth-lot           3928  16.0%
+  contract-conclusion-date                      0   0.0%
+  winner-decision-date                          0   0.0%
+  renewal-maximum-lot                        6208  25.2%
+  renewal-description-lot                    4072  16.6%
+  option-description-lot                     3464  14.1%
+  previous-notice-id-proc                     503   2.0%
+  previous-planning-identifier-lot            761   3.1%
+  procedure-identifier                      21283  86.5%
+  buyer-identifier                          24584 100.0%
+  buyer-profile                                12   0.0%
+  document-url-lot                          20332  82.7%
+  framework-agreement-lot != none            5163  21.0%
+  computable end (end-date OR duration)    17040  69.3%
+  units: {'MONTH': 5517, 'YEAR': 140, 'DAY': 59}
+  oth: {'UNLIMITED': 1984, 'UNKNOWN': 1955}
+  framework values: {'none': 15802, 'fa-w-rc': 393, 'fa-mix': 1818, 'fa-wo-rc': 2969}
+  misaligned value/unit lengths: 1462; duration vs cpv lengths differ: 7143; start vs end lengths differ: 3
+  buyer-profile example: 711201-2023 ['http://www.nrk.no/']
+  document-url example: 536134-2023 ['https://sokobid.sokopro.fi/fi/register/2979f0596c4c5e80a7b50a295df9162f26ebe0a786f6ab99e15b990bfcedd998']
+  renewal example: 536143-2023 ['2'] {'fin': ['Optio 12 kk + 12 kk']}

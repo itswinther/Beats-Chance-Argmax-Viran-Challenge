@@ -1,0 +1,94 @@
+{
+  "run_at": "2026-11-28T11:46:50",
+  "command": "python -I -X utf8 pipeline/mine_reasons.py --country SE,NO,DK,DE,FR,ES,IT,NL,PL,EE,IE --per-country 27 --seed 7 --tag INTL11x27_v2 --max-cost 1.0 --workers 6",
+  "model": "anthropic/claude-haiku-5.5",
+  "miner_version": "v2",
+  "tenders": 297,
+  "errors": 0,
+  "with_verified_stated_reason": 97,
+  "share_with_verified_reason": 0.327,
+  "share_95ci_normal_approx": [
+    0.273,
+    0.38
+  ],
+  "llm_said_reason_but_quote_not_verified": 0,
+  "triggers_returned": 124,
+  "triggers_quote_verified": 123,
+  "verified_triggers_by_type": {
+    "strategy_or_programme": 25,
+    "new_building_or_renovation": 22,
+    "replacement_or_renewal": 19,
+    "funding_decision": 16,
+    "contract_expiry": 11,
+    "end_of_life_or_capacity": 10,
+    "other": 7,
+    "organisational_change": 6,
+    "rerun_after_failed_procedure": 5,
+    "law_or_regulation": 2
+  },
+  "verified_triggers_with_upstream_date": 18,
+  "with_verified_incumbent_or_current_state": 87,
+  "with_reason_or_current_state": 128,
+  "inhouse_incumbents_verified": 1,
+  "inhouse_incumbent_refs": [
+    "ted:IE:696405-2026"
+  ],
+  "previous_procedure_any_verified": 8,
+  "previous_procedure_failed_verified": 3,
+  "previous_procedure_refs": [
+    "ted:SE:635151-2026",
+    "bkms:DE:c9082af0-65b4-440b-9f89-397facd346a9",
+    "ted:PL:355076-2026"
+  ],
+  "market_consultation_verified": 7,
+  "by_country_tenders_verified": {
+    "DE": [
+      27,
+      15
+    ],
+    "DK": [
+      27,
+      5
+    ],
+    "EE": [
+      27,
+      5
+    ],
+    "ES": [
+      27,
+      12
+    ],
+    "FR": [
+      27,
+      6
+    ],
+    "IE": [
+      27,
+      7
+    ],
+    "IT": [
+      27,
+      9
+    ],
+    "NL": [
+      27,
+      11
+    ],
+    "NO": [
+      27,
+      15
+    ],
+    "PL": [
+      27,
+      6
+    ],
+    "SE": [
+      27,
+      6
+    ]
+  },
+  "mean_chars_sent": 9645,
+  "cost_usd": 0.2888,
+  "output": "data/derived/reasons_INTL11x27_v2.jsonl",
+  "stopped_early": null
+}

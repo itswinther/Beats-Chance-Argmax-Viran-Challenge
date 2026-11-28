@@ -1,0 +1,63 @@
+  r2-1   Options contract ending: same-service call, CPV 4 digit n=   45 hits=   8 ctrl=    5.8 max=8 lift=1.3793 lead=592.0 score=None
+  r2-2   Municipal or wellbeing-area service contract ending soo n=   61 hits=   8 ctrl=   5.05 max=7 lift=1.5842 lead=566.5 score=1.0241
+  r2-3   Failed for changed need: rerun after rethink            n=  138 hits=  22 ctrl=   24.9 max=32 lift=0.8835 lead=148.5 score=None
+  r2-4   State or wellbeing-region PIN: same-field call in 2-12  name missing or longer than 60 chars
+  r2-5   Design services award leads to works call               n=   41 hits=  37 ctrl=  34.45 max=38 lift=1.074 lead=102 score=None
+  r2-6   Contract modification signals nearing re-tender         n=  168 hits=   0 ctrl=      0 max=0 lift=None lead=None score=None
+  r2-7   Single-bidder long contract: retender before end        n=   93 hits=  37 ctrl=  31.75 max=36 lift=1.1654 lead=505 score=0.9738
+  r2-8   IT system or software award nearing end of term         n=   32 hits=   1 ctrl=      1 max=1 lift=1.0 lead=449 score=None
+round 2: 8 proposed; spent $0.0618; best so far r1-2 Long contract with options ending: call before end score 1.1412
+  r3-1   Long-run contract with options ends: same-field call    n=    5 hits=   0 ctrl=      0 max=0 lift=None lead=None score=None
+  r3-2   Open-procedure framework award ends: same CPV call      n=   80 hits=   8 ctrl=   4.75 max=7 lift=1.6842 lead=475.0 score=1.0888
+  r3-3   State buyer contract ends: same-field retender          n=   68 hits=   5 ctrl=   4.65 max=5 lift=1.0753 lead=449 score=None
+  r3-4   Single-bidder contract ends: same-field call before end n=   38 hits=   6 ctrl=    3.2 max=4 lift=1.875 lead=603.5 score=1.1095
+  r3-5   Failed: no tenders received, rerun in same field        n=   63 hits=   8 ctrl=   5.25 max=8 lift=1.5238 lead=181.0 score=None
+  r3-6   All tenders rejected: new call on same subject later    n=  133 hits=  19 ctrl=   20.8 max=28 lift=0.9135 lead=109 score=None
+  r3-7   Education buyer PIN: call in same field later           n=  575 hits= 148 ctrl=  80.85 max=90 lift=1.8306 lead=122.0 score=1.6801
+  r3-8   Building works award: later kitchen or equipment call   n=   27 hits=  25 ctrl=  25.55 max=26 lift=0.9785 lead=96 score=None
+round 3: 8 proposed; spent $0.0869; best so far r3-7 Education buyer PIN: call in same field later score 1.6801
+  r4-1   Wellbeing-region PIN: same-field call in 2-12 months    n=  312 hits=  49 ctrl=  26.35 max=33 lift=1.8596 lead=136 score=1.5939
+  r4-2   State buyer PIN: same-field call later                  n=  250 hits=  82 ctrl=  45.65 max=52 lift=1.7963 lead=125.0 score=1.5979
+  r4-3   Company buyer PIN: same-field call later                n=  364 hits= 125 ctrl=   82.9 max=92 lift=1.5078 lead=149 score=1.373
+  r4-4   Long award with options ends: call before end, wide CPV n=   68 hits=   8 ctrl=   5.35 max=9 lift=1.4953 lead=592.0 score=None
+  r4-5   Open-procedure award of 500k+ ends: same-field call     n=  187 hits=  28 ctrl=   16.6 max=20 lift=1.6867 lead=454.5 score=1.368
+  r4-6   Wellbeing-region framework ends: same-field call        n=   11 hits=   0 ctrl=      0 max=0 lift=None lead=None score=None
+  r4-7   Medical supply award ends: repeat call before expiry    n=   37 hits=   6 ctrl=    2.9 max=5 lift=2.069 lead=443.5 score=1.2243
+  r4-8   Construction award: later technical maintenance call    n=  202 hits=  59 ctrl=  48.85 max=55 lift=1.2078 lead=165 score=1.0505
+round 4: 8 proposed; spent $0.1138; best so far r3-7 Education buyer PIN: call in same field later score 1.6801
+  r5-1   Municipal PIN: same-field call in 3-12 months           n=  248 hits=  68 ctrl=   49.3 max=58 lift=1.3793 lead=149.5 score=1.212
+  r5-2   PIN for works: same-field call from education buyers    n=    1 hits=   1 ctrl=   0.55 max=1 lift=1.8182 lead=71 score=None
+  r5-3   PIN in IT and software: same-field call later           n=  296 hits=  98 ctrl=   41.9 max=51 lift=2.3389 lead=151.5 score=2.1026
+  r5-4   Closed award of 1M+ framework ends: same-field call     n=   42 hits=   5 ctrl=   2.75 max=5 lift=1.8182 lead=616 score=None
+  r5-5   Wellbeing-area service award ends: same-field call      n=   71 hits=   6 ctrl=   3.15 max=5 lift=1.9048 lead=443.5 score=1.1271
+  r5-6   Waste and environment award ends: repeat call           n=   45 hits=   6 ctrl=   4.15 max=7 lift=1.4458 lead=489.5 score=None
+  r5-7   Transport award with options ends: same-field call      n=   20 hits=   6 ctrl=    5.3 max=6 lift=1.1321 lead=481.0 score=None
+  r5-8   State buyer award of 500k+ ends: same-field call        n=   43 hits=   2 ctrl=    1.9 max=2 lift=1.0526 lead=527.0 score=None
+round 5: 8 proposed; spent $0.1410; best so far r5-3 PIN in IT and software: same-field call later score 2.1026
+  r6-1   PIN in health and medical: same-field call later        n=  242 hits=  36 ctrl=   20.3 max=26 lift=1.7734 lead=132.0 score=1.4778
+  r6-2   PIN for construction works: later works call same field n=  230 hits=  60 ctrl=  52.25 max=62 lift=1.1483 lead=175.0 score=None
+  r6-3   PIN for transport and energy: same-field call later     n=  138 hits=  46 ctrl=   28.9 max=35 lift=1.5917 lead=134.5 score=1.357
+  r6-4   Municipal PIN: call in same field, 4-12 months          n=  280 hits=  46 ctrl=  38.65 max=50 lift=1.1902 lead=197.5 score=None
+  r6-5   Open award of 200k+ with options ends: same-field call  n=  147 hits=  10 ctrl=      7 max=11 lift=1.4286 lead=595.5 score=None
+  r6-6   IT service award ends: same-field call before expiry    n=   41 hits=   1 ctrl=   0.95 max=1 lift=1.0526 lead=449 score=None
+  r6-7   Restricted or negotiated award ends: same-field call    n=   74 hits=   2 ctrl=   1.25 max=3 lift=1.6 lead=592.0 score=None
+  r6-8   Municipal award of 300k+ ends: same-field call          n=  106 hits=   8 ctrl=    6.8 max=11 lift=1.1765 lead=602.0 score=None
+round 6: 8 proposed; spent $0.1696; best so far r5-3 PIN in IT and software: same-field call later score 2.1026
+  r7-1   PIN in maintenance and environment: same-field call     n=  118 hits=  46 ctrl=  37.05 max=47 lift=1.2416 lead=158.5 score=None
+  r7-2   PIN in consulting and social services: same-field call  n=  114 hits=  43 ctrl=  20.05 max=31 lift=2.1446 lead=122 score=1.8176
+  r7-3   PIN in vehicles and equipment: same-field call          n=   93 hits=  28 ctrl=   13.4 max=20 lift=2.0896 lead=138.0 score=1.6947
+  r7-4   PIN in food and supplies: call in same field later      n=   62 hits=  24 ctrl=   10.6 max=15 lift=2.2642 lead=114.5 score=1.802
+  r7-5   Other-type buyer PIN: same-field call later             n=   44 hits=  19 ctrl=    9.3 max=14 lift=2.043 lead=102 score=1.5743
+  r7-6   PIN with a close-title call 3-12 months later           n= 1261 hits= 258 ctrl=  172.4 max=203 lift=1.4965 lead=153.0 score=1.4034
+  r7-7   Failed for funding or single bid: rerun in 2-12 months  n=  142 hits=  20 ctrl=  25.75 max=33 lift=0.7767 lead=95.0 score=None
+  r7-8   Design services call leads to a works call              n=  321 hits= 244 ctrl= 243.85 max=249 lift=1.0006 lead=122.0 score=None
+round 7: 8 proposed; spent $0.2135; best so far r5-3 PIN in IT and software: same-field call later score 2.1026
+  r8-1   PIN in construction and real estate: close-title call   n=  247 hits=  52 ctrl=   44.6 max=59 lift=1.1659 lead=160.5 score=None
+  r8-2   PIN in energy, fuel and utilities: same-field call      n=   35 hits=   8 ctrl=    5.8 max=9 lift=1.3793 lead=151.0 score=None
+  r8-3   Municipal PIN in social and health: same-field call     n=   98 hits=   5 ctrl=   2.95 max=5 lift=1.6949 lead=116 score=None
+  r8-4   PIN with close title, 4-12 months, state and company    n=  654 hits= 180 ctrl=  114.3 max=125 lift=1.5748 lead=156.5 score=1.4574
+  r8-5   Failed lot with no tenders: rerun in same CPV 4 digits  n=  273 hits=  43 ctrl=   41.5 max=48 lift=1.0361 lead=127 score=None
+  r8-6   PIN in IT: call on software or systems with similar tit n=  308 hits=  94 ctrl=   42.8 max=56 lift=2.1963 lead=148.5 score=1.9697
+  r8-7   Long framework award ends: same-field call before end   n=    0 hits=   0 ctrl=      0 max=0 lift=None lead=None score=None
+  r8-8   Building works award: later furniture or IT call        n=  185 hits= 172 ctrl= 170.55 max=176 lift=1.0085 lead=104.0 score=None
+round 8: 8 proposed; spent $0.2434; best so far r5-3 PIN in IT and software: same-field call later score 2.1026

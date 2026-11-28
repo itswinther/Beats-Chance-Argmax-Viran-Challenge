@@ -1,0 +1,14 @@
+run_at 2026-11-28T12:10:45
+command .venv/Scripts/python.exe -I evidence/advisory-redteam-2026-11-28/redteam_2.py . <out>
+
+ground-truth pairs: CN cites a fetched PIN in previous-planning-identifier-lot (BT-125): 573
+{'no real title on one side': 53, 'same buyer': 519, 'found by rule matcher (same buyer, Jaccard>=0.5)': 344, '... and inside +1..+365 d': 332, 'different buyer id': 1}
+title Jaccard on true pairs (n=520): median 0.71; share >= 0.5: 66.2%; >= 0.3: 77.5%
+PIN -> CN lag on true pairs: median 104.0 d, deciles [36, 45, 58, 80, 104, 133, 178, 232, 320]
+examples of true pairs the matcher misses:
+  568129-2023 'Aerial Imaging Service' -> 672130-2023 'Ilmakuvauspalvelu 2024'
+  568129-2023 'Aerial Imaging Service' -> 716110-2023 'Ilmakuvauspalvelu 2024'
+  629274-2023 'Palkanlaskenta- ja HR-järjestelmäkokonaisuuden hankinta' -> 5120-2024 'Henkilöstöhallinnan ja palkanlaskennan järjestelmäkokon'
+  666177-2023 'Markkinakartoitus: Jätteenkuljetuspalveluiden hankinta' -> 29790-2024 'Vehmaan kunnan jätteenkuljetuspalveluiden hankinta'
+  733734-2023 'Staran alue 3, itäiset kaupunginosat, asfalttipäällysty' -> 48818-2024 'Staran alueen 3, itäisten kaupunginosien, asfalttipääll'
+  629274-2023 'Palkanlaskenta- ja HR-järjestelmäkokonaisuuden hankinta' -> 58424-2024 'Henkilöstöhallinnan ja palkanlaskennan järjestelmäkokon'

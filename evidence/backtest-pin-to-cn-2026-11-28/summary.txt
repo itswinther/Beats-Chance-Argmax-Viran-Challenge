@@ -1,0 +1,15 @@
+run_at 2026-11-28T12:58:20
+command .venv/Scripts/python.exe -I scripts/backtest/pin_to_cn.py
+
+PINs and market consultations (FI, 2023-2026; 616 pmc): 3871; with a real eForms title, first per buyer+title: 3168 {'pin-only': 2244, 'pin-rtl': 333, 'pin-buyer': 1, 'pmc': 588, 'pin-cfc-standard': 2}
+CN observation 2023-10-01 .. 2026-11-27
+
+pin/365d/all                                   n= 2138  hits  943 =  44.1%  control   457.8 =  21.4% [409-510]  lift 2.06  draws>=hits 0/1000  median lead 87
+pin/365d/2023-24                               n= 1148  hits  500 =  43.5%  control   240.3 =  20.9% [210-271]  lift 2.08  draws>=hits 0/1000  median lead 78.0
+pin/365d/2025-26                               n=  990  hits  443 =  44.8%  control   217.0 =  21.9% [180-249]  lift 2.04  draws>=hits 0/1000  median lead 92
+pin/180d/all                                   n= 2653  hits  968 =  36.5%  control   281.0 =  10.6% [244-331]  lift 3.44  draws>=hits 0/1000  median lead 71.0
+pin/180d/2023-24                               n= 1148  hits  416 =  36.2%  control   129.0 =  11.2% [101-162]  lift 3.22  draws>=hits 0/1000  median lead 63.0
+pin/180d/2025-26                               n= 1505  hits  552 =  36.7%  control   151.9 =  10.1% [122-199]  lift 3.63  draws>=hits 0/1000  median lead 75.0
+pmc-only/365d/all                              n=  110  hits   46 =  41.8%  control    18.8 =  17.1% [8-29]  lift 2.44  draws>=hits 0/1000  median lead 92.5
+
+PIN -> CN lead (365 d window, n=943): median 87 d; deciles [35, 44, 56, 71, 87, 105, 131, 173, 230]

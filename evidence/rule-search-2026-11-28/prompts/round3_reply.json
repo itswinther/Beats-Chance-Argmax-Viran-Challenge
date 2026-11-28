@@ -1,0 +1,195 @@
+{
+ "rules": [
+  {
+   "name": "Long-run contract with options ends: same-field call",
+   "why": "A multi-year contract with stated renewal options and a known end date is usually re-tendered in the same CPV field in the year before the end.",
+   "trigger_type": "contract_expiry",
+   "signal": {
+    "kind": "award",
+    "outcome": "awarded",
+    "has_renewal": true,
+    "duration_months_min": 36,
+    "end_months_min": 9,
+    "end_months_max": 48
+   },
+   "anchor": "contract_end",
+   "window": [
+    -365,
+    -60
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.3
+   }
+  },
+  {
+   "name": "Open-procedure framework award ends: same CPV call",
+   "why": "Framework agreements have fixed terms, and buyers usually reopen a competition for the same field before the old one lapses.",
+   "trigger_type": "contract_expiry",
+   "signal": {
+    "kind": "award",
+    "outcome": "awarded",
+    "framework": true,
+    "procedure_type": [
+     "open"
+    ],
+    "end_months_min": 9,
+    "end_months_max": 48
+   },
+   "anchor": "contract_end",
+   "window": [
+    -365,
+    -60
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.3
+   }
+  },
+  {
+   "name": "State buyer contract ends: same-field retender",
+   "why": "State agencies and central purchasers run recurring cycles and re-tender contracts that have a stated end date.",
+   "trigger_type": "contract_expiry",
+   "signal": {
+    "kind": "award",
+    "outcome": "awarded",
+    "buyer_kind": [
+     "state"
+    ],
+    "end_months_min": 9,
+    "end_months_max": 42
+   },
+   "anchor": "contract_end",
+   "window": [
+    -365,
+    -60
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.3
+   }
+  },
+  {
+   "name": "Single-bidder contract ends: same-field call before end",
+   "why": "When only one supplier bid, the buyer has weak competition and often retenders earlier in the same CPV field to widen the market.",
+   "trigger_type": "contract_expiry",
+   "signal": {
+    "kind": "award",
+    "outcome": "awarded",
+    "tenders_max": 1,
+    "has_renewal": true,
+    "end_months_min": 9,
+    "end_months_max": 48
+   },
+   "anchor": "contract_end",
+   "window": [
+    -365,
+    -60
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.3
+   }
+  },
+  {
+   "name": "Failed: no tenders received, rerun in same field",
+   "why": "A lot closed with no tenders is typically re-issued with changed terms in the same CPV field within months.",
+   "trigger_type": "rerun_after_failed_procedure",
+   "signal": {
+    "kind": "award",
+    "outcome": "failed",
+    "no_award_reason": [
+     "no-rece"
+    ],
+    "value_min_eur": 200000
+   },
+   "anchor": "publication",
+   "window": [
+    60,
+    300
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.4
+   }
+  },
+  {
+   "name": "All tenders rejected: new call on same subject later",
+   "why": "When every tender was rejected as non-compliant, the buyer rewrites the requirements and relaunches the same procurement after a pause.",
+   "trigger_type": "rerun_after_failed_procedure",
+   "signal": {
+    "kind": "award",
+    "outcome": "failed",
+    "no_award_reason": [
+     "all-rej",
+     "one-admis"
+    ]
+   },
+   "anchor": "publication",
+   "window": [
+    60,
+    300
+   ],
+   "target": {
+    "same_cpv_digits": 4,
+    "title_sim_min": 0.4
+   }
+  },
+  {
+   "name": "Education buyer PIN: call in same field later",
+   "why": "A prior information notice from a school or university buyer announces a planned purchase, and the call usually follows in the same field within a year.",
+   "trigger_type": "strategy_or_programme",
+   "signal": {
+    "kind": "pin",
+    "buyer_kind": [
+     "education",
+     "municipality",
+     "wellbeing_region"
+    ]
+   },
+   "anchor": "publication",
+   "window": [
+    60,
+    365
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.3
+   }
+  },
+  {
+   "name": "Building works award: later kitchen or equipment call",
+   "why": "A new-building contract is followed by fit-out purchases (furniture, kitchens, medical or IT equipment) once the building nears completion.",
+   "trigger_type": "new_building_or_renovation",
+   "signal": {
+    "kind": "award",
+    "outcome": "awarded",
+    "cpv_prefix": [
+     "4521",
+     "4522",
+     "4526"
+    ],
+    "value_min_eur": 2000000,
+    "buyer_kind": [
+     "municipality",
+     "wellbeing_region",
+     "education"
+    ]
+   },
+   "anchor": "publication",
+   "window": [
+    90,
+    365
+   ],
+   "target": {
+    "cpv_prefix": [
+     "39",
+     "33",
+     "30",
+     "32",
+     "42"
+    ]
+   }
+  }
+ ]
+}

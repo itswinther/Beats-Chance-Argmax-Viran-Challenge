@@ -1,0 +1,191 @@
+{
+ "rules": [
+  {
+   "name": "Wellbeing-region PIN: same-field call in 2-12 months",
+   "why": "Wellbeing regions announce planned purchases in prior information notices and tend to follow with a call in the same CPV group within a year.",
+   "trigger_type": "strategy_or_programme",
+   "signal": {
+    "kind": "pin",
+    "buyer_kind": [
+     "wellbeing_region"
+    ]
+   },
+   "anchor": "publication",
+   "window": [
+    60,
+    365
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.3
+   }
+  },
+  {
+   "id": "",
+   "name": "State buyer PIN: same-field call later",
+   "why": "State agencies publish prior information notices ahead of larger purchases and the later call usually shares the CPV group.",
+   "trigger_type": "strategy_or_programme",
+   "signal": {
+    "kind": "pin",
+    "buyer_kind": [
+     "state"
+    ]
+   },
+   "anchor": "publication",
+   "window": [
+    60,
+    365
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.3
+   }
+  },
+  {
+   "name": "Company buyer PIN: same-field call later",
+   "why": "Public companies and utilities that publish a PIN usually follow with a call for the same kind of goods or services.",
+   "trigger_type": "strategy_or_programme",
+   "signal": {
+    "kind": "pin",
+    "buyer_kind": [
+     "company",
+     "joint_authority"
+    ]
+   },
+   "anchor": "publication",
+   "window": [
+    60,
+    365
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.3
+   }
+  },
+  {
+   "name": "Long award with options ends: call before end, wide CPV",
+   "why": "A contract with renewal options reaching its end in 1-4 years is typically retendered in the same CPV group before it lapses.",
+   "trigger_type": "contract_expiry",
+   "signal": {
+    "kind": "award",
+    "outcome": "awarded",
+    "has_renewal": true,
+    "duration_months_min": 24,
+    "end_months_min": 12,
+    "end_months_max": 48
+   },
+   "anchor": "contract_end",
+   "window": [
+    -365,
+    -60
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.3
+   }
+  },
+  {
+   "name": "Open-procedure award of 500k+ ends: same-field call",
+   "why": "Sizeable open-procedure contracts are competitively retendered and the buyer repeats the call with a similar title before expiry.",
+   "trigger_type": "contract_expiry",
+   "signal": {
+    "kind": "award",
+    "outcome": "awarded",
+    "procedure_type": [
+     "open"
+    ],
+    "value_min_eur": 500000,
+    "end_months_min": 9,
+    "end_months_max": 48
+   },
+   "anchor": "contract_end",
+   "window": [
+    -365,
+    -60
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.35
+   }
+  },
+  {
+   "name": "Wellbeing-region framework ends: same-field call",
+   "why": "Wellbeing regions buy care, supplies and transport through frameworks that have to be retendered before the end date.",
+   "trigger_type": "contract_expiry",
+   "signal": {
+    "kind": "award",
+    "outcome": "awarded",
+    "framework": true,
+    "buyer_kind": [
+     "wellbeing_region"
+    ],
+    "end_months_min": 9,
+    "end_months_max": 48
+   },
+   "anchor": "contract_end",
+   "window": [
+    -365,
+    -60
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.3
+   }
+  },
+  {
+   "name": "Medical supply award ends: repeat call before expiry",
+   "why": "Hospital and health supply contracts of 33xx CPV are repeated on a regular cycle, so the award end date predicts the next call.",
+   "trigger_type": "contract_expiry",
+   "signal": {
+    "kind": "award",
+    "outcome": "awarded",
+    "cpv_prefix": [
+     "33"
+    ],
+    "end_months_min": 9,
+    "end_months_max": 48
+   },
+   "anchor": "contract_end",
+   "window": [
+    -365,
+    -60
+   ],
+   "target": {
+    "same_cpv_digits": 3,
+    "title_sim_min": 0.3
+   }
+  },
+  {
+   "name": "Construction award: later technical maintenance call",
+   "why": "After a building works award, the buyer often tenders property maintenance or technical services for the same site within a year or two.",
+   "trigger_type": "new_building_or_renovation",
+   "signal": {
+    "kind": "award",
+    "outcome": "awarded",
+    "cpv_prefix": [
+     "45"
+    ],
+    "value_min_eur": 1000000,
+    "buyer_kind": [
+     "municipality",
+     "wellbeing_region",
+     "education",
+     "state"
+    ]
+   },
+   "anchor": "publication",
+   "window": [
+    90,
+    365
+   ],
+   "target": {
+    "cpv_prefix": [
+     "50",
+     "71",
+     "90"
+    ],
+    "title_sim_min": 0.2
+   }
+  }
+ ]
+}

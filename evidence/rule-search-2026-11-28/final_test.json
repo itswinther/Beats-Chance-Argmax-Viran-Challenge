@@ -1,0 +1,453 @@
+{
+ "run_at": "2026-11-28T12:08:07",
+ "rules_tried": 64,
+ "rules_valid": 63,
+ "rules_eligible_on_train": 24,
+ "reference_rules": 5,
+ "finalists": [
+  {
+   "id": "r5-3",
+   "name": "PIN in IT and software: same-field call later",
+   "sentence": "IF a TED prior information notice (PIN) of a Finnish buyer B has CPV starting 48/72 THEN expect a call for tenders from B (same Y-tunnus) with the same 3-digit CPV and a similar title (title-stem Jaccard >= 0.3) WITHIN 60 days after .. 365 days after the notice",
+   "rule": {
+    "name": "PIN in IT and software: same-field call later",
+    "signal": {
+     "kind": "pin",
+     "cpv_prefix": [
+      "48",
+      "72"
+     ]
+    },
+    "anchor": "publication",
+    "window": [
+     60,
+     365
+    ],
+    "target": {
+     "same_cpv_digits": 3,
+     "title_sim_min": 0.3
+    }
+   },
+   "train": {
+    "n": 296,
+    "hits": 98,
+    "control_mean": 43.34,
+    "control_max": 63,
+    "lift": 2.2612,
+    "median_lead_days": 151.5
+   },
+   "train_score": 2.1026,
+   "test": {
+    "n": 189,
+    "hits": 69,
+    "control_mean": 32.36,
+    "control_min": 20,
+    "control_max": 45,
+    "control_draws": [
+     25,
+     33,
+     31,
+     31,
+     32,
+     28,
+     36,
+     30,
+     38,
+     36,
+     36,
+     30,
+     26,
+     36,
+     35,
+     33,
+     23,
+     30,
+     33,
+     28
+    ],
+    "control_draws_n": 1000,
+    "draws_ge_hits": 0,
+    "lift": 2.1323,
+    "hit_rate": 0.3651,
+    "control_rate": 0.1712,
+    "median_lead_days": 173,
+    "lead_iqr": [
+     101.0,
+     229.5
+    ]
+   },
+   "survives": true,
+   "test_before_fix": {
+    "n": 189,
+    "hits": 69,
+    "control_mean": 30.05,
+    "control_max": 37,
+    "control_draws": [
+     33,
+     32,
+     37,
+     30,
+     23,
+     30,
+     31,
+     30,
+     32,
+     34,
+     30,
+     29,
+     27,
+     27,
+     25,
+     28,
+     31,
+     30,
+     27,
+     35
+    ],
+    "lift": 2.2962,
+    "hit_rate": 0.3651,
+    "control_rate": 0.159,
+    "median_lead_days": 173,
+    "lead_iqr": [
+     101.0,
+     229.5
+    ]
+   },
+   "survived_before_fix": true
+  },
+  {
+   "id": "r7-2",
+   "name": "PIN in consulting and social services: same-field call",
+   "sentence": "IF a TED prior information notice (PIN) of a Finnish buyer B has CPV starting 79/80/98 THEN expect a call for tenders from B (same Y-tunnus) with the same 3-digit CPV and a similar title (title-stem Jaccard >= 0.3) WITHIN 60 days after .. 365 days after the notice",
+   "rule": {
+    "name": "PIN in consulting and social services: same-field call",
+    "signal": {
+     "kind": "pin",
+     "cpv_prefix": [
+      "79",
+      "80",
+      "98"
+     ]
+    },
+    "anchor": "publication",
+    "window": [
+     60,
+     365
+    ],
+    "target": {
+     "same_cpv_digits": 3,
+     "title_sim_min": 0.3
+    }
+   },
+   "train": {
+    "n": 114,
+    "hits": 43,
+    "control_mean": 19.42,
+    "control_max": 32,
+    "lift": 2.2142,
+    "median_lead_days": 122
+   },
+   "train_score": 1.8176,
+   "test": {
+    "n": 79,
+    "hits": 27,
+    "control_mean": 12.82,
+    "control_min": 4,
+    "control_max": 22,
+    "control_draws": [
+     8,
+     11,
+     6,
+     17,
+     17,
+     12,
+     13,
+     14,
+     13,
+     13,
+     15,
+     11,
+     10,
+     8,
+     18,
+     16,
+     13,
+     14,
+     13,
+     13
+    ],
+    "control_draws_n": 1000,
+    "draws_ge_hits": 0,
+    "lift": 2.1061,
+    "hit_rate": 0.3418,
+    "control_rate": 0.1623,
+    "median_lead_days": 106,
+    "lead_iqr": [
+     80.0,
+     141.0
+    ]
+   },
+   "survives": true,
+   "test_before_fix": {
+    "n": 79,
+    "hits": 27,
+    "control_mean": 12.4,
+    "control_max": 16,
+    "control_draws": [
+     14,
+     11,
+     16,
+     10,
+     12,
+     10,
+     9,
+     12,
+     16,
+     13,
+     11,
+     13,
+     13,
+     10,
+     13,
+     13,
+     15,
+     15,
+     10,
+     12
+    ],
+    "lift": 2.1774,
+    "hit_rate": 0.3418,
+    "control_rate": 0.157,
+    "median_lead_days": 106,
+    "lead_iqr": [
+     80.0,
+     141.0
+    ]
+   },
+   "survived_before_fix": true
+  },
+  {
+   "id": "r4-5",
+   "name": "Open-procedure award of 500k+ ends: same-field call",
+   "sentence": "IF a TED award notice of a Finnish buyer B has total value >= EUR 500,000; procedure open; winner chosen in every lot; stated contract end 9..48 months after the notice THEN expect a call for tenders from B (same Y-tunnus) with the same 3-digit CPV and a similar title (title-stem Jaccard >= 0.35) WITHIN 365 days before .. 60 days before the stated contract end",
+   "rule": {
+    "name": "Open-procedure award of 500k+ ends: same-field call",
+    "signal": {
+     "kind": "award",
+     "outcome": "awarded",
+     "procedure_type": [
+      "open"
+     ],
+     "value_min_eur": 500000,
+     "end_months_min": 9,
+     "end_months_max": 48
+    },
+    "anchor": "contract_end",
+    "window": [
+     -365,
+     -60
+    ],
+    "target": {
+     "same_cpv_digits": 3,
+     "title_sim_min": 0.35
+    }
+   },
+   "train": {
+    "n": 166,
+    "hits": 21,
+    "control_mean": 13.81,
+    "control_max": 21,
+    "lift": 1.5206,
+    "median_lead_days": 520
+   },
+   "train_score": 1.368,
+   "test": {
+    "n": 65,
+    "hits": 10,
+    "control_mean": 7.58,
+    "control_min": 4,
+    "control_max": 10,
+    "control_draws": [
+     7,
+     7,
+     8,
+     8,
+     8,
+     7,
+     7,
+     8,
+     6,
+     6,
+     8,
+     9,
+     7,
+     8,
+     9,
+     7,
+     8,
+     8,
+     7,
+     7
+    ],
+    "control_draws_n": 1000,
+    "draws_ge_hits": 19,
+    "lift": 1.3193,
+    "hit_rate": 0.1538,
+    "control_rate": 0.1166,
+    "median_lead_days": 341.0,
+    "lead_iqr": [
+     276.25,
+     460.25
+    ]
+   },
+   "survives": false,
+   "test_before_fix": {
+    "n": 103,
+    "hits": 24,
+    "control_mean": 9.6,
+    "control_max": 13,
+    "control_draws": [
+     10,
+     10,
+     13,
+     12,
+     8,
+     11,
+     11,
+     10,
+     11,
+     9,
+     5,
+     10,
+     12,
+     9,
+     10,
+     7,
+     9,
+     8,
+     8,
+     9
+    ],
+    "lift": 2.5,
+    "hit_rate": 0.233,
+    "control_rate": 0.0932,
+    "median_lead_days": 238.0,
+    "lead_iqr": [
+     200.25,
+     322.5
+    ]
+   },
+   "survived_before_fix": true
+  },
+  {
+   "id": "r4-7",
+   "name": "Medical supply award ends: repeat call before expiry",
+   "sentence": "IF a TED award notice of a Finnish buyer B has CPV starting 33; winner chosen in every lot; stated contract end 9..48 months after the notice THEN expect a call for tenders from B (same Y-tunnus) with the same 3-digit CPV and a similar title (title-stem Jaccard >= 0.3) WITHIN 365 days before .. 60 days before the stated contract end",
+   "rule": {
+    "name": "Medical supply award ends: repeat call before expiry",
+    "signal": {
+     "kind": "award",
+     "outcome": "awarded",
+     "cpv_prefix": [
+      "33"
+     ],
+     "end_months_min": 9,
+     "end_months_max": 48
+    },
+    "anchor": "contract_end",
+    "window": [
+     -365,
+     -60
+    ],
+    "target": {
+     "same_cpv_digits": 3,
+     "title_sim_min": 0.3
+    }
+   },
+   "train": {
+    "n": 27,
+    "hits": 5,
+    "control_mean": 2.65,
+    "control_max": 5,
+    "lift": 1.8868,
+    "median_lead_days": 520
+   },
+   "train_score": 1.2243,
+   "test": {
+    "n": 5,
+    "hits": 0,
+    "control_mean": 0,
+    "control_min": 0,
+    "control_max": 0,
+    "control_draws": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "control_draws_n": 1000,
+    "draws_ge_hits": 1000,
+    "lift": null,
+    "hit_rate": 0.0,
+    "control_rate": 0.0,
+    "median_lead_days": null,
+    "lead_iqr": null
+   },
+   "survives": false,
+   "test_before_fix": {
+    "n": 22,
+    "hits": 1,
+    "control_mean": 0.35,
+    "control_max": 1,
+    "control_draws": [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     0
+    ],
+    "lift": 2.8571,
+    "hit_rate": 0.0455,
+    "control_rate": 0.0159,
+    "median_lead_days": 200,
+    "lead_iqr": null
+   },
+   "survived_before_fix": false
+  }
+ ],
+ "survive_if": "test lift > 1.3 and test hits > test control_max (max over 1000 draws)",
+ "cases_file": "evidence/rule-search-2026-11-28/final_cases.json",
+ "rescored_at": "2026-11-28T13:00:08",
+ "rescore_note": "measurement fix, not tuning: fair control for contract-end anchors (whole window after the award), 1000 draws, viran_first over calls/PINs/market consultations; same finalists"
+}

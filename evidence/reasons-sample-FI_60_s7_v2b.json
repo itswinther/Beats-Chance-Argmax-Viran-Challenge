@@ -1,0 +1,47 @@
+{
+  "run_at": "2026-11-28T11:46:41",
+  "command": "python -I -X utf8 pipeline/mine_reasons.py --country FI --limit 60 --seed 7 --tag FI_60_s7_v2b",
+  "model": "anthropic/claude-haiku-5.5",
+  "miner_version": "v2",
+  "tenders": 60,
+  "errors": 0,
+  "with_verified_stated_reason": 20,
+  "share_with_verified_reason": 0.333,
+  "share_95ci_normal_approx": [
+    0.214,
+    0.453
+  ],
+  "llm_said_reason_but_quote_not_verified": 0,
+  "triggers_returned": 25,
+  "triggers_quote_verified": 25,
+  "verified_triggers_by_type": {
+    "replacement_or_renewal": 10,
+    "new_building_or_renovation": 4,
+    "other": 3,
+    "strategy_or_programme": 3,
+    "funding_decision": 3,
+    "previous_procurement": 1,
+    "rerun_after_failed_procedure": 1
+  },
+  "verified_triggers_with_upstream_date": 3,
+  "with_verified_incumbent_or_current_state": 13,
+  "with_reason_or_current_state": 25,
+  "inhouse_incumbents_verified": 0,
+  "inhouse_incumbent_refs": [],
+  "previous_procedure_any_verified": 3,
+  "previous_procedure_failed_verified": 1,
+  "previous_procedure_refs": [
+    "ted:FI:845399-2025"
+  ],
+  "market_consultation_verified": 7,
+  "by_country_tenders_verified": {
+    "FI": [
+      60,
+      20
+    ]
+  },
+  "mean_chars_sent": 10780,
+  "cost_usd": 0.0713,
+  "output": "data/derived/reasons_FI_60_s7_v2b.jsonl",
+  "stopped_early": null
+}

@@ -1,0 +1,24 @@
+{
+  "run_at": "2026-11-28T11:10:55",
+  "command": "python -I pipeline/mine_reasons.py --country FI --limit 60 --seed 7",
+  "model": "anthropic/claude-haiku-5.5",
+  "tenders": 60,
+  "errors": 0,
+  "with_verified_stated_reason": 27,
+  "share_with_verified_reason": 0.45,
+  "llm_said_reason_but_quote_not_verified": 1,
+  "verified_triggers_by_type": {
+    "end_of_life_or_capacity": 9,
+    "other": 8,
+    "strategy_or_programme": 7,
+    "funding_decision": 6,
+    "new_building_or_renovation": 3,
+    "contract_expiry": 1
+  },
+  "verified_triggers_with_upstream_date": 3,
+  "with_verified_incumbent_or_current_state": 11,
+  "with_reason_or_current_state": 29,
+  "inhouse_incumbents": 0,
+  "cost_usd": 0.055,
+  "output": "data/derived/reasons_FI_60_s7.jsonl"
+}
