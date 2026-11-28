@@ -1,5 +1,5 @@
 {
- "run_at": "2026-11-28T16:19:58",
+ "run_at": "2026-11-28T16:41:01",
  "command": ".venv/Scripts/python.exe -I site/data.py (called by site/build.py on every build)",
  "inputs": [
   "data/derived/rules.json",
@@ -480,7 +480,211 @@
     "date": "2026-11-28",
     "new_flags": 58
    },
-   "hits_total": 1
+   "hits_total": 1,
+   "replay": {
+    "period": {
+     "from": "2026-09-01",
+     "to": "2026-11-27",
+     "horizon": "2026-11-28"
+    },
+    "publication_days": 64,
+    "notices": 4261,
+    "flags": 689,
+    "rules": [
+     {
+      "rule_id": "inhouse-law-transition",
+      "name": "In-house contract must end by 30.6.2027",
+      "flags": 129,
+      "hits": 1,
+      "missed": 0,
+      "open": 44,
+      "median_lead_days_of_hits": 36,
+      "matured": 0,
+      "matured_hits": 0,
+      "hit_share_of_matured": null,
+      "hit_share_of_closed": 1.0,
+      "backtest_hit_share": 0.1828,
+      "backtest_chance_share": 0.1207,
+      "window": null,
+      "overlap": "overlaps backtest (backtest signals 2026-10-01..2026-11-28)",
+      "register_calls": 84
+     },
+     {
+      "rule_id": "search-pin-in-it-and-software-same-field",
+      "name": "PIN in IT and software: same-field call later",
+      "flags": 12,
+      "hits": 0,
+      "missed": 0,
+      "open": 12,
+      "median_lead_days_of_hits": null,
+      "matured": 0,
+      "matured_hits": 0,
+      "hit_share_of_matured": null,
+      "hit_share_of_closed": null,
+      "backtest_hit_share": 0.3651,
+      "backtest_chance_share": 0.1712,
+      "window": [
+       60,
+       365
+      ],
+      "overlap": "outside backtest (backtest signals 2025-01-01..2025-11-27)",
+      "register_calls": 0
+     },
+     {
+      "rule_id": "search-pin-in-consulting-and-social",
+      "name": "PIN in consulting and social services: same-field call",
+      "flags": 4,
+      "hits": 0,
+      "missed": 0,
+      "open": 4,
+      "median_lead_days_of_hits": null,
+      "matured": 0,
+      "matured_hits": 0,
+      "hit_share_of_matured": null,
+      "hit_share_of_closed": null,
+      "backtest_hit_share": 0.3418,
+      "backtest_chance_share": 0.1623,
+      "window": [
+       60,
+       365
+      ],
+      "overlap": "outside backtest (backtest signals 2025-01-01..2025-11-27)",
+      "register_calls": 0
+     },
+     {
+      "rule_id": "rerun-failed",
+      "name": "Discontinued procedure -> re-run within weeks",
+      "flags": 273,
+      "hits": 79,
+      "missed": 54,
+      "open": 140,
+      "median_lead_days_of_hits": 9,
+      "matured": 80,
+      "matured_hits": 26,
+      "hit_share_of_matured": 0.325,
+      "hit_share_of_closed": 0.594,
+      "backtest_hit_share": 0.3609,
+      "backtest_chance_share": 0.0641,
+      "window": [
+       1,
+       60
+      ],
+      "overlap": "overlaps backtest (backtest signals 2023-10-01..2026-09-30)",
+      "register_calls": 0
+     },
+     {
+      "rule_id": "miner-rerun",
+      "name": "Cancellation notice -> re-tender of the same need",
+      "flags": 10,
+      "hits": 3,
+      "missed": 0,
+      "open": 7,
+      "median_lead_days_of_hits": 16,
+      "matured": 0,
+      "matured_hits": 0,
+      "hit_share_of_matured": null,
+      "hit_share_of_closed": 1.0,
+      "backtest_hit_share": 0.8611,
+      "backtest_chance_share": 0.3075,
+      "window": [
+       1,
+       183
+      ],
+      "overlap": "outside backtest (backtest signals 2023-10-01..2026-05-28)",
+      "register_calls": 0
+     },
+     {
+      "rule_id": "pin-to-cn",
+      "name": "Prior information notice -> call (Viran's yardstick)",
+      "flags": 261,
+      "hits": 32,
+      "missed": 0,
+      "open": 229,
+      "median_lead_days_of_hits": 40.5,
+      "matured": 0,
+      "matured_hits": 0,
+      "hit_share_of_matured": null,
+      "hit_share_of_closed": 1.0,
+      "backtest_hit_share": 0.4411,
+      "backtest_chance_share": 0.2141,
+      "window": [
+       1,
+       365
+      ],
+      "overlap": "outside backtest (backtest signals 2023-10-01..2025-11-30)",
+      "register_calls": 0
+     }
+    ],
+    "best_hits": [
+     {
+      "rule_id": "pin-to-cn",
+      "buyer": "Pohjois-Pohjanmaan hyvinvointialue",
+      "what": "TIETOPYYNTÖ: Ommelaineet, ligeeraus ja haavansulku",
+      "signal": "https://ted.europa.eu/en/notice/-/detail/632872-2026",
+      "signal_date": "2026-09-15",
+      "call": "https://ted.europa.eu/en/notice/-/detail/804325-2026",
+      "call_date": "2026-11-19",
+      "call_title": "DPS Ommelaineet, ligeeraus ja haavansulku",
+      "lead_days": 65,
+      "signal_notice": "632872-2026",
+      "call_notice": "804325-2026"
+     },
+     {
+      "rule_id": "pin-to-cn",
+      "buyer": "Varsinais-Suomen hyvinvointialue",
+      "what": "Tietopyyntö: Hoivasängyt",
+      "signal": "https://ted.europa.eu/en/notice/-/detail/652659-2026",
+      "signal_date": "2026-09-22",
+      "call": "https://ted.europa.eu/en/notice/-/detail/819373-2026",
+      "call_date": "2026-11-25",
+      "call_title": "TP44/26EU Hoivasängyt",
+      "lead_days": 64,
+      "signal_notice": "652659-2026",
+      "call_notice": "819373-2026"
+     },
+     {
+      "rule_id": "rerun-failed",
+      "buyer": "RV Kalusto ja Varikko Oy",
+      "what": "KESKEYTYSILMOITUS: MLNRV3 (Artic X34) raitiovaunujen pysäkkinäytöt",
+      "signal": "https://ted.europa.eu/en/notice/-/detail/623279-2026",
+      "signal_date": "2026-09-10",
+      "call": "https://ted.europa.eu/en/notice/-/detail/777182-2026",
+      "call_date": "2026-11-09",
+      "call_title": "MLNRV3 (ARTIC X34) -raitiovaunun vaunuvälikaapelit",
+      "lead_days": 60,
+      "signal_notice": "623279-2026",
+      "call_notice": "777182-2026"
+     },
+     {
+      "rule_id": "rerun-failed",
+      "buyer": "Raision seudun koulutuskuntayhtymä",
+      "what": "Puutavaran puitejärjestely",
+      "signal": "https://ted.europa.eu/en/notice/-/detail/651638-2026",
+      "signal_date": "2026-09-22",
+      "call": "https://ted.europa.eu/en/notice/-/detail/786695-2026",
+      "call_date": "2026-11-12",
+      "call_title": "Puutavaran puitejärjestely",
+      "lead_days": 51,
+      "signal_notice": "651638-2026",
+      "call_notice": "786695-2026"
+     },
+     {
+      "rule_id": "inhouse-law-transition",
+      "buyer": "Vantaan kaupunki",
+      "what": "Kulttuuriperintöjärjestelmän hankinta",
+      "signal": "https://ted.europa.eu/en/notice/-/detail/721693-2026",
+      "signal_date": "2026-10-19",
+      "call": "https://ted.europa.eu/en/notice/-/detail/816479-2026",
+      "call_date": "2026-11-24",
+      "call_title": "Kulttuuriperintöjärjestelmän hankinta",
+      "lead_days": 36,
+      "signal_notice": "721693-2026",
+      "call_notice": "816479-2026"
+     }
+    ],
+    "source": "maritime chat argmax-tender-watch-v2 \"replay json\"",
+    "evidence_path": "evidence/watcher-replay-2026-11-28.json"
+   }
   },
   "segments": [
    {

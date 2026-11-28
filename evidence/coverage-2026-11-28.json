@@ -1,5 +1,5 @@
 {
- "run_at": "2026-11-28T15:59:42",
+ "run_at": "2026-11-28T16:34:54",
  "command": ".venv/Scripts/python.exe -I pipeline/checks.py",
  "inputs": [
   "data/derived/rules.json",
@@ -18,7 +18,7 @@
   "evidence/rule-search-2026-11-28/final_cases.json",
   "evidence/inhouse-2026-11-28/forward_list_2027.csv",
   "evidence/inhouse-2026-11-28/forward_veat_flags.csv",
-  "evidence/inhouse-2026-11-28/ted_fulltext.json",
+  "evidence/inhouse-2026-11-28/ted_fulltext_slim.json",
   "evidence/backtest-miner-discontinued-2026-11-28/cases.json",
   "evidence/backtest-pin-to-cn-2026-11-28/cases.json",
   "evidence/backtest-rerun-2026-11-28/cases.json",
@@ -35,7 +35,7 @@
   "scripts/backtest/fitout.py",
   "scripts/search/rulelang.py"
  ],
- "inputs_sha256": "8f9c539d293474535558190eeb9628892be35816ce0bd74e4cf70fca423a53f8",
+ "inputs_sha256": "6998d1e4bdb29113766d48ff576eec8068d1a50678c50fa4ac1e15bde65169c5",
  "population": {
   "viran FI tenders": 1615,
   "viran: no call for tenders in the set": 373,

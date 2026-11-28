@@ -1,5 +1,5 @@
 {
- "run_at": "2026-11-28T16:02:23",
+ "run_at": "2026-11-28T16:34:26",
  "today": "2026-11-28",
  "command": ".venv/Scripts/python.exe -I pipeline/flags.py --today 2026-11-28",
  "inputs": [
@@ -19,7 +19,7 @@
   "evidence/rule-search-2026-11-28/final_cases.json",
   "evidence/inhouse-2026-11-28/forward_list_2027.csv",
   "evidence/inhouse-2026-11-28/forward_veat_flags.csv",
-  "evidence/inhouse-2026-11-28/ted_fulltext.json",
+  "evidence/inhouse-2026-11-28/ted_fulltext_slim.json",
   "evidence/backtest-miner-discontinued-2026-11-28/cases.json",
   "evidence/backtest-pin-to-cn-2026-11-28/cases.json",
   "evidence/backtest-rerun-2026-11-28/cases.json",
@@ -36,7 +36,7 @@
   "scripts/backtest/fitout.py",
   "scripts/search/rulelang.py"
  ],
- "inputs_sha256": "9612793cf4a3a59a236a808e16c12ecc34e13ff0c364765c112dc8e777fcafb6",
+ "inputs_sha256": "b6f76b5a5ed8a67befdeb96d7784a4590e3d0604e85d53b2fd2a2435c59fad84",
  "timing_from_evidence": {
   "retender-1m: median call date - stated end (d)": -69.5,
   "retender-title: median call date - stated end (d)": -75.5,

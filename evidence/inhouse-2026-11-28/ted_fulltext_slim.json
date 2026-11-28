@@ -1,0 +1,186 @@
+{
+ "source": "evidence/inhouse-2026-11-28/ted_fulltext.json (private, not published): only these fields",
+ "fields": [
+  "publication-number",
+  "publication-date",
+  "notice-type",
+  "buyer-identifier",
+  "buyer-name",
+  "notice-title",
+  "classification-cpv"
+ ],
+ "fetched_at": "2026-11-28T11:42:12",
+ "notices": [
+  {
+   "publication-number": "740280-2026",
+   "publication-date": "2026-10-26+01:00",
+   "notice-type": "veat",
+   "buyer-identifier": [
+    "0161075-9"
+   ],
+   "buyer-name": {
+    "fin": [
+     "Kouvolan kaupunki"
+    ]
+   },
+   "notice-title": {
+    "fin": "Suomi – Palkkahallinto – Siirtymäajan suorahankinta_Kouvolan kaupungin talous- ja palkanlaskennan palveluiden suorahankintailmoitus",
+    "swe": "Finland – Lönehantering – Siirtymäajan suorahankinta_Kouvolan kaupungin talous- ja palkanlaskennan palveluiden suorahankintailmoitus"
+   },
+   "classification-cpv": [
+    "79211110",
+    "79211100",
+    "79211110",
+    "79211100"
+   ]
+  },
+  {
+   "publication-number": "678402-2026",
+   "publication-date": "2026-10-02+02:00",
+   "notice-type": "veat",
+   "buyer-identifier": [
+    "3221304-3"
+   ],
+   "buyer-name": {
+    "fin": [
+     "Satakunnan hyvinvointialue"
+    ]
+   },
+   "notice-title": {
+    "fin": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – D365-ohjelmistopalvelukokonaisuuden hankinta Satakunnan hyvinvointialueelle",
+    "swe": "Finland – IT-tjänster: konsultverksamhet, programvaruutveckling, Internet och stöd – D365-ohjelmistopalvelukokonaisuuden hankinta Satakunnan hyvinvointialueelle"
+   },
+   "classification-cpv": [
+    "72000000",
+    "48000000",
+    "72000000",
+    "48000000"
+   ]
+  },
+  {
+   "publication-number": "656353-2026",
+   "publication-date": "2026-09-23+02:00",
+   "notice-type": "can-standard",
+   "buyer-identifier": [
+    "2274586-3"
+   ],
+   "buyer-name": {
+    "fin": [
+     "Helsingin seudun liikenne -kuntayhtymä"
+    ]
+   },
+   "notice-title": {
+    "fin": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – HSL:n talous- ja henkilöstöhallinnon palvelut",
+    "swe": "Finland – IT-tjänster: konsultverksamhet, programvaruutveckling, Internet och stöd – HSL:n talous- ja henkilöstöhallinnon palvelut"
+   },
+   "classification-cpv": [
+    "72000000",
+    "48000000",
+    "48812000",
+    "79200000",
+    "79631000",
+    "72000000",
+    "48000000",
+    "48812000",
+    "79200000",
+    "79631000"
+   ]
+  },
+  {
+   "publication-number": "249441-2026",
+   "publication-date": "2026-04-13+02:00",
+   "notice-type": "veat",
+   "buyer-identifier": [
+    "0137323-9"
+   ],
+   "buyer-name": {
+    "fin": [
+     "Porin kaupunki"
+    ]
+   },
+   "notice-title": {
+    "fin": "Suomi – Liike-elämän palvelut: laki, markkinointi, neuvonta, työhönotto, painatus ja turvallisuus – Siirtymäajan suorahankinta talous-, palkkahallinto- ja ohjelmistopalveluista",
+    "swe": "Finland – Företagstjänster: lagstiftning, marknadsföring, rådgivning, rekrytering, tryckning och säkerhet – Siirtymäajan suorahankinta talous-, palkkahallinto- ja ohjelmistopalveluista"
+   },
+   "classification-cpv": [
+    "79000000",
+    "48000000",
+    "79211000",
+    "79631000",
+    "79000000",
+    "48000000",
+    "79211000",
+    "79631000"
+   ]
+  },
+  {
+   "publication-number": "245048-2026",
+   "publication-date": "2026-04-10+02:00",
+   "notice-type": "veat",
+   "buyer-identifier": [
+    "0127485-5"
+   ],
+   "buyer-name": {
+    "fin": [
+     "Keravan kaupunki"
+    ]
+   },
+   "notice-title": {
+    "fin": "Suomi – Kirjanpito-, tilintarkastus- ja verotuspalvelut – Talous- ja palkkahallinon palvelut",
+    "swe": "Finland – Redovisning, revision och skattemässiga tjänster – Talous- ja palkkahallinon palvelut"
+   },
+   "classification-cpv": [
+    "79200000",
+    "48000000",
+    "72212450",
+    "79200000",
+    "48000000",
+    "72212450"
+   ]
+  },
+  {
+   "publication-number": "190760-2026",
+   "publication-date": "2026-03-19+01:00",
+   "notice-type": "veat",
+   "buyer-identifier": [
+    "0101263-6"
+   ],
+   "buyer-name": {
+    "fin": [
+     "Espoon kaupunki"
+    ]
+   },
+   "notice-title": {
+    "fin": "Suomi – Ohjelmatuotteet ja tietojärjestelmät – Henkilöstö- ja palkkahallinnon järjestelmäpalvelun hankinta",
+    "swe": "Finland – Programvara och informationssystem – Henkilöstö- ja palkkahallinnon järjestelmäpalvelun hankinta"
+   },
+   "classification-cpv": [
+    "48000000",
+    "72000000",
+    "48000000",
+    "72000000"
+   ]
+  },
+  {
+   "publication-number": "439202-2026",
+   "publication-date": "2026-06-26+02:00",
+   "notice-type": "veat",
+   "buyer-identifier": [
+    "3221309-4"
+   ],
+   "buyer-name": {
+    "fin": [
+     "Päijät-Hämeen hyvinvointialue"
+    ]
+   },
+   "notice-title": {
+    "fin": "Suomi – Ohjelmatuotteet ja tietojärjestelmät – Suorahankinta talouden suunnittelujärjestelmästä",
+    "swe": "Finland – Programvara och informationssystem – Suorahankinta talouden suunnittelujärjestelmästä"
+   },
+   "classification-cpv": [
+    "48000000",
+    "48000000"
+   ]
+  }
+ ]
+}

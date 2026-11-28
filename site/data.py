@@ -36,6 +36,7 @@ HERO_KAUNIAINEN = "385220-2026"
 HERO_SEED = "757560-2026"      # owner-confirmed demo (docs/PITCH.md): Taivassalo, in-house law, 270 d
 HERO_VS_VIRAN = "688870-2026"  # Sastamala: the signal came before the first notice in Viran's data
 WATCHER = DERIVED / "watcher_status.json"
+REPLAY = "evidence/watcher-replay-2026-11-28.json"  # the watcher's replay of 1.9-27.11.2026 on Maritime (committed)
 HERO_STARA = "267626-2026"
 HERO_CRM_FLAG = None  # the owner's demo flag for the CRM push; None -> the first proven flag
 COVERAGE_FROM = "2024-01-01"
@@ -218,6 +219,31 @@ def funnel(rules: list[dict]) -> dict:
     return out
 
 
+def replay() -> dict | None:
+    """summary.watcher.replay from the committed replay file (MAIN, Sat ~16:30)."""
+    d = _ev(REPLAY)
+    if not d:
+        return None
+    sm = d["summary"]
+    no = lambda u: (u or "").rstrip("/").split("/")[-1] or None  # noqa: E731
+    rules = []
+    for rid, r in sm.get("rules", {}).items():
+        rules.append({"rule_id": rid, "name": r.get("name"), "flags": r.get("flags"), "hits": r.get("hits"),
+                      "missed": r.get("missed"), "open": r.get("open"),
+                      "median_lead_days_of_hits": r.get("median_lead_days_of_hits"),
+                      "matured": r.get("matured"), "matured_hits": r.get("matured_hits"),
+                      "hit_share_of_matured": r.get("hit_share_of_matured"),
+                      "hit_share_of_closed": r.get("hit_share_of_closed"),
+                      "backtest_hit_share": r.get("backtest_hit_share"),
+                      "backtest_chance_share": r.get("backtest_chance_share"),
+                      "window": r.get("window"), "overlap": r.get("overlap"),
+                      "register_calls": r.get("register_calls")})
+    best = [{**h, "signal_notice": no(h.get("signal")), "call_notice": no(h.get("call"))} for h in sm.get("best_hits", [])]
+    return {"period": {"from": sm.get("from"), "to": sm.get("to"), "horizon": sm.get("horizon")},
+            "publication_days": sm.get("publication_days"), "notices": sm.get("notices"), "flags": sm.get("flags"),
+            "rules": rules, "best_hits": best, "source": d.get("source"), "evidence_path": REPLAY}
+
+
 def guaranteed_seed(pcases, by_ref):
     """Longest-lead proven-rule case whose check is covered, leaving out PIN signals (a PIN is the notice Viran itself
     already sees) and cases that were no earlier than Viran's first notice."""
@@ -308,11 +334,17 @@ def summarize(rules, cases, flags, checks, today: dt.date, src: Path) -> dict:
         "rules_by_status": {st: sum(1 for r in rules if r.get("status") == st) for st in ("backtested", "live", "candidate")},
     }
     s["funnel"] = funnel(rules)
-    if WATCHER.exists() and src.resolve() == DERIVED.resolve():
-        try:
-            s["watcher"] = json.loads(WATCHER.read_text(encoding="utf-8"))
-        except ValueError:
-            s["watcher"] = None
+    if src.resolve() == DERIVED.resolve():
+        w = None
+        if WATCHER.exists():
+            try:
+                w = json.loads(WATCHER.read_text(encoding="utf-8"))
+            except ValueError:
+                w = None
+        rp = replay()
+        if rp:
+            w = {**(w or {}), "replay": rp}
+        s["watcher"] = w
     seg = supplier_segments(src, flags, cases, pset, today, tier, within, next_due,
                             f"evidence/coverage-{today.isoformat()}-summary.json" if src.resolve() == DERIVED.resolve() else None)
     if seg:

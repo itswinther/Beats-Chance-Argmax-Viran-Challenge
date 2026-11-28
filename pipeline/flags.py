@@ -407,6 +407,24 @@ def cond_expected(p: dt.date, offsets: list, today: dt.date, lo: dt.date, hi: dt
 
 
 INHOUSE_EV = "evidence/inhouse-2026-11-28"
+SLIM = f"{INHOUSE_EV}/ted_fulltext_slim.json"
+SLIM_FIELDS = ("publication-number", "publication-date", "notice-type", "buyer-identifier", "buyer-name",
+               "notice-title", "classification-cpv")
+
+
+def write_slim() -> int:
+    """One-off: write the public extract of the in-house lane's private TED full-text file (ted_fulltext.json, raw
+    notice text that can name officials) with only SLIM_FIELDS, for the notices forward_veat_flags.csv names."""
+    import csv
+    priv = ROOT / INHOUSE_EV / "ted_fulltext.json"
+    want = {r["ted"] for r in csv.DictReader((ROOT / INHOUSE_EV / "forward_veat_flags.csv").open(encoding="utf-8"))}
+    src = json.loads(priv.read_text(encoding="utf-8"))
+    rows = [{k: n.get(k) for k in SLIM_FIELDS} for n in src["notices"] if n.get("publication-number") in want]
+    out = {"source": "evidence/inhouse-2026-11-28/ted_fulltext.json (private, not published): only these fields",
+           "fields": list(SLIM_FIELDS), "fetched_at": src.get("fetched_at"), "notices": rows}
+    (ROOT / SLIM).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"wrote {SLIM}: {len(rows)} of {len(want)} notices")
+    return 0
 FITOUT_CPV = ("391", "3931", "322", "323", "302", "331", "38")  # the fit-out rule's target CPVs (scripts/backtest/fitout.py)
 CLASS_CPV = {  # register service class -> CPV prefixes (scripts/inhouse/backtest_register.py CLASS_CPV)
     "ICT-palvelut (CPV 48, 72)": ("48", "72"), "ICT-tjänster (CPV 48, 72)": ("48", "72"),
@@ -535,8 +553,9 @@ def inhouse_flags(today, rules, live, add, counts, timing_used, url, stems):
     # column ted_calls_since_2026-06-18) means the purchase is already out: those rows are not flagged.
     rid = "inhouse-law-transition"
     path = ROOT / INHOUSE_EV / "forward_list_2027.csv"
-    ft = json.loads((ROOT / INHOUSE_EV / "ted_fulltext.json").read_text(encoding="utf-8"))["notices"]
-    veat_cpv = {n.get("publication-number"): n.get("classification-cpv") or [] for n in ft}
+    # The public slim extract (committed), never the private raw TED text: local runs and a fresh clone match.
+    ft = json.loads((ROOT / SLIM).read_text(encoding="utf-8"))["notices"]
+    veat_cpv = {n["publication-number"]: n.get("classification-cpv") or [] for n in ft}
     for r in csv.DictReader(path.open(encoding="utf-8")):
         counts["inhouse register: rows planned tender, target by 2027"] += 1
         if r["ted_calls_since_2026-06-18"].strip():
@@ -706,7 +725,7 @@ INPUTS = ["data/derived/rules.json", "data/derived/cases.json", "data/ted/probe/
           "evidence/backtest-rerun-2026-11-28/input_can_results.json",
           "evidence/backtest-fitout-2026-11-28/cases.json", "evidence/rule-search-2026-11-28/final_test.json",
           "evidence/rule-search-2026-11-28/final_cases.json", "evidence/inhouse-2026-11-28/forward_list_2027.csv",
-          "evidence/inhouse-2026-11-28/forward_veat_flags.csv", "evidence/inhouse-2026-11-28/ted_fulltext.json",
+          "evidence/inhouse-2026-11-28/forward_veat_flags.csv", "evidence/inhouse-2026-11-28/ted_fulltext_slim.json",
           "evidence/backtest-miner-discontinued-2026-11-28/cases.json"] + sorted({p for p, _ in EVID.values()})
 
 
@@ -735,7 +754,10 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--today", default=dt.date.today().isoformat())
     ap.add_argument("--force", action="store_true", help="recompute even if no input changed")
+    ap.add_argument("--write-slim", action="store_true", help="write the public in-house TED extract and stop")
     args = ap.parse_args()
+    if args.write_slim:
+        return write_slim()
     today = dt.date.fromisoformat(args.today)
     dg = digest(INPUTS + CODE, f"flags {today}")
     evp = ROOT / f"evidence/flags-{today}.json"
