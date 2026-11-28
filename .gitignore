@@ -41,3 +41,6 @@ data/derived/checks.json
 data/derived/summary.json
 data/derived/crm_log.json
 data/derived/*.csv
+
+# Raw miner rows contain officials names from tender text: local only (owner decision Sat 13:00)
+data/derived/reasons_*.jsonl
