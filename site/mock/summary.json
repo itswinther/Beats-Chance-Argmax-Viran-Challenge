@@ -1,0 +1,28 @@
+{
+ "today": "2026-11-28",
+ "n_rules": 3,
+ "n_beats": 1,
+ "n_cases": 12,
+ "median_lead": 319,
+ "n_vs": 12,
+ "median_vs": 248,
+ "n_flags_90": 15,
+ "n_due_14": 14,
+ "n_flags_365": 40,
+ "k_covered": 2,
+ "n_viran_fi": 12,
+ "ted_as_of": "2026-11-27",
+ "viran_as_of": "2026-11-28",
+ "flags_computed_at": "2026-11-28",
+ "hero_seed": "385220-2026",
+ "hero_seed_guaranteed": "267626-2026",
+ "beats_chance_rules": [
+  "pin-to-cn"
+ ],
+ "rules_by_status": {
+  "backtested": 2,
+  "live": 0,
+  "candidate": 1
+ },
+ "evidence": {}
+}

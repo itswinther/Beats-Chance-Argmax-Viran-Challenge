@@ -35,6 +35,9 @@ step "lanes merge"            "$PY" -I pipeline/merge_lanes.py
 step "cases and rules valid"  "$PY" -I pipeline/check_cases.py --min-cases 1
 step "rule lifts recompute"   "$PY" -I scripts/backtest/check_all.py
 step "rule search recomputes" "$PY" -I scripts/search/search.py --check
+step "flags and checks build"  bash -c '"$0" -I pipeline/flags.py && "$0" -I pipeline/checks.py' "$PY"
+step "page builds"            "$PY" -I site/build.py
+step "hero moment (Edge)"     node tests/hero.spec.mjs
 
 if [ "$steps" -eq 0 ]; then
   echo "FAIL  no checks configured yet: add at least one step line to verify.sh"

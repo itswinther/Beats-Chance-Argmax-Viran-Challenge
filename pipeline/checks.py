@@ -1,0 +1,298 @@
+"""Tender checks: for every Finnish tender, would a rule have seen it coming? -> data/derived/checks.json
+
+Population (brief section 10):
+  - every FI tender in Viran's set (data/viran/notices.parquet, country FI, one entry per tender_id)
+  - every FI call for tenders in the TED snapshot (data/ted/probe/cn_2023_2026.json) not already in Viran's set
+
+Per tender (date Y = first call for tenders), the signals before Y, earliest first:
+  - case        a dated case in data/derived/cases.json whose tender is this notice (any rule)
+  - expiry      retender-1m / retender-title: an earlier award notice of the same buyer (Y-tunnus) with a similar
+                title (title-stem Jaccard >= 0.5), other procedure, no one-off works (R6), and Y inside its
+                window E - 270 .. E + 90 days (E = stated contract end); the earliest such award
+  - rerun-failed an award notice of the same buyer, similar title, with a lot closed without a winner (or a
+                discontinuation notice) 1..365 days before Y
+  Engine signals use only rules with status backtested/live in rules.json, and the same loaders as the rule lane's
+  backtests (scripts/backtest/retender_variants.py, rerun.py). pin-to-cn is not a signal here: a PIN is the first
+  notice Viran itself sees, so it is shown as viran_first instead (PARALLAX-QUESTION: brief 6.3 timeline).
+
+viran_first: earliest prior_info or competition notice of the tender in Viran's set; for TED-only calls the
+  earliest similar-title PIN of the buyer in the 365 days before the call, else the call itself.
+
+Run:   .venv/Scripts/python.exe -I pipeline/checks.py
+Writes data/derived/checks.json and evidence/coverage-<today>.json (coverage share, counts by rule).
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import dataclasses
+import datetime as dt
+import json
+import sys
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(ROOT / "scripts/backtest"))
+from contract import CheckSignal, TenderCheck  # noqa: E402
+
+DERIVED = ROOT / "data/derived"
+NOTICES = (ROOT / "data/viran/notices.parquet").as_posix()
+HEL = ZoneInfo("Europe/Helsinki")
+DAY = dt.timedelta(days=1)
+TITLE_CUT = 160  # brief section 10: TED-only uncovered titles may be cut if the page gets too big
+MAX_BYTES = 8_000_000
+
+
+def short_ref(ref: str) -> str:
+    """'ted:FI:267626-2026' or 'ted:267626-2026' -> '267626-2026'; other refs unchanged."""
+    if ref.startswith("ted:"):
+        return ref.split(":")[-1]
+    return ref
+
+
+def load_viran(con) -> list[dict]:
+    """One dict per FI tender in Viran's set: dated notices oldest first."""
+    rows = con.execute(
+        """SELECT tender_id::VARCHAR AS tid, notice_ref, notice_type, published_at, title, buyer_name, buyer_id, url
+           FROM read_parquet(?) WHERE country = ? ORDER BY tid, published_at NULLS LAST, notice_ref""",
+        [NOTICES, "FI"]).fetchall()
+    by = collections.OrderedDict()
+    for tid, ref, kind, pub, title, bname, bid, url in rows:
+        t = by.setdefault(tid, {"tender_id": tid, "notices": []})
+        t["notices"].append({"ref": ref, "kind": kind, "date": pub.astimezone(HEL).date() if pub else None,
+                             "title": title, "buyer": bname, "buyer_id": bid, "url": url})
+    return list(by.values())
+
+
+def build(derived: Path = DERIVED, con=None):
+    import retender_variants as rv  # noqa: E402
+    import rerun as rr  # noqa: E402
+    from engine import core_title, d, earliest_pin, jacc, load, stems, url  # noqa: E402
+
+    if con is None:
+        sys.path.insert(0, str(HERE))
+        from common import db
+        con = db()
+    rules = {r["rule_id"]: r for r in json.loads((derived / "rules.json").read_text(encoding="utf-8"))["rules"]}
+    cases = json.loads((derived / "cases.json").read_text(encoding="utf-8"))["cases"]
+    live = {k for k, r in rules.items() if r.get("status") in ("backtested", "live")}
+
+    case_by_ref = collections.defaultdict(list)
+    for c in cases:
+        case_by_ref[short_ref(c["tender"]["notice_ref"])].append(c)
+
+    awards_by = collections.defaultdict(list)
+    for a in rv.load_awards():
+        cycle = any(cd < a["pub"] for cd, _, _ in a["prior"])
+        if a["keskeytys"] or (a["works"] and not cycle):
+            continue
+        for b in a["buyers"]:
+            awards_by[b].append(a)
+    failed_by = collections.defaultdict(list)
+    for s in rr.load_signals():
+        if s["cls"] == "failed":
+            for b in s["buyers"]:
+                failed_by[b].append(s)
+
+    def signals_for(refs, buyers, st, pid, y):
+        sig, near = {}, None
+        for r in refs:
+            for c in case_by_ref.get(short_ref(r), []):
+                x = dt.date.fromisoformat(c["signal"]["date"])
+                if x < y:
+                    s = c["signal"]
+                    sig.setdefault((c["rule_id"], s["source_url"]), CheckSignal(
+                        rule_id=c["rule_id"], date=s["date"], source_url=s["source_url"], title=s["title"],
+                        quote=s.get("quote") if s.get("quote_verified") is True else None,
+                        quote_verified=s.get("quote_verified") if s.get("quote_verified") is True else None,
+                        lead_days=(y - x).days, case_id=c["case_id"]))
+        if st:
+            best = {}
+            for b in buyers:
+                for a in awards_by.get(b, []):
+                    if a["pub"] >= y or (pid and a["pid"] == pid) or jacc(st, a["st"]) < 0.5:
+                        continue
+                    if not (a["e"] - 270 * DAY <= y <= a["e"] + 90 * DAY):
+                        if near is None or a["pub"] > near["pub"]:
+                            near = a
+                        continue
+                    rid = "retender-1m" if (a["value_eur"] or 0) >= 1_000_000 else "retender-title"
+                    if rid in live and (rid not in best or a["pub"] < best[rid][0]):
+                        best[rid] = (a["pub"], a["pubno"],
+                                     f"Award notice {a['pubno']}: '{a['title']}', contract ends {a['e'].isoformat()}")
+                for s in failed_by.get(b, []):
+                    if not (s["pub"] < y <= s["pub"] + 365 * DAY) or jacc(st, s["st"]) < 0.5:
+                        continue
+                    if "rerun-failed" in live and ("rerun-failed" not in best or s["pub"] < best["rerun-failed"][0]):
+                        best["rerun-failed"] = (s["pub"], s["pubno"],
+                                                f"Award notice {s['pubno']}: '{s['title']}', a lot closed with no winner")
+            for rid, (x, pno, title) in best.items():
+                key = (rid, url(pno))
+                if key not in sig and not any(k[1] == url(pno) for k in sig):
+                    sig[key] = CheckSignal(rule_id=rid, date=x.isoformat(), source_url=url(pno), title=title,
+                                           quote=None, quote_verified=None, lead_days=(y - x).days)
+        return sorted(sig.values(), key=lambda s: (s.date, s.rule_id)), near
+
+    def reason(buyers, st, near, sigs):
+        if sigs:
+            return ""
+        if not buyers:
+            return "The notice has no buyer Y-tunnus, so no rule can link earlier notices of this buyer."
+        if not st:
+            return "The notice has no procedure title (pre-eForms TED notice), so no rule can match earlier notices."
+        if near:
+            return (f"This buyer's award notice {near['pubno']} has a similar title, but its contract end "
+                    f"{near['e'].isoformat()} puts this call outside the window E - 270 .. E + 90 days.")
+        return "No earlier award or failed procedure of this buyer with a similar title (TED 2023-2026)."
+
+    cn = load("cn_2023_2026")
+    cn_by_no = {n["publication-number"]: n for n in cn}
+    checks, stats = [], collections.Counter()
+    seen_ted = set()
+
+    for t in load_viran(con):
+        ns = [n for n in t["notices"] if n["date"]]
+        stats["viran FI tenders"] += 1
+        if not ns:
+            stats["viran: no dated notice (skipped)"] += 1
+            continue
+        calls = [n for n in ns if n["kind"] == "competition"]
+        firsts = [n for n in ns if n["kind"] in ("prior_info", "competition")]
+        main = calls[0] if calls else next((n for n in ns if n["kind"] != "prior_info"), ns[0])
+        refs = [n["ref"] for n in t["notices"]]
+        for r in refs:
+            if r.startswith("ted:"):
+                seen_ted.add(short_ref(r))
+        y = main["date"]
+        bid = main["buyer_id"] or next((n["buyer_id"] for n in ns if n["buyer_id"]), None)
+        buyers = frozenset([bid]) if bid else frozenset()
+        raw_title = main["title"] or next((n["title"] for n in ns if n["title"]), "") or ""
+        title = core_title(raw_title) or raw_title
+        tedno = short_ref(main["ref"]) if main["ref"].startswith("ted:") else None
+        pid = cn_by_no.get(tedno, {}).get("procedure-identifier") if tedno else None
+        st = stems(title) if title else set()
+        vf = None
+        if firsts:
+            f = firsts[0]
+            vf = {"date": f["date"].isoformat(), "notice_ref": f["ref"],
+                  "kind": "PIN" if f["kind"] == "prior_info" else "call"}
+        if calls:
+            sigs, near = signals_for(refs, buyers, st, pid, y)
+            why = reason(buyers, st, near, sigs)
+        else:
+            stats["viran: no call for tenders in the set"] += 1
+            sigs, why = [], ("Viran's set has no call for tenders for this tender (only "
+                             + ", ".join(sorted({n["kind"] or "other" for n in ns})) + " notices), so there is "
+                             "no tender date to check a signal against.")
+        aliases = sorted(set(refs) | {short_ref(r) for r in refs if r.startswith("ted:")})
+        checks.append(TenderCheck(
+            ref=tedno or main["ref"], aliases=aliases, tender_date=y.isoformat(), buyer=main["buyer"] or "",
+            buyer_id=bid, title=title, url=main["url"] or "", in_viran_set=True, viran_first=vf, signals=sigs,
+            covered=bool(sigs), reason_if_not=why,
+            lead_vs_viran_days=((dt.date.fromisoformat(vf["date"]) - dt.date.fromisoformat(sigs[0].date)).days
+                                if vf and sigs else None)))
+
+    for n in sorted(cn, key=lambda n: n["publication-date"]):
+        pno = n["publication-number"]
+        if pno in seen_ted:
+            continue
+        seen_ted.add(pno)
+        stats["TED-only FI calls"] += 1
+        y = d(n["publication-date"])
+        buyers = frozenset(n.get("buyer-identifier") or [])
+        ct = core_title(n.get("notice-title"))
+        st = stems(ct) if ct else set()
+        sigs, near = signals_for([pno], buyers, st, n.get("procedure-identifier"), y)
+        pin = earliest_pin(buyers, st, y - 365 * DAY, y) if st else None
+        vf = ({"date": pin[0].isoformat(), "notice_ref": f"ted:FI:{pin[1]}", "kind": "PIN"} if pin else
+              {"date": y.isoformat(), "notice_ref": f"ted:FI:{pno}", "kind": "call"})
+        # Size (brief section 10, 8 MB page): TED-only entries carry no aliases (the page matches ref and
+        # ted:FI:<ref>), and an uncovered one without an earlier PIN carries no viran_first (it would only repeat
+        # the call). PARALLAX-QUESTION: the UI must treat viran_first = null as "no notice before the call".
+        if not sigs and not pin:
+            vf = None
+        checks.append(TenderCheck(
+            ref=pno, aliases=[], tender_date=y.isoformat(),
+            buyer=(n.get("buyer-name") or [""])[0], buyer_id=sorted(buyers)[0] if buyers else None,
+            title=ct or n.get("notice-title") or "", url=url(pno), in_viran_set=False, viran_first=vf,
+            signals=sigs, covered=bool(sigs), reason_if_not=reason(buyers, st, near, sigs),
+            lead_vs_viran_days=((dt.date.fromisoformat(vf["date"]) - dt.date.fromisoformat(sigs[0].date)).days
+                                if sigs else None)))
+    return [dataclasses.asdict(c) for c in checks], stats
+
+
+def dumps(checks: list[dict]) -> str:
+    return json.dumps({"checks": checks}, ensure_ascii=False, separators=(",", ":"))
+
+
+def coverage(checks: list[dict], rules: dict) -> dict:
+    def share(xs):
+        k = sum(1 for c in xs if c["covered"])
+        return {"covered": k, "n": len(xs), "share": round(k / len(xs), 4) if xs else None}
+    viran = [c for c in checks if c["in_viran_set"]]
+    viran_call = [c for c in viran if not c["reason_if_not"].startswith("Viran's set has no call")]
+    ted = [c for c in checks if not c["in_viran_set"]]
+    live = {k for k, r in rules.items() if r.get("status") in ("backtested", "live")}
+    by_rule = collections.Counter(s["rule_id"] for c in viran for s in c["signals"][:1])
+    by_rule_all = collections.Counter(s["rule_id"] for c in checks for s in c["signals"][:1])
+    bt_only = sum(1 for c in viran if any(s["rule_id"] in live for s in c["signals"]))
+    vf = [c for c in viran if c["covered"] and c["lead_vs_viran_days"] is not None]
+    leads = sorted(c["signals"][0]["lead_days"] for c in viran if c["covered"])
+    vs = sorted(c["lead_vs_viran_days"] for c in vf)
+    med = lambda xs: (xs[len(xs) // 2] if len(xs) % 2 else (xs[len(xs) // 2 - 1] + xs[len(xs) // 2]) / 2) if xs else None  # noqa: E731
+    return {
+        "viran_fi": share(viran),
+        "viran_fi_with_a_call": share(viran_call),
+        "viran_fi_covered_by_backtested_rules": bt_only,
+        "ted_only_fi_calls": share(ted),
+        "all": share(checks),
+        "viran_first_kind": dict(collections.Counter((c["viran_first"] or {}).get("kind") for c in viran)),
+        "viran_covered_median_lead_days": med(leads),
+        "viran_covered_median_lead_vs_viran_days": med(vs),
+        "viran_covered_lead_vs_viran_positive": sum(1 for x in vs if x > 0),
+        "earliest_signal_rule_viran": dict(by_rule),
+        "earliest_signal_rule_all": dict(by_rule_all),
+    }
+
+
+def main() -> int:
+    sys.stdout.reconfigure(encoding="utf-8")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--today", default=dt.date.today().isoformat())
+    args = ap.parse_args()
+    checks, stats = build()
+    rules = {r["rule_id"]: r for r in json.loads((DERIVED / "rules.json").read_text(encoding="utf-8"))["rules"]}
+    text = dumps(checks)
+    cut = 0
+    if True:  # brief section 10: TED-only uncovered titles cut to 160 chars (checks.json alone is > 8 MB otherwise)
+        for c in checks:
+            if not c["in_viran_set"] and not c["covered"] and len(c["title"]) > TITLE_CUT:
+                c["title"] = c["title"][:TITLE_CUT - 1] + "…"
+                cut += 1
+        text = dumps(checks)
+    (DERIVED / "checks.json").write_text(text, encoding="utf-8")
+    cov = coverage(checks, rules)
+    hero = next((c for c in checks if c["ref"] == "267626-2026"), None)
+    ev = {"run_at": dt.datetime.now().isoformat(timespec="seconds"),
+          "command": ".venv/Scripts/python.exe -I pipeline/checks.py",
+          "inputs": ["data/viran/notices.parquet", "data/ted/probe/cn_2023_2026.json", "data/ted/probe/pin_2023_2026.json",
+                     "data/ted/probe/can_2023_2025.json", "data/ted/probe/can_2026.json", "data/derived/rules.json",
+                     "data/derived/cases.json", "evidence/backtest-retender-variants-2026-11-28/input_can_values.json",
+                     "evidence/backtest-rerun-2026-11-28/input_can_results.json"],
+          "population": dict(stats), "titles_cut_to_160": cut, "checks_json_bytes": len(text.encode("utf-8")),
+          "coverage": cov,
+          "hero_267626_2026": ({"covered": hero["covered"], "signals": hero["signals"],
+                                "viran_first": hero["viran_first"]} if hero else None)}
+    (ROOT / f"evidence/coverage-{args.today}.json").write_text(json.dumps(ev, ensure_ascii=False, indent=1),
+                                                                 encoding="utf-8")
+    print(json.dumps({"population": ev["population"], "coverage": {k: cov[k] for k in
+                      ("viran_fi", "viran_fi_with_a_call", "ted_only_fi_calls")}, "bytes": ev["checks_json_bytes"]},
+                     indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

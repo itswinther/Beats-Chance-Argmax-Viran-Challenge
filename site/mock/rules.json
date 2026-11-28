@@ -1,0 +1,100 @@
+{
+ "rules": [
+  {
+   "rule_id": "pin-to-cn",
+   "name": "Prior information notice -> call (Viran's yardstick)",
+   "trigger_type": "other",
+   "upstream_source": "TED prior information notices (pin-only, pin-rtl) and market consultations",
+   "logic": "IF buyer B publishes a prior information notice with title t THEN expect a call for tenders from B (same Y-tunnus) with a similar title (title-stem Jaccard >= 0.5) WITHIN 365 days",
+   "status": "backtested",
+   "backtest": {
+    "population": "FI PINs 2023-10..2025-11 with a real eForms title, first per buyer + title. This is the signal Viran already watches; its lead time is the yardstick the other rules are compared to.",
+    "n": 2028,
+    "hits": 897,
+    "control_mean": 440.05,
+    "lift": 2.0384,
+    "window": "+1..+365 days after the PIN",
+    "median_lead_days": 87,
+    "evidence_path": "evidence/backtest-pin-to-cn-2026-11-28/results.json",
+    "base_rate": null,
+    "control_max": 478
+   },
+   "playbook": [
+    "Watch for the market consultation or PIN and register when it opens",
+    "Answer the RFI or comment on the draft documents",
+    "Line up references and partners",
+    "Bid / no-bid when the call is published"
+   ],
+   "case_ids": [
+    "pin-1255-2025-819062-2025",
+    "pin-596201-2023-520453-2024",
+    "pin-204124-2024-139099-2025"
+   ],
+   "found_by": "Hand-built from TED notices, backtested on the TED API snapshot (FI)",
+   "beats_chance": true
+  },
+  {
+   "rule_id": "retender-title",
+   "name": "Contract end in an award notice -> re-tender",
+   "trigger_type": "contract_expiry",
+   "upstream_source": "TED award notices (eForms can-standard): contract end date or start + duration, per lot",
+   "logic": "IF an award notice says buyer B's contract C ends on date E THEN expect a call for tenders from B (same Y-tunnus) with a similar title (title-stem Jaccard >= 0.5) WITHIN E - 270 days .. E + 90 days",
+   "status": "backtested",
+   "backtest": {
+    "population": "FI eForms award notices 2023-2025 with a real title and a stated contract end, deduplicated, without one-off works and discontinuation notices (as retender-1m), window inside the CN observation 2023-10-01..2026-11-27. Before that filter: 95/634 vs 82.4 (evidence/backtest-title-2026-11-28/results.json).",
+    "n": 561,
+    "hits": 91,
+    "control_mean": 77.95,
+    "lift": 1.1674,
+    "window": "-270/+90 days around predicted date",
+    "median_lead_days": 248,
+    "evidence_path": "evidence/backtest-retender-variants-2026-11-28/results.json",
+    "base_rate": null,
+    "control_max": 83
+   },
+   "playbook": [
+    "Request the current contract, award decision and comparison table",
+    "Set a Hilma alert on this buyer and check its procurement plan",
+    "Watch for the market consultation or PIN and register when it opens",
+    "Answer the RFI or comment on the draft documents",
+    "Line up references and partners",
+    "Bid / no-bid when the call is published"
+   ],
+   "case_ids": [
+    "retender-533050-2025-267626-2026",
+    "retender-482872-2024-248010-2025",
+    "retender-337296-2024-614064-2026",
+    "retender-398536-2024-89249-2026",
+    "retender-3961-2024-679236-2024",
+    "retender-56627-2025-645439-2025",
+    "retender-87231-2025-564444-2025",
+    "retender-841862-2025-312406-2026"
+   ],
+   "found_by": "Hand-built from TED notices, backtested on the TED API snapshot (FI)",
+   "beats_chance": false
+  },
+  {
+   "rule_id": "inhouse-provider-privatised",
+   "name": "In-house supplier sold to a private company",
+   "trigger_type": "inhouse",
+   "upstream_source": "Stock exchange releases (e.g. Administer Oyj 23.6.2025, 16.10.2025), KKV merger approvals; follow-up VEAT 'transition' notices on TED/Hilma",
+   "logic": "IF an in-house company sells the business that serves public owners to a private buyer THEN every public customer of that business loses the in-house basis and must tender the service; expect a short VEAT/direct award for a transition period, then a call for tenders for S, typically within 12-18 months of the announcement.",
+   "playbook": [
+    "Set a Hilma alert on this buyer and check its procurement plan",
+    "Watch for the market consultation or PIN and register when it opens",
+    "Answer the RFI or comment on the draft documents",
+    "Line up references and partners",
+    "Bid / no-bid when the call is published",
+    "Prepare the staff transfer (liikkeenluovutus) terms and the data migration out of the in-house systems (e.g. Sarastia 365, Raindance, Populus): Kauniainen's call includes a staff transfer",
+    "Watch for the transition VEAT (direct award to the old provider for a few months): it dates the real call"
+   ],
+   "found_by": "Hand-built from Administer Oyj's 23.6.2025 release; cases and flags found by TED full-text search for 'Sarastia'/'Numera'",
+   "beats_chance": null,
+   "case_ids": [
+    "inhouse-kauniainen-payroll"
+   ],
+   "status": "candidate",
+   "backtest": null
+  }
+ ]
+}

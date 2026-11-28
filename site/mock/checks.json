@@ -1,0 +1,1776 @@
+{
+ "checks": [
+  {
+   "ref": "107112-2026",
+   "aliases": [
+    "107112-2026",
+    "170324-2026",
+    "hilma:FI:41035_20260215",
+    "hilma:FI:43159_20260311",
+    "ted:FI:107112-2026",
+    "ted:FI:170324-2026"
+   ],
+   "tender_date": "2026-02-16",
+   "buyer": "Keski-Suomen hyvinvointialue",
+   "buyer_id": "3221318-2",
+   "title": "Moniorganisaatiorakenteen purkaminen Lifecare-potilastietojärjestelmässä Tietoevry Finland Oy:ltä",
+   "url": "https://ted.europa.eu/en/notice/-/detail/107112-2026",
+   "in_viran_set": true,
+   "viran_first": {
+    "date": "2026-02-15",
+    "notice_ref": "hilma:FI:41035_20260215",
+    "kind": "PIN"
+   },
+   "signals": [],
+   "covered": false,
+   "reason_if_not": "No earlier award or failed procedure of this buyer with a similar title (TED 2023-2026).",
+   "lead_vs_viran_days": null
+  },
+  {
+   "ref": "110960-2026",
+   "aliases": [
+    "110960-2026",
+    "795275-2026",
+    "cloudia:FI:596719",
+    "hilma:FI:41163_20260217",
+    "hilma:FI:62002_20261115",
+    "ted:FI:110960-2026",
+    "ted:FI:795275-2026"
+   ],
+   "tender_date": "2026-02-17",
+   "buyer": "Kansaneläkelaitos",
+   "buyer_id": "0246246-0",
+   "title": "Pohjois-Suomen yhteistyöalueen toimintaterapian tarjouspyyntö",
+   "url": "https://ted.europa.eu/en/notice/-/detail/110960-2026",
+   "in_viran_set": true,
+   "viran_first": {
+    "date": "2026-02-17",
+    "notice_ref": "ted:FI:110960-2026",
+    "kind": "call"
+   },
+   "signals": [],
+   "covered": false,
+   "reason_if_not": "No earlier award or failed procedure of this buyer with a similar title (TED 2023-2026).",
+   "lead_vs_viran_days": null
+  },
+  {
+   "ref": "119606-2025",
+   "aliases": [],
+   "tender_date": "2025-02-24",
+   "buyer": "Tuomi Logistiikka Oy",
+   "buyer_id": "0211675-2",
+   "title": "Rakennustekniset työt",
+   "url": "https://ted.europa.eu/en/notice/-/detail/119606-2025",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2025-02-24",
+    "notice_ref": "ted:FI:119606-2025",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2024-07-03",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/396391-2024",
+     "title": "Award notice 396391-2024: 'Rakenneteräkset', contract ends 2025-05-31",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 236,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 236
+  },
+  {
+   "ref": "120624-2026",
+   "aliases": [],
+   "tender_date": "2026-02-20",
+   "buyer": "Virtain kaupunki",
+   "buyer_id": "0206333-9",
+   "title": "Virtain kaupungin IT-palvelut",
+   "url": "https://ted.europa.eu/en/notice/-/detail/120624-2026",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2026-02-20",
+    "notice_ref": "ted:FI:120624-2026",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2023-12-20",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/774152-2023",
+     "title": "Award notice 774152-2023: 'Virtain kaupungin ruokakuljetukset', contract ends 2025-12-31",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 793,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 793
+  },
+  {
+   "ref": "125683-2026",
+   "aliases": [],
+   "tender_date": "2026-02-23",
+   "buyer": "Sansia Oy",
+   "buyer_id": "0165761-0",
+   "title": "Koulukuljetukset ja asiointiliikenne, Mäntyharjun kunta",
+   "url": "https://ted.europa.eu/en/notice/-/detail/125683-2026",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2026-02-23",
+    "notice_ref": "ted:FI:125683-2026",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2025-12-16",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/836681-2025",
+     "title": "Award notice 836681-2025: 'Pertunmaan ja Mäntyharjun yhtenäiskoulun koulukuljetukset, Mäntyharjun kunta', contract ends 2026-05-30",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 69,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 69
+  },
+  {
+   "ref": "139099-2025",
+   "aliases": [],
+   "tender_date": "2025-03-03",
+   "buyer": "Poliisihallitus, Rajavartiolaitos, Puolustusvoimat, Ålands polismyndighet / Ahvenanmaan poliisiviranomainen",
+   "buyer_id": "0245992-3",
+   "title": "Joukkojenhallinnassa käytettävät suojavarusteet",
+   "url": "https://ted.europa.eu/en/notice/-/detail/139099-2025",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2024-04-08",
+    "notice_ref": "ted:FI:204124-2024",
+    "kind": "PIN"
+   },
+   "signals": [
+    {
+     "rule_id": "pin-to-cn",
+     "date": "2024-04-08",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/204124-2024",
+     "title": "Prior information notice: 'Joukkojenhallinnassa käytettävät suojavarusteet'",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 329,
+     "case_id": "pin-204124-2024-139099-2025"
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 0
+  },
+  {
+   "ref": "171877-2026",
+   "aliases": [],
+   "tender_date": "2026-03-12",
+   "buyer": "HSY Helsingin seudun ympäristöpalvelut -kuntayhtymä",
+   "buyer_id": "2274241-9",
+   "title": "Jätevedenpuhdistuksessa käytettävä vaahdonestokemikaali 2026 - 2028, TP 8/26",
+   "url": "https://ted.europa.eu/en/notice/-/detail/171877-2026",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2026-03-12",
+    "notice_ref": "ted:FI:171877-2026",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2024-07-18",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/431171-2024",
+     "title": "Award notice 431171-2024: 'Jätevedenpuhdistuksessa käytettävä vaahdonestokemikaali 2024 - 2026, TP 26/24', contract ends 2026-07-16",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 602,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 602
+  },
+  {
+   "ref": "178270-2026",
+   "aliases": [],
+   "tender_date": "2026-03-16",
+   "buyer": "Ålands landskapsregering",
+   "buyer_id": "0145076-7",
+   "title": "Upphandling av lastbil",
+   "url": "https://ted.europa.eu/en/notice/-/detail/178270-2026",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2026-03-16",
+    "notice_ref": "ted:FI:178270-2026",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2025-06-27",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/414922-2025",
+     "title": "Award notice 414922-2025: 'Lastbil', contract ends 2026-02-17",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 262,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 262
+  },
+  {
+   "ref": "197841-2026",
+   "aliases": [],
+   "tender_date": "2026-03-23",
+   "buyer": "Stara (Helsingin kaupungin rakentamispalveluliikelaitos)",
+   "buyer_id": "0201256-6",
+   "title": "Maalit ja maalaustarvikkeet",
+   "url": "https://ted.europa.eu/en/notice/-/detail/197841-2026",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2026-03-23",
+    "notice_ref": "ted:FI:197841-2026",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2024-07-03",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/395447-2024",
+     "title": "Award notice 395447-2024: 'Maalit ja maalaustarvikkeet', contract ends 2026-05-31",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 628,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 628
+  },
+  {
+   "ref": "236605-2026",
+   "aliases": [],
+   "tender_date": "2026-04-08",
+   "buyer": "Närpes stad - Närpiön kaupunki",
+   "buyer_id": "0181367-9",
+   "title": "Renovering av Närpes stadshus - VS-tekniska arbeten",
+   "url": "https://ted.europa.eu/en/notice/-/detail/236605-2026",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2026-04-08",
+    "notice_ref": "ted:FI:236605-2026",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2025-11-26",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/785476-2025",
+     "title": "Award notice 785476-2025: 'Renovering av Närpes stadshus - Elplanering', contract ends 2026-01-30",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 133,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 133
+  },
+  {
+   "ref": "248010-2025",
+   "aliases": [],
+   "tender_date": "2025-04-16",
+   "buyer": "Stara (Helsingin kaupungin rakentamispalveluliikelaitos)",
+   "buyer_id": "0201256-6",
+   "title": "Hiekoitussepelin hankinta",
+   "url": "https://ted.europa.eu/en/notice/-/detail/248010-2025",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2025-04-16",
+    "notice_ref": "ted:FI:248010-2025",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2024-08-12",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/482872-2024",
+     "title": "Award notice: 'Hiekoitussepelin hankinta', contract ends 2025-04-30",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 247,
+     "case_id": "retender-482872-2024-248010-2025"
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 247
+  },
+  {
+   "ref": "251878-2026",
+   "aliases": [],
+   "tender_date": "2026-04-14",
+   "buyer": "Meri-Lapin kuntapalvelut Oy",
+   "buyer_id": "3313879-4",
+   "title": "TUOREET LEIPÄ- JA LEIPOMOTUOTTEET",
+   "url": "https://ted.europa.eu/en/notice/-/detail/251878-2026",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2026-04-14",
+    "notice_ref": "ted:FI:251878-2026",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2025-08-12",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/526205-2025",
+     "title": "Award notice 526205-2025: 'TUOREET LEIPÄ- JA LEIPOMOTUOTTEET', contract ends 2026-07-31",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 245,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 245
+  },
+  {
+   "ref": "261083-2025",
+   "aliases": [],
+   "tender_date": "2025-04-23",
+   "buyer": "Sysmän kunta",
+   "buyer_id": "0167352-2",
+   "title": "Sysmän kunnan koulukuljetukset",
+   "url": "https://ted.europa.eu/en/notice/-/detail/261083-2025",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2025-04-23",
+    "notice_ref": "ted:FI:261083-2025",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2024-09-25",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/575469-2024",
+     "title": "Award notice 575469-2024: 'Sysmän kunnan koulukuljetukset', contract ends 2025-05-31",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 210,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 210
+  },
+  {
+   "ref": "261801-2026",
+   "aliases": [],
+   "tender_date": "2026-04-16",
+   "buyer": "Valtion tieto- ja viestintätekniikkakeskus Valtori",
+   "buyer_id": "2574261-7",
+   "title": "WithSecure -käyttöoikeuksien jakelu- ja hallintapalvelu",
+   "url": "https://ted.europa.eu/en/notice/-/detail/261801-2026",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2026-04-16",
+    "notice_ref": "ted:FI:261801-2026",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2024-06-05",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/330769-2024",
+     "title": "Award notice 330769-2024: 'Jälki-ilmoitus: Adobe -käyttöoikeuksien jakelu- ja hallintapalvelu', contract ends 2026-04-29",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 680,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 680
+  },
+  {
+   "ref": "263214-2026",
+   "aliases": [],
+   "tender_date": "2026-04-17",
+   "buyer": "Stara (Helsingin kaupungin rakentamispalveluliikelaitos)",
+   "buyer_id": "0201256-6",
+   "title": "Monivuotiset kasvit",
+   "url": "https://ted.europa.eu/en/notice/-/detail/263214-2026",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2026-04-17",
+    "notice_ref": "ted:FI:263214-2026",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2025-08-28",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/560899-2025",
+     "title": "Award notice 560899-2025: 'Monivuotiset kasvit', contract ends 2026-06-30",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 232,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 232
+  },
+  {
+   "ref": "267626-2026",
+   "aliases": [],
+   "tender_date": "2026-04-20",
+   "buyer": "Stara (Helsingin kaupungin rakentamispalveluliikelaitos)",
+   "buyer_id": "0201256-6",
+   "title": "Hiekoitussepelin hankinta",
+   "url": "https://ted.europa.eu/en/notice/-/detail/267626-2026",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2026-04-20",
+    "notice_ref": "ted:FI:267626-2026",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2025-08-14",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/533050-2025",
+     "title": "Award notice: 'Hiekoitussepelin hankinta', contract ends 2026-04-30",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 249,
+     "case_id": "retender-533050-2025-267626-2026"
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 249
+  },
+  {
+   "ref": "269625-2025",
+   "aliases": [],
+   "tender_date": "2025-04-25",
+   "buyer": "Forssan kaupunki",
+   "buyer_id": "0145626-1",
+   "title": "Palveluliikenne Tyykikyyti",
+   "url": "https://ted.europa.eu/en/notice/-/detail/269625-2025",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2025-04-25",
+    "notice_ref": "ted:FI:269625-2025",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2024-10-31",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/664854-2024",
+     "title": "Award notice 664854-2024: 'Palvelulinja Tyykikyyti', contract ends 2025-06-30",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 176,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 176
+  },
+  {
+   "ref": "270945-2024",
+   "aliases": [],
+   "tender_date": "2024-05-07",
+   "buyer": "Pohjois-Pohjanmaan hyvinvointialue",
+   "buyer_id": "3221325-4",
+   "title": "Monoklonaaliset vasta-aineet ajalle 1.1.-31.12.2025 + optiovuosi 2026",
+   "url": "https://ted.europa.eu/en/notice/-/detail/270945-2024",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2024-05-07",
+    "notice_ref": "ted:FI:270945-2024",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2024-01-30",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/61474-2024",
+     "title": "Award notice 61474-2024: 'Monoklonaaliset vasta-aineet ajalle 1.1-31.12.2024 + optiovuosi 2025', contract ends 2024-12-31",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 98,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 98
+  },
+  {
+   "ref": "280280-2026",
+   "aliases": [],
+   "tender_date": "2026-04-23",
+   "buyer": "Ålands landskapsregering",
+   "buyer_id": "0145076-7",
+   "title": "Mätningstjänster för infrastrukturprojekt i landskapet Åland",
+   "url": "https://ted.europa.eu/en/notice/-/detail/280280-2026",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2026-04-23",
+    "notice_ref": "ted:FI:280280-2026",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2024-08-23",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/506024-2024",
+     "title": "Award notice 506024-2024: 'Vägprojektering för infrastrukturprojekt i landskapet Åland 2024-2026 + option (2027 + 2028)', contract ends 2026-06-18",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 608,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 608
+  },
+  {
+   "ref": "312406-2026",
+   "aliases": [
+    "312406-2026",
+    "538934-2026",
+    "cloudia:FI:604220",
+    "hilma:FI:48316_20260507",
+    "hilma:FI:54090_20260804",
+    "ted:FI:312406-2026",
+    "ted:FI:538934-2026"
+   ],
+   "tender_date": "2026-05-07",
+   "buyer": "Puolustusvoimien logistiikkalaitos",
+   "buyer_id": "0952029-9",
+   "title": "Hyperspectral measurement system",
+   "url": "https://ted.europa.eu/en/notice/-/detail/312406-2026",
+   "in_viran_set": true,
+   "viran_first": {
+    "date": "2026-05-07",
+    "notice_ref": "ted:FI:312406-2026",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2025-12-18",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/841862-2025",
+     "title": "Award notice: 'Hyperspectral measurement system', contract ends 2026-04-19",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 140,
+     "case_id": "retender-841862-2025-312406-2026"
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 140
+  },
+  {
+   "ref": "313785-2026",
+   "aliases": [],
+   "tender_date": "2026-05-07",
+   "buyer": "Kiinteistö Oy Eliel Saarisen tie 41-45",
+   "buyer_id": "3325860-6",
+   "title": "Englantilainen koulu, varusteurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/313785-2026",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2026-05-07",
+    "notice_ref": "ted:FI:313785-2026",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2025-12-05",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/808607-2025",
+     "title": "Award notice 808607-2025: 'Englantilainen koulu, vesikattourakka', contract ends 2026-05-31",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 153,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 153
+  },
+  {
+   "ref": "316245-2025",
+   "aliases": [],
+   "tender_date": "2025-05-16",
+   "buyer": "Tampereen ev.lut. seurakuntayhtymä",
+   "buyer_id": "0133047-4",
+   "title": "Jätehuollon palvelut",
+   "url": "https://ted.europa.eu/en/notice/-/detail/316245-2025",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2025-05-16",
+    "notice_ref": "ted:FI:316245-2025",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2024-03-15",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/158540-2024",
+     "title": "Award notice 158540-2024: 'Jätehuollon palvelut', contract ends 2025-11-30",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 427,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 427
+  },
+  {
+   "ref": "316594-2026",
+   "aliases": [],
+   "tender_date": "2026-05-08",
+   "buyer": "Väylävirasto",
+   "buyer_id": "1010547-1",
+   "title": "OSALLISTUMISHAKEMUKSET Kouvola- Luumäki eteläisen raiteen rakennusurakka 3 (RU3)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/316594-2026",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2026-05-08",
+    "notice_ref": "ted:FI:316594-2026",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2025-08-28",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/561967-2025",
+     "title": "Award notice 561967-2025: 'Kouvola-Luumäki rakennusurakka 1 (RU1)', contract ends 2026-06-10",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 253,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 253
+  },
+  {
+   "ref": "316594-2026",
+   "aliases": [],
+   "tender_date": "2026-05-08",
+   "buyer": "Väylävirasto",
+   "buyer_id": "1010547-1",
+   "title": "OSALLISTUMISHAKEMUKSET Kouvola- Luumäki eteläisen raiteen rakennusurakka 3 (RU3)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/316594-2026",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2026-05-08",
+    "notice_ref": "ted:FI:316594-2026",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2025-09-02",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/570745-2025",
+     "title": "Award notice 570745-2025: 'Kouvola-Luumäki eteläisen raiteen rakentamissuunnittelu', contract ends 2026-04-24",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 248,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 248
+  },
+  {
+   "ref": "360451-2026",
+   "aliases": [],
+   "tender_date": "2026-05-27",
+   "buyer": "Aalto University Foundation sr",
+   "buyer_id": "2228357-4",
+   "title": "Bioreactors with Control Systems",
+   "url": "https://ted.europa.eu/en/notice/-/detail/360451-2026",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2026-05-27",
+    "notice_ref": "ted:FI:360451-2026",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2025-12-11",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/822931-2025",
+     "title": "Award notice 822931-2025: 'Bioreactors with Control Systems', contract ends 2026-05-01",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 167,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 167
+  },
+  {
+   "ref": "375383-2025",
+   "aliases": [],
+   "tender_date": "2025-06-11",
+   "buyer": "Lahden kaupunki",
+   "buyer_id": "0149669-3",
+   "title": "Joukkoliikenteen tarjouskilpailu 3/2025, kohde 7",
+   "url": "https://ted.europa.eu/en/notice/-/detail/375383-2025",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2025-06-11",
+    "notice_ref": "ted:FI:375383-2025",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2024-02-06",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/76397-2024",
+     "title": "Award notice 76397-2024: 'Joukkoliikenteen suorahankinta 1/2024, kohde 2', contract ends 2025-08-05",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 491,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 491
+  },
+  {
+   "ref": "385220-2026",
+   "aliases": [
+    "385220-2026",
+    "788702-2026",
+    "cloudia:FI:614261",
+    "hilma:FI:50693_20260604",
+    "hilma:FI:61732_20261112",
+    "ted:FI:385220-2026",
+    "ted:FI:788702-2026"
+   ],
+   "tender_date": "2026-06-04",
+   "buyer": "Kauniaisten kaupunki",
+   "buyer_id": "0203026-2",
+   "title": "Suomi – Henkilöstö- ja palkanlaskentapalvelut – Palkanlaskentapalveluiden ulkoistaminen (ml. liikkeenluovutus) ja HR-järjestelmän hankinta",
+   "url": "https://ted.europa.eu/en/notice/-/detail/385220-2026",
+   "in_viran_set": true,
+   "viran_first": {
+    "date": "2026-06-04",
+    "notice_ref": "ted:FI:385220-2026",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "inhouse-provider-privatised",
+     "date": "2025-06-23",
+     "source_url": "https://www.inderes.fi/releases/sisapiiritieto-administer-ja-numera-palvelut-ovat-sopineet-sarastian-kunta-asiakkaiden-talous-palkka-ja-ohjelmistoliiketoiminnan-ostamisesta",
+     "title": "Administer Oyj (listed, private) agrees to buy Sarastia's municipal-customer finance, payroll and software business from in-house company Numera Palvelut: its customers lose their in-house supplier",
+     "quote": "Asiakaskuntaan lukeutuu yli 100 kaupunkia ja kuntaa, suurista pieniin.",
+     "quote_verified": true,
+     "lead_days": 346,
+     "case_id": "inhouse-kauniainen-payroll"
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 346
+  },
+  {
+   "ref": "388333-2025",
+   "aliases": [],
+   "tender_date": "2025-06-16",
+   "buyer": "Espoon Asunnot Oy",
+   "buyer_id": "1565281-0",
+   "title": "Espoon Asunnot Oy / Savikuja 2 Rakennusurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/388333-2025",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2025-06-16",
+    "notice_ref": "ted:FI:388333-2025",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2024-08-13",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/488208-2024",
+     "title": "Award notice 488208-2024: 'Espoon Asunnot Oy / Niittykummuntie 1 Rakennusurakka', contract ends 2025-05-30",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 307,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 307
+  },
+  {
+   "ref": "414481-2024",
+   "aliases": [],
+   "tender_date": "2024-07-11",
+   "buyer": "Puolustusvoimat",
+   "buyer_id": "0952029-9",
+   "title": "Spektrofotometri",
+   "url": "https://ted.europa.eu/en/notice/-/detail/414481-2024",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2024-07-11",
+    "notice_ref": "ted:FI:414481-2024",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2024-02-22",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/111083-2024",
+     "title": "Award notice 111083-2024: 'SUORAHANKINTAILMOITUS - HF-SPEKTRITUTKIMUSPALVELUN HANKINTA', contract ends 2024-12-31",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 140,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 140
+  },
+  {
+   "ref": "419597-2026",
+   "aliases": [],
+   "tender_date": "2026-06-18",
+   "buyer": "Kulttuurin ja vapaa-ajan toimiala, Helsingin kaupunki",
+   "buyer_id": "0201256-6",
+   "title": "Pysäköinninvalvonnan hankinta käyttöoikeussopimuksena, kulttuurin ja vapaa-ajan toimiala",
+   "url": "https://ted.europa.eu/en/notice/-/detail/419597-2026",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2026-06-18",
+    "notice_ref": "ted:FI:419597-2026",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2024-06-12",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/345746-2024",
+     "title": "Award notice 345746-2024: 'Jäänhoitokoneiden hankinta kulttuurin ja vapaa-ajan toimialalle', contract ends 2026-05-19",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 736,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 736
+  },
+  {
+   "ref": "520453-2024",
+   "aliases": [],
+   "tender_date": "2024-08-30",
+   "buyer": "Tampereen Tilapalvelut Oy",
+   "buyer_id": "2863261-6",
+   "title": "Hatanpään Jukolan päiväkodin perusparannus",
+   "url": "https://ted.europa.eu/en/notice/-/detail/520453-2024",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2023-10-03",
+    "notice_ref": "ted:FI:596201-2023",
+    "kind": "PIN"
+   },
+   "signals": [
+    {
+     "rule_id": "pin-to-cn",
+     "date": "2023-10-03",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/596201-2023",
+     "title": "Prior information notice: 'Hatanpään Jukolan päiväkodin perusparannus'",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 332,
+     "case_id": "pin-596201-2023-520453-2024"
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 0
+  },
+  {
+   "ref": "538510-2024",
+   "aliases": [],
+   "tender_date": "2024-09-09",
+   "buyer": "Kiertokapula Oy",
+   "buyer_id": "0919068-0",
+   "title": "Astiapalvelu",
+   "url": "https://ted.europa.eu/en/notice/-/detail/538510-2024",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2024-09-09",
+    "notice_ref": "ted:FI:538510-2024",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2024-02-26",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/116899-2024",
+     "title": "Award notice 116899-2024: 'Astiapalvelu', contract ends 2024-12-31",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 196,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 196
+  },
+  {
+   "ref": "564044-2026",
+   "aliases": [],
+   "tender_date": "2026-08-14",
+   "buyer": "Helsingin kaupunki, kaupunkiympäristön toimiala, asuntotuotanto",
+   "buyer_id": "0201256-6",
+   "title": "Hankesuunnittelu ja optio suunnittelusta (kokonaissuunnittelu), peruskorjaus, Helsinki, Heka Myllypuro Yläkiventie 12",
+   "url": "https://ted.europa.eu/en/notice/-/detail/564044-2026",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2026-08-14",
+    "notice_ref": "ted:FI:564044-2026",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2025-12-19",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/846764-2025",
+     "title": "Award notice 846764-2025: 'EU-jälki-ilmoitus: Hankesuunnittelu ja optio suunnittelusta (kokonaissuunnittelu), peruskorjaus, Helsinki, Heka Pukinmäki Madetojankuja 2', contract ends 2026-08-13",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 238,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 238
+  },
+  {
+   "ref": "564444-2025",
+   "aliases": [],
+   "tender_date": "2025-08-29",
+   "buyer": "HUS Group, the joint authority for Helsinki and Uusimaa",
+   "buyer_id": "1567535-0",
+   "title": "CAR-T-soluterapiavalmisteet hankintakaudelle 1.1.2026 – 31.12.2027",
+   "url": "https://ted.europa.eu/en/notice/-/detail/564444-2025",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2025-08-29",
+    "notice_ref": "ted:FI:564444-2025",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2025-02-10",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/87231-2025",
+     "title": "Award notice: 'CAR-T-soluterapiavalmisteet hankintakaudelle 1.1.2025 – 31.12.2025', contract ends 2025-12-31",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 200,
+     "case_id": "retender-87231-2025-564444-2025"
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 200
+  },
+  {
+   "ref": "589046-2026",
+   "aliases": [],
+   "tender_date": "2026-08-26",
+   "buyer": "Puolustusvoimien logistiikkalaitos",
+   "buyer_id": "0952029-9",
+   "title": "VESISTÖHYBRIDIVALOKUITUKAAPELIEN HANKINTA",
+   "url": "https://ted.europa.eu/en/notice/-/detail/589046-2026",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2026-08-26",
+    "notice_ref": "ted:FI:589046-2026",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2025-11-26",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/785327-2025",
+     "title": "Award notice 785327-2025: 'VESISTÖHYBRIDIVALOKUITUKAAPELIEN HANKINTA', contract ends 2026-05-31",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 273,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 273
+  },
+  {
+   "ref": "595353-2026",
+   "aliases": [],
+   "tender_date": "2026-08-28",
+   "buyer": "Tampereen kaupunki",
+   "buyer_id": "0211675-2",
+   "title": "Joukkoliikenteen hankinta 2/2026",
+   "url": "https://ted.europa.eu/en/notice/-/detail/595353-2026",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2026-08-28",
+    "notice_ref": "ted:FI:595353-2026",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2025-02-10",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/89030-2025",
+     "title": "Award notice 89030-2025: 'Joukkoliikennepalvelut 2_2024, K83', contract ends 2026-07-17",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 564,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 564
+  },
+  {
+   "ref": "611181-2025",
+   "aliases": [],
+   "tender_date": "2025-09-18",
+   "buyer": "Helsingin Seudun Liikenne - kuntayhtymä",
+   "buyer_id": "2274586-3",
+   "title": "Junaliikennettä korvaava bussiliikenne",
+   "url": "https://ted.europa.eu/en/notice/-/detail/611181-2025",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2025-09-18",
+    "notice_ref": "ted:FI:611181-2025",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2025-03-07",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/151922-2025",
+     "title": "Award notice 151922-2025: 'Metroliikennettä korvaava bussiliikenne (222/2024)', contract ends 2025-09-28",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 195,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 195
+  },
+  {
+   "ref": "614064-2026",
+   "aliases": [],
+   "tender_date": "2026-09-07",
+   "buyer": "Pargas stad",
+   "buyer_id": "0136082-5",
+   "title": "Köp av platser inom småbarnspedagogik och förskoleundervisning",
+   "url": "https://ted.europa.eu/en/notice/-/detail/614064-2026",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2026-09-07",
+    "notice_ref": "ted:FI:614064-2026",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2024-06-07",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/337296-2024",
+     "title": "Award notice: 'Köp av platser inom småbarnspedagogik och förskoleundervisning', contract ends 2026-07-30",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 822,
+     "case_id": "retender-337296-2024-614064-2026"
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 822
+  },
+  {
+   "ref": "617706-2024",
+   "aliases": [],
+   "tender_date": "2024-10-14",
+   "buyer": "Helsingin Seudun Liikenne - kuntayhtymä",
+   "buyer_id": "2274586-3",
+   "title": "Junaliikennettä korvaava bussiliikenne",
+   "url": "https://ted.europa.eu/en/notice/-/detail/617706-2024",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2024-10-14",
+    "notice_ref": "ted:FI:617706-2024",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2024-03-22",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/172327-2024",
+     "title": "Award notice 172327-2024: 'Raitiovaunuliikennettä korvaava bussilinja 8X (205/2023)', contract ends 2024-09-01",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 206,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 206
+  },
+  {
+   "ref": "645439-2025",
+   "aliases": [],
+   "tender_date": "2025-10-02",
+   "buyer": "Helsingin kaupungin rakentamispalveluliikelaitos Stara",
+   "buyer_id": "0201256-6",
+   "title": "Pakettiautot",
+   "url": "https://ted.europa.eu/en/notice/-/detail/645439-2025",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2025-10-02",
+    "notice_ref": "ted:FI:645439-2025",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2025-01-27",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/56627-2025",
+     "title": "Award notice: 'Pakettiautot', contract ends 2025-12-31",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 248,
+     "case_id": "retender-56627-2025-645439-2025"
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 248
+  },
+  {
+   "ref": "670534-2025",
+   "aliases": [],
+   "tender_date": "2025-10-13",
+   "buyer": "Pelkosenniemen kunta",
+   "buyer_id": "0191866-5",
+   "title": "Sähköenergian hankinta",
+   "url": "https://ted.europa.eu/en/notice/-/detail/670534-2025",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2025-10-13",
+    "notice_ref": "ted:FI:670534-2025",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2023-12-15",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/762747-2023",
+     "title": "Award notice 762747-2023: 'Sähköenergian hankinta', contract ends 2025-12-31",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 668,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 668
+  },
+  {
+   "ref": "671176-2025",
+   "aliases": [],
+   "tender_date": "2025-10-13",
+   "buyer": "Oulun Sivakka Oy",
+   "buyer_id": "0510438-6",
+   "title": "Oulun Sivakka Oy / Maahisentie 2 perusparannuksen rakennusurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/671176-2025",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2025-10-13",
+    "notice_ref": "ted:FI:671176-2025",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2024-07-10",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/412998-2024",
+     "title": "Award notice 412998-2024: 'Oulun Sivakka Oy / Järvitie 10 perusparannuksen rakennusurakka', contract ends 2025-12-29",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 460,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 460
+  },
+  {
+   "ref": "679236-2024",
+   "aliases": [],
+   "tender_date": "2024-11-07",
+   "buyer": "Helsingin kaupunki, kaupunkiympäristön toimiala",
+   "buyer_id": "0201256-6",
+   "title": "LPK Perhonen uudisrakennus, kokonaisurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/679236-2024",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2024-11-07",
+    "notice_ref": "ted:FI:679236-2024",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2024-01-03",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/3961-2024",
+     "title": "Award notice: 'LPK Pelimanni ja Tiuku, kokonaisurakka, uudisrakennus', contract ends 2025-02-28",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 309,
+     "case_id": "retender-3961-2024-679236-2024"
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 309
+  },
+  {
+   "ref": "683481-2025",
+   "aliases": [],
+   "tender_date": "2025-10-17",
+   "buyer": "Turun kaupunki",
+   "buyer_id": "0204819-8",
+   "title": "Puutavara ja rakennuslevyt",
+   "url": "https://ted.europa.eu/en/notice/-/detail/683481-2025",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2025-10-17",
+    "notice_ref": "ted:FI:683481-2025",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2024-10-14",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/618216-2024",
+     "title": "Award notice 618216-2024: 'Puutavara ja rakennuslevyt', contract ends 2025-10-31",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 368,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 368
+  },
+  {
+   "ref": "69374-2025",
+   "aliases": [],
+   "tender_date": "2025-01-31",
+   "buyer": "Puolustuskiinteistöt",
+   "buyer_id": "3169414-8",
+   "title": "PK Ulkoalueiden hoitotyöt Rovaniemi",
+   "url": "https://ted.europa.eu/en/notice/-/detail/69374-2025",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2025-01-31",
+    "notice_ref": "ted:FI:69374-2025",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2023-11-06",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/673483-2023",
+     "title": "Award notice 673483-2023: 'Ulkoaluetyöt Rovaniemi', contract ends 2025-04-30",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 452,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 452
+  },
+  {
+   "ref": "749856-2025",
+   "aliases": [],
+   "tender_date": "2025-11-12",
+   "buyer": "Seinäjoen kaupunki",
+   "buyer_id": "1928736-3",
+   "title": "25110 Seinäjoen kaupungin kulunvalvontajärjestelmän uusiminen",
+   "url": "https://ted.europa.eu/en/notice/-/detail/749856-2025",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2025-11-12",
+    "notice_ref": "ted:FI:749856-2025",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2025-10-06",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/652115-2025",
+     "title": "Award notice 652115-2025: 'JÄLKI-ILMOITUS Seinäjoen kaupungin kulunvalvontajärjestelmän uusiminen', contract ends 2026-07-31",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 37,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 37
+  },
+  {
+   "ref": "757664-2025",
+   "aliases": [],
+   "tender_date": "2025-11-14",
+   "buyer": "Puolustusvoimien logistiikkalaitos",
+   "buyer_id": "0952029-9",
+   "title": "Sotilaskaapit",
+   "url": "https://ted.europa.eu/en/notice/-/detail/757664-2025",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2025-11-14",
+    "notice_ref": "ted:FI:757664-2025",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2025-10-24",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/705083-2025",
+     "title": "Award notice 705083-2025: 'Sotilaskalusteet- Jälki-ilmoitus', contract ends 2026-02-27",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 21,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 21
+  },
+  {
+   "ref": "759639-2026",
+   "aliases": [
+    "477201-2026",
+    "759639-2026",
+    "ted:FI:477201-2026",
+    "ted:FI:759639-2026"
+   ],
+   "tender_date": "2026-11-02",
+   "buyer": "European Commission, PMO - Office for the Administration and Payment of Individual Entitlements",
+   "buyer_id": "COM",
+   "title": "Assistance and Insurance Coverage for work-related travel",
+   "url": "https://ted.europa.eu/en/notice/-/detail/759639-2026",
+   "in_viran_set": true,
+   "viran_first": {
+    "date": "2026-07-10",
+    "notice_ref": "ted:FI:477201-2026",
+    "kind": "PIN"
+   },
+   "signals": [],
+   "covered": false,
+   "reason_if_not": "No earlier award or failed procedure of this buyer with a similar title (TED 2023-2026).",
+   "lead_vs_viran_days": null
+  },
+  {
+   "ref": "792514-2025",
+   "aliases": [],
+   "tender_date": "2025-11-28",
+   "buyer": "Helsingin kaupungin rakentamispalveluliikelaitos Stara",
+   "buyer_id": "0201256-6",
+   "title": "Maanrakentamisen työkonepalvelut",
+   "url": "https://ted.europa.eu/en/notice/-/detail/792514-2025",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2025-05-15",
+    "notice_ref": "ted:FI:313798-2025",
+    "kind": "PIN"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2025-01-13",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/21357-2025",
+     "title": "Award notice 21357-2025: 'Maanrakennuskiviainesten hankinta', contract ends 2025-12-31",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 319,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 122
+  },
+  {
+   "ref": "8017-2025",
+   "aliases": [],
+   "tender_date": "2025-01-08",
+   "buyer": "Luonnonvarakeskus",
+   "buyer_id": "0244629-2",
+   "title": "Valtakunnan metsien inventointi (VMI) - koealojen maastomittaukset",
+   "url": "https://ted.europa.eu/en/notice/-/detail/8017-2025",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2024-09-24",
+    "notice_ref": "ted:FI:574376-2024",
+    "kind": "PIN"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2024-04-18",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/229268-2024",
+     "title": "Award notice 229268-2024: 'Valtakunnan metsien inventointi (VMI) - koealojen maastomittaukset', contract ends 2024-12-31",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 265,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 159
+  },
+  {
+   "ref": "801953-2025",
+   "aliases": [
+    "403704-2026",
+    "801953-2025",
+    "cloudia:FI:587581",
+    "hilma:FI:35411_20251203",
+    "hilma:FI:51421_20260612",
+    "ted:FI:403704-2026",
+    "ted:FI:801953-2025"
+   ],
+   "tender_date": "2025-12-03",
+   "buyer": "Jyväskylän kaupunki",
+   "buyer_id": "0174666-4",
+   "title": "Talousjärjestelmän ja siihen liittyvien palveluiden hankinta Jyväskylän kaupungille",
+   "url": "https://ted.europa.eu/en/notice/-/detail/801953-2025",
+   "in_viran_set": true,
+   "viran_first": {
+    "date": "2025-12-03",
+    "notice_ref": "ted:FI:801953-2025",
+    "kind": "call"
+   },
+   "signals": [],
+   "covered": false,
+   "reason_if_not": "No earlier award or failed procedure of this buyer with a similar title (TED 2023-2026).",
+   "lead_vs_viran_days": null
+  },
+  {
+   "ref": "819062-2025",
+   "aliases": [],
+   "tender_date": "2025-12-10",
+   "buyer": "Raaseporin kaupunki",
+   "buyer_id": "0131297-0",
+   "title": "Oppilaskuljetukset 2026-2030 (2032)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/819062-2025",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2025-01-02",
+    "notice_ref": "ted:FI:1255-2025",
+    "kind": "PIN"
+   },
+   "signals": [
+    {
+     "rule_id": "pin-to-cn",
+     "date": "2025-01-02",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/1255-2025",
+     "title": "Prior information notice: 'Oppilaskuljetukset'",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 342,
+     "case_id": "pin-1255-2025-819062-2025"
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 0
+  },
+  {
+   "ref": "832591-2025",
+   "aliases": [
+    "832591-2025",
+    "hilma:FI:36227_20251213",
+    "ted:FI:832591-2025"
+   ],
+   "tender_date": "2025-12-15",
+   "buyer": "Pohjois-Pohjanmaan hyvinvointialue",
+   "buyer_id": "3221326-2",
+   "title": "Tulevaisuuden sairaala OYS 2030, 2-vaiheen lisärakentaminen",
+   "url": "https://ted.europa.eu/en/notice/-/detail/832591-2025",
+   "in_viran_set": true,
+   "viran_first": {
+    "date": "2025-12-13",
+    "notice_ref": "hilma:FI:36227_20251213",
+    "kind": "PIN"
+   },
+   "signals": [],
+   "covered": false,
+   "reason_if_not": "No earlier award or failed procedure of this buyer with a similar title (TED 2023-2026).",
+   "lead_vs_viran_days": null
+  },
+  {
+   "ref": "867393-2025",
+   "aliases": [],
+   "tender_date": "2025-12-30",
+   "buyer": "Fingrid Oyj",
+   "buyer_id": "1072894-3",
+   "title": "ÅB01 Åbackan 400 kV ja 110 kV sähköaseman maanrakennustyöt",
+   "url": "https://ted.europa.eu/en/notice/-/detail/867393-2025",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2025-12-30",
+    "notice_ref": "ted:FI:867393-2025",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2025-09-08",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/582490-2025",
+     "title": "Award notice 582490-2025: 'Anttilan sähköaseman maanrakennusurakka, Tarjousvaihe 1', contract ends 2026-06-03",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 113,
+     "case_id": null
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 113
+  },
+  {
+   "ref": "89249-2026",
+   "aliases": [],
+   "tender_date": "2026-02-06",
+   "buyer": "HSY Helsingin seudun ympäristöpalvelut -kuntayhtymä",
+   "buyer_id": "2274241-9",
+   "title": "Valurautaiset vesijohtoputket ja -putkiyhteet 2026 - 2028, TP 3/26",
+   "url": "https://ted.europa.eu/en/notice/-/detail/89249-2026",
+   "in_viran_set": false,
+   "viran_first": {
+    "date": "2026-02-06",
+    "notice_ref": "ted:FI:89249-2026",
+    "kind": "call"
+   },
+   "signals": [
+    {
+     "rule_id": "retender-title",
+     "date": "2024-07-04",
+     "source_url": "https://ted.europa.eu/en/notice/-/detail/398536-2024",
+     "title": "Award notice: 'Valurautaiset vesijohtoputket ja -putkiyhteet 2024 - 2026, TP 14/24', contract ends 2026-06-19",
+     "quote": null,
+     "quote_verified": null,
+     "lead_days": 582,
+     "case_id": "retender-398536-2024-89249-2026"
+    }
+   ],
+   "covered": true,
+   "reason_if_not": "",
+   "lead_vs_viran_days": 582
+  },
+  {
+   "ref": "hilma:FI:15802_20190128",
+   "aliases": [
+    "hilma:FI:15802_20190128"
+   ],
+   "tender_date": "2019-01-28",
+   "buyer": "Espoon kaupunki",
+   "buyer_id": "0101263-6",
+   "title": "Matinkylän uimahallin uudisrakennus, sähkö- ja tietoteknisten järjestelmien urakka",
+   "url": "https://www.hankintailmoitukset.fi/fi/notice/15802",
+   "in_viran_set": true,
+   "viran_first": {
+    "date": "2019-01-28",
+    "notice_ref": "hilma:FI:15802_20190128",
+    "kind": "call"
+   },
+   "signals": [],
+   "covered": false,
+   "reason_if_not": "No earlier award or failed procedure of this buyer with a similar title (TED 2023-2026).",
+   "lead_vs_viran_days": null
+  },
+  {
+   "ref": "hilma:FI:26913_20250909",
+   "aliases": [
+    "837458-2025",
+    "hilma:FI:22363_20250326",
+    "hilma:FI:26913_20250909",
+    "hilma:FI:35975_20251217",
+    "ted:FI:837458-2025"
+   ],
+   "tender_date": "2025-09-09",
+   "buyer": "Yhteishankintayksikkö Velora Oy",
+   "buyer_id": "3502779-9",
+   "title": "Hankintakanava ICT-laitteista, -ohjelmistoista ja -palveluista",
+   "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/15197/enotice/26913/",
+   "in_viran_set": true,
+   "viran_first": {
+    "date": "2025-03-26",
+    "notice_ref": "hilma:FI:22363_20250326",
+    "kind": "PIN"
+   },
+   "signals": [],
+   "covered": false,
+   "reason_if_not": "No earlier award or failed procedure of this buyer with a similar title (TED 2023-2026).",
+   "lead_vs_viran_days": null
+  },
+  {
+   "ref": "hilma:FI:373_20230928",
+   "aliases": [
+    "147960-2026",
+    "cloudia:FI:473943",
+    "hilma:FI:31562_20251009",
+    "hilma:FI:373_20230928",
+    "hilma:FI:42500_20260303",
+    "ted:FI:147960-2026"
+   ],
+   "tender_date": "2023-09-28",
+   "buyer": "Hansel Oy",
+   "buyer_id": "0988084-1",
+   "title": "Erikoiskäyttötietokoneet 2023-2027 (DPS)",
+   "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/363/enotice/373/",
+   "in_viran_set": true,
+   "viran_first": {
+    "date": "2023-09-28",
+    "notice_ref": "hilma:FI:373_20230928",
+    "kind": "call"
+   },
+   "signals": [],
+   "covered": false,
+   "reason_if_not": "No earlier award or failed procedure of this buyer with a similar title (TED 2023-2026).",
+   "lead_vs_viran_days": null
+  },
+  {
+   "ref": "hilma:FI:48633_20260510",
+   "aliases": [
+    "178950-2026",
+    "323659-2026",
+    "804660-2026",
+    "cloudia:FI:603504",
+    "hilma:FI:43602_20260315",
+    "hilma:FI:48633_20260510",
+    "hilma:FI:62441_20261119",
+    "ted:FI:178950-2026",
+    "ted:FI:323659-2026",
+    "ted:FI:804660-2026"
+   ],
+   "tender_date": "2026-05-10",
+   "buyer": "Jyväskylän kaupunki",
+   "buyer_id": "0174666-4",
+   "title": "TIPA / Kauramäen päiväkotikoulu + sisäliikuntasali, tekninen KVR-urakka",
+   "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/29058/enotice/48633/",
+   "in_viran_set": true,
+   "viran_first": {
+    "date": "2026-03-15",
+    "notice_ref": "hilma:FI:43602_20260315",
+    "kind": "PIN"
+   },
+   "signals": [],
+   "covered": false,
+   "reason_if_not": "No earlier award or failed procedure of this buyer with a similar title (TED 2023-2026).",
+   "lead_vs_viran_days": null
+  },
+  {
+   "ref": "hilma:FI:52503_20260627",
+   "aliases": [
+    "444469-2026",
+    "757151-2026",
+    "cloudia:FI:615655",
+    "hilma:FI:52503_20260627",
+    "hilma:FI:60789_20261101",
+    "ted:FI:444469-2026",
+    "ted:FI:757151-2026"
+   ],
+   "tender_date": "2026-06-27",
+   "buyer": "Helsingin kaupungin liikenneliikelaitos",
+   "buyer_id": "0201256-6",
+   "title": "Metroradan profilointipalvelu",
+   "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/34735/enotice/52503/",
+   "in_viran_set": true,
+   "viran_first": {
+    "date": "2026-06-27",
+    "notice_ref": "hilma:FI:52503_20260627",
+    "kind": "call"
+   },
+   "signals": [],
+   "covered": false,
+   "reason_if_not": "No earlier award or failed procedure of this buyer with a similar title (TED 2023-2026).",
+   "lead_vs_viran_days": null
+  }
+ ]
+}
