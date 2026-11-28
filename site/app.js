@@ -480,7 +480,44 @@
           <td class="flex"><div class="ell" title="${esc(f.rule || "")}">${esc(ruleName(f.rule_id))}</div></td>
           <td class="flex"><div class="clamp2" title="${esc(dmy(f.why))}">${tx(f.why)}</div>${f.next_step ? `<div class="small muted ell" title="${esc(f.next_step)}">Next: ${tx(f.next_step)}</div>` : ""}</td>
           <td class="fit"><span class="mono">${fmtDate(f.signal_date)}</span> ${ext(f.signal_url, "notice", "small")}</td></tr>`).join("")}
-        </tbody></table>` : `<p class="muted">No flags in the latest scan.</p>`}`;
+        </tbody></table>` : `<p class="muted">No flags in the latest scan.</p>`}
+      ${replaySection(W.replay)}`;
+  }
+
+  // Replay track record (MAIN, Sat 16:28): summary.watcher.replay = the agent's "replay json" (or its
+  // "summary" part): per rule flags / hits / missed / open, matured share vs the backtest, overlap label.
+  function replaySection(raw) {
+    if (!raw) return "";
+    const R = raw.summary || raw;
+    const ev = raw.evidence_path || R.evidence_path || "evidence/watcher-replay-2026-11-28.json";
+    const n = (v, cls = "n") => evLink(ev, int(v || 0), cls);
+    const pct = (x) => `${(x * 100).toFixed(1)}\u00a0%`;
+    const rules = Object.entries(R.rules || {}).sort((a, b) => (b[1].flags || 0) - (a[1].flags || 0));
+    const best = (R.best_hits || []).slice(0, 3);
+    const notice = (u) => String(u || "").split("/").pop();
+    return `<h3 class="psec-title">Track record: replay of every morning since ${fmtDate(R.from)}</h3>
+      <p>A replay runs the agent once for each publication day from <span class="mono">${fmtDate(R.from)}</span> to
+        <span class="mono">${fmtDate(R.to)}</span>; each day it saw only the notices public that day, then calls that came later
+        grade its flags. ${n(R.publication_days)} publication days, ${n(R.notices)} notices, ${n(R.flags)} flags.</p>
+      ${rules.length ? `<table class="tbl live-tbl replay-tbl"><thead><tr><th class="w-rrule">Rule</th><th class="fit">Flags</th><th class="fit">Came true</th>
+        <th class="fit">Missed</th><th class="fit">Still open</th><th class="fit">Median lead</th><th class="w-rmat">Matured flags vs the backtest</th></tr></thead><tbody>
+        ${rules.map(([id, r]) => `<tr>
+          <td class="flex"><div class="ell" title="${esc(r.name || ruleName(id))}">${esc(r.name || ruleName(id))}</div>
+            <div class="small muted">${tx(r.overlap || "")}</div></td>
+          <td class="fit">${n(r.flags, "mono n")}${r.register_calls ? `<div class="small muted">${n(r.register_calls, "mono n")} already called</div>` : ""}</td>
+          <td class="fit">${n(r.hits, "mono n")}</td>
+          <td class="fit">${n(r.missed, "mono n")}</td>
+          <td class="fit">${n(r.open, "mono n")}</td>
+          <td class="fit">${r.median_lead_days_of_hits != null ? evLink(ev, `${int(r.median_lead_days_of_hits)} d`, "mono n") : '<span class="muted">—</span>'}</td>
+          <td class="flex">${r.matured ? `matured: ${n(r.matured_hits, "mono n")} / ${n(r.matured, "mono n")} = ${evLink(ev, pct(r.hit_share_of_matured), "mono n")}
+              · backtest ${evLink(ev, pct(r.backtest_hit_share), "mono n")} vs ${evLink(ev, pct(r.backtest_chance_share), "mono n")} by chance`
+            : '<span class="muted">windows still open</span>'}</td></tr>`).join("")}
+        </tbody></table>` : ""}
+      ${best.length ? `<p class="heading">Best hits in the replay</p><ul class="past">${best.map((h) => `<li>
+          <span class="mono">${fmtDate(h.signal_date)}</span> ${ext(h.signal, esc(notice(h.signal)), "mono")} →
+          <span class="mono">${fmtDate(h.call_date)}</span> ${ext(h.call, esc(notice(h.call)), "mono")}
+          <span class="num-strong">${int(h.lead_days)} d</span>
+          <span>${esc(h.buyer)}</span><span class="small muted">${esc(ruleName(h.rule_id))}</span></li>`).join("")}</ul>` : ""}`;
   }
 
   function renderUpcoming() {
