@@ -1,0 +1,617 @@
+{
+ "lane": "miner",
+ "generated_by": "python -I -X utf8 pipeline/cluster_reasons.py --lane",
+ "rules": [
+  {
+   "rule_id": "miner-reorg-shared-service",
+   "name": "Units merged into a shared service -> its tools are tendered",
+   "trigger_type": "organisational_change",
+   "upstream_source": "Government and council decisions or press releases that set up a merger or a new shared unit with a start date (valtioneuvosto.fi, council minutes)",
+   "logic": "IF a public decision merges units into a new shared service with a start date THEN expect the new unit's shared tools and services (licences, monitoring, systems) to be tendered BEFORE the start date (case: press release 21.8.2025 -> two tool tenders May 2026, unit starts 1.7.2026)",
+   "status": "candidate",
+   "playbook": [
+    "Watch decisions that set up shared units (communications, ICT, payroll, procurement)",
+    "List which tools each merged unit uses today: the merger forces one choice",
+    "Contact the project set up by the decision during preparation, before the tender",
+    "Offer migration from the several current tools to one"
+   ],
+   "case_ids": [
+    "miner-reorg-shared-service-ted-fi-305322-2026",
+    "miner-reorg-shared-service-ted-fi-328169-2026"
+   ]
+  },
+  {
+   "rule_id": "miner-new-building-fitout",
+   "name": "New building -> fit-out tenders",
+   "trigger_type": "new_building_or_renovation",
+   "upstream_source": "Construction tender and award notices (Hilma/TED, CPV 45*, 'uudisrakennus', 'KVR-urakka'), building permits, council investment decisions",
+   "logic": "IF a public buyer publishes a construction notice for a named new building or extension THEN expect tenders for its fit-out (loose furniture, AV, security, monitoring systems, equipment) from the same buyer naming the same building, BEFORE the stated completion date (cases: 6-14 months after the construction notice)",
+   "status": "candidate",
+   "playbook": [
+    "Watch construction notices for new public buildings; note building name and completion date",
+    "Ask the buyer's project manager which fit-out packages will be tendered separately and when",
+    "Offer input to the fit-out specification (furniture/AV/security) during design",
+    "Reference similar buildings delivered; bid when the fit-out tender drops"
+   ],
+   "case_ids": [
+    "miner-new-building-fitout-hilma-fi-55159-20260819",
+    "miner-new-building-fitout-hilma-fi-43609-20260313",
+    "miner-new-building-fitout-hilma-fi-44284-20260320",
+    "miner-new-building-fitout-hilma-fi-63273-20210202"
+   ]
+  },
+  {
+   "rule_id": "miner-rerun",
+   "name": "Failed or cancelled procedure -> re-tender",
+   "trigger_type": "rerun",
+   "upstream_source": "Cancellation notices and 'not awarded' results on TED/Hilma, procurement decisions ('hankinta keskeytetään'), Market Court annulments",
+   "logic": "IF a buyer cancels or ends a procedure without award (no or one valid bid, all bids rejected, annulled) THEN expect a re-tender of the same item by the same buyer, usually with a near-identical title and often marked 'uudelleenkilpailutus', WITHIN about 0-6 months",
+   "status": "candidate",
+   "playbook": [
+    "Watch cancellation notices and procurement decisions in your CPV codes",
+    "Read the cancellation reason: price over budget, no compliant bids, too strict requirements",
+    "Contact the buyer before the re-run: which requirement blocked bidders",
+    "Bid on the re-run with the blocking issue solved"
+   ],
+   "case_ids": [
+    "miner-rerun-ted-fi-310248-2026",
+    "miner-rerun-ted-fi-280919-2026",
+    "miner-rerun-ted-fi-430718-2026",
+    "miner-rerun-ted-fi-363595-2026",
+    "miner-rerun-ted-fi-16784-2026",
+    "miner-rerun-hilma-fi-46091-20260409"
+   ]
+  },
+  {
+   "rule_id": "miner-pin-to-call",
+   "name": "Prior information or market dialogue -> call",
+   "trigger_type": "other",
+   "upstream_source": "TED prior information notices and market consultation notices (the buyer's own text says 'ennakkoilmoitus' / 'markkinavuoropuhelu' was held)",
+   "logic": "IF a buyer publishes a prior information notice or holds a market dialogue for an item THEN expect the call for tenders for the same item WITHIN about 1-6 months",
+   "status": "candidate",
+   "playbook": [
+    "Answer the market dialogue; shape the specification",
+    "Prepare references before the call"
+   ],
+   "case_ids": [
+    "miner-pin-to-call-ted-fi-115842-2026"
+   ]
+  },
+  {
+   "rule_id": "miner-stated-expiry",
+   "name": "Buyer says the current contract ends -> new call",
+   "trigger_type": "contract_expiry",
+   "upstream_source": "The earlier award notice for the same item (contract duration or end date)",
+   "logic": "IF the earlier award notice of the same buyer and item states a contract end THEN expect the new call before that end (see rule lane's re-tender backtest for the timing)",
+   "status": "candidate",
+   "playbook": [
+    "Track award notices of competitors' contracts",
+    "Engage the buyer 6-9 months before the end"
+   ],
+   "case_ids": [
+    "miner-stated-expiry-ted-fi-788132-2026"
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "case_id": "miner-new-building-fitout-hilma-fi-55159-20260819",
+   "rule_id": "miner-new-building-fitout",
+   "signal": {
+    "date": "2025-09-12",
+    "source_type": "national_notice",
+    "source_url": "https://www.hankintailmoitukset.fi/fi/public/procedure/19830/enotice/29755/",
+    "title": "competition notice hilma:FI:29755_20250912: Kaunisnurmen päiväkoti uudisrakennus, Kouvola_jaettu urakka",
+    "quote": "Kaunisnurmen päiväkoti uudisrakennus, Kouvola_jaettu urakka",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2026-08-19",
+    "notice_ref": "hilma:FI:55159_20260819",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/36096/enotice/55159/",
+    "title": "Kaunisnurmen päiväkodin irtokalustehankinta",
+    "buyer": "Kouvolan kaupunki",
+    "buyer_id": "0161075-9"
+   },
+   "lead_days": 341,
+   "viran_earliest_date": "2026-08-19",
+   "lead_vs_viran_days": 341,
+   "link_reason": "Same buyer (0161075-9); shared title stems ['kaunis', 'päiväk']. The tender's own documents state the reason (verbatim, verified): \"Kaunisnurmen päiväkoti on 210 lapsen uudisrakennushanke, joka valmistuu 18.12.2026.\". Signal quote is the notice title as stored in Viran's notices.parquet.",
+   "evidence_path": "evidence/reasons-clusters.json"
+  },
+  {
+   "case_id": "miner-new-building-fitout-hilma-fi-43609-20260313",
+   "rule_id": "miner-new-building-fitout",
+   "signal": {
+    "date": "2025-09-06",
+    "source_type": "national_notice",
+    "source_url": "https://www.hankintailmoitukset.fi/fi/public/procedure/15867/enotice/29350/",
+    "title": "award notice hilma:FI:29350_20250906: Valkean ruusun koulun laajennus kvr-urakkana",
+    "quote": "Valkean ruusun koulun laajennus kvr-urakkana",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2026-03-13",
+    "notice_ref": "hilma:FI:43609_20260313",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/29062/enotice/43609/",
+    "title": "Valkean ruusun koulun lisärakennuksen kalusteet",
+    "buyer": "Ikaalisten kaupunki",
+    "buyer_id": "0203797-4"
+   },
+   "lead_days": 188,
+   "viran_earliest_date": "2026-03-13",
+   "lead_vs_viran_days": 188,
+   "link_reason": "Same buyer (0203797-4); shared title stems ['koulun', 'ruusun', 'valkea']. The tender's own documents state the reason (verbatim, verified): \"Valkean ruusun koulun yhteyteen rakennetaan lisärakennus, jossa aloittaa opiskelunsa syksyllä 2026, Ikaalisten kaupungin perusopetuksen luokat 7-9.\". Signal quote is the notice title as stored in Viran's notices.parquet.",
+   "evidence_path": "evidence/reasons-clusters.json"
+  },
+  {
+   "case_id": "miner-new-building-fitout-hilma-fi-44284-20260320",
+   "rule_id": "miner-new-building-fitout",
+   "signal": {
+    "date": "2024-11-19",
+    "source_type": "national_notice",
+    "source_url": "https://www.hankintailmoitukset.fi/fi/public/procedure/9486/enotice/16884/",
+    "title": "award notice hilma:FI:16884_20241119: LIPA Harjun stadionin peruskorjaus ja uusi katsomorakennus, kokonaisurakka",
+    "quote": "LIPA Harjun stadionin peruskorjaus ja uusi katsomorakennus, kokonaisurakka",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2026-03-20",
+    "notice_ref": "hilma:FI:44284_20260320",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/29530/enotice/44284/",
+    "title": "LIPA Harjun stadionin liikuntavälineet",
+    "buyer": "Jyväskylän kaupunki",
+    "buyer_id": "0174666-4"
+   },
+   "lead_days": 486,
+   "viran_earliest_date": "2026-03-20",
+   "lead_vs_viran_days": 486,
+   "link_reason": "Same buyer (0174666-4); shared title stems ['harjun', 'lipa', 'stadio']. The tender's own documents state the reason (verbatim, verified): \"Harjun stadionin peruskorjaus- ja laajennushanke valmistuu kevään 2026 aikana.\". Signal quote is the notice title as stored in Viran's notices.parquet.",
+   "evidence_path": "evidence/reasons-clusters.json"
+  },
+  {
+   "case_id": "miner-new-building-fitout-hilma-fi-63273-20210202",
+   "rule_id": "miner-new-building-fitout",
+   "signal": {
+    "date": "2019-07-01",
+    "source_type": "national_notice",
+    "source_url": "https://www.hankintailmoitukset.fi/fi/public/procurement/15718/notice/25243/overview",
+    "title": "award notice hilma:FI:25243_20190701: Liuhtarin koulu,  uudisrakennus / KVR-urakka",
+    "quote": "Liuhtarin koulu,  uudisrakennus / KVR-urakka",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2021-02-02",
+    "notice_ref": "hilma:FI:63273_20210202",
+    "url": "https://www.hankintailmoitukset.fi/fi/notice/63273",
+    "title": "Liuhtarin koulun lähiliikuntapaikan leikkivälineet  ja hiekkatekonurmet",
+    "buyer": "Lapuan kaupunki",
+    "buyer_id": "0209113-7"
+   },
+   "lead_days": 582,
+   "viran_earliest_date": "2021-02-02",
+   "lead_vs_viran_days": 582,
+   "link_reason": "Same buyer (0209113-7); shared title stems ['liuhta']. The tender's own documents state the reason (verbatim, verified): \"Lapualle rakennetun Liuhtarin alakoulun pihalle hankittavista\". Signal quote is the notice title as stored in Viran's notices.parquet.",
+   "evidence_path": "evidence/reasons-clusters.json"
+  },
+  {
+   "case_id": "miner-rerun-ted-fi-310248-2026",
+   "rule_id": "miner-rerun",
+   "signal": {
+    "date": "2026-03-11",
+    "source_type": "ted_award_notice",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/168968-2026",
+    "title": "award notice ted:FI:168968-2026: Suomi – Toimistokoneet, -laitteet ja -tarvikkeet, lukuun ottamatta tietokoneita, tulostimia ja kalusteita – KESKEYTYSILMOITUS Monitoimilaitteet, optio turvatulostuspalveluille",
+    "quote": "Suomi – Toimistokoneet, -laitteet ja -tarvikkeet, lukuun ottamatta tietokoneita, tulostimia ja kalusteita – KESKEYTYSILMOITUS Monitoimilaitteet, optio turvatulostuspalveluille",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2026-05-06",
+    "notice_ref": "ted:FI:310248-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/310248-2026",
+    "title": "Suomi – Toimistokoneet, -laitteet ja -tarvikkeet, lukuun ottamatta tietokoneita, tulostimia ja kalusteita – Monitoimilaitteet, optio turvatulostuspalveluille",
+    "buyer": "Sansia Oy",
+    "buyer_id": "2364760-8"
+   },
+   "lead_days": 56,
+   "viran_earliest_date": "2026-05-06",
+   "lead_vs_viran_days": 56,
+   "link_reason": "Same buyer (2364760-8); shared title stems ['monito', 'optio', 'turvat']. The tender's own documents state the reason (verbatim, verified): \"Viimeisin keskeytys on johtunut tarjouspyynnössä olleesta virheestä\". Signal quote is the notice title as stored in Viran's notices.parquet.",
+   "evidence_path": "evidence/reasons-clusters.json"
+  },
+  {
+   "case_id": "miner-rerun-ted-fi-280919-2026",
+   "rule_id": "miner-rerun",
+   "signal": {
+    "date": "2026-02-27",
+    "source_type": "other_public",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/138477-2026",
+    "title": "competition notice ted:FI:138477-2026: Suomi – Kaivinkoneet, kauhakuormaajat ja kaivoskoneet – Pyöräkuormaajakaivurin ja traktorien (2 kpl) hankinta",
+    "quote": "Suomi – Kaivinkoneet, kauhakuormaajat ja kaivoskoneet – Pyöräkuormaajakaivurin ja traktorien (2 kpl) hankinta",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2026-04-24",
+    "notice_ref": "ted:FI:280919-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/280919-2026",
+    "title": "Suomi – Kaivinkoneet, kauhakuormaajat ja kaivoskoneet – Pyöräkuormaajakaivurin hankinta",
+    "buyer": "Vantaan kaupunki",
+    "buyer_id": "0124610-9"
+   },
+   "lead_days": 56,
+   "viran_earliest_date": "2026-04-24",
+   "lead_vs_viran_days": 56,
+   "link_reason": "Same buyer (0124610-9); shared title stems ['pyöräk']. The tender's own documents state the reason (verbatim, verified): \"tarjouspyyntö on jouduttu keskeyttämään ja julkaisemaan uudelleen tarjouspyynnössä havaittujen virheiden korjaamiseksi.\". Signal quote is the notice title as stored in Viran's notices.parquet.",
+   "evidence_path": "evidence/reasons-clusters.json"
+  },
+  {
+   "case_id": "miner-rerun-ted-fi-430718-2026",
+   "rule_id": "miner-rerun",
+   "signal": {
+    "date": "2025-02-28",
+    "source_type": "national_notice",
+    "source_url": "https://www.hankintailmoitukset.fi/fi/public/procedure/11792/enotice/21107/",
+    "title": "award notice hilma:FI:21107_20250228: Ambulanssit",
+    "quote": "Ambulanssit",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2026-06-24",
+    "notice_ref": "ted:FI:430718-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/430718-2026",
+    "title": "Suomi – Ambulanssit – Ambulanssit",
+    "buyer": "Pirkanmaan hyvinvointialue / Pelastus- ja ensihoitopalvelut",
+    "buyer_id": "3221308-6"
+   },
+   "lead_days": 481,
+   "viran_earliest_date": "2026-06-24",
+   "lead_vs_viran_days": 481,
+   "link_reason": "Same buyer (3221308-6); shared title stems ['ambula']. The tender's own documents state the reason (verbatim, verified): \"Edellinen hankintamenettely jouduttiin keskeyttämään.\". Signal quote is the notice title as stored in Viran's notices.parquet.",
+   "evidence_path": "evidence/reasons-clusters.json"
+  },
+  {
+   "case_id": "miner-rerun-ted-fi-363595-2026",
+   "rule_id": "miner-rerun",
+   "signal": {
+    "date": "2026-04-02",
+    "source_type": "other_public",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/228535-2026",
+    "title": "competition notice ted:FI:228535-2026: Suomi – Korjaus- ja huoltopalvelut – Kelan suurtehoskannereiden huoltopalvelun hankinta",
+    "quote": "Suomi – Korjaus- ja huoltopalvelut – Kelan suurtehoskannereiden huoltopalvelun hankinta",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2026-05-28",
+    "notice_ref": "ted:FI:363595-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/363595-2026",
+    "title": "Suomi – Korjaus- ja huoltopalvelut – Kelan suurtehoskannereiden huoltopalvelun hankinta",
+    "buyer": "Kansaneläkelaitos",
+    "buyer_id": "0246246-0"
+   },
+   "lead_days": 56,
+   "viran_earliest_date": "2026-05-28",
+   "lead_vs_viran_days": 56,
+   "link_reason": "Same buyer (0246246-0); shared title stems ['huolto', 'kelan', 'suurte']. The tender's own documents state the reason (verbatim, verified): \"keskeytettyyn hankintamenettelyyn (KELA/8014/2025) sisältyneeseen demotilaisuuteen\". Signal quote is the notice title as stored in Viran's notices.parquet.",
+   "evidence_path": "evidence/reasons-clusters.json"
+  },
+  {
+   "case_id": "miner-rerun-ted-fi-16784-2026",
+   "rule_id": "miner-rerun",
+   "signal": {
+    "date": "2025-06-20",
+    "source_type": "national_notice",
+    "source_url": "https://www.hankintailmoitukset.fi/fi/public/procedure/17747/enotice/26466/",
+    "title": "competition notice hilma:FI:26466_20250620: Työterveyslaitoksen laboratoriotarvikkeiden ja -kemikaalien puitejärjestelyn kilpailutus",
+    "quote": "Työterveyslaitoksen laboratoriotarvikkeiden ja -kemikaalien puitejärjestelyn kilpailutus",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2026-01-12",
+    "notice_ref": "ted:FI:16784-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/16784-2026",
+    "title": "Suomi – Laboratoriolaitteet, optiset ja tarkkuuslaitteet (lukuun ottamatta silmälaseja) – Laboratoriotarvikkeet ja -kemikaalit suorahankinta osa-alueissa 1 ja 6",
+    "buyer": "Työterveyslaitos",
+    "buyer_id": "0220266-9"
+   },
+   "lead_days": 206,
+   "viran_earliest_date": "2026-01-11",
+   "lead_vs_viran_days": 205,
+   "link_reason": "Same buyer (0220266-9); shared title stems ['-kemik', 'labora']. The tender's own documents state the reason (verbatim, verified): \"Työterveyslaitos joutui harmillisesti keskeyttämään hankintamenettelyn 14.1.2025.\". Signal quote is the notice title as stored in Viran's notices.parquet.",
+   "evidence_path": "evidence/reasons-clusters.json"
+  },
+  {
+   "case_id": "miner-rerun-hilma-fi-46091-20260409",
+   "rule_id": "miner-rerun",
+   "signal": {
+    "date": "2026-03-19",
+    "source_type": "national_notice",
+    "source_url": "https://www.hankintailmoitukset.fi/fi/public/procedure/29520/enotice/44270/",
+    "title": "competition notice hilma:FI:44270_20260319: Ultraäänilaitteen hankinta teholle Assi-sairaalaan",
+    "quote": "Ultraäänilaitteen hankinta teholle Assi-sairaalaan",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2026-04-09",
+    "notice_ref": "hilma:FI:46091_20260409",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/30736/enotice/46091/",
+    "title": "Ultraäänilaitteen hankinta teholle Assi-sairaalaan",
+    "buyer": "Kanta-Hämeen hyvinvointialue",
+    "buyer_id": "3221307-8"
+   },
+   "lead_days": 21,
+   "viran_earliest_date": "2026-04-09",
+   "lead_vs_viran_days": 21,
+   "link_reason": "Same buyer (3221307-8); shared title stems ['assi-s', 'teholl', 'ultraä']. The tender's own documents state the reason (verbatim, verified): \"ja keskeytetyn (9.4.2026) tarjouspyynnön\". Signal quote is the notice title as stored in Viran's notices.parquet.",
+   "evidence_path": "evidence/reasons-clusters.json"
+  },
+  {
+   "case_id": "miner-pin-to-call-ted-fi-115842-2026",
+   "rule_id": "miner-pin-to-call",
+   "signal": {
+    "date": "2025-03-19",
+    "source_type": "national_notice",
+    "source_url": "https://www.hankintailmoitukset.fi/fi/public/procurement/107113/notice/155270/overview",
+    "title": "prior_info notice hilma:FI:155270_20250319: TIETOPYYNTÖ: Helsingin kaupungin talousohjauksen tietojärjestelmäratkaisut ja niihin liittyvät palvelut",
+    "quote": "TIETOPYYNTÖ: Helsingin kaupungin talousohjauksen tietojärjestelmäratkaisut ja niihin liittyvät palvelut",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2026-02-18",
+    "notice_ref": "ted:FI:115842-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/115842-2026",
+    "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – Talousohjauksen tietojärjestelmäratkaisut ja niihin liittyvät palvelut",
+    "buyer": "Helsingin kaupunki",
+    "buyer_id": "0201256-6"
+   },
+   "lead_days": 336,
+   "viran_earliest_date": "2026-02-18",
+   "lead_vs_viran_days": 336,
+   "link_reason": "Same buyer (0201256-6); shared title stems ['liitty', 'niihin', 'talous', 'tietoj']. The tender's own documents state the reason (verbatim, verified): \"Tämän sopimuksen tarkoituksena on sopia hankintapäätöksessä HEL2025-014649 tarkoitetun palvelun hankinnasta\". Signal quote is the notice title as stored in Viran's notices.parquet.",
+   "evidence_path": "evidence/reasons-clusters.json"
+  },
+  {
+   "case_id": "miner-stated-expiry-ted-fi-788132-2026",
+   "rule_id": "miner-stated-expiry",
+   "signal": {
+    "date": "2026-03-24",
+    "source_type": "ted_award_notice",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/203181-2026",
+    "title": "award notice ted:FI:203181-2026: Suomi – Asiakirjojen luonti-, piirustus-, kuvantamis-, aikataulutus- ja tuottavuusohjelmatuotteet – Jälki-ilmoitus: Adoben käyttöoikeuksien jakelu- ja hallintapalvelu",
+    "quote": "Suomi – Asiakirjojen luonti-, piirustus-, kuvantamis-, aikataulutus- ja tuottavuusohjelmatuotteet – Jälki-ilmoitus: Adoben käyttöoikeuksien jakelu- ja hallintapalvelu",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2026-11-12",
+    "notice_ref": "ted:FI:788132-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/788132-2026",
+    "title": "Suomi – Asiakirjojen luonti-, piirustus-, kuvantamis-, aikataulutus- ja tuottavuusohjelmatuotteet – Adoben käyttöoikeuksien jakelu- ja hallintapalvelu",
+    "buyer": "Meidän IT ja talous Oy",
+    "buyer_id": "2945110-4"
+   },
+   "lead_days": 233,
+   "viran_earliest_date": "2026-11-12",
+   "lead_vs_viran_days": 233,
+   "link_reason": "Same buyer (2945110-4); shared title stems ['adoben', 'hallin', 'jakelu', 'käyttö']. The tender's own documents state the reason (verbatim, verified): \"GOV-puolella on ollut käytössä kolmivuotinen (uusittu 17.2.2026) sopimusmalli, jolla on saatu hintasuoja kyseiselle ajalle.\". Signal quote is the notice title as stored in Viran's notices.parquet.",
+   "evidence_path": "evidence/reasons-clusters.json"
+  },
+  {
+   "case_id": "miner-reorg-shared-service-ted-fi-305322-2026",
+   "rule_id": "miner-reorg-shared-service",
+   "signal": {
+    "date": "2025-08-21",
+    "source_type": "other_public",
+    "source_url": "https://valtioneuvosto.fi/-/hanke-valtioneuvoston-ja-sen-ministerioiden-viestinnan-kokoamisesta-valtioneuvoston-kansliaan-asetettu",
+    "title": "Prime Minister's Office press release 21.8.2025: project set up to gather the communications of the Government and its ministries into the Prime Minister's Office",
+    "quote": null,
+    "quote_verified": null
+   },
+   "tender": {
+    "date": "2026-05-05",
+    "notice_ref": "ted:FI:305322-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/305322-2026",
+    "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – Mediaseuranta",
+    "buyer": "Valtioneuvoston kanslia",
+    "buyer_id": "0245975-5"
+   },
+   "lead_days": 257,
+   "viran_earliest_date": "2026-05-05",
+   "lead_vs_viran_days": 257,
+   "link_reason": "Same organisation. The tender's own documents state the reason (verbatim, verified): \"Valtioneuvostoon perustetaan 1.7.2026 lukien uusi valtioneuvoston viestintäosasto, joka huolehtii\". Signal found by web search; its date is the page's publication date.",
+   "evidence_path": "evidence/reasons-clusters.json"
+  },
+  {
+   "case_id": "miner-reorg-shared-service-ted-fi-328169-2026",
+   "rule_id": "miner-reorg-shared-service",
+   "signal": {
+    "date": "2025-08-21",
+    "source_type": "other_public",
+    "source_url": "https://valtioneuvosto.fi/-/hanke-valtioneuvoston-ja-sen-ministerioiden-viestinnan-kokoamisesta-valtioneuvoston-kansliaan-asetettu",
+    "title": "Prime Minister's Office press release 21.8.2025: project set up to gather the communications of the Government and its ministries into the Prime Minister's Office",
+    "quote": null,
+    "quote_verified": null
+   },
+   "tender": {
+    "date": "2026-05-13",
+    "notice_ref": "ted:FI:328169-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/328169-2026",
+    "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – Sosiaalisen median hallintatyökalu",
+    "buyer": "Valtioneuvoston kanslia",
+    "buyer_id": "0245975-5"
+   },
+   "lead_days": 265,
+   "viran_earliest_date": "2026-05-13",
+   "lead_vs_viran_days": 265,
+   "link_reason": "Same organisation. The tender's own documents state the reason (verbatim, verified): \"Valtioneuvostoon perustetaan 1.7.2026 lukien uusi valtioneuvoston viestintäosasto, joka huolehtii valtioneuvoston ja sen ministeriöiden viestinnän tehtävistä\". Signal found by web search; its date is the page's publication date.",
+   "evidence_path": "evidence/reasons-clusters.json"
+  }
+ ],
+ "leads": {
+  "note": "Not cases: pointers for other lanes. Each quote is verified against the tender's documents.",
+  "inhouse_incumbent_for_proof_lane": [
+   {
+    "notice_ref": "hilma:FI:51490_20260614",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/34144/enotice/51490/",
+    "incumbent": "Istekki Oy (provides maintenance and technical upkeep of Pirha's equipment; does not appear to supply the device being tendered)"
+   },
+   {
+    "notice_ref": "ted:FI:376628-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/376628-2026",
+    "incumbent": "Istekki Oy (provides maintenance and upkeep of Coxa Oy's devices under outsourcing)"
+   },
+   {
+    "notice_ref": "hilma:FI:51024_20200717",
+    "url": "https://www.hankintailmoitukset.fi/fi/notice/51024",
+    "incumbent": "Sysmän kunta's own staff (about 95 full-time agricultural relief workers)"
+   },
+   {
+    "notice_ref": "ted:FI:385220-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/385220-2026",
+    "incumbent": "Sarastia Oy (HR and payroll system; part of the payroll service is also bought from Sarastia). Payroll is otherwise done by the city's own four payroll clerks (3.6 FTE)."
+   },
+   {
+    "notice_ref": "hilma:FI:48783_20260511",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/32493/enotice/48783/",
+    "incumbent": "Istekki Oy"
+   },
+   {
+    "notice_ref": "ted:IE:696405-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/696405-2026",
+    "incumbent": "Council's own in-house Community Wardens (enforcement in Clane, Kilcock and Sallins only)"
+   }
+  ],
+  "rerun_stated_in_documents": [
+   {
+    "notice_ref": "hilma:FI:50274_20260531",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/33430/enotice/50274/",
+    "published": "2026-05-31",
+    "quote": "Tätä tarjouspyyntöä edelsi aiempi hankintaproses"
+   },
+   {
+    "notice_ref": "hilma:FI:51243_20260610",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/34008/enotice/51243/",
+    "published": "2026-06-10",
+    "quote": "3D-skannerin hankinta ohjelmistoineen / Pohjois-Karjalan koulutuskuntayhtymä, Riveria (uudelleenkilpailutus)"
+   },
+   {
+    "notice_ref": "ted:FI:310248-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/310248-2026",
+    "published": "2026-05-06",
+    "quote": "Viimeisin keskeytys on johtunut tarjouspyynnössä olleesta virheestä"
+   },
+   {
+    "notice_ref": "ted:FI:223690-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/223690-2026",
+    "published": "2026-04-01",
+    "quote": "Aiempi hankintamenettely on keskeytetty, minkä jälkeen hankintayksikkö käynnistää uuden hankintamenettelyn."
+   },
+   {
+    "notice_ref": "ted:FI:280919-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/280919-2026",
+    "published": "2026-04-24",
+    "quote": "tarjouspyyntö on jouduttu keskeyttämään ja julkaisemaan uudelleen tarjouspyynnössä havaittujen virheiden korjaamiseksi."
+   },
+   {
+    "notice_ref": "ted:FI:430718-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/430718-2026",
+    "published": "2026-06-24",
+    "quote": "Edellinen hankintamenettely jouduttiin keskeyttämään."
+   },
+   {
+    "notice_ref": "ted:FI:619515-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/619515-2026",
+    "published": "2026-09-09",
+    "quote": "Dynaaminen hankintajärjestelmä on päätetty keskeyttää siten, että sen voimassaolo päättyy 11.9.2026."
+   },
+   {
+    "notice_ref": "hilma:FI:46720_20260419",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/31162/enotice/46720/",
+    "published": "2026-04-19",
+    "quote": "Hankintailmoitus on tehty aiemman, keskeytetyn ilmoituksen pohjalta."
+   },
+   {
+    "notice_ref": "hilma:FI:47261_20260423",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/31524/enotice/47261/",
+    "published": "2026-04-23",
+    "quote": "Kenttien hoitotraktori, Liperin kunta (uudelleenkilpailututus)"
+   },
+   {
+    "notice_ref": "ted:FI:688492-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/688492-2026",
+    "published": "2026-10-06",
+    "quote": "Hankinnasta on julkaistu tarjouspyyntö 16.6.2026, joka on jouduttu keskeyttämään hankinnan kohteen määrittelyssä ja vaatimuksissa olleiden"
+   },
+   {
+    "notice_ref": "ted:FI:363595-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/363595-2026",
+    "published": "2026-05-28",
+    "quote": "keskeytettyyn hankintamenettelyyn (KELA/8014/2025) sisältyneeseen demotilaisuuteen"
+   },
+   {
+    "notice_ref": "hilma:FI:30283_20250921",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/20206/enotice/30283/",
+    "published": "2025-09-21",
+    "quote": "Tästä hankinnasta julkaistiin hankintailmoitus keväällä, mutta hankinta jouduttiin harmillisesti keskeyttämään."
+   },
+   {
+    "notice_ref": "ted:FI:170832-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/170832-2026",
+    "published": "2026-03-11",
+    "quote": "Potilassimulaattorit ja palautejärjestelmä, uudelleenkilpailutus"
+   },
+   {
+    "notice_ref": "hilma:FI:25761_20250606",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/17328/enotice/25761/",
+    "published": "2025-06-06",
+    "quote": "jos tarjoaja on osallistunut keskeytetyn kilpailutuksen VARHA/26984/02.07.00.00/2024"
+   },
+   {
+    "notice_ref": "ted:FI:138477-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/138477-2026",
+    "published": "2026-02-27",
+    "quote": "Tarjouspyynnön 1. osa-alueessa oli teknisissä vaatimuksissa virhe, jonka takia 1. osa-alue tullaan keskeyttämään ja kilpailuttamaan uudelleen."
+   },
+   {
+    "notice_ref": "ted:FI:251885-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/251885-2026",
+    "published": "2026-04-14",
+    "quote": "keskeytetty, minkä jälkeen hankintayksikkö käynnistää uuden hankintamenettelyn."
+   },
+   {
+    "notice_ref": "hilma:FI:52446_20260625",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/34703/enotice/52446/",
+    "published": "2026-06-25",
+    "quote": "Tällä ilmoituksella hankintayksikkö käynnistää uudelleen otsikon mukaisen hankinnan tarjouskilpailun sen jälkeen, kun hankintayksikkö keskeytti sen korjatakseen hankintailmoitusta."
+   },
+   {
+    "notice_ref": "hilma:FI:45060_20260329",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/30037/enotice/45060/",
+    "published": "2026-03-29",
+    "quote": "keskeytettiin ja tarjouspyyntöasiakirjoja korjattiin."
+   },
+   {
+    "notice_ref": "ted:FI:16784-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/16784-2026",
+    "published": "2026-01-12",
+    "quote": "Työterveyslaitos joutui harmillisesti keskeyttämään hankintamenettelyn 14.1.2025."
+   },
+   {
+    "notice_ref": "hilma:FI:46091_20260409",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/30736/enotice/46091/",
+    "published": "2026-04-09",
+    "quote": "ja keskeytetyn (9.4.2026) tarjouspyynnön"
+   },
+   {
+    "notice_ref": "hilma:FI:53337_20260708",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/35203/enotice/53337/",
+    "published": "2026-07-08",
+    "quote": "The contracting entity suspended the previous procurement procedure related to this procurement on 3 July 2026."
+   },
+   {
+    "notice_ref": "ted:PL:355076-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/355076-2026",
+    "published": "2026-05-26",
+    "quote": "jest powtórzeniem unieważnionej części 2 zamówienia PN/41/25/HYDB"
+   }
+  ]
+ }
+}

@@ -19,6 +19,7 @@ from typing import Literal, Optional
 SourceType = Literal[
     "ted_award_notice",       # a TED award notice stating the contract end / duration
     "ted_prior_information",  # a TED PIN / market consultation
+    "ted_call_or_cancellation",  # a TED/national call for tenders or cancellation notice
     "national_notice",        # Hilma or another national portal notice
     "inhouse_register",       # State Treasury list of in-house contracts continued by exception
     "court_or_authority",     # Market Court, KHO, KKV decision or proposal
