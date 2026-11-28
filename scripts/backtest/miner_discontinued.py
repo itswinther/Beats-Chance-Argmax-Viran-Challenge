@@ -17,7 +17,8 @@ Definition, fixed before the first run:
            1000 seeded draws (engine.control). Secondary rows: +1..+60 d; TED targets only.
   ELIGIBLE signal published 2023-10-01 .. 2026-05-28 (the whole window observable).
 Also: for the 36 mined "rerun" tenders, the earlier notice of the same need (same buyer, Jaccard >= 0.5,
-within 730 days before) is looked up, to give dated cases with the buyer's own quote. No personal names are
+within 730 days before) is looked up (from the public extract mined_signals.json, written by
+scripts/backtest/miner_extract.py from the local-only raw miner rows), to give dated cases with the buyer's own quote. No personal names are
 read or written (only notice titles and the verified reason quote).
 
 Writes evidence/backtest-miner-discontinued-2026-11-28/{summary.txt,results.json,cases.json}
@@ -116,12 +117,9 @@ def run(quiet=False):
                 f"draws>=hits {row['draws_ge_hits']}/1000  median lead {row['median_lead_days']}")
     out()
     # the buyer's own sentence about the earlier procedure, where the reason miner read the re-tender
-    pq = {}
-    for line in open(ROOT / "data/derived/reasons_FI_all_v2.jsonl", encoding="utf-8"):
-        r = json.loads(line)
-        pp = r.get("previous_procedure") or {}
-        if pp.get("quote") and pp.get("quote_verified"):
-            pq[r["notice_ref"]] = pp["quote"]
+    # read from the public extract (scripts/backtest/miner_extract.py), so a fresh clone gives the same numbers
+    extract = json.loads((EV / "mined_signals.json").read_text(encoding="utf-8"))["rows"]
+    pq = {r["notice_ref"]: r["previous_procedure_quote"] for r in extract if r["previous_procedure_quote"]}
     cases = []
     for s, h in hits_keep[f"{PRIMARY[1]}d/TED + Viran"]:
         cases.append({"buyer_id": [s["bid"]], "kind": "backtest hit",
@@ -133,13 +131,7 @@ def run(quiet=False):
         out(f"  hit {s['pub']} {s['ref']} -> {h[0]} {h[1]} ({(h[0] - s['pub']).days} d) | {s['title'][:45]} -> {(h[2] or '')[:45]}")
 
     # The miner's own rerun tenders: find the earlier notice of the same need.
-    clusters = json.loads((ROOT / "evidence/reasons-clusters.json").read_text(encoding="utf-8"))["assignment"]
-    rerun_ids = {k for k, v in clusters.items() if "rerun" in v.get("clusters", []) and v.get("country") == "FI"}
-    mined = {}
-    for line in open(ROOT / "data/derived/reasons_FI_all_v2.jsonl", encoding="utf-8"):
-        r = json.loads(line)
-        if r["tender_id"] in rerun_ids:
-            mined[r["tender_id"]] = r
+    mined = {r["tender_id"]: r for r in extract if r["in_rerun_cluster"] and r.get("country") == "FI"}
     allv = con.execute(
         "select tender_id, notice_ref, published_at::date, buyer_id, title, url, notice_type from read_parquet(?) "
         "where country = ? and buyer_id is not null and published_at is not null", [N, "FI"]).fetchall()
@@ -148,16 +140,10 @@ def run(quiet=False):
         tt = clean(core_title(t) or t)
         allby[bid].append((pd_, tid, stems(tt), t, ref, u, nt))
     found, gaps = 0, []
-    for tid, r in sorted(mined.items(), key=lambda kv: kv[1]["published_at"]):
-        y = dt.date.fromisoformat(r["published_at"][:10])
+    for tid, r in sorted(mined.items(), key=lambda kv: kv[1]["published"]):
+        y = dt.date.fromisoformat(r["published"])
         st = stems(clean(core_title(r["title"]) or r["title"]))
-        pp = r.get("previous_procedure") or {}
-        quote = pp.get("quote") if pp.get("quote_verified") else None
-        if not quote:
-            for tr in r.get("triggers") or []:
-                if tr.get("quote_verified") and tr.get("type") == "rerun_after_failed_procedure":
-                    quote = tr.get("quote")
-                    break
+        quote = r["previous_procedure_quote"] or r["rerun_trigger_quote"]
         cand = [x for x in allby.get(r["buyer_id"], []) if x[1] != tid and 0 < (y - x[0]).days <= 730 and jacc(st, x[2]) >= T]
         cand += [(cd, None, cst, tt, pno, url(pno), "competition (TED)") for cd, _, cst, tt, pno in cn_index().get(r["buyer_id"], [])
                  if 0 < (y - cd).days <= 730 and jacc(st, cst) >= T]
@@ -181,7 +167,7 @@ def run(quiet=False):
     results = {"rows": rows, "primary": f"{PRIMARY[1]}d/TED + Viran", "mined_rerun_tenders": len(mined),
                "mined_with_earlier_notice": found, "mined_median_gap_days": statistics.median(gaps) if gaps else None,
                "inputs": ["data/viran/notices.parquet", "data/ted/probe/cn_2023_2026.json",
-                          "evidence/reasons-clusters.json", "data/derived/reasons_FI_all_v2.jsonl (local only)"]}
+                          "evidence/backtest-miner-discontinued-2026-11-28/mined_signals.json"]}
     return results, out.lines, cases
 
 
