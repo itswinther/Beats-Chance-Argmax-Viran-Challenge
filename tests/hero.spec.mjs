@@ -67,13 +67,34 @@ try {
   ok("timeline: call 20.4.2026", tl.includes("20.4.2026"));
   ok("timeline: signal before call", tl.indexOf("14.8.2025") < tl.indexOf("20.4.2026"));
 
-  // 0:25 open the Stara flag, CRM button in CSV mode downloads the HubSpot and Salesforce rows
+  // 0:25 open the Stara flag. Its CRM cell shows the state the CRM log implies (the page merges
+  // data/derived/crm_log.json at build time): none -> "Add to CRM CSV", pushed -> "In HubSpot · Signal" with the
+  // deal link, failed -> "Retry". The CSV download is checked on the Stara flag when it has a button, else on the
+  // first flag with no CRM state (the owner's real log is never reset by this test).
+  const pageFlags = await page.evaluate(() => JSON.parse(document.getElementById("data").textContent).flags
+    .map((f) => ({ id: f.flag_id, crm: f.crm || { status: "none" } })));
+  const stara = pageFlags.find((f) => f.id === FLAG);
+  ok("Stara flag on the page", !!stara);
+  const st = stara ? stara.crm.status : "none";
   await page.goto(`${BASE}/site/index.html#flag/${encodeURIComponent(FLAG)}`);
-  const btn = page.locator(`#panel [data-crm="${FLAG}"]`).first();
+  await page.locator("#panel-body").waitFor({ state: "visible", timeout: 5000 });
+  let csvFlag = FLAG;
+  if (st === "pushed") {
+    const link = page.locator('#panel a[href*="hubspot.com"]').first();
+    await link.waitFor({ state: "visible", timeout: 5000 });
+    const href = await link.getAttribute("href");
+    ok("CRM cell reads 'In HubSpot · Signal' with the deal link", (await link.innerText()).includes("In HubSpot · Signal")
+      && /^https:\/\/app\.hubspot\.com\/contacts\/\d+\/record\/0-3\/\d+$/.test(href || ""), href);
+    csvFlag = (pageFlags.find((f) => f.crm.status === "none") || {}).id;
+    ok("a flag with no CRM state for the CSV step", !!csvFlag, csvFlag);
+    await page.goto(`${BASE}/site/index.html#flag/${encodeURIComponent(csvFlag)}`);
+  }
+  const btn = page.locator(`#panel [data-crm="${csvFlag}"]`).first();
   await btn.waitFor({ state: "visible", timeout: 5000 });
-  await page.waitForFunction((sel) => /Add to CRM CSV/.test(document.querySelector(sel)?.textContent || ""),
-    `#panel [data-crm="${FLAG}"]`, { timeout: 5000 });
-  ok("CRM button reads 'Add to CRM CSV'", (await btn.innerText()).includes("Add to CRM CSV"));
+  const want = st === "failed" && csvFlag === FLAG ? /Retry/ : /Add to CRM CSV/;
+  await page.waitForFunction(([sel, re]) => new RegExp(re).test(document.querySelector(sel)?.textContent || ""),
+    [`#panel [data-crm="${csvFlag}"]`, want.source], { timeout: 5000 });
+  ok(`CRM button reads '${want.source}' (${csvFlag})`, want.test(await btn.innerText()));
   const downloads = [];
   page.on("download", (d) => downloads.push(d));
   await btn.click();
@@ -84,7 +105,7 @@ try {
     const text = readFileSync(await d.path(), "utf-8");
     const name = d.suggestedFilename();
     if (name.startsWith("hubspot_import")) {
-      ok("HubSpot CSV has the deal and signal_id", text.includes("signal_id") && text.includes(FLAG) && text.includes("Signal"));
+      ok("HubSpot CSV has the deal and signal_id", text.includes("signal_id") && text.includes(csvFlag) && text.includes("Signal"));
     } else {
       const header = text.replace(/^﻿/, "").split(/\r?\n/)[0].replace(/"/g, "");
       ok("Salesforce CSV is Data Loader shape", header === "Name,StageName,CloseDate,Amount,NextStep,Description"

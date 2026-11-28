@@ -268,11 +268,12 @@ def hs(method: str, path: str, key: str, body=None, timeout=10):
 
 
 def hs_obj(method, v_path, v3_path, key, body=None):
-    """Date-versioned objects path first, /crm/v3 if that 404s."""
+    """Date-versioned objects path first; /crm/v3 if that 404s or rejects the body (400 validation: the
+    date-versioned path has other required fields)."""
     try:
         return hs(method, v_path, key, body)
     except HubSpotError as e:
-        if e.status == 404:
+        if e.status in (400, 404):
             return hs(method, v3_path, key, body)
         raise
 
@@ -315,6 +316,7 @@ def stage_id(log: dict) -> str:
 
 def requests_for(f: dict, data: Data, log: dict, first_push: bool):
     props = deal_fields(f, data)
+    props["pipeline"] = "default"  # required with dealstage (HubSpot 400 "required properties were missing")
     props["dealstage"] = stage_id(log)
     for k in ("amount", "signal_quote", "last_tender_url"):
         if props[k] == "":
@@ -529,6 +531,7 @@ def main() -> int:
     ap.add_argument("--export-csv", action="store_true")
     ap.add_argument("--days", type=int, default=365)
     ap.add_argument("--payload", metavar="FLAG_ID")
+    ap.add_argument("--find", metavar="FLAG_ID", help="list the HubSpot deals with this signal_id and their note count")
     a = ap.parse_args()
     data = Data()
     if a.reset_demo:
@@ -558,6 +561,23 @@ def main() -> int:
         print(json.dumps({"deal_upsert": deal, "note": note}, ensure_ascii=False, indent=1))
         return 0
     key = None if a.no_key else load_key()
+    if a.find:
+        if not key:
+            print(f"{KEY_NAME} missing in .env")
+            return 1
+        res = hs("POST", "/crm/v3/objects/deals/search", key, {
+            "filterGroups": [{"filters": [{"propertyName": "signal_id", "operator": "EQ", "value": a.find}]}],
+            "properties": ["dealname", "dealstage", "pipeline", "signal_id", "closedate"], "limit": 10})
+        deals = [{"id": r["id"], **{k: r["properties"].get(k) for k in ("dealname", "dealstage", "pipeline", "closedate")}}
+                 for r in res.get("results", [])]
+        for dd in deals:
+            try:
+                notes = hs("GET", f"/crm/v4/objects/deals/{dd['id']}/associations/notes", key)
+                dd["notes"] = len(notes.get("results", []))
+            except HubSpotError as e:
+                dd["notes"] = f"HTTP {e.status}"
+        print(json.dumps({"signal_id": a.find, "deals": len(deals), "results": deals}, ensure_ascii=False, indent=1))
+        return 0
     if a.setup:
         if not key:
             print(f"{KEY_NAME} missing in .env")

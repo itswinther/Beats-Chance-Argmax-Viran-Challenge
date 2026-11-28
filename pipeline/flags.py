@@ -135,12 +135,14 @@ def build(today: dt.date, derived: Path = DERIVED):
                 out.append((t["date"], c["case_id"]))
         return [cid for _, cid in sorted(out)]
 
-    def add(rule_id, pubno, buyers, buyer_name, title, sig, basis, s, e, lo, hi, value, st):
+    def add(rule_id, pubno, buyers, buyer_name, title, sig, basis, s, e, lo, hi, value, st, buyer_id=None):
         if rule_id not in rules:
             counts[f"{rule_id}: rule not in rules.json"] += 1
             return
         fid = f"{rule_id}:{pubno}"
-        f = Flag(flag_id=fid, rule_id=rule_id, buyer=first(buyer_name) or "", buyer_id=sorted(buyers)[0] if buyers else None,
+        if buyer_id is None and buyers:
+            buyer_id = sorted(buyers)[0]
+        f = Flag(flag_id=fid, rule_id=rule_id, buyer=first(buyer_name) or "", buyer_id=buyer_id or None,
                  what=title, signal=sig, basis=basis, expected_date=e.isoformat(), window_start=lo.isoformat(),
                  window_end=hi.isoformat(), value_eur=value, past_case_ids=past_cases(buyers, st),
                  playbook=playbook(rules.get(rule_id), rule_id, s, e), crm=CrmState(), computed_at=today.isoformat())
@@ -248,13 +250,204 @@ def build(today: dt.date, derived: Path = DERIVED):
         basis = f"Prior information notice {n['publication-number']}, public {fmt_d(pub)}, announces this purchase."
         add("pin-to-cn", n["publication-number"], buyers, n.get("buyer-name"), t, sig, basis, pub, e, lo, hi, None, st)
 
-    out = sorted(flags.values(), key=lambda f: (f.expected_date, f.flag_id))
+    # ---- in-house: State Treasury register rows and transition (VEAT) notices ----
+    inhouse_flags(today, rules, live, add, counts, timing_used, url, stems)
+
+    # ---- search-* rules (held-out survivors of the rule search) ----
+    search_flags(today, rules, add, counts, timing_used, url)
+
+    # ---- fit-out after a public building construction call ----
+    fitout_flags(today, rules, live, add, counts, timing_used, url, stems)
+
+    # One flag per signal notice: when several rules fire on the same notice, keep the strongest rule.
+    by_sig = collections.defaultdict(list)
+    for f in flags.values():
+        by_sig[f.flag_id.split(":", 1)[1]].append(f)
+    kept = []
+    for sig_id, fs in by_sig.items():
+        fs.sort(key=lambda f: priority(rules[f.rule_id]))
+        kept.append(fs[0])
+        for f in fs[1:]:
+            counts[f"dedupe: {f.rule_id} flag dropped, same notice as {fs[0].rule_id}"] += 1
+    out = sorted(kept, key=lambda f: (f.expected_date, f.flag_id))
     return [dataclasses.asdict(f) for f in out], counts, timing_used
 
 
-def summary_counts(flags: list[dict], today: dt.date) -> dict:
+def priority(rule: dict):
+    """Which rule a notice's flag belongs to: in-house, then held-out search rules, then rules that beat chance,
+    then the rest; higher lift first."""
+    rid = rule["rule_id"]
+    lift = (rule.get("backtest") or {}).get("lift") or 0
+    tier = 0 if rid.startswith("inhouse") else 1 if rid.startswith("search-") else 2 if rule.get("beats_chance") else 3
+    return (tier, -lift, rid)
+
+
+def headline_rule(rule: dict) -> bool:
+    """MAIN's decision (Sat ~12:30): the top band counts flags only from rules that beat chance (search-* rules are
+    held-out survivors and beat chance) plus the in-house rules."""
+    return rule.get("beats_chance") is True or rule["rule_id"].startswith("inhouse")
+
+
+def cond_expected(p: dt.date, offsets: list, today: dt.date, lo: dt.date, hi: dt.date):
+    """anchor + median offset of the rule's backtest hits that fall after today; clipped to the window."""
+    later = [x for x in offsets if p + round(x) * DAY >= today]
+    if not later:
+        return None
+    e = p + round(statistics.median(later)) * DAY
+    return min(max(e, lo, today), hi)
+
+
+INHOUSE_EV = "evidence/inhouse-2026-11-28"
+REGISTER_URL = "https://www.tutkihallintoa.fi/julkiset-hankinnat/poikkeuksellisesti-jatkettavat-sidosyksikkosopimukset/"
+LAW_END = dt.date(2027, 6, 30)
+
+
+def inhouse_flags(today, rules, live, add, counts, timing_used, url, stems):
+    import csv
+    import hashlib
+    # Register rows: planned replacement "Kilpailutus" (tender), target date by 2027-12-31 (in-house lane).
+    # The rule's own hit (a call or market consultation by the buyer with the service's CPV since the reform,
+    # column ted_calls_since_2026-06-18) means the purchase is already out: those rows are not flagged.
+    rid = "inhouse-law-transition"
+    path = ROOT / INHOUSE_EV / "forward_list_2027.csv"
+    for r in csv.DictReader(path.open(encoding="utf-8")):
+        counts["inhouse register: rows planned tender, target by 2027"] += 1
+        if r["ted_calls_since_2026-06-18"].strip():
+            counts["inhouse register: call or consultation already published"] += 1
+            continue
+        e, s = dt.date.fromisoformat(r["target_date"]), dt.date.fromisoformat(r["filed"])
+        if e < today:
+            continue
+        key = hashlib.sha1(f"{r['buyer']}|{r['inhouse_provider']}|{r['contract']}|{r['target_date']}".encode()).hexdigest()[:10]
+        v = float(r["value_eur"]) if r["value_eur"] not in ("", "0") else None
+        sig = Signal(date=s.isoformat(), source_type="inhouse_register", source_url=REGISTER_URL,
+                     title=f"In-house register: {r['contract']} ({r['inhouse_provider']}), target date {fmt_d(e)}")
+        basis = (f"The State Treasury in-house register (filed {fmt_d(s)}) lists {r['buyer']}'s contract with "
+                 f"{r['inhouse_provider']}, ownership {float(r['ownership_share'] or 0) * 100:.3f} %, with planned "
+                 f"replacement 'Kilpailutus' (tender) by {fmt_d(e)}.")
+        # PARALLAX-QUESTION: the register shows when a row was filed, not when it was first published; the dataset
+        # was refreshed 2026-11-23. The register has no Y-tunnus, so buyer_id is empty.
+        add(rid, f"reg-{key}", frozenset(), [r["buyer"]], r["contract"], sig, basis, s, e, s, e, v, set(), buyer_id="")
+    # Transition notices (VEAT / award): the in-house deal has ended, the call is still to come.
+    for r in csv.DictReader((ROOT / INHOUSE_EV / "forward_veat_flags.csv").open(encoding="utf-8")):
+        counts["inhouse transition notices"] += 1
+        s = dt.date.fromisoformat(r["published"])
+        priv = "privatised" in r["trigger"]
+        rid = "inhouse-provider-privatised" if priv else "inhouse-law-transition"
+        # Rule texts: privatised -> a call within 12-18 months; law -> before 30.6.2027. The notices state no end
+        # of the transition ("toistaiseksi", until tendered), so the window is counted from the notice.
+        # PARALLAX-QUESTION: the privatised rule counts 12-18 months from the announcement; here from the notice.
+        lo, hi = s + DAY, (s + 548 * DAY if priv else LAW_END)
+        e = s + 365 * DAY if priv else LAW_END
+        if hi < today:
+            continue
+        e = max(e, today)
+        title = r["title"].split(" – ")[-1]
+        q = r["quote"] if r["quote_verified"] == "True" else None
+        sig = Signal(date=s.isoformat(), source_type="ted_call_or_cancellation" if r["notice_type"] == "veat"
+                     else "ted_award_notice", source_url=r["url"],
+                     title=f"Transition notice {r['ted']} ({r['notice_type']}): {r['trigger']}", quote=q,
+                     quote_verified=True if q else None)
+        basis = (f"Notice {r['ted']}, public {fmt_d(s)}, buys the service as a transition after the in-house basis "
+                 f"ended ({r['trigger']}); the call for tenders is still to come.")
+        add(rid, r["ted"], frozenset(), [r["buyer"]], title, sig, basis, s, e, lo, hi, None, set(), buyer_id="")
+
+
+def search_flags(today, rules, add, counts, timing_used, url):
+    sys.path.insert(0, str(ROOT / "scripts/search"))
+    import rulelang  # noqa: E402  (the search lane's rule language: same IF/THEN as the backtest)
+    sys.path.pop(0)
+    ev = json.loads((ROOT / "evidence/rule-search-2026-11-28/final_test.json").read_text(encoding="utf-8"))
+    hits = json.loads((ROOT / "evidence/rule-search-2026-11-28/final_cases.json").read_text(encoding="utf-8"))
+    by_name = {r["name"][:60]: rid for rid, r in rules.items() if rid.startswith("search-")}
+    data = None
+    for fin in ev["finalists"]:
+        rid = by_name.get(fin["name"][:60])
+        if not rid or not fin.get("survives"):
+            continue
+        if data is None:
+            data = rulelang.Data()
+        rule = fin["rule"]
+        a, b = rule["window"]
+        offs = [h["offset_vs_predicted_days"] for h in hits.get(fin["id"], [])]
+        timing_used[f"{rid}: backtest hits for the timing"] = len(offs)
+        for n in rulelang.select(data, rule):
+            p = n["pub"] if rule["anchor"] == "publication" else n["end"]
+            if n["pub"] > today or p is None:
+                continue
+            lo, hi = p + a * DAY, p + b * DAY
+            if rule["anchor"] == "contract_end" and lo < n["pub"] + 30 * DAY:
+                lo = n["pub"] + 30 * DAY
+            if hi < today or lo > hi:
+                continue
+            counts[f"{rid}: signals with the window still open"] += 1
+            if any(lo <= cd <= today for cd, _, _ in rulelang.target_matches(data, rule, n)):
+                counts[f"{rid}: call already published"] += 1
+                continue
+            e = cond_expected(p, offs, today, lo, hi)
+            if e is None:
+                continue
+            kind = rule["signal"]["kind"]
+            if kind == "award":
+                sig = Signal(date=n["pub"].isoformat(), source_type="ted_award_notice", source_url=url(n["pubno"]),
+                             title=f"Award notice {n['pubno']}: contract ends {fmt_d(n['end'])}")
+                basis = (f"Award notice {n['pubno']}, public {fmt_d(n['pub'])}, open procedure, total value EUR "
+                         f"{n['value']:,.0f}, states the contract ends {fmt_d(n['end'])}.").replace(",", " ")
+            else:
+                sig = Signal(date=n["pub"].isoformat(), source_type="ted_prior_information", source_url=url(n["pubno"]),
+                             title=f"Prior information notice {n['pubno']} (CPV {n['main']})")
+                basis = f"Prior information notice {n['pubno']}, public {fmt_d(n['pub'])}, CPV {n['main']}."
+            add(rid, n["pubno"], n["buyers"], n["buyer_name"], n["title"], sig, basis, n["pub"], e, lo, hi,
+                n.get("value"), n["st"])
+
+
+def fitout_flags(today, rules, live, add, counts, timing_used, url, stems):
+    import fitout as fo  # noqa: E402  (rule lane's fit-out definitions)
+    rows = fo.notices()
+    own = collections.Counter(b for r in rows for b in r["buyers"])
+    fit_by = collections.defaultdict(list)
+    for r in rows:
+        if fo.fit_kind(r["cpv"]):
+            for b in r["buyers"]:
+                fit_by[b].append(r["date"])
+    ev = json.loads((ROOT / "evidence/backtest-fitout-2026-11-28/cases.json").read_text(encoding="utf-8"))
+    offs = {"fitout-small-buyer": [c["signal_lead_days"] for c in ev if c.get("small_buyer")],
+            "fitout-new-building": [c["signal_lead_days"] for c in ev]}
+    timing_used.update({f"{k}: evidence cases for the timing": len(v) for k, v in offs.items()})
+    cand = sorted((r for r in rows if any(c.startswith(fo.PUBLIC_BUILDING) for c in r["cpv"])), key=lambda r: r["date"])
+    last = {}
+    for r in cand:
+        if r["buyers"] in last and (r["date"] - last[r["buyers"]]).days <= fo.MERGE_DAYS:
+            continue
+        last[r["buyers"]] = r["date"]
+        x = r["date"]
+        lo, hi = x + fo.A * DAY, x + fo.B * DAY
+        if x > today or hi < today:
+            continue
+        counts["fitout: public building calls with the window still open"] += 1
+        if any(lo <= dd <= today for b in r["buyers"] for dd in fit_by.get(b, [])):
+            counts["fitout: fit-out call already published"] += 1
+            continue
+        small = max(own[b] for b in r["buyers"]) < fo.SMALL_BUYER
+        rid = "fitout-small-buyer" if small else "fitout-new-building"
+        if rid not in live:
+            continue
+        e = cond_expected(x, offs[rid], today, lo, hi)
+        if e is None:
+            continue
+        sig = Signal(date=x.isoformat(), source_type="ted_call_or_cancellation", source_url=url(r["pubno"]),
+                     title=f"Call for tenders {r['pubno']}: building construction (CPV {', '.join(sorted(set(r['cpv']))[:3])})")
+        basis = (f"Call for tenders {r['pubno']}, public {fmt_d(x)}, builds a public building"
+                 + (f" (buyer has {max(own[b] for b in r['buyers'])} own TED calls 2021-26)" if small else "") + ".")
+        add(rid, r["pubno"], r["buyers"], r["buyer_name"], f"Fit-out for: {r['title']}", sig, basis, x, e, lo, hi,
+            None, stems(r["real_title"] or ""))
+
+
+def summary_counts(flags: list[dict], today: dt.date, only=None) -> dict:
     c = collections.Counter()
     for f in flags:
+        if only is not None and f["rule_id"] not in only:
+            continue
         e = dt.date.fromisoformat(f["expected_date"])
         c["all"] += 1
         c[f"rule {f['rule_id']}"] += 1
@@ -268,31 +461,76 @@ def summary_counts(flags: list[dict], today: dt.date) -> dict:
     return dict(sorted(c.items()))
 
 
+CODE = ["pipeline/flags.py", "pipeline/checks.py", "pipeline/contract.py", "scripts/backtest/engine.py",
+        "scripts/backtest/title_retender.py", "scripts/backtest/retender_variants.py", "scripts/backtest/rerun.py",
+        "scripts/backtest/fitout.py", "scripts/search/rulelang.py"]
+INPUTS = ["data/derived/rules.json", "data/derived/cases.json", "data/ted/probe/can_2023_2025.json",
+          "data/ted/probe/can_2026.json", "data/ted/probe/cn_2021_2022.json", "data/ted/probe/cn_2023_2026.json",
+          "data/ted/probe/pin_2023_2026.json", "data/viran/notices.parquet",
+          "evidence/backtest-retender-variants-2026-11-28/input_can_values.json",
+          "evidence/backtest-retender-variants-2026-11-28/input_can_modif.json",
+          "evidence/backtest-rerun-2026-11-28/input_can_results.json",
+          "evidence/backtest-fitout-2026-11-28/cases.json", "evidence/rule-search-2026-11-28/final_test.json",
+          "evidence/rule-search-2026-11-28/final_cases.json", "evidence/inhouse-2026-11-28/forward_list_2027.csv",
+          "evidence/inhouse-2026-11-28/forward_veat_flags.csv"] + sorted({p for p, _ in EVID.values()})
+
+
+def digest(paths: list[str], extra: str = "") -> str:
+    """sha256 over every input and code file (path + bytes) and `extra`: the skip-if-unchanged key."""
+    import hashlib
+    h = hashlib.sha256(extra.encode())
+    for rel in sorted(set(paths)):
+        fp = ROOT / rel
+        h.update(rel.encode())
+        h.update(fp.read_bytes() if fp.exists() else b"<missing>")
+    return h.hexdigest()
+
+
+def up_to_date(ev_path: Path, outputs: list[Path], dg: str) -> bool:
+    if not ev_path.exists() or not all(o.exists() for o in outputs):
+        return False
+    try:
+        return json.loads(ev_path.read_text(encoding="utf-8")).get("inputs_sha256") == dg
+    except ValueError:
+        return False
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
     ap.add_argument("--today", default=dt.date.today().isoformat())
+    ap.add_argument("--force", action="store_true", help="recompute even if no input changed")
     args = ap.parse_args()
     today = dt.date.fromisoformat(args.today)
+    dg = digest(INPUTS + CODE, f"flags {today}")
+    evp = ROOT / f"evidence/flags-{today}.json"
+    if not args.force and up_to_date(evp, [DERIVED / "flags.json"], dg):
+        print(f"flags.json up to date (inputs unchanged, sha256 {dg[:12]}); --force recomputes")
+        return 0
     flags, counts, timing_used = build(today)
     all_counts = summary_counts(flags, today)
     # The page's widest window is 12 months (brief 6.2); later flags stay counted in evidence, not written.
     horizon = (today + HORIZON_DAYS * DAY).isoformat()
-    flags = [f for f in flags if f["expected_date"] <= horizon]
+    # In-house flags: expected = the legal or register deadline (up to 31.12.2027), kept whatever the horizon.
+    flags = [f for f in flags if f["expected_date"] <= horizon or f["rule_id"].startswith("inhouse")]
+    rules = {r["rule_id"]: r for r in json.loads((DERIVED / "rules.json").read_text(encoding="utf-8"))["rules"]}
+    head = sorted(k for k, r in rules.items() if headline_rule(r))
     (DERIVED / "flags.json").write_text(json.dumps({"flags": flags}, ensure_ascii=False, separators=(",", ":")),
                                         encoding="utf-8")
     ev = {"run_at": dt.datetime.now().isoformat(timespec="seconds"), "today": today.isoformat(),
           "command": f".venv/Scripts/python.exe -I pipeline/flags.py --today {today}",
-          "inputs": ["data/derived/rules.json", "data/derived/cases.json", "data/ted/probe/can_2023_2025.json",
-                     "data/ted/probe/can_2026.json", "data/ted/probe/cn_2023_2026.json", "data/ted/probe/pin_2023_2026.json",
-                     "evidence/backtest-retender-variants-2026-11-28/input_can_values.json",
-                     "evidence/backtest-rerun-2026-11-28/input_can_results.json"] + sorted({p for p, _ in EVID.values()}),
+          "inputs": INPUTS, "code": CODE, "inputs_sha256": dg,
           "timing_from_evidence": timing_used, "filter_counts": dict(sorted(counts.items())),
           "forward_flags_all_horizons": all_counts,
           "written_to_flags_json": f"expected_date <= {horizon} (today + {HORIZON_DAYS} d)",
-          "forward_flags": summary_counts(flags, today)}
-    (ROOT / f"evidence/flags-{today}.json").write_text(json.dumps(ev, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(json.dumps(ev["forward_flags"], indent=1))
+          "forward_flags": summary_counts(flags, today),
+          "headline_rules": head,
+          "headline_rule_definition": ("beats_chance true (lift >= 1.5 and hits > control_max; search-* rules are "
+                                       "held-out survivors) or an in-house rule (MAIN, Sat ~12:30)"),
+          "headline_before": summary_counts(flags, today),
+          "headline_after": summary_counts(flags, today, only=set(head))}
+    evp.write_text(json.dumps(ev, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(json.dumps({"all": ev["forward_flags"], "headline_after": ev["headline_after"]}, indent=1))
     return 0
 
 

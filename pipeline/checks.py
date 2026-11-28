@@ -67,6 +67,61 @@ def load_viran(con) -> list[dict]:
     return list(by.values())
 
 
+def extra_hits(live: set, rules: dict, url) -> dict:
+    """TED call number -> [(rule_id, signal date, source url, title)], earliest signal per rule, for the rules whose
+    hits are computed by the rule lanes' own code: search-* award rules (scripts/search/rulelang.py) and the fit-out
+    rules (scripts/backtest/fitout.py). PIN-based search rules are left out for the same reason as pin-to-cn."""
+    import fitout as fo  # noqa: E402
+    out = collections.defaultdict(dict)
+
+    def put(no, rid, x, src, title):
+        cur = out[no].get(rid)
+        if cur is None or x < cur[1]:
+            out[no][rid] = (rid, x, src, title)
+
+    sys.path.insert(0, str(ROOT / "scripts/search"))
+    import rulelang  # noqa: E402
+    sys.path.pop(0)
+    ev = json.loads((ROOT / "evidence/rule-search-2026-11-28/final_test.json").read_text(encoding="utf-8"))
+    by_name = {r["name"][:60]: rid for rid, r in rules.items() if rid.startswith("search-") and rid in live}
+    fins = [f for f in ev["finalists"] if f.get("survives") and f["rule"]["signal"]["kind"] == "award"
+            and by_name.get(f["name"][:60])]
+    if fins:
+        data = rulelang.Data()
+        for fin in fins:
+            rid, rule = by_name[fin["name"][:60]], fin["rule"]
+            a, b = rule["window"]
+            for n in rulelang.select(data, rule):
+                p = n["pub"] if rule["anchor"] == "publication" else n["end"]
+                if p is None:
+                    continue
+                for cd, rec, _ in rulelang.target_matches(data, rule, n):
+                    if n["pub"] < cd and p + a * DAY <= cd <= p + b * DAY:
+                        put(rec[4], rid, n["pub"], url(n["pubno"]),
+                            f"Award notice {n['pubno']}: '{n['title']}', contract ends {n['end'].isoformat()}")
+    rows = fo.notices()
+    own = collections.Counter(b for r in rows for b in r["buyers"])
+    fit_by = collections.defaultdict(list)
+    for r in rows:
+        if fo.fit_kind(r["cpv"]):
+            for b in r["buyers"]:
+                fit_by[b].append(r)
+    last = {}
+    for r in sorted((r for r in rows if any(c.startswith(fo.PUBLIC_BUILDING) for c in r["cpv"])), key=lambda r: r["date"]):
+        if r["buyers"] in last and (r["date"] - last[r["buyers"]]).days <= fo.MERGE_DAYS:
+            continue
+        last[r["buyers"]] = r["date"]
+        rid = "fitout-small-buyer" if max(own[b] for b in r["buyers"]) < fo.SMALL_BUYER else "fitout-new-building"
+        if rid not in live:
+            continue
+        for b in r["buyers"]:
+            for f in fit_by.get(b, []):
+                if fo.A <= (f["date"] - r["date"]).days <= fo.B:
+                    put(f["pubno"], rid, r["date"], url(r["pubno"]),
+                        f"Call for tenders {r['pubno']}: building construction '{r['title']}'")
+    return {k: sorted(v.values(), key=lambda t: t[1]) for k, v in out.items()}
+
+
 def build(derived: Path = DERIVED, con=None):
     import retender_variants as rv  # noqa: E402
     import rerun as rr  # noqa: E402
@@ -97,9 +152,15 @@ def build(derived: Path = DERIVED, con=None):
             for b in s["buyers"]:
                 failed_by[b].append(s)
 
+    hit_by_ref = extra_hits(live, rules, url)
+
     def signals_for(refs, buyers, st, pid, y):
         sig, near = {}, None
         for r in refs:
+            for rid, x, src, title in hit_by_ref.get(short_ref(r), []):
+                if x < y and not any(k[1] == src for k in sig):
+                    sig[(rid, src)] = CheckSignal(rule_id=rid, date=x.isoformat(), source_url=src, title=title,
+                                                  quote=None, quote_verified=None, lead_days=(y - x).days)
             for c in case_by_ref.get(short_ref(r), []):
                 x = dt.date.fromisoformat(c["signal"]["date"])
                 if x < y:
@@ -262,7 +323,14 @@ def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
     ap.add_argument("--today", default=dt.date.today().isoformat())
+    ap.add_argument("--force", action="store_true", help="recompute even if no input changed")
     args = ap.parse_args()
+    from flags import CODE, INPUTS, digest, up_to_date
+    dg = digest(INPUTS + CODE, "checks")
+    evp = ROOT / f"evidence/coverage-{args.today}.json"
+    if not args.force and up_to_date(evp, [DERIVED / "checks.json"], dg):
+        print(f"checks.json up to date (inputs unchanged, sha256 {dg[:12]}); --force recomputes")
+        return 0
     checks, stats = build()
     rules = {r["rule_id"]: r for r in json.loads((DERIVED / "rules.json").read_text(encoding="utf-8"))["rules"]}
     text = dumps(checks)
@@ -278,16 +346,12 @@ def main() -> int:
     hero = next((c for c in checks if c["ref"] == "267626-2026"), None)
     ev = {"run_at": dt.datetime.now().isoformat(timespec="seconds"),
           "command": ".venv/Scripts/python.exe -I pipeline/checks.py",
-          "inputs": ["data/viran/notices.parquet", "data/ted/probe/cn_2023_2026.json", "data/ted/probe/pin_2023_2026.json",
-                     "data/ted/probe/can_2023_2025.json", "data/ted/probe/can_2026.json", "data/derived/rules.json",
-                     "data/derived/cases.json", "evidence/backtest-retender-variants-2026-11-28/input_can_values.json",
-                     "evidence/backtest-rerun-2026-11-28/input_can_results.json"],
+          "inputs": INPUTS, "code": CODE, "inputs_sha256": dg,
           "population": dict(stats), "titles_cut_to_160": cut, "checks_json_bytes": len(text.encode("utf-8")),
           "coverage": cov,
           "hero_267626_2026": ({"covered": hero["covered"], "signals": hero["signals"],
                                 "viran_first": hero["viran_first"]} if hero else None)}
-    (ROOT / f"evidence/coverage-{args.today}.json").write_text(json.dumps(ev, ensure_ascii=False, indent=1),
-                                                                 encoding="utf-8")
+    evp.write_text(json.dumps(ev, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({"population": ev["population"], "coverage": {k: cov[k] for k in
                       ("viran_fi", "viran_fi_with_a_call", "ted_only_fi_calls")}, "bytes": ev["checks_json_bytes"]},
                      indent=1))

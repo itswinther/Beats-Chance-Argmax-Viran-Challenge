@@ -100,7 +100,13 @@ def summarize(rules, cases, flags, checks, today: dt.date, src: Path) -> dict:
         return end >= today and today <= e <= today + dt.timedelta(days=days)
 
     viran = [k for k in checks if k.get("in_viran_set")]
-    due = [next_due(f, today) for f in flags]
+    # Headline honesty (MAIN, Sat ~12:30): the top band counts flags only from rules that beat chance (search-*
+    # rules are held-out survivors) plus the in-house rules. All flags stay in Upcoming.
+    head_rules = sorted(r["rule_id"] for r in rules if r.get("beats_chance") is True or r["rule_id"].startswith("inhouse"))
+    hs_ = set(head_rules)
+    hflags = [f for f in flags if f["rule_id"] in hs_]
+    due = [next_due(f, today) for f in hflags]
+    due_all = [next_due(f, today) for f in flags]
     meta = ROOT / "data/ted/meta.json"
     pq = ROOT / "data/viran/notices.parquet"
     by_ref = {k["ref"]: k for k in checks}
@@ -116,9 +122,15 @@ def summarize(rules, cases, flags, checks, today: dt.date, src: Path) -> dict:
         "median_lead": med(leads),
         "n_vs": len(vs),
         "median_vs": med(vs),
-        "n_flags_90": sum(1 for f in flags if within(f, 90)),
+        "n_flags_90": sum(1 for f in hflags if within(f, 90)),
         "n_due_14": sum(1 for d in due if d and (d - today).days <= ACT_NOW_DAYS),
-        "n_flags_365": sum(1 for f in flags if within(f, 365)),
+        "n_flags_365": sum(1 for f in hflags if within(f, 365)),
+        "headline_rules": head_rules,
+        "headline_rule_definition": "beats_chance true (lift >= 1.5 and hits > control_max) or an in-house rule",
+        "n_flags_90_all_rules": sum(1 for f in flags if within(f, 90)),
+        "n_due_14_all_rules": sum(1 for d in due_all if d and (d - today).days <= ACT_NOW_DAYS),
+        "n_flags_365_all_rules": sum(1 for f in flags if within(f, 365)),
+        "n_flags_all_rules": len(flags),
         "k_covered": sum(1 for k in viran if k.get("covered")),
         "n_viran_fi": len(viran),
         "ted_as_of": json.loads(meta.read_text(encoding="utf-8"))["fetched_at"][:10] if meta.exists() else None,
@@ -152,8 +164,9 @@ def summarize(rules, cases, flags, checks, today: dt.date, src: Path) -> dict:
                   "definitions": {
                       "median_lead": "median cases[].lead_days (tender date - signal date)",
                       "n_vs / median_vs": "cases with lead_vs_viran_days; median of it",
-                      "n_flags_90 / n_flags_365": "flags with window_end >= today and today <= expected_date <= today + 90 / 365 d",
-                      "n_due_14": f"flags whose first playbook step due today or later is due within {ACT_NOW_DAYS} d",
+                      "n_flags_90 / n_flags_365": "headline-rule flags with window_end >= today and today <= expected_date <= today + 90 / 365 d",
+                      "n_due_14": f"headline-rule flags whose first playbook step due today or later is due within {ACT_NOW_DAYS} d",
+                      "headline rules": "beats_chance true or an in-house rule; *_all_rules counts every flag",
                       "k_covered / n_viran_fi": "checks with in_viran_set and covered / checks with in_viran_set",
                       "n_beats": "rules with beats_chance = true (lift >= 1.5 and hits > control_max)"},
                   "rules": [{"rule_id": r["rule_id"], "status": r.get("status"), "beats_chance": r.get("beats_chance"),

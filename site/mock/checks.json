@@ -1504,25 +1504,29 @@
    "lead_vs_viran_days": 159
   },
   {
-   "ref": "801953-2025",
+   "ref": "815896-2025",
    "aliases": [
-    "403704-2026",
-    "801953-2025",
-    "cloudia:FI:587581",
-    "hilma:FI:35411_20251203",
-    "hilma:FI:51421_20260612",
-    "ted:FI:403704-2026",
-    "ted:FI:801953-2025"
+    "317106-2026",
+    "75339-2026",
+    "815896-2025",
+    "838317-2025",
+    "cloudia:FI:574626",
+    "hilma:FI:39630_20260201",
+    "hilma:FI:48475_20260508",
+    "ted:FI:317106-2026",
+    "ted:FI:75339-2026",
+    "ted:FI:815896-2025",
+    "ted:FI:838317-2025"
    ],
-   "tender_date": "2025-12-03",
-   "buyer": "Jyväskylän kaupunki",
-   "buyer_id": "0174666-4",
-   "title": "Talousjärjestelmän ja siihen liittyvien palveluiden hankinta Jyväskylän kaupungille",
-   "url": "https://ted.europa.eu/en/notice/-/detail/801953-2025",
+   "tender_date": "2025-12-09",
+   "buyer": "Kauniaisten kaupunki",
+   "buyer_id": "0203026-2",
+   "title": "Kasavuoren koulukeskuksen korvaavan uudisrakennuksen rakentamien ja julkisivun peruskorjaus, kokonaisurakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/815896-2025",
    "in_viran_set": true,
    "viran_first": {
-    "date": "2025-12-03",
-    "notice_ref": "ted:FI:801953-2025",
+    "date": "2025-12-09",
+    "notice_ref": "ted:FI:815896-2025",
     "kind": "call"
    },
    "signals": [],
@@ -1644,19 +1648,20 @@
    "lead_vs_viran_days": 582
   },
   {
-   "ref": "hilma:FI:15802_20190128",
+   "ref": "hilma:FI:159272_20250812",
    "aliases": [
-    "hilma:FI:15802_20190128"
+    "cloudia:FI:569901",
+    "hilma:FI:159272_20250812"
    ],
-   "tender_date": "2019-01-28",
-   "buyer": "Espoon kaupunki",
-   "buyer_id": "0101263-6",
-   "title": "Matinkylän uimahallin uudisrakennus, sähkö- ja tietoteknisten järjestelmien urakka",
-   "url": "https://www.hankintailmoitukset.fi/fi/notice/15802",
+   "tender_date": "2025-08-12",
+   "buyer": "Kuusamon kaupunki",
+   "buyer_id": "0186418-5",
+   "title": "Nissinvaaran koulun keittiön koneiden ja kalusteiden hankinta",
+   "url": "https://www.hankintailmoitukset.fi/fi/public/procurement/110247/notice/159272/overview",
    "in_viran_set": true,
    "viran_first": {
-    "date": "2019-01-28",
-    "notice_ref": "hilma:FI:15802_20190128",
+    "date": "2025-08-12",
+    "notice_ref": "hilma:FI:159272_20250812",
     "kind": "call"
    },
    "signals": [],
@@ -1690,24 +1695,20 @@
    "lead_vs_viran_days": null
   },
   {
-   "ref": "hilma:FI:373_20230928",
+   "ref": "hilma:FI:37724_20200131",
    "aliases": [
-    "147960-2026",
-    "cloudia:FI:473943",
-    "hilma:FI:31562_20251009",
-    "hilma:FI:373_20230928",
-    "hilma:FI:42500_20260303",
-    "ted:FI:147960-2026"
+    "cloudia:FI:280903",
+    "hilma:FI:37724_20200131"
    ],
-   "tender_date": "2023-09-28",
-   "buyer": "Hansel Oy",
-   "buyer_id": "0988084-1",
-   "title": "Erikoiskäyttötietokoneet 2023-2027 (DPS)",
-   "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/363/enotice/373/",
+   "tender_date": "2020-01-31",
+   "buyer": "Pieksämäen kaupunki",
+   "buyer_id": "2048903-4",
+   "title": "Maaselän päiväkoti-koulun käsityökalusteet 280903 / 2020",
+   "url": "https://www.hankintailmoitukset.fi/fi/notice/37724",
    "in_viran_set": true,
    "viran_first": {
-    "date": "2023-09-28",
-    "notice_ref": "hilma:FI:373_20230928",
+    "date": "2020-01-31",
+    "notice_ref": "hilma:FI:37724_20200131",
     "kind": "call"
    },
    "signals": [],
