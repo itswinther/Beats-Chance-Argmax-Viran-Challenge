@@ -255,6 +255,15 @@
   // Flag.tier from the data; until the logic lane writes it, a flag is proven when its rule counts in the
   // headline (summary.headline_rules), else when the rule beats chance.
   const tierOf = (f) => f.tier || "proven"; // Flag.tier (contract default "proven")
+  // "Reach the buyer" (owner Sun 00:50): a link to the contact point the buyer itself published in a public notice.
+  // Nothing is stored or shown from it (no names, no addresses): the supplier reads it at the source. Open channels only.
+  function reachBuyer(f) {
+    const isNotice = (u) => /ted\.europa\.eu\/|hankintailmoitukset\.fi\//.test(u || "");
+    const ed = edgeOf(f);
+    const u = isNotice(f.signal.source_url) ? f.signal.source_url : (ed && isNotice(ed.url) ? ed.url : "");
+    const where = u ? ext(u, "contact point in the public notice ↗") : ext("https://www.hankintailmoitukset.fi/", "the buyer's notices on Hilma ↗");
+    return `${where} <span class="small muted">· open channels only: market consultation and RFI (hankintalaki § 65); no private spec previews (§ 81)</span>`;
+  }
   // "Your edge" (owner Sat 23:45): Flag.edge, the buyer's last competition for the same need. Null = show nothing.
   const edgeOf = (f) => (f && f.edge && (f.edge.sentence || f.edge.source === "inhouse") ? f.edge : null);
   const edgeTag = (f) => { const e = edgeOf(f); return !e ? "" : e.source === "inhouse" ? "never tendered" : e.single_bid ? "1 bid last time" : ""; };
@@ -1289,6 +1298,7 @@
         <dt>What</dt><dd>${tx(f.what)}</dd>
         <dt>Rule</dt><dd>${esc(r.name || f.rule_id)}${demandOf(f.rule_id) ? ` <span class="small muted">· ${esc(demandOf(f.rule_id))}</span>` : ""}</dd>
         <dt>Signal</dt><dd><span class="mono">${fmtDate(f.signal.date)}</span> ${ext(f.signal.source_url, esc(SOURCE_LABEL[f.signal.source_type] || "notice"))}</dd>
+        <dt>Reach the buyer</dt><dd>${reachBuyer(f)}</dd>
       </dl>`;
     const ed = edgeOf(f);
     if (ed) {
