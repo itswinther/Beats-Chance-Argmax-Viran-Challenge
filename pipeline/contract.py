@@ -74,6 +74,7 @@ class Backtest:
     window: str                    # e.g. "-270/+90 days around the predicted date"
     median_lead_days: Optional[float] = None
     evidence_path: str = ""
+    base_rate: Optional[str] = None  # optional comparison in words, e.g. "9.0 % after a normal award"
 
 
 @dataclass
