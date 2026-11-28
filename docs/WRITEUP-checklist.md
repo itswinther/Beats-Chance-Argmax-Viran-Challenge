@@ -3,7 +3,10 @@
 Paste from `docs/WRITEUP.md`: name, tagline, description (The problem … What's next), Maritime section. Cover photo: `docs/cover.png` (Proof tab, first screen).
 
 Before submitting (hub deadline 14:30, hard 15:00):
-- [ ] Team page: unpick **Atenos**, pick **Maritime**, so Viran and Maritime are judged on the main write-up (on Sat 23:10 the hub said Viran was judged on "NOTHING YET").
+- [ ] Keep **Atenos** picked: its own project uses the **main** write-up (owner built both).
+- [ ] **Viran** needs its **separate** write-up (hub: per-challenge write-up for a different project; do NOT switch on "Same project for both"). Paste: title "Argmax · Pre-tender signals", tagline from WRITEUP.md, description =  (plain text, 4,749 of 5,000 characters, includes "How we used Maritime"). On Sat 23:10 the hub said Viran was judged on "NOTHING YET".
+- [ ] **Maritime** is a tool opt-in on the team (already on), not a challenge: its judges read "How we used Maritime" in the Viran write-up.
+- [ ] Then mark Viran (and Atenos) submitted.
 - [ ] Repo link: the repo is **private**. Make it public, or delete the Repo line from Links.
 - [ ] Optional: a short screen recording as the Video link.
 - [ ] Name/tagline alternatives: "Argmax · Reason miner", "Argmax · Signals that beat chance"; "The buyer's own words, turned into rules that beat chance and tell a supplier what to do next."
