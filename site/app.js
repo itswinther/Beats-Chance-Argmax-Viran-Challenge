@@ -590,7 +590,7 @@
   const about = (v) => (v >= 10 ? `about ${commaInt(v)}` : `about ${Number(v).toFixed(1)}`);
   // Found-by tag (BUILD.md item 5).
   function foundTag(r) {
-    if (r.rule_id === "inhouse-law-transition") return { cls: "", text: "hand-built · from miner finding" };
+    if (r.rule_id === "inhouse-law-transition") return { cls: "", text: "hand-built" };
     if (/^mined/i.test(r.found_by || "")) return { cls: "miner", text: "reason miner" };
     if (/rule search/i.test(r.found_by || "") || /^search-/.test(r.rule_id)) return { cls: "rsearch", text: "rule search" };
     return { cls: "", text: "hand-built" };
@@ -731,7 +731,7 @@
         <span class="ct-side"><span class="ct-lift ${beats ? "beats" : ""}">${x1(b.lift)}</span><span class="ct-what ${beats ? "beats" : ""}">${esc(what)}</span></span></a>`;
     }).join("") + `<p class="ct-key"><span class="k-grey"></span>grey: random dates <span class="k-green"></span>green: the rule's real hits</p>` +
       // Round 3 #4: the replay record on the first screen, linked to the Live tab.
-      ((mat) => (mat ? `<a class="ct-replay" href="#live">Replayed every morning since ${fmtDate(mat.from)}: ${int(mat.hits)} of ${int(mat.n)} matured flags were followed by a tender vs ${(100 * mat.chance).toFixed(1)}\u00a0% by chance ›</a>` : ""))(replayMatured((S.watcher || {}).replay));
+      ((mat) => (mat ? `<a class="ct-replay" href="#live">Replayed every morning since ${fmtDate(mat.from)} (inside the backtest period): ${int(mat.hits)} of ${int(mat.n)} matured flags were followed by a tender vs ${(100 * mat.chance).toFixed(1)}\u00a0% by chance ›</a>` : ""))(replayMatured((S.watcher || {}).replay));
   }
 
   function renderEntries() {
@@ -750,7 +750,7 @@
     $("entries").innerHTML = [
       e("#proof/map", `Map of all ${RULES.length} rules: how often and how early`, "× chance against median lead"),
       fn("mined") ? e("#proof/method", "How the rules were found",
-        `${int(fn("mined"))} tenders read → ${int(fn("stated_reason") || 0)} state their reason → ${int(proposed)} rules → ${int(tested.length)} tested → ${int(PROVEN.length)} beat chance`) : "",
+        `${int(fn("mined"))} tenders read → ${int(fn("stated_reason") || 0)} state their reason → ${int(proposed)} rules proposed · ${int(tested.length)} tested → ${int(PROVEN.length)} beat chance, ${int(PROVEN.filter((r) => /^(miner|search)-/.test(r.rule_id)).length)} of them found by the machine`) : "",
       e("#proof/notproven", `Not proven: ${failed.length} tested, not proven · ${untested.length} untested`, r1m && r1m.backtest ? `incl. contract end date ${r1m.backtest.lift.toFixed(2)}×` : ""),
       IDEAS.length ? e("#proof/ideas", `Test a signal idea: ${IDEAS.length} tried tonight, ${ideasOk} beats chance`, "question → rule → held-out verdict") : "",
       pt ? e("#upcoming?seg=ict", `For suppliers: ${int(pt.rows)} ICT contracts on the register plan a tender`, `${esc(eurText(pt.value_eur).replace("million", "M").replace(" M", "M"))} (buyer-filed values) · Upcoming, ICT lens`) : "",

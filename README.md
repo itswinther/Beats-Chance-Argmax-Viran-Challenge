@@ -11,7 +11,7 @@ Every number below links to the file it comes from. `bash verify.sh` recomputes 
 2. **Check a tender yourself**: paste any Finnish TED or Hilma notice number from Viran's set into the big box. You get the first public signal, its date and the buyer's own words, or the rules that were checked and found nothing. "Try one we caught" picks a tender we flagged early.
 3. **Click a rule**: the full IF-THEN, what it was tested against, hits vs the 1,000 random-date draws, the held-out result, the dated cases, and what to tune for fewer false positives or fewer false negatives.
 4. **Upcoming**: what a supplier sees: expected tenders, each with its signal, its rule and a playbook whose every step names its legal basis. One click pushes a flag to HubSpot as a deal (or to a Salesforce import CSV).
-5. **Live agent**: the Maritime watcher's record. We replayed it on every TED publication day since 1.9.2026, each day seeing only that day's notices. The failed-procedure rule's matured flags came true 25 of 80 times (31 %), against 6.3 % by chance.
+5. **Live agent**: the Maritime watcher's record. We replayed it on every TED publication day since 1.9.2026, each day seeing only that day's notices. The failed-procedure rule's matured flags came true 25 of 80 times (31 %), close to its backtest's 35 % (random dates: 6.3 %). Those September flags fall inside the backtest's period, so this shows the agent reproduces the backtest without look-ahead; it is not an independent test. The first new flags mature in December.
 
 ## How it maps to the criteria
 | Criterion | Where | Evidence |
@@ -23,7 +23,7 @@ Every number below links to the file it comes from. `bash verify.sh` recomputes 
 | **Bonus: how a supplier wins** | Supplier lens (e.g. ICT), playbook dated per flag (watch for the market consultation, answer the RFI, line up references, bid/no-bid), HubSpot deal with the source, rule and track record in its note. No private spec previews: every step is legal. | Upcoming tab, `site/serve.py` |
 
 ## Rules that beat chance
-A rule counts as proven if it does at least 1.5× better than its control **and** beats the best of the 1,000 random draws. The current numbers are in `data/derived/rules.json`. On the page, the Proof tab shows the 6 proven rules, the 7 that were tested and not proven (including near misses), and 6 untested candidates.
+A rule counts as proven if it does at least 1.5× better than its control **and** beats the best of the 1,000 random draws. The in-house rule is the one exception: its control is the same buyers' last three seasons (and difference-in-differences against buyers not on the register), because its signal exists only since October 2026. Of the 6 proven rules, 3 were found by the machine (reason miner: cancellation → re-tender; rule search: two PIN sector rules) and 3 were written by hand. The current numbers are in `data/derived/rules.json`. On the page, the Proof tab shows the 6 proven rules, the 7 that were tested and not proven (including near misses), and 6 untested candidates.
 
 ## Run
 ```bash
@@ -39,7 +39,7 @@ bash verify.sh                                    # 10 steps, prints PASS or FAI
 Watcher on Maritime: `watcher/README.md`. Chat commands: `today`, `scan`, `rules`, `status`, `replay status`.
 
 ## Limits, stated plainly
-- Coverage: 53 of 1,169 Finnish tenders in Viran's set (4.5 %) had a proven signal more than 30 days ahead. We only flag what beats chance.
+- Coverage: 53 of 1,169 Finnish calls for tenders in Viran's set published from 1.1.2024 (4.5 %) had a proven signal more than 30 days ahead. We only flag what beats chance.
 - Lead time varies by signal. Failed or cancelled procedures give weeks; prior information notices and the in-house register give months.
 - The title matcher finds about 2 of 3 true re-tenders, for the rule and the random control alike, so lifts are fair and hit rates are lower bounds.
 - Data: TED (reuse under Commission Decision 2011/833/EU), Hilma via Viran's set, State Treasury in-house register. No personal contact data is stored or published.
