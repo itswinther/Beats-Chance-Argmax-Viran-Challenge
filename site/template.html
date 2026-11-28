@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Argmax · Pre-tender signals</title>
+<style>{{STYLE}}</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar">
+    <span class="product">Argmax · Pre-tender signals</span>
+    <nav class="tabs" aria-label="Views">
+      <a class="tab" id="tab-proof" href="#proof">Proof</a>
+      <a class="tab" id="tab-upcoming" href="#upcoming">Upcoming</a>
+    </nav>
+    <span class="asof" id="asof"></span>
+  </header>
+
+  <section class="band" id="band">
+    <div class="band-text">
+      <p class="headline" id="headline">{{HEADLINE}}</p>
+      <p class="figures" id="figures">{{FIGURES}}</p>
+    </div>
+    <form class="check" id="check-form" autocomplete="off" novalidate>
+      <label class="check-label" for="check-input">Check a tender</label>
+      <div class="check-row">
+        <input class="check-input" id="check-input" type="text" spellcheck="false"
+               placeholder="267626-2026 or ted:FI:385220-2026" aria-describedby="check-error">
+        <button class="btn" type="submit">Check</button>
+      </div>
+      <p class="check-error" id="check-error" hidden>Use a TED number like 267626-2026</p>
+      <button class="textbtn" type="button" id="random">Random Finnish tender from Viran's set</button>
+    </form>
+  </section>
+
+  <main class="content" id="content">
+    <section class="view proof" id="view-proof" aria-label="Proof">
+      <div class="region rules-region">
+        <div class="scroll" id="rules-scroll" tabindex="0" aria-label="Rules">
+          <table class="tbl rules" id="rules"></table>
+        </div>
+      </div>
+      <div class="region cases-region" id="cases-region">
+        <h2 class="cases-heading" id="cases-heading"></h2>
+        <div class="scroll" id="cases-scroll">
+          <table class="tbl cases" id="cases"></table>
+          <div class="empty" id="cases-empty" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view upcoming" id="view-upcoming" aria-label="Upcoming" hidden>
+      <div class="filters" id="filters">
+        <input class="search" id="search" type="search" placeholder="Buyer, title or Y-tunnus" aria-label="Search flags">
+        <div class="chips" role="group" aria-label="Window">
+          <button class="chip" type="button" data-window="90">90 days</button>
+          <button class="chip" type="button" data-window="182">6 months</button>
+          <button class="chip" type="button" data-window="365">12 months</button>
+        </div>
+        <select class="select" id="rule-filter" aria-label="Rule"></select>
+        <span class="filter-note" id="filter-note"></span>
+        <span class="count" id="flag-count"></span>
+      </div>
+      <div class="scroll queue" id="flags-scroll">
+        <table class="tbl flags" id="flags"></table>
+        <div class="empty" id="flags-empty" hidden></div>
+      </div>
+    </section>
+
+    <aside class="panel" id="panel" hidden aria-label="Detail">
+      <div class="panel-head">
+        <button class="textbtn back" type="button" id="panel-back">← Back</button>
+        <div class="panel-titles">
+          <span class="panel-kind" id="panel-kind"></span>
+          <h2 class="panel-title" id="panel-title"></h2>
+        </div>
+        <button class="close" type="button" id="panel-close" aria-label="Close">×</button>
+      </div>
+      <div class="panel-stale" id="panel-stale" hidden></div>
+      <div class="panel-body" id="panel-body"></div>
+    </aside>
+  </main>
+</div>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>{{APP}}</script>
+</body>
+</html>

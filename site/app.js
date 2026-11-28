@@ -1,0 +1,738 @@
+// Pre-tender signals page. Brief docs/parallax/brief.md sections 6 and 8. Data: inlined JSON (site/build.py).
+"use strict";
+(() => {
+  const D = JSON.parse(document.getElementById("data").textContent);
+  const S = D.summary || {};
+  const EV = (D.config && D.config.evidence_base) || "../";
+  const TODAY = S.today || new Date().toISOString().slice(0, 10);
+  const RULES = D.rules || [];
+  const CASES = D.cases || [];
+  const FLAGS = D.flags || [];
+  const CHECKS = D.checks || [];
+  const ruleById = new Map(RULES.map((r) => [r.rule_id, r]));
+  const caseById = new Map(CASES.map((c) => [c.case_id, c]));
+  const flagById = new Map(FLAGS.map((f) => [f.flag_id, f]));
+  const casesByRule = new Map();
+  for (const c of CASES) {
+    if (!casesByRule.has(c.rule_id)) casesByRule.set(c.rule_id, []);
+    casesByRule.get(c.rule_id).push(c);
+  }
+  const checkIndex = new Map(); // lowercased ref or alias -> TenderCheck
+  CHECKS.forEach((k) => {
+    for (const a of [k.ref, ...(k.aliases || [])]) if (a) checkIndex.set(String(a).toLowerCase(), k);
+  });
+  // TED-only calls no rule covers come as compact rows (site/data.py split_checks); expand on lookup.
+  const CI = D.checks_index || { rows: [], buyers: [], reasons: [] };
+  const compactRow = new Map(CI.rows.map((r, i) => [String(r[0]).toLowerCase(), i]));
+  const lookup = (key) => {
+    key = String(key).toLowerCase();
+    if (checkIndex.has(key)) return checkIndex.get(key);
+    const i = compactRow.get(key);
+    if (i == null) return null;
+    const [ref, date, bi, title, ri] = CI.rows[i];
+    const [buyer, buyerId] = CI.buyers[bi] || ["", null];
+    return { ref, aliases: [], tender_date: date, buyer, buyer_id: buyerId, title,
+      url: `https://ted.europa.eu/en/notice/-/detail/${ref}`, in_viran_set: false, viran_first: null,
+      signals: [], covered: false, reason_if_not: CI.reasons[ri] || "", lead_vs_viran_days: null };
+  };
+
+  // ------------------------------------------------------------------ helpers
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmtDate = (iso) => {
+    if (!iso) return "";
+    const [y, m, d] = String(iso).slice(0, 10).split("-");
+    return `${Number(d)}.${Number(m)}.${y}`;
+  };
+  const dayNum = (iso) => Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / 864e5;
+  const daysFrom = (a, b) => dayNum(b) - dayNum(a); // b - a
+  const addDays = (iso, n) => new Date((dayNum(iso) + n) * 864e5).toISOString().slice(0, 10);
+  const int = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  const ext = (url, text, cls = "") => url && /^https?:\/\//i.test(url) ? `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${text}</a>` : cls ? `<span class="${cls}">${text}</span>` : text;
+  const evLink = (path, text, cls = "") => path ? `<a class="${cls}" href="${esc(EV + path)}" target="_blank" rel="noopener">${text}</a>` : cls ? `<span class="${cls}">${text}</span>` : text;
+  const mono = (s) => `<span class="mono">${esc(s)}</span>`;
+  const tedUrl = (ref) => {
+    const m = String(ref || "").match(/(\d{1,8}-\d{4})$/);
+    return m ? `https://ted.europa.eu/en/notice/-/detail/${m[1]}` : null;
+  };
+  const nowIso = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  };
+  const isStale = (iso) => iso && daysFrom(String(iso).slice(0, 10), nowIso()) > 7;
+
+  const SOURCE_LABEL = {
+    ted_award_notice: "Award notice",
+    inhouse_register: "In-house register",
+    court_or_authority: "Court ruling",
+    funding_decision: "Funding decision",
+    tender_document: "Tender document",
+    law_or_regulation: "Law",
+    council_or_board: "Council decision",
+    other_public: "Other public source",
+    // PARALLAX-QUESTION: the brief's label list has no entry for these three contract source types.
+    ted_prior_information: "Prior information notice",
+    ted_call_or_cancellation: "Call or cancellation notice",
+    national_notice: "Hilma notice",
+  };
+  const ruleName = (id) => (ruleById.get(id) || {}).name || id;
+
+  // ------------------------------------------------------------------ rule labels
+  function chanceLabel(r) {
+    const b = r.backtest;
+    if (!b) return `<span class="small muted">not backtested</span>`;
+    if (r.beats_chance === true) return `<span class="small beats">beats chance</span>`;
+    if (b.lift < 1) return `<span class="small muted">no better than chance</span>`;
+    return `<span class="small muted">weak</span>`;
+  }
+  function hitsCell(r) {
+    const b = r.backtest;
+    // PARALLAX-QUESTION: the brief says status "candidate" shows "not backtested", but some candidates
+    // carry a backtest in the data; the data wins, so any rule with a backtest shows its figures.
+    if (!b) return chanceLabel(r);
+    return `${evLink(b.evidence_path, `${b.hits} / ${b.n} vs ${b.control_mean.toFixed(1)}`, "num-strong n nowrap")}
+      <div class="nowrap"><span class="mono">${b.lift.toFixed(2)}×</span> ${chanceLabel(r)}</div>`;
+  }
+  const ruleSortKey = (r) => {
+    const b = r.backtest;
+    const group = r.beats_chance === true ? 0 : !b ? 2 : b.lift < 1 ? 3 : 1;
+    return [group, b ? -b.lift : 0, r.rule_id];
+  };
+  const cmp = (a, b) => {
+    for (let i = 0; i < a.length; i++) {
+      if (a[i] < b[i]) return -1;
+      if (a[i] > b[i]) return 1;
+    }
+    return 0;
+  };
+  const SORTED_RULES = [...RULES].sort((a, b) => cmp(ruleSortKey(a), ruleSortKey(b)));
+
+  // ------------------------------------------------------------------ state
+  const state = {
+    tab: "proof",
+    rule: SORTED_RULES.length ? SORTED_RULES[0].rule_id : null,
+    caseSort: { key: "lead", dir: -1 },
+    flagSort: { key: "expected", dir: 1 },
+    window: 365,
+    search: "",
+    ruleFilter: "",
+    panel: null, // {kind, id}
+    actNowDays: (D.config && D.config.act_now_days) || 14,
+    crm: { mode: "csv", reason: location.protocol === "file:" ? "serve.py not running" : "checking serve.py" },
+    crmLocal: new Map(), // flag_id -> CrmState from this session
+  };
+
+  // ------------------------------------------------------------------ top bar
+  function renderStamp() {
+    const parts = [];
+    if (S.ted_as_of) parts.push(`TED snapshot ${fmtDate(S.ted_as_of)}`);
+    if (S.viran_as_of) parts.push(`Viran set ${fmtDate(S.viran_as_of)}`);
+    const stale = isStale(S.ted_as_of) || isStale(S.viran_as_of);
+    const el = $("asof");
+    el.innerHTML = (stale ? "stale · " : "") + parts.map((p) => esc(p).replace(/(\d{1,2}\.\d{1,2}\.\d{4})/, '<span class="mono small">$1</span>')).join(" · ");
+    el.classList.toggle("is-stale", !!stale);
+  }
+
+  // ------------------------------------------------------------------ 6.1 Proof
+  function renderRules() {
+    const t = $("rules");
+    if (!SORTED_RULES.length) {
+      t.innerHTML = "";
+      $("cases-heading").textContent = "";
+      $("cases").innerHTML = "";
+      const e = $("cases-empty");
+      e.hidden = false;
+      e.innerHTML = `<p>No rules built yet. Run <code>python -I pipeline/merge_lanes.py</code>, then <code>python -I site/build.py</code>.</p>`;
+      return;
+    }
+    const rows = SORTED_RULES.map((r) => {
+      const b = r.backtest;
+      const n = (casesByRule.get(r.rule_id) || []).length;
+      return `<tr data-rule="${esc(r.rule_id)}" class="${r.rule_id === state.rule ? "selected" : ""}">
+        <td class="flex col-name"><div class="rule-name">${esc(r.name)}</div>
+          <div class="small muted clamp2" title="${esc(r.logic)}">${esc(r.logic)}</div></td>
+        <td class="flex col-upstream"><div class="small clamp2" title="${esc(r.upstream_source)}">${esc(r.upstream_source)}</div></td>
+        <td class="flex col-foundby"><div class="small clamp2" title="${esc(r.found_by)}">${esc(r.found_by || "—")}</div></td>
+        <td class="fit col-hits">${hitsCell(r)}</td>
+        <td class="fit col-lead">${b && b.median_lead_days != null ? evLink(b.evidence_path, `${int(b.median_lead_days)} d`, "mono n") : '<span class="muted">—</span>'}</td>
+        <td class="fit col-cases"><span class="mono">${n}</span>${b && b.evidence_path ? `<div class="small">${evLink(b.evidence_path, "Evidence")}</div>` : ""}</td>
+      </tr>`;
+    }).join("");
+    t.innerHTML = `<thead><tr>
+        <th class="col-name">Rule</th><th class="col-upstream">Upstream source</th><th class="col-foundby">Found by</th>
+        <th class="fit col-hits">Hits vs chance</th><th class="fit col-lead">Median lead</th><th class="fit col-cases">Cases</th>
+      </tr></thead><tbody>${rows}</tbody>`;
+  }
+
+  function caseRow(c, showVs) {
+    const s = c.signal, t = c.tender;
+    const w = Math.min(120, Math.max(1, Math.round((c.lead_days / 900) * 120)));
+    return `<tr data-case="${esc(c.case_id)}">
+      <td class="flex"><div class="line1"><span class="mono">${fmtDate(s.date)}</span>
+          <span class="small">${ext(s.source_url, esc(SOURCE_LABEL[s.source_type] || "Other public source"))}</span></div>
+        <div class="ell" title="${esc(s.title)}">${esc(s.title)}</div></td>
+      <td class="flex col-tender"><div class="line1"><span class="mono">${fmtDate(t.date)}</span>
+          ${ext(t.url, esc(t.notice_ref), "mono")}</div>
+        <div class="ell" title="${esc(t.buyer)}">${esc(t.buyer)}</div></td>
+      <td class="fit"><span class="num-strong">${int(c.lead_days)} d</span><div class="bar" style="width:${w}px"></div></td>
+      ${showVs ? `<td class="fit">${c.lead_vs_viran_days != null ? `<span class="mono">${int(c.lead_vs_viran_days)} d earlier</span>` : '<span class="muted">—</span>'}</td>` : ""}
+    </tr>`;
+  }
+
+  const foundByLine = (r) => (r.found_by ? `<span class="found-by-line">Found by: ${esc(r.found_by)}</span>` : "");
+
+  function renderCases() {
+    const r = ruleById.get(state.rule);
+    if (!r) return;
+    const list = [...(casesByRule.get(r.rule_id) || [])];
+    const empty = $("cases-empty");
+    const t = $("cases");
+    if (!list.length) {
+      const b = r.backtest;
+      $("cases-heading").innerHTML = `0 dated cases · ${esc(r.name)}` + foundByLine(r);
+      t.innerHTML = "";
+      empty.hidden = false;
+      empty.innerHTML = `<p>No dated cases yet for this rule. ${b ? `Its backtest: <span class="mono">${b.hits}</span> hits in <span class="mono">${b.n}</span>.` : "It has not been backtested yet."}</p>
+        ${b && b.evidence_path ? `<p>${evLink(b.evidence_path, "Evidence")}</p>` : ""}`;
+      return;
+    }
+    empty.hidden = true;
+    const known = list.filter((c) => c.lead_vs_viran_days != null).length;
+    const showVs = known / list.length >= 0.2;
+    const { key, dir } = state.caseSort;
+    const val = (c) => (key === "signal" ? c.signal.date : key === "tender" ? c.tender.date : c.lead_days);
+    list.sort((a, b) => (val(a) < val(b) ? -dir : val(a) > val(b) ? dir : a.case_id < b.case_id ? -1 : 1));
+    $("cases-heading").innerHTML = `${list.length} dated ${list.length === 1 ? "case" : "cases"} · ${esc(r.name)}` +
+      (showVs ? "" : ` <span class="muted"> · first notice before the call known for ${known} of ${list.length} cases</span>`) + foundByLine(r);
+    const arrow = (k) => (key === k ? (dir > 0 ? " ↑" : " ↓") : "");
+    t.innerHTML = `<thead><tr>
+        <th class="sortable col-signal" data-sort="signal">Signal (X)${arrow("signal")}</th>
+        <th class="sortable col-tender" data-sort="tender">Tender (Y)${arrow("tender")}</th>
+        <th class="sortable fit" data-sort="lead">Lead${arrow("lead")}</th>
+        ${showVs ? '<th class="fit">vs Viran</th>' : ""}
+      </tr></thead><tbody>${list.map((c) => caseRow(c, showVs)).join("")}</tbody>`;
+  }
+
+  // ------------------------------------------------------------------ 6.2 Upcoming
+  const crmOf = (f) => state.crmLocal.get(f.flag_id) || f.crm || { status: "none" };
+  const nextStep = (f) => [...(f.playbook || [])].sort((a, b) => (a.due < b.due ? -1 : 1)).find((s) => s.due >= TODAY) || null;
+  const inWindow = (f, days) => f.window_end >= TODAY && f.expected_date <= addDays(TODAY, days);
+  const WINDOW_NAME = { 90: "90 days", 182: "6 months", 365: "12 months" };
+
+  function visibleFlags() {
+    const q = state.search.trim().toLowerCase();
+    return FLAGS.filter((f) => inWindow(f, state.window))
+      .filter((f) => !state.ruleFilter || f.rule_id === state.ruleFilter)
+      .filter((f) => !q || [f.buyer, f.buyer_id, f.what].some((v) => v && String(v).toLowerCase().includes(q)));
+  }
+
+  function crmCell(f) {
+    const c = crmOf(f);
+    const id = esc(f.flag_id);
+    if (c.status === "pushed") return ext(c.deal_url, `In HubSpot · ${esc(c.stage || "Signal")}`);
+    if (c.status === "queued") return `<span class="muted">Queued (offline)</span>`;
+    if (c.status === "adding") return `<button class="btn" type="button" disabled>Adding…</button>`;
+    if (c.status === "failed") return `<span class="error">Failed: ${esc(c.error || "unknown")}</span> <button class="btn" type="button" data-crm="${id}">Retry</button>`;
+    return `<button class="btn" type="button" data-crm="${id}">${state.crm.mode === "hubspot" ? "Add to HubSpot" : "Add to CRM CSV"}</button>`;
+  }
+
+  function dueText(due) {
+    const n = daysFrom(TODAY, due);
+    return n <= state.actNowDays ? `<span class="act-now nowrap">due in ${n} d</span>` : `<span class="nowrap">due <span class="num-strong">${fmtDate(due)}</span></span>`;
+  }
+
+  function renderUpcoming() {
+    const all = visibleFlags();
+    // Act-now threshold (brief 12, project addition 1): colour at most about a quarter of the rows.
+    const within = (d) => all.filter((f) => { const s = nextStep(f); return s && daysFrom(TODAY, s.due) <= d; }).length;
+    state.actNowDays = all.length && within(14) / all.length > 0.25 ? 7 : 14;
+    const flagRules = [...new Set(FLAGS.map((f) => f.rule_id))];
+    const visRules = new Set(all.map((f) => f.rule_id));
+    const ruleConstant = flagRules.length === 1 || (visRules.size <= 1 && all.length > 0);
+    const notes = [];
+    if (flagRules.length === 1) notes.push(`All flags from: ${esc(ruleName(flagRules[0]))}`);
+    if (state.actNowDays === 7) notes.push("highlight: due within 7 days");
+    const computed = S.flags_computed_at || (FLAGS[0] && FLAGS[0].computed_at);
+    if (computed && isStale(computed)) notes.push(`<span class="stale">Flags computed ${fmtDate(computed)}</span>`);
+    notes.push(state.crm.mode === "hubspot" ? "CRM: HubSpot" : `CRM: CSV mode (${esc(state.crm.reason)})`);
+    $("filter-note").innerHTML = notes.join(" · ");
+    $("flag-count").textContent = `${all.length} ${all.length === 1 ? "flag" : "flags"}`;
+    for (const ch of document.querySelectorAll(".chip")) ch.setAttribute("aria-pressed", String(+ch.dataset.window === state.window));
+    const sel = $("rule-filter");
+    sel.innerHTML = `<option value="">All rules</option>` + flagRules.map((id) => `<option value="${esc(id)}">${esc(ruleName(id))}</option>`).join("");
+    sel.value = state.ruleFilter;
+    sel.hidden = flagRules.length <= 1;
+
+    const { key, dir } = state.flagSort;
+    const val = (f) => (key === "buyer" ? f.buyer.toLowerCase() : key === "next" ? ((nextStep(f) || {}).due || "9999") : f.expected_date);
+    all.sort((a, b) => (val(a) < val(b) ? -dir : val(a) > val(b) ? dir : a.flag_id < b.flag_id ? -1 : 1));
+
+    const empty = $("flags-empty");
+    const t = $("flags");
+    if (!all.length) {
+      t.innerHTML = "";
+      empty.hidden = false;
+      const inWin = FLAGS.filter((f) => inWindow(f, state.window)).length;
+      // PARALLAX-QUESTION: the brief has no text for "search or rule filter matches nothing"; this one says so plainly.
+      empty.innerHTML = !FLAGS.length ? "<p>No live rule has fired yet.</p>" :
+        inWin ? `<p>No flags in the next ${WINDOW_NAME[state.window]} match this search or rule.</p>` :
+        `<p>No tenders expected in the next ${WINDOW_NAME[state.window]}. Widen the window:</p>
+         <p class="chips">${[90, 182, 365].map((w) => `<button class="chip" type="button" data-window="${w}" aria-pressed="${w === state.window}">${WINDOW_NAME[w]}</button>`).join("")}</p>`;
+      return;
+    }
+    empty.hidden = true;
+    const arrow = (k) => (key === k ? (dir > 0 ? " ↑" : " ↓") : "");
+    const rows = all.map((f) => {
+      const s = nextStep(f);
+      const act = s && daysFrom(TODAY, s.due) <= state.actNowDays;
+      return `<tr data-flag="${esc(f.flag_id)}">
+        <td class="fit"><span class="num-strong">≈ ${fmtDate(f.expected_date)}</span>
+          <div class="mono small muted">${fmtDate(f.window_start)} – ${fmtDate(f.window_end)}</div></td>
+        <td class="flex w-buyer"><div class="ell" title="${esc(f.buyer)}">${esc(f.buyer)}</div>${f.buyer_id ? `<div class="mono small">${esc(f.buyer_id)}</div>` : ""}</td>
+        <td class="flex w-what"><div class="ell" title="${esc(f.what)}">${esc(f.what)}</div></td>
+        ${ruleConstant ? "" : `<td class="flex col-rule w-rule"><div class="ell" title="${esc(ruleName(f.rule_id))}">${esc(ruleName(f.rule_id))}</div></td>`}
+        <td class="fit"><span class="mono">${fmtDate(f.signal.date)}</span> ${ext(f.signal.source_url, "notice", "small")}</td>
+        <td class="flex w-next${act ? " act-now-cell" : ""}">${s ? `<div class="ell" title="${esc(s.step)}">${esc(s.step)}</div><div class="due">${dueText(s.due)}</div>` : '<span class="muted">—</span>'}</td>
+        <td class="fit cell-crm" data-crmcell="${esc(f.flag_id)}">${crmCell(f)}</td>
+      </tr>`;
+    }).join("");
+    t.innerHTML = `<colgroup><col><col class="w-buyer"><col class="w-what">${ruleConstant ? "" : '<col class="col-rule">'}<col><col><col></colgroup>
+      <thead><tr>
+        <th class="sortable fit" data-fsort="expected">Expected tender${arrow("expected")}</th>
+        <th class="sortable w-buyer" data-fsort="buyer">Buyer${arrow("buyer")}</th>
+        <th class="w-what">What</th>
+        ${ruleConstant ? "" : '<th class="col-rule">Rule</th>'}
+        <th class="fit">Signal</th>
+        <th class="sortable w-next" data-fsort="next">Next step${arrow("next")}</th>
+        <th class="fit">CRM</th>
+      </tr></thead><tbody>${rows}</tbody>`;
+  }
+
+  // ------------------------------------------------------------------ CRM
+  const CSV_HUBSPOT = ["Deal name", "Deal stage", "Close date", "Amount", "Description", "Next step",
+    "signal_id", "signal_rule", "signal_date", "signal_source_url", "tender_window_start", "tender_window_end",
+    "buyer_y_tunnus", "signal_quote", "rule_track_record", "last_tender_url"];
+  const CSV_SF = ["Name", "StageName", "CloseDate", "Amount", "NextStep", "Description"];
+
+  function trackRecord(r) {
+    const b = r && r.backtest;
+    if (!b) return "";
+    return `${b.hits} / ${b.n} vs ${b.control_mean.toFixed(1)} by chance (${b.lift.toFixed(2)}×)` +
+      (b.median_lead_days != null ? ` · median lead ${Math.round(b.median_lead_days)} d` : "");
+  }
+  function lastTenderUrl(f) {
+    const past = (f.past_case_ids || []).map((id) => caseById.get(id)).filter(Boolean).sort((a, b) => (a.tender.date < b.tender.date ? 1 : -1));
+    return past.length ? past[0].tender.url : "";
+  }
+  function dealFields(f) {
+    const r = ruleById.get(f.rule_id);
+    const s = nextStep(f);
+    const quote = f.signal.quote && f.signal.quote_verified === true ? f.signal.quote : "";
+    return [
+      ["dealname", `${f.buyer} · ${f.what}`.slice(0, 120)],
+      ["dealstage", "Signal"],
+      ["closedate", f.expected_date],
+      ["amount", f.value_eur != null ? String(f.value_eur) : ""],
+      ["description", `${f.basis} ${r ? r.logic : ""}`.trim()],
+      ["hs_next_step", s ? `${s.step} by ${fmtDate(s.due)}` : ""],
+      ["signal_id", f.flag_id],
+      ["signal_rule", r ? r.name : f.rule_id],
+      ["signal_date", f.signal.date],
+      ["signal_source_url", f.signal.source_url],
+      ["tender_window_start", f.window_start],
+      ["tender_window_end", f.window_end],
+      ["buyer_y_tunnus", f.buyer_id || ""],
+      ["signal_quote", quote],
+      ["rule_track_record", trackRecord(r)],
+      ["last_tender_url", lastTenderUrl(f)],
+    ];
+  }
+  const csvCell = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+  function download(name, text) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["﻿" + text], { type: "text/csv;charset=utf-8" }));
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  function csvDownload(f) {
+    const v = Object.fromEntries(dealFields(f));
+    const hub = [v.dealname, v.dealstage, v.closedate, v.amount, v.description, v.hs_next_step,
+      v.signal_id, v.signal_rule, v.signal_date, v.signal_source_url, v.tender_window_start, v.tender_window_end,
+      v.buyer_y_tunnus, v.signal_quote, v.rule_track_record, v.last_tender_url];
+    const desc = [v.description, `Rule: ${v.signal_rule}`, v.signal_quote ? `Quote: ${v.signal_quote}` : "",
+      `Signal: ${v.signal_source_url}`, `Window: ${v.tender_window_start} .. ${v.tender_window_end}`,
+      v.rule_track_record ? `Track record: ${v.rule_track_record}` : "", v.last_tender_url ? `Last tender: ${v.last_tender_url}` : ""]
+      .filter(Boolean).join("\n");
+    const sf = [v.dealname, "Prospecting", v.closedate, v.amount, v.hs_next_step.slice(0, 255), desc];
+    const safe = f.flag_id.replace(/[^\w-]+/g, "_");
+    download(`hubspot_import_${safe}.csv`, CSV_HUBSPOT.map(csvCell).join(",") + "\r\n" + hub.map(csvCell).join(",") + "\r\n");
+    download(`salesforce_opportunities_${safe}.csv`, CSV_SF.map(csvCell).join(",") + "\r\n" + sf.map(csvCell).join(",") + "\r\n");
+  }
+  function refreshCrm(flagId) {
+    const f = flagById.get(flagId);
+    for (const el of document.querySelectorAll(`[data-crmcell="${CSS.escape(flagId)}"]`)) el.innerHTML = crmCell(f);
+  }
+  async function crmAction(flagId) {
+    const f = flagById.get(flagId);
+    if (!f) return;
+    if (state.crm.mode !== "hubspot") { csvDownload(f); return; }
+    state.crmLocal.set(flagId, { status: "adding" });
+    refreshCrm(flagId);
+    try {
+      const res = await fetch("/api/crm/push", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ flag_id: flagId }) });
+      const c = await res.json();
+      state.crmLocal.set(flagId, c && c.status ? c : { status: "failed", error: "HubSpot unreachable" });
+    } catch (e) {
+      state.crmLocal.set(flagId, { status: "failed", error: "HubSpot unreachable" });
+    }
+    refreshCrm(flagId);
+  }
+  async function crmHealth() {
+    if (location.protocol === "file:") return;
+    try {
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 1500);
+      const res = await fetch("/api/health", { signal: ctl.signal });
+      clearTimeout(timer);
+      const h = await res.json();
+      if (h && h.crm === "ready") state.crm = { mode: "hubspot", reason: "" };
+      else state.crm = { mode: "csv", reason: h && h.crm === "no key" ? "HubSpot key missing" : "HubSpot unreachable" };
+    } catch (e) {
+      state.crm = { mode: "csv", reason: "serve.py not running" };
+    }
+    render();
+  }
+
+  // ------------------------------------------------------------------ 6.3 panel
+  const sec = (n, title, body) => `<section class="psec"><div class="psec-n">${n}</div><div class="psec-body"><h3 class="psec-title">${title}</h3>${body}</div></section>`;
+  const strongNums = (text) => esc(text).replace(/(\d{1,2}\.\d{1,2}\.\d{4}|\d{1,8}-\d{4}|\d+)/g, '<span class="num-strong">$1</span>');
+
+  function timeline(events) {
+    events.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.order - b.order));
+    return `<ol class="timeline">${events.map((e) => `<li><span class="mk ${e.notice ? "notice" : ""}" aria-hidden="true"></span>
+      <div class="tl-line"><span class="mono">${fmtDate(e.date)}</span><span>${e.label}</span>${e.link || ""}</div>
+      ${e.sub ? `<div class="small muted">${e.sub}</div>` : ""}</li>`).join("")}</ol>`;
+  }
+
+  function tenderSection(t) {
+    return `<dl class="kv">
+      <dt>Ref</dt><dd>${ext(t.url, esc(t.ref), "mono")}</dd>
+      <dt>Buyer</dt><dd>${esc(t.buyer)}${t.buyer_id ? ` <span class="mono">${esc(t.buyer_id)}</span>` : ""}</dd>
+      <dt>Title</dt><dd>${esc(t.title)}</dd>
+      <dt>Published</dt><dd class="mono">${fmtDate(t.date)}</dd>
+      ${t.in_viran_set == null ? "" : `<dt>In Viran's set</dt><dd>${t.in_viran_set ? "yes" : "no"}</dd>`}
+    </dl>`;
+  }
+
+  // Shape used by both Check result and Case.
+  function traceSections(t, signals, viranFirst, leadVsViran) {
+    const ev = signals.map((s) => ({
+      date: s.date, order: 0, notice: false,
+      label: `${esc(ruleName(s.rule_id))}: ${esc(s.title)}`, link: ext(s.source_url, "source", "small"),
+    }));
+    const viranIsCall = viranFirst && viranFirst.date === t.date && (viranFirst.kind === "call" || !viranFirst.kind);
+    if (viranFirst && !viranIsCall) {
+      ev.push({ date: viranFirst.date, order: 1, notice: true,
+        label: `First notice in Viran's data${viranFirst.kind ? ` (${esc(viranFirst.kind === "PIN" ? "PIN" : viranFirst.kind)})` : ""}`,
+        link: viranFirst.notice_ref ? ext(tedUrl(viranFirst.notice_ref), esc(viranFirst.notice_ref), "mono") : "" });
+    }
+    ev.push({ date: t.date, order: 2, notice: true,
+      label: `Call for tenders${viranIsCall ? " (first notice in Viran's data)" : ""}`, link: ext(t.url, esc(t.ref), "mono") });
+    let lead = "";
+    if (signals.length) {
+      const first = signals.reduce((a, b) => (a.date <= b.date ? a : b));
+      lead = `<p class="lead-sentence">Public <span class="num-strong">${int(first.lead_days)}</span> days before the tender` +
+        (viranFirst && viranFirst.date < t.date && leadVsViran != null ? `, <span class="num-strong">${int(leadVsViran)}</span> days before the first notice in Viran's data` : "") + "</p>";
+    }
+    return { timeline: timeline(ev), lead };
+  }
+
+  function whySection(signals, t) {
+    return signals.map((s) => {
+      const r = ruleById.get(s.rule_id) || {};
+      const q = s.quote && s.quote_verified === true
+        ? `<blockquote class="quote">${esc(s.quote)}</blockquote><p class="small">Quote checked against the source · ${ext(s.source_url, "source")}</p>` : "";
+      return `<div><p class="heading">${esc(r.name || s.rule_id)}</p>
+        <p>${esc(r.logic || "")}</p>
+        <p>Here: signal public <span class="mono">${fmtDate(s.date)}</span>, call for tenders <span class="mono">${fmtDate(t.date)}</span>: <span class="mono">${int(s.lead_days)}</span> days.</p>
+        ${q}</div>`;
+    }).join("");
+  }
+
+  function liveTodaySection(ruleIds) {
+    return [...new Set(ruleIds)].map((id) => {
+      const n = FLAGS.filter((f) => f.rule_id === id && inWindow(f, 365)).length;
+      return `<p><span class="mono">${n}</span> upcoming ${n === 1 ? "tender" : "tenders"} flagged by ${esc(ruleName(id))}</p>
+        <p><a href="#upcoming/rule/${encodeURIComponent(id)}">Show in Upcoming</a></p>`;
+    }).join("");
+  }
+
+  function coverageLine() {
+    return `Rules cover <span class="mono">${int(S.k_covered || 0)}</span> of <span class="mono">${int(S.n_viran_fi || 0)}</span> Finnish tenders in Viran's set.`;
+  }
+
+  function panelCheck(input) {
+    const res = check(input);
+    if (res.error) return null;
+    if (res.notFinnish) {
+      return { kind: "Tender check", title: esc(res.ref), body: sec(1, "Not in our data", `<p>Rules cover Finnish buyers only. ${ext(tedUrl(res.ref), `Open ${esc(res.ref)} on TED`)}</p>`) };
+    }
+    if (!res.check) {
+      return { kind: "Tender check", title: esc(res.ref), body: sec(1, "Not in our data",
+        `<p>We have no notice <span class="mono">${esc(res.ref)}</span> in the TED snapshot (Finnish buyers, 2023-2026) or Viran's set.</p>
+         ${tedUrl(res.ref) ? `<p>${ext(tedUrl(res.ref), `Open ${esc(res.ref)} on TED`)}</p>` : ""}`) };
+    }
+    const k = res.check;
+    const t = { ref: k.ref, url: k.url, buyer: k.buyer, buyer_id: k.buyer_id, title: k.title, date: k.tender_date, in_viran_set: k.in_viran_set };
+    const signals = k.covered ? k.signals : [];
+    const tr = traceSections(t, signals, k.viran_first, k.lead_vs_viran_days);
+    let body = sec(1, "Tender", tenderSection(t));
+    if (signals.length) {
+      body += sec(2, "Timeline", tr.timeline + tr.lead);
+      body += sec(3, "Why", whySection(signals, t));
+      body += sec(4, "Same rule, live today", liveTodaySection(signals.map((s) => s.rule_id)));
+    } else {
+      body += sec(2, "Timeline", tr.timeline + `<p class="lead-sentence">No rule gave a signal before this tender.</p>
+        ${k.reason_if_not ? `<p>${esc(k.reason_if_not)}</p>` : ""}<p>${coverageLine()}</p>`);
+    }
+    return { kind: "Tender check", title: `${esc(k.ref)} · ${esc(k.buyer)}`, body };
+  }
+
+  function panelCase(id) {
+    const c = caseById.get(id);
+    if (!c) return null;
+    const t = { ref: c.tender.notice_ref, url: c.tender.url, buyer: c.tender.buyer, buyer_id: c.tender.buyer_id, title: c.tender.title, date: c.tender.date, in_viran_set: null };
+    const sig = { rule_id: c.rule_id, date: c.signal.date, source_url: c.signal.source_url, title: c.signal.title,
+      quote: c.signal.quote, quote_verified: c.signal.quote_verified, lead_days: c.lead_days };
+    const vf = c.viran_earliest_date ? { date: c.viran_earliest_date, notice_ref: null, kind: null } : null;
+    const tr = traceSections(t, [sig], vf, c.lead_vs_viran_days);
+    const body = sec(1, "Tender", tenderSection(t)) +
+      sec(2, "Timeline", tr.timeline + tr.lead) +
+      sec(3, "Why", whySection([sig], t)) +
+      sec(4, "Link", `<p>${esc(c.link_reason || "—")}</p>`) +
+      sec(5, "Evidence", `<p>${evLink(c.evidence_path, esc(c.evidence_path), "mono")}</p>`);
+    return { kind: "Case", title: `${esc(c.tender.notice_ref)} · ${esc(c.tender.buyer)}`, body };
+  }
+
+  function panelFlag(id) {
+    const f = flagById.get(id);
+    if (!f) return null;
+    const r = ruleById.get(f.rule_id) || {};
+    const b = r.backtest;
+    let body = sec(1, "Why flagged", `<p class="why-flagged">${strongNums(f.basis)}</p>
+      <p>Rule: ${esc(r.logic || f.rule_id)}</p>
+      <p class="small muted">Expected tender ≈ ${mono(fmtDate(f.expected_date))}</p>
+      <p class="small muted">Window ${mono(`${fmtDate(f.window_start)} – ${fmtDate(f.window_end)}`)}</p>
+      <p class="small muted">${esc(r.name || "")}</p>`);
+    const q = f.signal.quote && f.signal.quote_verified === true;
+    let n = 2;
+    if (q) body += sec(n++, "Quote", `<blockquote class="quote">${esc(f.signal.quote)}</blockquote>
+      <p class="small">Quote checked against the source · <span class="mono">${fmtDate(f.signal.date)}</span> · ${ext(f.signal.source_url, "source")}</p>`);
+    const past = (f.past_case_ids || []).map((cid) => caseById.get(cid)).filter(Boolean);
+    body += sec(n++, "Track record", `<p>${b ? `${evLink(b.evidence_path, `${b.hits} / ${b.n} vs ${b.control_mean.toFixed(1)}`, "mono n")} by chance (<span class="mono">${b.lift.toFixed(2)}×</span>)` +
+        (b.median_lead_days != null ? ` · median lead <span class="mono">${int(b.median_lead_days)} d</span>` : "") +
+        (b.evidence_path ? ` · ${evLink(b.evidence_path, "Evidence")}` : "") : "Not backtested yet."}</p>
+      <p>Same buyer, same need, before:</p>
+      ${past.length ? `<ul class="past">${past.map((c) => `<li><span class="mono">${fmtDate(c.signal.date)}</span> ${ext(c.signal.source_url, "signal", "small")} → <span class="mono">${fmtDate(c.tender.date)}</span> ${ext(c.tender.url, esc(c.tender.notice_ref), "mono")}</li>`).join("")}</ul>`
+        : `<p class="muted">No earlier cycle for this buyer in our data.</p>`}`);
+    const steps = [...(f.playbook || [])].sort((a, c) => (a.due < c.due ? -1 : 1));
+    const nx = nextStep(f);
+    body += sec(n++, "Playbook", `<ol class="playbook">${steps.map((s) => {
+      const st = s.due < TODAY ? "window passed" : s === nx ? "next" : "later";
+      const act = s === nx && daysFrom(TODAY, s.due) <= state.actNowDays;
+      return `<li><span class="${st === "next" ? "step-next" : st === "window passed" ? "muted" : ""}">${esc(s.step)}</span>
+        <span class="nowrap">${act ? `<span class="num-strong act-now">${fmtDate(s.due)}</span> <span class="act-now">due in ${daysFrom(TODAY, s.due)} d</span>` : `<span class="${st === "next" ? "num-strong" : "mono"}">${fmtDate(s.due)}</span>`} · <span class="${st === "next" ? "heading" : "muted small"}">${st}</span></span>
+        ${s.legal_basis ? `<span class="small muted basis">${esc(s.legal_basis)}</span>` : ""}</li>`;
+    }).join("")}</ol>`);
+    const fields = dealFields(f);
+    body += sec(n++, "CRM", `<div data-crmcell="${esc(f.flag_id)}">${crmCell(f)}</div>
+      <p class="label">${state.crm.mode === "hubspot" ? "Will create in HubSpot:" : "Will create in HubSpot (CSV import):"}</p>
+      <dl class="kv">${fields.map(([k, v]) => `<dt class="mono">${k}</dt><dd>${/url$/.test(k) && v ? ext(v, esc(v)) : /date|_start|_end|signal_id|tunnus/.test(k) ? `<span class="mono">${esc(v)}</span>` : esc(v) || '<span class="muted">—</span>'}</dd>`).join("")}</dl>`);
+    return { kind: "Flag", title: `${esc(f.buyer)} · ${esc(f.what)}`, body, stale: isStale(f.computed_at) ? `Computed ${fmtDate(f.computed_at)}: dates may have moved` : "" };
+  }
+
+  function renderPanel() {
+    const p = $("panel");
+    if (!state.panel) { p.hidden = true; return; }
+    const { kind, id } = state.panel;
+    const v = kind === "check" ? panelCheck(id) : kind === "case" ? panelCase(id) : panelFlag(id);
+    const out = v || { kind: kind === "check" ? "Tender check" : kind === "case" ? "Case" : "Flag", title: esc(id),
+      body: `<p>Nothing found for <span class="mono">${esc(id)}</span>.</p><p><button class="btn" type="button" data-close>Close</button></p>` };
+    $("panel-kind").textContent = out.kind;
+    $("panel-title").innerHTML = out.title;
+    $("panel-body").innerHTML = out.body;
+    $("panel-body").scrollTop = 0;
+    $("panel-stale").hidden = !out.stale;
+    $("panel-stale").textContent = out.stale || "";
+    p.hidden = false;
+  }
+
+  // ------------------------------------------------------------------ check(ref)
+  function check(text) {
+    let s = String(text || "").trim();
+    if (!s) return { error: true };
+    const url = s.match(/ted\.europa\.eu\/.*?(\d{1,8}-\d{4})/i);
+    if (url) s = url[1];
+    let m = s.match(/^(\d{1,8})-(\d{4})$/);
+    if (m) {
+      const ref = `${+m[1]}-${m[2]}`;
+      return { ref, check: lookup(ref) || lookup(`ted:fi:${ref}`) || lookup(`ted:${ref}`) };
+    }
+    m = s.match(/^ted:([a-z]{2,3}):(\d{1,8})-(\d{4})$/i);
+    if (m) {
+      const ref = `${+m[2]}-${m[3]}`;
+      if (m[1].toUpperCase() !== "FI") return { ref: s, notFinnish: true };
+      return { ref, check: lookup(s) || lookup(ref) };
+    }
+    if (/^hilma:fi:\S+$/i.test(s)) {
+      return { ref: s, check: lookup(s) };
+    }
+    return { error: true };
+  }
+
+  function runCheck(text) {
+    const res = check(text);
+    const err = $("check-error");
+    const input = $("check-input");
+    if (res.error) {
+      err.hidden = false;
+      input.setAttribute("aria-invalid", "true");
+      return;
+    }
+    err.hidden = true;
+    input.removeAttribute("aria-invalid");
+    const h = `#check/${encodeURIComponent(String(text).trim())}`;
+    if (location.hash === h) { parseHash(); render(); } else location.hash = h;
+  }
+
+  // ------------------------------------------------------------------ routing
+  function parseHash() {
+    const h = decodeURIComponent(location.hash.replace(/^#/, ""));
+    const [head, ...rest] = h.split("/");
+    const tail = rest.join("/");
+    state.panel = null;
+    if (head === "upcoming") {
+      state.tab = "upcoming";
+      if (rest[0] === "rule" && rest[1]) state.ruleFilter = rest.slice(1).join("/");
+    } else if (head === "flag" && tail) {
+      state.tab = "upcoming";
+      state.panel = { kind: "flag", id: tail };
+    } else if (head === "case" && tail) {
+      state.tab = "proof";
+      const c = caseById.get(tail);
+      if (c) state.rule = c.rule_id;
+      state.panel = { kind: "case", id: tail };
+    } else if (head === "check" && tail) {
+      state.panel = { kind: "check", id: tail };
+      const inp = $("check-input");
+      if (document.activeElement !== inp) inp.value = tail;
+    } else {
+      state.tab = "proof";
+      if (rest[0] === "rule" && rest[1] && ruleById.has(rest.slice(1).join("/"))) state.rule = rest.slice(1).join("/");
+    }
+  }
+  function baseHash() {
+    return state.tab === "upcoming" ? (state.ruleFilter ? `#upcoming/rule/${encodeURIComponent(state.ruleFilter)}` : "#upcoming")
+      : `#proof/rule/${encodeURIComponent(state.rule || "")}`;
+  }
+  function closePanel() {
+    if (state.panel) location.hash = baseHash();
+  }
+
+  function render() {
+    $("view-proof").hidden = state.tab !== "proof";
+    $("view-upcoming").hidden = state.tab !== "upcoming";
+    $("tab-proof").toggleAttribute("aria-current", false);
+    $("tab-upcoming").toggleAttribute("aria-current", false);
+    $(state.tab === "proof" ? "tab-proof" : "tab-upcoming").setAttribute("aria-current", "page");
+    if (state.tab === "proof") { renderRules(); renderCases(); } else renderUpcoming();
+    renderPanel();
+  }
+
+  // ------------------------------------------------------------------ events
+  window.addEventListener("hashchange", () => { parseHash(); render(); });
+
+  $("check-form").addEventListener("submit", (e) => { e.preventDefault(); runCheck($("check-input").value); });
+  $("random").addEventListener("click", () => {
+    // Uniform over every entry in Viran's set, covered or not (brief 6.0; acceptance "Random is unbiased").
+    const pool = CHECKS.filter((k) => k.in_viran_set === true);
+    if (!pool.length) return;
+    const k = pool[Math.floor(Math.random() * pool.length)];
+    $("check-input").value = k.ref;
+    runCheck(k.ref);
+  });
+
+  $("rules").addEventListener("click", (e) => {
+    if (e.target.closest("a")) return;
+    const tr = e.target.closest("tr[data-rule]");
+    if (!tr) return;
+    location.hash = `#proof/rule/${encodeURIComponent(tr.dataset.rule)}`;
+    if (matchMedia("(max-width: 640px)").matches) setTimeout(() => $("cases-region").scrollIntoView({ block: "start" }), 0);
+  });
+  $("rules-scroll").addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    e.preventDefault();
+    const i = SORTED_RULES.findIndex((r) => r.rule_id === state.rule);
+    const j = Math.max(0, Math.min(SORTED_RULES.length - 1, i + (e.key === "ArrowDown" ? 1 : -1)));
+    location.hash = `#proof/rule/${encodeURIComponent(SORTED_RULES[j].rule_id)}`;
+    setTimeout(() => { const tr = $("rules").querySelector("tr.selected"); if (tr) tr.scrollIntoView({ block: "nearest" }); }, 0);
+  });
+  $("cases").addEventListener("click", (e) => {
+    const th = e.target.closest("th[data-sort]");
+    if (th) {
+      const k = th.dataset.sort;
+      state.caseSort = state.caseSort.key === k ? { key: k, dir: -state.caseSort.dir } : { key: k, dir: k === "lead" ? -1 : 1 };
+      renderCases();
+      return;
+    }
+    if (e.target.closest("a")) return;
+    const tr = e.target.closest("tr[data-case]");
+    if (tr) location.hash = `#case/${encodeURIComponent(tr.dataset.case)}`;
+  });
+
+  $("search").addEventListener("input", (e) => { state.search = e.target.value; renderUpcoming(); });
+  $("rule-filter").addEventListener("change", (e) => { state.ruleFilter = e.target.value; location.hash = baseHash(); });
+  $("view-upcoming").addEventListener("click", (e) => {
+    const chip = e.target.closest("[data-window]");
+    if (chip) { state.window = +chip.dataset.window; renderUpcoming(); return; }
+    const th = e.target.closest("th[data-fsort]");
+    if (th) {
+      const k = th.dataset.fsort;
+      state.flagSort = state.flagSort.key === k ? { key: k, dir: -state.flagSort.dir } : { key: k, dir: 1 };
+      renderUpcoming();
+      return;
+    }
+    const crm = e.target.closest("[data-crm]");
+    if (crm) { crmAction(crm.dataset.crm); return; }
+    if (e.target.closest("a, .cell-crm")) return;
+    const tr = e.target.closest("tr[data-flag]");
+    if (tr) location.hash = `#flag/${encodeURIComponent(tr.dataset.flag)}`;
+  });
+  $("panel").addEventListener("click", (e) => {
+    const crm = e.target.closest("[data-crm]");
+    if (crm) { crmAction(crm.dataset.crm); return; }
+    if (e.target.closest("[data-close]")) closePanel();
+  });
+  $("panel-close").addEventListener("click", closePanel);
+  $("panel-back").addEventListener("click", closePanel);
+  // A click outside the panel closes it, unless it opens another item or uses the band controls.
+  document.addEventListener("click", (e) => {
+    if (!state.panel) return;
+    if (e.target.closest("#panel, #band, .topbar, tr[data-case], tr[data-flag], tr[data-rule], a, button, input, select, th")) return;
+    closePanel();
+  });
+  document.addEventListener("keydown", (e) => {
+    const typing = /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement && document.activeElement.tagName);
+    if (e.key === "/" && !typing) { e.preventDefault(); $("check-input").focus(); $("check-input").select(); }
+    else if (e.key === "Escape" && state.panel) { closePanel(); }
+  });
+
+  // ------------------------------------------------------------------ start
+  renderStamp();
+  if (!location.hash) history.replaceState(null, "", "#proof");
+  parseHash();
+  render();
+  crmHealth();
+})();

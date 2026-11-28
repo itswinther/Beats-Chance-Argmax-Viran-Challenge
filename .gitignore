@@ -31,3 +31,6 @@ data/ted/probe/
 
 # Playwright MCP snapshots
 .playwright-mcp/
+
+# Generated page (built by site/build.py from data/derived)
+site/index.html
