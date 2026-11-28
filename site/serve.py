@@ -169,6 +169,11 @@ def note_html(f: dict, data: Data) -> str:
     a = lambda u, t: f'<a href="{e(u)}">{e(t)}</a>'  # noqa: E731
     parts = [f"<p><strong>Why flagged:</strong> {e(f['basis'])}</p>",
              f"<p><strong>Rule:</strong> {e(r.get('name', f['rule_id']))}: {e(r.get('logic', ''))}</p>"]
+    # "Your edge" (owner Sat 23:45): the buyer's last competition for the same need, when the data has one.
+    ed = f.get("edge") or {}
+    if ed.get("sentence"):
+        parts.append(f"<p><strong>Your edge:</strong> {e(ed['sentence'])}"
+                     + (f" ({a(ed['url'], ed.get('ref') or ed['url'])})" if ed.get("url") else "") + "</p>")
     if f["signal"].get("quote") and f["signal"].get("quote_verified") is True:
         parts.append(f"<blockquote>{e(f['signal']['quote'])}</blockquote><p>Source: "
                      f"{a(f['signal']['source_url'], f['signal']['source_url'])} ({fmt_d(f['signal']['date'])})</p>")

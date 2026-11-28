@@ -474,6 +474,8 @@ def summarize(rules, cases, flags, checks, today: dt.date, src: Path) -> dict:
         "hero_crm_candidates": crm_cands,
         # Owner fix Sat 22:45: proven PIN flags older than 270 d moved to watch (pipeline/flags.py late_pin).
         "late_pin": ((_ev(f"evidence/flags-{computed[-1]}.json") or {}).get("late_pin") if computed else None),
+        # Owner fix Sat 23:45: "your edge" coverage (pipeline/flags.py add_edges / edge_counts).
+        "edge": ((_ev(f"evidence/flags-{computed[-1]}.json") or {}).get("edge") if computed else None),
         # Finding 8: the headline leads with the strong number: "6 rules beat chance (of 18 tested)".
         "n_rules_tested": len(tested),
         "n_rules_candidate": n_cand,

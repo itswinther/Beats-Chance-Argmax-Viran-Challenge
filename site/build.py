@@ -197,6 +197,9 @@ def page_json(d: dict) -> str:
                 index[key] = len(steps)
                 steps.append(list(key))
             pb.append([index[key], st["due"]])
+        # Page size: the page shows only these Flag.edge keys (serve.py and the CRM read the full flags.json).
+        if f.get("edge"):
+            f = {**f, "edge": {k: f["edge"].get(k) for k in ("source", "ref", "url", "date", "winner", "single_bid", "sentence")}}
         flags.append({**f, "playbook": pb})
     payload["flags"], payload["playbook_steps"] = flags, steps
     s = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))

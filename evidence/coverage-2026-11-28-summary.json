@@ -1,5 +1,5 @@
 {
- "run_at": "2026-11-28T23:22:16",
+ "run_at": "2026-11-28T23:47:10",
  "command": ".venv/Scripts/python.exe -I site/data.py (called by site/build.py on every build)",
  "inputs": [
   "data/derived/rules.json",
@@ -164,6 +164,37 @@
     "rule search-pin-in-it-and-software-same-field": 67,
     "tier proven": 414
    }
+  },
+  "edge": {
+   "proven": {
+    "flags": 414,
+    "with_edge": 178,
+    "single_bid": 2,
+    "by_source": {
+     "failed_award": 141,
+     "award": 18,
+     "inhouse": 19
+    },
+    "with_bids_known": 94,
+    "with_winner": 21
+   },
+   "watch": {
+    "flags": 1185,
+    "with_edge": 963,
+    "single_bid": 126,
+    "by_source": {
+     "award": 963
+    },
+    "with_bids_known": 564,
+    "with_winner": 68
+   },
+   "definition": "Owner fix Sat 23:45 (\"your edge\"): per flag, the public award record that shows why it is winnable. rerun-failed: the failed award notice itself; miner-rerun: the cancelled procedure; PIN rules: the buyer's latest earlier award with a similar title (title-stem Jaccard >= 0.5, before the PIN); award-signal rules (expiry, search award rules): the signal award itself; in-house register: the in-house provider, never tendered.",
+   "data": [
+    "evidence/backtest-rerun-2026-11-28/input_can_results.json",
+    "evidence/backtest-retender-variants-2026-11-28/input_can_values.json",
+    "data/viran/notices.parquet (awards)",
+    "data/ted/probe/can_*.json"
+   ]
   },
   "n_rules_tested": 13,
   "n_rules_candidate": 13,

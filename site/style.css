@@ -718,3 +718,9 @@ a.case:hover { background: var(--surface); }
 .ct-replay { display: block; margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--border); font-size: 12px; color: var(--ink-2); text-decoration: none; }
 .ct-replay:hover { color: var(--accent); }
 .replay-tbl td.flex .ell { white-space: normal; overflow: visible; }
+
+/* Your edge (owner Sat 23:45) */
+.edge-pill { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 500; }
+.flags .edge-pill { font-size: 11px; padding: 0 7px; margin-right: 4px; }
+.edge-box { margin-bottom: 16px; padding: 10px 14px; border: 1px solid var(--accent); border-radius: 10px; background: var(--accent-soft); }
+.edge-box > * + * { margin-top: 4px; }

@@ -1,5 +1,5 @@
 {
- "run_at": "2026-11-28T23:21:58",
+ "run_at": "2026-11-28T23:41:27",
  "today": "2026-11-28",
  "command": ".venv/Scripts/python.exe -I pipeline/flags.py --today 2026-11-28",
  "inputs": [
@@ -37,7 +37,7 @@
   "scripts/backtest/fitout.py",
   "scripts/search/rulelang.py"
  ],
- "inputs_sha256": "f7acc96bb63def6aa8fcc49df54c01333e943dd0cd2d7462d745a738aaf4f75e",
+ "inputs_sha256": "abb50301cd36c5bd0d160bed5d2ab2c604909e564b96c5fbfb25a0a17952e596",
  "timing_from_evidence": {
   "retender-1m: median call date - stated end (d)": -69.5,
   "retender-title: median call date - stated end (d)": -74,
@@ -77,6 +77,22 @@
   "dedupe: retender-1m flag dropped, same notice as rerun-failed": 8,
   "dedupe: retender-title flag dropped, same notice as rerun-failed": 63,
   "dedupe: search-pin-in-it-and-software-same-field flag dropped, same notice as search-pin-in-consulting-and-social": 5,
+  "edge: cycle-recurring: none": 69,
+  "edge: fitout-new-building: none": 20,
+  "edge: fitout-small-buyer: none": 11,
+  "edge: inhouse-law-transition: found": 19,
+  "edge: inhouse-law-transition: none": 2,
+  "edge: inhouse-provider-privatised: none": 5,
+  "edge: miner-rerun: found": 14,
+  "edge: pin-to-cn: found": 22,
+  "edge: pin-to-cn: none": 235,
+  "edge: rerun-failed: found": 127,
+  "edge: retender-1m: found": 1221,
+  "edge: retender-title: found": 2660,
+  "edge: retender-title: none": 381,
+  "edge: search-pin-in-consulting-and-social: none": 11,
+  "edge: search-pin-in-it-and-software-same-field: found": 6,
+  "edge: search-pin-in-it-and-software-same-field: none": 75,
   "expiry: awards with a stated end": 6317,
   "expiry: call already published": 60,
   "expiry: discontinuation notice (sent to rerun-failed)": 228,
@@ -233,6 +249,37 @@
    "rule search-pin-in-it-and-software-same-field": 67,
    "tier proven": 414
   }
+ },
+ "edge": {
+  "proven": {
+   "flags": 414,
+   "with_edge": 178,
+   "single_bid": 2,
+   "by_source": {
+    "failed_award": 141,
+    "award": 18,
+    "inhouse": 19
+   },
+   "with_bids_known": 94,
+   "with_winner": 21
+  },
+  "watch": {
+   "flags": 1185,
+   "with_edge": 963,
+   "single_bid": 126,
+   "by_source": {
+    "award": 963
+   },
+   "with_bids_known": 564,
+   "with_winner": 68
+  },
+  "definition": "Owner fix Sat 23:45 (\"your edge\"): per flag, the public award record that shows why it is winnable. rerun-failed: the failed award notice itself; miner-rerun: the cancelled procedure; PIN rules: the buyer's latest earlier award with a similar title (title-stem Jaccard >= 0.5, before the PIN); award-signal rules (expiry, search award rules): the signal award itself; in-house register: the in-house provider, never tendered.",
+  "data": [
+   "evidence/backtest-rerun-2026-11-28/input_can_results.json",
+   "evidence/backtest-retender-variants-2026-11-28/input_can_values.json",
+   "data/viran/notices.parquet (awards)",
+   "data/ted/probe/can_*.json"
+  ]
  },
  "steps": {
   "proven": {

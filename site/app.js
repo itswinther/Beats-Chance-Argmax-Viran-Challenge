@@ -255,6 +255,10 @@
   // Flag.tier from the data; until the logic lane writes it, a flag is proven when its rule counts in the
   // headline (summary.headline_rules), else when the rule beats chance.
   const tierOf = (f) => f.tier || "proven"; // Flag.tier (contract default "proven")
+  // "Your edge" (owner Sat 23:45): Flag.edge, the buyer's last competition for the same need. Null = show nothing.
+  const edgeOf = (f) => (f && f.edge && (f.edge.sentence || f.edge.source === "inhouse") ? f.edge : null);
+  const edgeTag = (f) => { const e = edgeOf(f); return !e ? "" : e.source === "inhouse" ? "never tendered" : e.single_bid ? "1 bid last time" : ""; };
+  const uncontested = (f) => !!edgeTag(f);
   const showWindowOnly = (f) => tierOf(f) === "watch" || (ruleById.get(f.rule_id) || {}).status === "candidate";
   const strengthText = (f) => ruleStrength(ruleById.get(f.rule_id), tierOf(f)).text;
   const TIER_NAME = { proven: "Proven rules", watch: "Watch list", all: "All" };
@@ -329,6 +333,7 @@
     const m = matcher(state.search.trim());
     return FLAGS.filter((f) => inWindow(f, windowDays) && inTier(f))
       .filter((f) => !state.ruleFilter || f.rule_id === state.ruleFilter)
+      .filter((f) => !state.uncontested || uncontested(f))
       .filter((f) => [f.buyer, f.buyer_id, f.what].some(m));
   }
 
@@ -514,6 +519,9 @@
       ch.innerHTML = `${WINDOW_NAME[w]} <span class="mono">${int(visibleFlags(w).length)}</span>`;
     }
     for (const ch of document.querySelectorAll("#filters [data-tier]")) ch.setAttribute("aria-pressed", String(ch.dataset.tier === state.tier));
+    const unc = $("uncontested");
+    unc.hidden = !FLAGS.some(uncontested);
+    unc.setAttribute("aria-pressed", String(!!state.uncontested));
     const sel = $("rule-filter");
     sel.innerHTML = `<option value="">All rules</option>` + flagRules.map((id) => `<option value="${esc(id)}">${esc(ruleName(id))}</option>`).join("");
     sel.value = state.ruleFilter;
@@ -556,7 +564,7 @@
       return `<tr data-flag="${esc(f.flag_id)}">
         <td class="fit">${when}</td>
         <td class="flex w-buyer"><div class="ell" title="${esc(f.buyer)}">${esc(f.buyer)}</div></td>
-        <td class="flex w-what"><div class="ell" title="${esc(f.what)}">${esc(f.what)}</div></td>
+        <td class="flex w-what"><div class="ell" title="${esc(f.what)}">${edgeTag(f) ? `<span class="pill edge-pill">${edgeTag(f)}</span> ` : ""}${esc(f.what)}</div></td>
         <td class="flex w-next${act ? " act-now-cell" : ""}">${s ? `<div class="next-line"><span class="ell" title="${esc(s.step)}">${esc(s.step)}</span>${due}</div>` : '<span class="muted">No step ahead</span>'}</td>
       </tr>`;
     }).join("");
@@ -947,7 +955,7 @@
       ["dealstage", "Signal"],
       ["closedate", f.expected_date],
       ["amount", f.value_eur != null ? String(f.value_eur) : ""],
-      ["description", `${f.basis} ${r ? r.logic : ""}`.trim()],
+      ["description", `${f.basis} ${r ? r.logic : ""}${edgeOf(f) && edgeOf(f).sentence ? ` Your edge: ${edgeOf(f).sentence}` : ""}`.trim()],
       ["hs_next_step", s ? `${s.step} by ${fmtDate(s.due)}` : ""],
       ["signal_id", f.flag_id],
       ["signal_rule", r ? r.name : f.rule_id],
@@ -1282,6 +1290,13 @@
         <dt>Rule</dt><dd>${esc(r.name || f.rule_id)}${demandOf(f.rule_id) ? ` <span class="small muted">· ${esc(demandOf(f.rule_id))}</span>` : ""}</dd>
         <dt>Signal</dt><dd><span class="mono">${fmtDate(f.signal.date)}</span> ${ext(f.signal.source_url, esc(SOURCE_LABEL[f.signal.source_type] || "notice"))}</dd>
       </dl>`;
+    const ed = edgeOf(f);
+    if (ed) {
+      const lead = ed.source === "inhouse" && !ed.sentence ? `Never tendered: bought from ${esc(ed.winner || "an in-house company")} in-house.` : "";
+      body += `<div class="edge-box"><p class="heading">Your edge${edgeTag(f) ? ` <span class="pill edge-pill">${edgeTag(f)}</span>` : ""}</p>
+        ${lead ? `<p>${lead}</p>` : ""}${ed.sentence ? `<p>${tx(ed.sentence)}</p>` : ""}
+        ${ed.url ? `<p class="small">${ext(ed.url, `${esc(ed.source === "inhouse" ? "State Treasury register" : ed.ref || "source notice")}${ed.date ? ` · ${fmtDate(ed.date)}` : ""} ↗`)}</p>` : ""}</div>`;
+    }
     body += sec(1, "Why flagged", `<p class="why-flagged">${strongNums(f.basis)}<span class="sep"> · </span>${strengthTag(r, tierOf(f))}</p>${fTrack}
       <p>Rule: ${tx(r.logic || f.rule_id)}</p>
       ${showWindowOnly(f) ? "" : `<p>Expected tender ≈ <span class="num-strong">${fmtDate(f.expected_date)}</span>${f.expected_basis ? `: ${tx(f.expected_basis)}` : ""}</p>`}
@@ -1481,6 +1496,7 @@
     if (e.target.closest("#flags-more")) { state.flagLimit += 50; renderUpcoming(); return; }
     const chip = e.target.closest("[data-window]");
     if (chip) { state.window = +chip.dataset.window; state.flagLimit = 50; renderUpcoming(); return; }
+    if (e.target.closest("#uncontested")) { state.uncontested = !state.uncontested; state.flagLimit = 50; renderUpcoming(); return; }
     const tierBtn = e.target.closest("[data-tier]");
     if (tierBtn) { state.tier = tierBtn.dataset.tier; state.flagLimit = 50; renderUpcoming(); return; }
     const th = e.target.closest("th[data-fsort]");

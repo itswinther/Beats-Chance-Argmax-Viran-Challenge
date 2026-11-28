@@ -153,6 +153,12 @@ class Flag:
     # "watch": lead time only, no proven timing (e.g. contract-expiry rules after the fair control); owner decision Sat 13:25.
     tier: Literal["proven", "watch"] = "proven"
     expected_basis: str = ""   # one plain sentence: how expected_date was derived, e.g. "median of past hits after today"
+    # "Your edge" (owner Sat 23:45, bonus): the buyer's last competition for the same need, from public award data.
+    # None when no such record. Keys: source ("award" | "failed_award" | "inhouse"), ref, url, date (ISO),
+    # title, winner (str | None), bids (int | None), value_eur (float | None), single_bid (bool),
+    # sentence (one plain sentence built only from these fields, e.g. "Last time (TED 123-2024, 3.5.2024):
+    # 1 bid, won by X, EUR 250,000: uncontested.").
+    edge: Optional[dict] = None
 
 
 @dataclass

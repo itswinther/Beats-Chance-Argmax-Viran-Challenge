@@ -154,6 +154,148 @@ LATE_PIN_RULES = ("pin-to-cn", "search-pin-in-it-and-software-same-field", "sear
 PIN_LEADS = {}  # rule -> (lead days of its backtest hits, evidence file); search rules fill it in search_flags
 
 
+EDGE_RESULTS = "evidence/backtest-rerun-2026-11-28/input_can_results.json"      # TED BT-142 / BT-759 / BT-760
+EDGE_VALUES = "evidence/backtest-retender-variants-2026-11-28/input_can_values.json"  # TED BT-161 total value
+PIN_RULES_EDGE = ("pin-to-cn", "search-pin-in-it-and-software-same-field", "search-pin-in-consulting-and-social")
+
+
+def _eur(v) -> str:
+    return f"EUR {v:,.0f}".replace(",", " ")
+
+
+def edge_data():
+    """Local public award data, no API calls: TED award results (bids per lot, winner chosen or not) and total values
+    from the rule lane's committed TED extracts; Viran's notices.parquet awards (winner company, tenders received,
+    value) for Hilma and TED award notices. Returns (facts by notice number / Viran ref, buyer -> earlier awards)."""
+    import duckdb
+    from engine import core_title, d, stems
+    facts = {}
+    res = json.loads((ROOT / EDGE_RESULTS).read_text(encoding="utf-8"))["rows"]
+    val = {r["publication-number"]: r for r in json.loads((ROOT / EDGE_VALUES).read_text(encoding="utf-8"))["rows"]}
+    for r in res:
+        n, t = r.get("BT-759-LotResult") or [], r.get("BT-760-LotResult") or []
+        if len(n) == len(t):
+            bids = [int(x) for x, k in zip(n, t) if k == "tenders" and str(x).isdigit()]
+        else:
+            bids = [int(n[0])] if n and len(set(n)) == 1 and str(n[0]).isdigit() else []
+        v = val.get(r["publication-number"]) or {}
+        value = float(v["BT-161-NoticeResult"]) if v.get("BT-161-NoticeResult") and v.get(
+            "BT-161-NoticeResult-Currency") == "EUR" else None
+        facts[r["publication-number"]] = {"src": "TED", "date": r["publication-date"][:10], "bids": bids,
+                                          "status": list(r.get("BT-142-LotResult") or []), "value": value, "winners": []}
+    con = duckdb.connect()
+    by_buyer = collections.defaultdict(list)
+    for ref, pub, bid, title, url_, aw in con.execute(
+            "select notice_ref, published_at::date, buyer_id, title, url, awards from read_parquet(?) where country = ? "
+            "and notice_type = 'award' and published_at is not null",
+            [(ROOT / "data/viran/notices.parquet").as_posix(), "FI"]).fetchall():
+        key = ref.split(":")[-1] if ref.startswith("ted:") else ref
+        win = sorted({a["company"] for a in aw or [] if a.get("company")})
+        tr = [int(a["tenders_received"]) for a in aw or [] if a.get("tenders_received") is not None]
+        vs = [a["value"] for a in aw or [] if a.get("value")]
+        f = facts.setdefault(key, {"src": "TED" if ref.startswith("ted:") else "Hilma", "date": pub.isoformat(),
+                                   "bids": [], "status": [], "value": None, "winners": []})
+        f["winners"] = win
+        f["bids"] = f["bids"] or tr
+        f["value"] = f["value"] or (sum(vs) if vs else None)
+        f.setdefault("url", url_)
+        if bid and not ref.startswith("ted:"):
+            by_buyer[bid].append((pub, key, title or "", stems(core_title(title) or title or ""), url_))
+    for name in ("can_2023_2025", "can_2026"):
+        for n in ted(name):
+            t = core_title(n.get("notice-title"))
+            if not t:
+                continue
+            for b in set(n.get("buyer-identifier") or []):
+                by_buyer[b].append((d(n["publication-date"]), n["publication-number"], t, stems(t), None))
+    return facts, by_buyer
+
+
+def edge_of(key, f: dict | None, source: str, title: str, url_: str) -> dict | None:
+    """The edge dict (contract Flag.edge) from one notice's facts; the sentence uses only these fields."""
+    if not f:
+        return None
+    bids = f["bids"]
+    nb = min(bids) if bids else None
+    win = f["winners"]
+    failed = source == "failed_award"
+    single = bool(bids) and not failed and min(bids) == 1
+    d_ = dt.date.fromisoformat(f["date"])
+    parts = []
+    if bids:
+        lo, hi = min(bids), max(bids)
+        parts.append(f"{lo} bid{'s' if lo != 1 else ''}" if lo == hi else f"{lo}-{hi} bids per lot")
+    if win and not failed:
+        parts.append(f"won by {win[0]}" + (f" and {len(win) - 1} other{'s' if len(win) > 2 else ''}" if len(win) > 1 else ""))
+    if f["value"]:
+        parts.append(_eur(f["value"]))
+    head = (f"Failed procedure ({f['src']} {key}, {fmt_d(d_)}): a lot closed with no winner" if failed else
+            f"Last time ({f['src']} {key}, {fmt_d(d_)})" + (": " if parts else ""))
+    body = (", " + ", ".join(parts)) if failed and parts else ", ".join(parts) if not failed else ""
+    if not failed and not parts:
+        return None
+    sent = head + body + (": uncontested." if single else ".")
+    return {"source": source, "ref": key, "url": url_, "date": f["date"], "title": title,
+            "winner": (win[0] if win and not failed else None), "bids": nb, "value_eur": f["value"],
+            "single_bid": single, "sentence": sent}
+
+
+def add_edges(flags: list, counts) -> None:
+    """Owner fix Sat 23:45 ("your edge"): per flag, the public award record that shows why it is winnable.
+    rerun-failed: the failed award notice itself; miner-rerun: the cancelled procedure; PIN rules: the buyer's latest
+    earlier award with a similar title (title-stem Jaccard >= 0.5, before the PIN); award-signal rules (expiry,
+    search award rules): the signal award itself; in-house register: the in-house provider, never tendered."""
+    from engine import jacc, stems, url
+    facts, by_buyer = cached("edge_data", edge_data)
+    for f in flags:
+        rid, key = f["rule_id"], f["flag_id"].split(":", 1)[1]
+        e = None
+        if rid == "rerun-failed":
+            e = edge_of(key, facts.get(key), "failed_award", f["what"], url(key))
+        elif rid == "miner-rerun":
+            fx = facts.get(key)
+            sd = dt.date.fromisoformat(f["signal"]["date"])
+            e = edge_of(key, fx, "failed_award", f["what"], f["signal"]["source_url"]) if fx else {
+                "source": "failed_award", "ref": key, "url": f["signal"]["source_url"], "date": f["signal"]["date"],
+                "title": f["what"], "winner": None, "bids": None, "value_eur": None, "single_bid": False,
+                "sentence": f"Cancelled procedure ({key}, {fmt_d(sd)}): no contract."}
+        elif rid in PIN_RULES_EDGE and f.get("buyer_id"):
+            st, sd = stems(f["what"] or ""), dt.date.fromisoformat(f["signal"]["date"])
+            prev = sorted((a for a in by_buyer.get(f["buyer_id"], []) if a[0] < sd and jacc(st, a[3]) >= 0.5),
+                          key=lambda a: a[0], reverse=True)
+            for a in prev:
+                e = edge_of(a[1], facts.get(a[1]), "award", a[2], a[4] or url(a[1]))
+                if e:
+                    break
+        elif f["signal"]["source_type"] == "ted_award_notice" and f["signal"]["title"].startswith("Award notice"):
+            e = edge_of(key, facts.get(key), "award", f["what"], url(key))
+            if e:
+                e["sentence"] = e["sentence"].replace("Last time", "Current contract", 1)
+        elif f["flag_id"] in REG_META:
+            m = REG_META[f["flag_id"]]
+            e = {"source": "inhouse", "ref": key, "url": f["signal"]["source_url"], "date": f["signal"]["date"],
+                 "title": f["what"], "winner": m["inhouse_provider"], "bids": None, "value_eur": f["value_eur"],
+                 "single_bid": False,
+                 "sentence": f"In-house: bought from {m['inhouse_provider']} without a tender"
+                             + (f", {_eur(f['value_eur'])}" if f["value_eur"] else "") + "."}
+        f["edge"] = e
+        counts[f"edge: {rid}: {'found' if e else 'none'}"] += 1
+
+
+def edge_counts(flags: list) -> dict:
+    out = {}
+    for t in ("proven", "watch"):
+        fs = [f for f in flags if f["tier"] == t]
+        es = [f["edge"] for f in fs if f.get("edge")]
+        out[t] = {"flags": len(fs), "with_edge": len(es), "single_bid": sum(1 for e in es if e["single_bid"]),
+                  "by_source": dict(collections.Counter(e["source"] for e in es)),
+                  "with_bids_known": sum(1 for e in es if e["bids"] is not None),
+                  "with_winner": sum(1 for e in es if e["winner"])}
+    out["definition"] = " ".join(add_edges.__doc__.split())
+    out["data"] = [EDGE_RESULTS, EDGE_VALUES, "data/viran/notices.parquet (awards)", "data/ted/probe/can_*.json"]
+    return out
+
+
 def late_pin(flags: list, today: dt.date, counts, timing_used) -> None:
     """Owner-approved fix (Sat 22:45): a proven flag of a PIN rule whose PIN is more than LATE_PIN_DAYS old moves to the
     watch tier (kept in flags.json, out of the proven headline), with the share of the rule's own past hits that came
@@ -427,6 +569,7 @@ def build(today: dt.date, derived: Path = DERIVED):
             counts[f"dedupe: {f.rule_id} flag dropped, same notice as {fs[0].rule_id}"] += 1
     out = [dataclasses.asdict(f) for f in kept]
     late_pin(out, today, counts, timing_used)
+    add_edges(out, counts)
     # Default order (finding 7): by expected date, not by the next step's due date (57 flags shared one due date).
     out.sort(key=lambda f: (f["expected_date"], f["flag_id"]))
     write_segments(out, flag_cpvs, cases, load)
@@ -1033,6 +1176,7 @@ def main() -> int:
           "headline_before": summary_counts(flags, today),
           "headline_after": summary_counts(flags, today, only=set(head), tier="proven"),
           "late_pin": late_pin_counts,
+          "edge": edge_counts(flags),
           "steps": step_counts(flags, today),
           "default_order": "expected_date, then flag_id (finding 7: not the next step's due date)",
           "crm_demo_candidates": crm_candidates(flags, today)}
