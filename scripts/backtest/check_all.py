@@ -13,7 +13,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import build_lane  # noqa: E402
 
-SCRIPTS = ["title_retender.py", "retender_variants.py", "rerun.py", "pin_to_cn.py"]
+SCRIPTS = ["title_retender.py", "retender_variants.py", "rerun.py", "pin_to_cn.py", "fitout.py"]
 
 
 def main():
@@ -25,8 +25,10 @@ def main():
         out = p.communicate()[0].strip()
         print(f"{s}: {out.splitlines()[-1] if out else ''}" if p.returncode == 0 else f"{s} FAILED:\n{out}")
         bad += p.returncode != 0
-    lane = json.loads(build_lane.LANE.read_text(encoding="utf-8"))
-    rules = {r["rule_id"]: r for r in lane["rules"]}
+    rules = {}
+    for path in build_lane.LANES.values():
+        if path.exists():
+            rules.update({r["rule_id"]: r for r in json.loads(path.read_text(encoding="utf-8"))["rules"]})
     for spec in build_lane.RULES:
         r = rules.get(spec["rule_id"])
         if not r:
@@ -34,8 +36,8 @@ def main():
             bad += 1
             continue
         p = build_lane.load_primary(spec)
-        for k in ("n", "hits", "control_mean", "median_lead_days"):
-            if r["backtest"][k] != p[k]:
+        for k in ("n", "hits", "control_mean", "median_lead_days", "base_rate", "control_max"):
+            if r["backtest"].get(k) != p.get(k):
                 print(f"lane: {spec['rule_id']} backtest.{k} = {r['backtest'][k]} but evidence says {p[k]}")
                 bad += 1
     if not bad:

@@ -58,6 +58,8 @@ def load_signals():
         if not t or not r or r.get("procedure-type") not in PROC_TYPES:
             continue
         cls = classify(r)
+        if t.lower().lstrip().startswith(("keskeytysilmoitus", "keskeytetty")):
+            cls = "failed"  # a discontinuation notice is a failed procedure whatever the lot fields say
         if not cls:
             continue
         pub = d(n["publication-date"])

@@ -14,7 +14,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import DERIVED, ROOT  # noqa: E402
-from contract import Backtest, Case, Rule, Signal, Tender  # noqa: E402
+from contract import (PLAYBOOK_STEPS, Backtest, Case, CheckSignal, CrmState, Flag,  # noqa: E402
+                      PlaybookStep, Rule, Signal, Tender, TenderCheck)
 
 
 def build(cls, d: dict, where: str, errors: list[str]):
@@ -40,15 +41,63 @@ def date(s: str, where: str, errors: list[str]):
         return None
 
 
+def check_flags_and_checks(rules: dict, errors: list[str]) -> None:
+    """Validate flags.json and checks.json when they exist (page data, brief section 10)."""
+    fp, kp = DERIVED / "flags.json", DERIVED / "checks.json"
+    if fp.exists():
+        for i, f in enumerate(json.loads(fp.read_text(encoding="utf-8")).get("flags", [])):
+            f = dict(f)
+            w = f"flag[{i}] {f.get('flag_id')}"
+            f["signal"] = build(Signal, f.get("signal", {}), f"{w}.signal", errors)
+            f["crm"] = build(CrmState, f.get("crm", {}), f"{w}.crm", errors)
+            steps = [build(PlaybookStep, s, f"{w}.playbook", errors) for s in f.get("playbook", [])]
+            f["playbook"] = steps
+            flag = build(Flag, f, w, errors)
+            if not flag:
+                continue
+            if flag.rule_id not in rules:
+                errors.append(f"{w}: rule_id {flag.rule_id!r} not in rules.json")
+            for s in steps:
+                if s and s.step not in PLAYBOOK_STEPS:
+                    errors.append(f"{w}: playbook step not in the allowed list: {s.step!r}")
+            a, e, b = (date(flag.window_start, w, errors), date(flag.expected_date, w, errors),
+                       date(flag.window_end, w, errors))
+            if a and e and b and not a <= e <= b:
+                errors.append(f"{w}: expected_date outside its window")
+    if kp.exists():
+        for i, k in enumerate(json.loads(kp.read_text(encoding="utf-8")).get("checks", [])):
+            k = dict(k)
+            w = f"check[{i}] {k.get('ref')}"
+            k["signals"] = [build(CheckSignal, s, f"{w}.signal", errors) for s in k.get("signals", [])]
+            chk = build(TenderCheck, k, w, errors)
+            if not chk:
+                continue
+            y = date(chk.tender_date, w, errors)
+            if chk.covered != bool(chk.signals):
+                errors.append(f"{w}: covered={chk.covered} but {len(chk.signals)} signals")
+            for s in chk.signals:
+                x = s and date(s.date, w, errors)
+                if x and y and (not x < y or s.lead_days != (y - x).days):
+                    errors.append(f"{w}: signal {s.date} vs tender {chk.tender_date}: bad order or lead_days")
+                if s and s.quote and s.quote_verified is not True:
+                    errors.append(f"{w}: unverified quote")
+            if len(errors) > 30:
+                return
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--min-cases", type=int, default=1)
+    ap.add_argument("--dir", default=None, help="folder with rules/cases/flags/checks JSON (default data/derived; site/mock for mock data)")
     args = ap.parse_args()
+    global DERIVED
+    if args.dir:
+        DERIVED = (ROOT / args.dir).resolve()
     errors: list[str] = []
     rp, cp = DERIVED / "rules.json", DERIVED / "cases.json"
     for p in (rp, cp):
         if not p.exists():
-            print(f"missing {p.relative_to(ROOT)}: the rule lane writes it")
+            print(f"missing {p}: the rule lane writes it")
             return 1
     rules_raw = json.loads(rp.read_text(encoding="utf-8")).get("rules", [])
     cases_raw = json.loads(cp.read_text(encoding="utf-8")).get("cases", [])
@@ -62,6 +111,13 @@ def main() -> int:
         if not rule:
             continue
         rules[rule.rule_id] = rule
+        if len(rule.name) > 60:
+            errors.append(f"rule {rule.rule_id}: name is {len(rule.name)} chars, max 60 (brief section 10)")
+        if rule.beats_chance is not None:
+            b = rule.backtest
+            want = bool(b and b.lift >= 1.5 and b.control_max is not None and b.hits > b.control_max)
+            if rule.beats_chance != want:
+                errors.append(f"rule {rule.rule_id}: beats_chance={rule.beats_chance} but lift/control_max say {want}")
         if rule.status in ("backtested", "live"):
             b = rule.backtest
             if b is None:
@@ -98,6 +154,8 @@ def main() -> int:
             errors.append(f"{w}: evidence_path {case.evidence_path!r} not found")
         if not errors:
             n_ok += 1
+
+    check_flags_and_checks(rules, errors)
 
     if len(cases_raw) < args.min_cases:
         errors.append(f"only {len(cases_raw)} cases, need at least {args.min_cases}")

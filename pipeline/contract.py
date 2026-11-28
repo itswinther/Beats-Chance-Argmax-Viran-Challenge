@@ -76,6 +76,7 @@ class Backtest:
     median_lead_days: Optional[float] = None
     evidence_path: str = ""
     base_rate: Optional[str] = None  # optional comparison in words, e.g. "9.0 % after a normal award"
+    control_max: Optional[float] = None  # highest hit count over the random-date draws
 
 
 @dataclass
@@ -89,3 +90,87 @@ class Rule:
     backtest: Optional[Backtest] = None
     playbook: list[str] = field(default_factory=list)  # what a supplier does, in order
     case_ids: list[str] = field(default_factory=list)
+    found_by: str = ""             # "Mined from 27 tender documents" | "Hand-built from Act 519/2026"
+    beats_chance: Optional[bool] = None  # lift >= 1.5 and hits > control_max; None if not backtested
+    # name: max 60 characters (check_cases.py enforces it)
+
+
+# ---- Page and CRM types (brief docs/parallax/brief.md section 10) ----
+
+PLAYBOOK_STEPS = {
+    # step text -> legal basis. The only steps allowed (brief section 10).
+    "Request the current contract, award decision and comparison table":
+        "julkisuuslaki § 14: decision within 2 weeks; not available from municipal companies (hankintalaki § 138)",
+    "Set a Hilma alert on this buyer and check its procurement plan": "public notices",
+    "Watch for the market consultation or PIN and register when it opens": "hankintalaki § 65: open to all suppliers",
+    "Answer the RFI or comment on the draft documents":
+        "§ 65; equal treatment, no private spec previews (§ 81(1)(11))",
+    "Line up references and partners": "",
+    "Bid / no-bid when the call is published": "",
+    "Check this contract in the State Treasury in-house list": "Act 519/2026 § 15: deadline 30.6.2027 or 30.6.2030",
+    "Check whether the ruling is final": "appeal to KHO delays the end date",
+}
+
+
+@dataclass
+class PlaybookStep:
+    step: str              # a key of PLAYBOOK_STEPS
+    due: str               # ISO date
+    legal_basis: str       # PLAYBOOK_STEPS[step] (or a fuller version of it)
+
+
+@dataclass
+class CrmState:
+    status: Literal["none", "pushed", "queued", "failed"] = "none"
+    stage: Optional[str] = None
+    deal_url: Optional[str] = None
+    error: Optional[str] = None
+    pushed_at: Optional[str] = None  # ISO datetime, Europe/Helsinki
+
+
+@dataclass
+class Flag:
+    flag_id: str           # "<rule_id>:<signal notice or source id>"
+    rule_id: str
+    buyer: str
+    buyer_id: Optional[str]
+    what: str              # expected purchase, the source title verbatim
+    signal: Signal
+    basis: str             # one sentence with this flag's values
+    expected_date: str     # ISO
+    window_start: str
+    window_end: str
+    value_eur: Optional[float] = None
+    past_case_ids: list[str] = field(default_factory=list)
+    playbook: list[PlaybookStep] = field(default_factory=list)
+    crm: CrmState = field(default_factory=CrmState)
+    computed_at: str = ""
+
+
+@dataclass
+class CheckSignal:
+    rule_id: str
+    date: str              # X
+    source_url: str
+    title: str
+    quote: Optional[str]
+    quote_verified: Optional[bool]
+    lead_days: int         # tender date - X
+    case_id: Optional[str] = None
+
+
+@dataclass
+class TenderCheck:
+    ref: str               # "267626-2026" for TED, else Viran notice_ref
+    aliases: list[str]
+    tender_date: str
+    buyer: str
+    buyer_id: Optional[str]
+    title: str
+    url: str
+    in_viran_set: bool
+    viran_first: Optional[dict]   # {"date", "notice_ref", "kind": "PIN" | "market consultation" | "call"}
+    signals: list[CheckSignal]    # earliest first; empty if not covered
+    covered: bool
+    reason_if_not: str = ""
+    lead_vs_viran_days: Optional[int] = None

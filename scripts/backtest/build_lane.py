@@ -10,26 +10,52 @@ import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(ROOT / "pipeline"))
+from contract import PLAYBOOK_STEPS  # noqa: E402
+
+REQ = "Request the current contract, award decision and comparison table"
+ALERT = "Set a Hilma alert on this buyer and check its procurement plan"
+PINW = "Watch for the market consultation or PIN and register when it opens"
+RFI = "Answer the RFI or comment on the draft documents"
+REFS = "Line up references and partners"
+BID = "Bid / no-bid when the call is published"
+FOUND_TED = "Hand-built from TED notices, backtested on the TED API snapshot (FI)"
 LANE = ROOT / "data/derived/lanes/retender.json"
+LANES = {"retender": LANE, "fitout": ROOT / "data/derived/lanes/fitout.json"}
 MIN_LIFT_BACKTESTED = 1.10  # below this a rule stays "candidate" (fixed before results were read)
 
 VAR = "evidence/backtest-retender-variants-2026-11-28"
 RERUN = "evidence/backtest-rerun-2026-11-28"
 PIN = "evidence/backtest-pin-to-cn-2026-11-28"
 TITLE = "evidence/backtest-title-2026-11-28"
+FITOUT = "evidence/backtest-fitout-2026-11-28"
 
-EXPIRY_PLAYBOOK = [
-    "Put the buyer and end date E in the pipeline the day the award notice is published (median 8+ months before the new call).",
-    "Read the old award: winner, value, lots, award criteria; this is the baseline your offer must beat.",
-    "Around E - 12 months, ask the buyer for a market dialogue or meeting; offer a product demo.",
-    "Watch for a PIN or market consultation from the same buyer; answer it so the spec reflects your product.",
-    "Prepare references and price before the call; the call comes a median 40 days before E.",
-]
+
+def _row(res, rid):
+    return next(x for x in res["rows"] if x["id"] == rid)
+
+
+def rerun_base(res, r):
+    b = _row(res, "normal/365d/all")
+    return (f"{100*r['hit_rate']:.1f} % of failed procedures re-run within 365 d vs {100*b['hit_rate']:.1f} % "
+            f"similar calls after a normal award ({b['hits']}/{b['n']}, winner and >= 2 tenders)")
+
+
+def fitout_base(res, r):
+    c2 = r.get("control2_rate_not_after_construction")
+    return (f"{100*r['hit_rate']:.1f} % after a construction call; same buyers in windows not following a "
+            f"construction call {100*(c2 or 0):.1f} %; all FI buyers at a random date "
+            f"{100*res['base_rate_all_buyers']:.1f} %")
+
+
+FITOUT_PLAYBOOK = [ALERT, PINW, RFI, REFS, BID]
+
+EXPIRY_PLAYBOOK = [REQ, ALERT, PINW, RFI, REFS, BID]
 
 RULES = [
     {
         "rule_id": "retender-1m",
-        "evidence": VAR, "row": "R5/>=1M/all 2023-25",
+        "evidence": VAR, "row": "R6/>=1M/all 2023-25",
         "name": "Contract worth EUR 1M+ ends -> same buyer re-tenders",
         "trigger_type": "contract_expiry",
         "upstream_source": "TED award notices (eForms can-standard): contract end date or start + duration per lot, "
@@ -38,27 +64,31 @@ RULES = [
                   "THEN expect a call for tenders from B (same Y-tunnus) with a similar title (title-stem Jaccard >= 0.5) "
                   "WITHIN E - 270 days .. E + 90 days"),
         "population": ("FI eForms award notices 2023-2025 with a real title, a stated contract end and total value "
-                       ">= EUR 1M (BT-161, EUR), deduplicated, whose window falls inside the CN observation "
-                       "2023-10-01..2026-11-27. Same lift on 2023-24 and on 2025 awards separately (see evidence). "
-                       "The EUR 1M cut was set by the owner before the run, not tuned."),
-        "playbook": EXPIRY_PLAYBOOK, "max_cases": 8, "filter": {"variant": "R5/>=1M/all 2023-25"},
+                       ">= EUR 1M (BT-161, EUR), deduplicated, without one-off works (CPV 45* or 'urakka' in the title, "
+                       "unless the buyer had a similar call before) and without discontinuation notices, whose window "
+                       "falls inside the CN observation 2023-10-01..2026-11-27. The EUR 1M cut was set by the owner "
+                       "before the run, not tuned; year splits in the evidence file."),
+        "playbook": EXPIRY_PLAYBOOK, "max_cases": 8, "filter": {"variant": "R6/>=1M/all 2023-25"},
     },
     {
         "rule_id": "retender-title",
-        "evidence": TITLE, "row": None,
-        "name": "Contract end in an award notice -> same buyer re-tenders (all sizes)",
+        "evidence": VAR, "row": "R6/E/all 2023-25", "filter": {"variant": "R6/E/all 2023-25"},
+        "name": "Contract end in an award notice -> re-tender",
         "trigger_type": "contract_expiry",
         "upstream_source": "TED award notices (eForms can-standard): contract end date or start + duration, per lot",
         "logic": ("IF an award notice says buyer B's contract C ends on date E "
                   "THEN expect a call for tenders from B (same Y-tunnus) with a similar title (title-stem Jaccard >= 0.5) "
                   "WITHIN E - 270 days .. E + 90 days"),
-        "population": None,  # from results.json
+        "population": ("FI eForms award notices 2023-2025 with a real title and a stated contract end, deduplicated, "
+                       "without one-off works and discontinuation notices (as retender-1m), window inside the CN "
+                       "observation 2023-10-01..2026-11-27. Before that filter: 95/634 vs 82.4 "
+                       "(evidence/backtest-title-2026-11-28/results.json)."),
         "playbook": EXPIRY_PLAYBOOK, "max_cases": 6,
     },
     {
         "rule_id": "rerun-failed",
         "evidence": RERUN, "row": "failed/365d/all",
-        "name": "Procedure closed without a winner -> same buyer runs it again",
+        "name": "Discontinued procedure -> re-tender",
         "trigger_type": "rerun_after_failed_procedure",
         "upstream_source": "TED award notices (eForms can-standard) where a lot is closed with no winner (BT-142 = clos-nw) "
                            "and the reason (BT-144: no tenders, all rejected, need changed, technical error, ...)",
@@ -69,34 +99,29 @@ RULES = [
                        "dialogue) with a real title where at least one lot closed with no winner. Base rate for normal "
                        "awards (winner, >= 2 tenders) is in the same evidence file. Most re-runs come fast: median 16 d, "
                        "one in three after 30 d."),
-        "playbook": [
-            "Read the failed procedure's documents now: they are the draft of the re-run spec.",
-            "Read the stated reason: no tenders or all rejected means the spec or price cap missed the market; "
-            "tell the buyer what would make a valid bid.",
-            "Prepare a compliant bid against the old documents; the re-run usually reuses them (median 16 days).",
-            "If you did not bid the first time, contact the buyer before the re-run: they need bidders.",
-        ],
+        "playbook": [REQ, ALERT, REFS, BID],
         "max_cases": 8, "feature": ["841862-2025", "822931-2025", "229268-2024"], "min_lead": 60, "filter": {"rule_class": "failed"},
+        "base_rate_fn": rerun_base,
     },
     {
         "rule_id": "rerun-single-bid",
         "evidence": RERUN, "row": "single-bid/365d/all",
-        "name": "Only one tender received -> same buyer runs it again (2023-25 data: no)",
+        "name": "Single tender received -> re-run (candidate)",
         "trigger_type": "rerun_after_failed_procedure",
         "upstream_source": "TED award notices (eForms can-standard) with a winner and BT-759 received submissions = 1",
         "logic": ("IF an award notice says buyer B received only one tender (and awarded it) "
                   "THEN expect a call for tenders from B with a similar title WITHIN 365 days"),
         "population": ("FI eForms award notices 2023-10..2025-11 (open, restricted, negotiated with call, competitive "
-                       "dialogue), winner chosen, a lot with one tender. Before the 2026 single-bid re-run rule, so "
-                       "this measures the old regime: no lift. Re-test on 2026 awards when observable."),
-        "playbook": ["Single-bid awards mark weak competition: a second supplier is welcome at the next round "
-                     "(the old contract's end date, rule retender-1m)."],
+                       "dialogue), winner chosen, a lot with one tender. This measures the regime before the "
+                       "hankintalaki § 125 single-bid duty, which applies only from 1.10.2026, to EU-threshold open "
+                       "procedures, once, with exceptions: no lift here. Re-test on awards after 1.10.2026."),
+        "playbook": [REQ, ALERT],
         "max_cases": 3, "filter": {"rule_class": "single-bid"},
     },
     {
         "rule_id": "pin-to-cn",
         "evidence": PIN, "row": "pin/365d/all",
-        "name": "Prior information notice -> call for tenders (Viran's yardstick)",
+        "name": "Prior information notice -> call (Viran's yardstick)",
         "trigger_type": "other",
         "upstream_source": "TED prior information notices (pin-only, pin-rtl) and market consultations",
         "logic": ("IF buyer B publishes a prior information notice with title t "
@@ -104,22 +129,53 @@ RULES = [
                   "WITHIN 365 days"),
         "population": ("FI PINs 2023-10..2025-11 with a real eForms title, first per buyer + title. This is the signal "
                        "Viran already watches; its lead time is the yardstick the other rules are compared to."),
-        "playbook": ["Answer the market consultation; ask for the planned schedule.",
-                     "The call follows a median ~3 months after the PIN: start the bid now."],
+        "playbook": [PINW, RFI, REFS, BID],
         "max_cases": 3,
     },
     {
         "rule_id": "retender-renewals",
         "evidence": VAR, "row": "R3/E+R-own/all 2023-25",
-        "name": "Contract end + all renewal options -> re-tender (too few observable)",
+        "name": "Contract end + renewal options -> re-tender",
         "trigger_type": "contract_expiry",
         "upstream_source": "TED award notices: contract end and renewal-maximum-lot (BT-58), '1+1 vuotta' pattern",
         "logic": ("IF an award notice says buyer B's contract ends on E with up to R renewals "
                   "THEN expect a call for tenders from B with a similar title WITHIN (E + 12 months x R) - 270 .. + 90 days"),
         "population": ("FI eForms award notices 2023-2025 with renewal-maximum-lot > 0 whose extended end E' falls in "
                        "the CN observation window: only 25 of 1,840 such awards are observable yet."),
-        "playbook": ["Track both dates: E (options not used) and E' (all options used); ask the buyer which applies."],
+        "playbook": [REQ, ALERT, PINW, BID],
         "max_cases": 3, "filter": {"variant": "R3/E+R-own/all 2023-25"},
+    },
+    {
+        "rule_id": "fitout-new-building", "lane": "fitout",
+        "evidence": FITOUT, "row": "public-building/all/all buyers", "base_rate_fn": fitout_base,
+        "name": "Public building construction -> fit-out calls",
+        "trigger_type": "new_building_or_renovation",
+        "upstream_source": "TED calls for tenders with a building-construction CPV for public building types "
+                           "(45212 leisure/sport/culture, 45214 education/research, 45215 health/social, 45216 emergency)",
+        "logic": ("IF buyer B publishes a call for tenders for construction of a public building (CPV 45212*, 45214*, "
+                  "45215*, 45216*) THEN expect a call from B (same Y-tunnus) for furniture (391*), kitchen equipment "
+                  "(3931*), AV/IT equipment (322*, 323*, 302*), lab instruments (38*) or medical equipment (331*) "
+                  "WITHIN 6 - 30 months"),
+        "population": ("FI TED calls for tenders 2021-01..2024-05 (the 30-month window is observable only up to then), "
+                       "own procurements (<= 3 buyers), repeated construction calls of a buyer within 180 d merged. "
+                       "Lift 1.18 on 2021-22 and 1.20 on 2023-24 separately. TED only: fit-out calls below the EU "
+                       "threshold are on Hilma and not counted, so the hit rate is a lower bound."),
+        "playbook": FITOUT_PLAYBOOK, "max_cases": 3, "min_lead": 182,
+        "feature": ["207825-2024", "342325-2023", "45321-2022"],
+    },
+    {
+        "rule_id": "fitout-small-buyer", "lane": "fitout",
+        "evidence": FITOUT, "row": "public-building/all/small buyers", "base_rate_fn": fitout_base,
+        "name": "Small buyer builds -> fit-out calls (strongest segment)",
+        "trigger_type": "new_building_or_renovation",
+        "upstream_source": "as fitout-new-building, buyers with fewer than 50 own TED calls 2021-26",
+        "logic": ("IF a buyer with fewer than 50 own TED calls publishes a call for tenders for construction of a public "
+                  "building (CPV 45212*, 45214*, 45215*, 45216*) THEN expect a fit-out call from the same buyer "
+                  "(CPV 391*, 3931*, 322*, 323*, 302*, 38*, 331*) WITHIN 6 - 30 months"),
+        "population": ("Subset of fitout-new-building: buyers with < 50 own TED calls 2021-26 (split fixed before the "
+                       "run). Small n: lift 1.82 on 2021-22 (5/12) and 1.94 on 2023-24 (6/12)."),
+        "playbook": FITOUT_PLAYBOOK, "max_cases": 3, "min_lead": 182, "filter": {"small_buyer": True},
+        "feature": ["623135-2021"],
     },
 ]
 
@@ -128,9 +184,11 @@ def load_primary(spec):
     res = json.loads((ROOT / spec["evidence"] / "results.json").read_text(encoding="utf-8"))
     if spec["row"] is None:
         p = res["primary"]
-        return {**p, "population": res["population"] + f"; n = {p['n']}"}
+        draws = next(x["control_draws"] for x in res["settings"] if x.get("primary"))
+        return {**p, "population": res["population"] + f"; n = {p['n']}", "control_max": max(draws)}
     r = next(x for x in res["rows"] if x["id"] == spec["row"])
-    return {**r, "population": spec["population"]}
+    base = spec["base_rate_fn"](res, r) if spec.get("base_rate_fn") else None
+    return {**r, "population": spec["population"], "base_rate": base, "control_max": max(r["control_draws"])}
 
 
 def to_case(rule_id, c, evidence_path):
@@ -144,12 +202,22 @@ def to_case(rule_id, c, evidence_path):
         sig_title = f"Award notice: '{s['title']}' " + ("had a lot closed without a winner (" + why + ")"
                                                          if c.get("rule_class") == "failed" else "had a single tender")
         src = "ted_award_notice"
+    elif rule_id.startswith("fitout"):
+        sig_title = f"Call for tenders, building construction: '{s['title']}' (CPV {', '.join(s.get('cpv', [])[:3])})"
+        src = "ted_call_or_cancellation"
     elif rule_id == "pin-to-cn":
         sig_title, src = f"Prior information notice: '{s['title']}'", "ted_prior_information"
     else:
         val = f", value EUR {c['value_eur']:,.0f}" if c.get("value_eur") else ""
         sig_title, src = f"Award notice: '{s['title']}', contract ends {end}{val}", "ted_award_notice"
-    reason = f"same buyer Y-tunnus {', '.join(ids)}; title-stem similarity {c['title_similarity']:.2f}"
+    if c.get("title_similarity") is not None:
+        reason = f"same buyer Y-tunnus {', '.join(ids)}; title-stem similarity {c['title_similarity']:.2f}"
+    else:
+        reason = (f"same buyer Y-tunnus {', '.join(ids)}; {t.get('kind')} call (CPV {', '.join(t.get('cpv', [])[:3])}) "
+                  f"{(y - x).days} days after the construction call (rule window 182-913 d)")
+        if c.get("shared_words"):
+            reason += f"; both titles name the building: {', '.join(c['shared_words'])}"
+        reason += f"; buyer has {c.get('buyer_own_cns')} own TED calls 2021-26"
     off = c.get("cn_minus_predicted_end_days")
     if off is not None:
         reason += f"; call published {off:+d} days from the stated contract end {end}"
@@ -197,11 +265,15 @@ def pick(cases, spec):
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    rules, cases, used = [], [], set()
+    by_lane = {k: ([], []) for k in LANES}
+    used = set()
     for spec in RULES:
+        rules, cases = by_lane[spec.get("lane", "retender")]
         p = load_primary(spec)
         all_cases = json.loads((ROOT / spec["evidence"] / "cases.json").read_text(encoding="utf-8"))
         rc = []
+        pre = spec["rule_id"].split("-")[0]
+        all_cases = [c for c in all_cases if f"{pre}-{c['signal']['notice']}-{c['tender']['notice']}" not in used]
         for c in pick(all_cases, spec):
             case = to_case(spec["rule_id"], c, f"{spec['evidence']}/cases.json")
             if case["case_id"] in used:  # same pair proven by two rules: show it once
@@ -211,22 +283,32 @@ def main():
         cases += rc
         lift = round(p["hits"] / p["control_mean"], 4)
         status = "backtested" if lift >= MIN_LIFT_BACKTESTED and p["hits"] >= 10 else "candidate"
+        if spec["rule_id"] == "rerun-single-bid":
+            status = "candidate"
+        bad = [s for s in spec["playbook"] if s not in PLAYBOOK_STEPS]
+        assert not bad, f"{spec['rule_id']}: playbook steps not in contract.PLAYBOOK_STEPS: {bad}"
+        assert len(spec["name"]) <= 60, f"{spec['rule_id']}: name over 60 chars"
         rules.append({
             "rule_id": spec["rule_id"], "name": spec["name"], "trigger_type": spec["trigger_type"],
             "upstream_source": spec["upstream_source"], "logic": spec["logic"], "status": status,
             "backtest": {"population": p["population"], "n": p["n"], "hits": p["hits"],
                          "control_mean": p["control_mean"], "lift": lift,
                          "window": p["window"], "median_lead_days": p["median_lead_days"],
-                         "evidence_path": f"{spec['evidence']}/results.json"},
+                         "evidence_path": f"{spec['evidence']}/results.json", "base_rate": p.get("base_rate"),
+                         "control_max": p["control_max"]},
             "playbook": spec["playbook"], "case_ids": [c["case_id"] for c in rc],
+            "found_by": spec.get("found_by", FOUND_TED),
+            "beats_chance": (bool(lift >= 1.5 and p["hits"] > p["control_max"]) if status == "backtested" else None),
         })
-    LANE.parent.mkdir(parents=True, exist_ok=True)
-    LANE.write_text(json.dumps({"rules": rules, "cases": cases}, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"wrote {LANE.relative_to(ROOT)}: {len(rules)} rules, {len(cases)} cases")
-    for r in rules:
-        b = r["backtest"]
-        print(f"  {r['rule_id']:<18} {r['status']:<10} {b['hits']}/{b['n']} vs {b['control_mean']} lift {b['lift']:.2f} "
-              f"median lead {b['median_lead_days']}  cases {len(r['case_ids'])}")
+    for lane, (rules, cases) in by_lane.items():
+        path = LANES[lane]
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"rules": rules, "cases": cases}, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"wrote {path.relative_to(ROOT)}: {len(rules)} rules, {len(cases)} cases")
+        for r in rules:
+            b = r["backtest"]
+            print(f"  {r['rule_id']:<20} {r['status']:<10} {b['hits']}/{b['n']} vs {b['control_mean']} lift {b['lift']:.2f} "
+                  f"median lead {b['median_lead_days']}  cases {len(r['case_ids'])}")
     return 0
 
 

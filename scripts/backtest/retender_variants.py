@@ -85,6 +85,8 @@ def load_awards():
             mod_no=mod_no if mod_end else None,
             ms=matches(buyers, st, pid, after=pub),
             prior=matches(buyers, st, pid),  # for R4 (all similar CNs, any date)
+            works=any(str(c).startswith("45") for c in (n.get("classification-cpv") or [])) or "urakka" in t.lower(),
+            keskeytys=t.lower().lstrip().startswith(("keskeytysilmoitus", "keskeytetty")),
         ))
     return awards
 
@@ -226,7 +228,34 @@ def run(quiet=False):
                                  [sig(a, a["e"]) for a in awards if f(a) and keep(a["value_eur"])], BASE_W)
     out()
 
-    # cases: hits of the best variant (R5 value >= EUR 1M, all 2023-25), strongest first
+    # R6 (advisory, applied to the expiry rules): drop one-off works (CPV 45* or 'urakka' in the title)
+    # unless the buyer already had a similar-title call before this award (a cycle), and drop
+    # 'Keskeytysilmoitus' / 'Keskeytetty' notices (they belong to the re-run rule).
+    def keep6(a):
+        cycle = any(cd < a["pub"] for cd, _, _ in a["prior"])
+        return not a["keskeytys"] and (not a["works"] or cycle)
+    out("R6 expiry rules without one-off works and discontinuation notices")
+    for sp, f in splits.items():
+        base = [a for a in awards if f(a)]
+        out(f"  {sp}: awards {len(base)} -> {sum(keep6(a) for a in base)} "
+            f"(works without a prior cycle dropped: {sum(1 for a in base if a['works'] and not keep6(a) and not a['keskeytys'])}, "
+            f"discontinuation notices dropped: {sum(a['keskeytys'] for a in base)})")
+    r6 = {}
+    for sp, f in splits.items():
+        r6[("E", sp)] = row(f"R6/E/{sp}", f"plain E, no one-off works ({sp})",
+                            [sig(a, a["e"]) for a in awards if f(a) and keep6(a)], BASE_W)
+        r6[(">=1M", sp)] = row(f"R6/>=1M/{sp}", f"value >=1M, no one-off works ({sp})",
+                               [sig(a, a["e"]) for a in awards if f(a) and keep6(a) and a["value_eur"] is not None
+                                and a["value_eur"] >= 1e6], BASE_W)
+    out()
+
+    # cases: hits of the lane's expiry rules (R6 >= EUR 1M and R6 plain E, all 2023-25), strongest first
+    for s, h in r6[("E", "all 2023-25")][1]:
+        cases.append(case_record(s, h, predicted_end=str(s["e"]), how=s["how"], value_eur=s["value_eur"],
+                                 variant="R6/E/all 2023-25", cn_minus_predicted_end_days=(h[1] - s["e"]).days))
+    for s, h in r6[(">=1M", "all 2023-25")][1]:
+        cases.append(case_record(s, h, predicted_end=str(s["e"]), how=s["how"], value_eur=s["value_eur"],
+                                 variant="R6/>=1M/all 2023-25", cn_minus_predicted_end_days=(h[1] - s["e"]).days))
     _, hits = r5[(">=1M", "all 2023-25")]
     for s, h in hits:
         cases.append(case_record(s, h, predicted_end=str(s["e"]), how=s["how"], value_eur=s["value_eur"],

@@ -8,21 +8,24 @@
    "logic": "IF an award notice says buyer B's contract C, total value >= EUR 1M, ends on date E THEN expect a call for tenders from B (same Y-tunnus) with a similar title (title-stem Jaccard >= 0.5) WITHIN E - 270 days .. E + 90 days",
    "status": "backtested",
    "backtest": {
-    "population": "FI eForms award notices 2023-2025 with a real title, a stated contract end and total value >= EUR 1M (BT-161, EUR), deduplicated, whose window falls inside the CN observation 2023-10-01..2026-11-27. Same lift on 2023-24 and on 2025 awards separately (see evidence). The EUR 1M cut was set by the owner before the run, not tuned.",
-    "n": 220,
-    "hits": 39,
-    "control_mean": 28.35,
-    "lift": 1.3757,
+    "population": "FI eForms award notices 2023-2025 with a real title, a stated contract end and total value >= EUR 1M (BT-161, EUR), deduplicated, without one-off works (CPV 45* or 'urakka' in the title, unless the buyer had a similar call before) and without discontinuation notices, whose window falls inside the CN observation 2023-10-01..2026-11-27. The EUR 1M cut was set by the owner before the run, not tuned; year splits in the evidence file.",
+    "n": 165,
+    "hits": 37,
+    "control_mean": 28.05,
+    "lift": 1.3191,
     "window": "-270/+90 days around predicted date",
     "median_lead_days": 294,
-    "evidence_path": "evidence/backtest-retender-variants-2026-11-28/results.json"
+    "evidence_path": "evidence/backtest-retender-variants-2026-11-28/results.json",
+    "base_rate": null,
+    "control_max": 33
    },
    "playbook": [
-    "Put the buyer and end date E in the pipeline the day the award notice is published (median 8+ months before the new call).",
-    "Read the old award: winner, value, lots, award criteria; this is the baseline your offer must beat.",
-    "Around E - 12 months, ask the buyer for a market dialogue or meeting; offer a product demo.",
-    "Watch for a PIN or market consultation from the same buyer; answer it so the spec reflects your product.",
-    "Prepare references and price before the call; the call comes a median 40 days before E."
+    "Request the current contract, award decision and comparison table",
+    "Set a Hilma alert on this buyer and check its procurement plan",
+    "Watch for the market consultation or PIN and register when it opens",
+    "Answer the RFI or comment on the draft documents",
+    "Line up references and partners",
+    "Bid / no-bid when the call is published"
    ],
    "case_ids": [
     "retender-533050-2025-267626-2026",
@@ -33,62 +36,72 @@
     "retender-785327-2025-589046-2026",
     "retender-695052-2023-628499-2025",
     "retender-87231-2025-564444-2025"
-   ]
+   ],
+   "found_by": "Hand-built from TED notices, backtested on the TED API snapshot (FI)",
+   "beats_chance": false
   },
   {
    "rule_id": "retender-title",
-   "name": "Contract end in an award notice -> same buyer re-tenders (all sizes)",
+   "name": "Contract end in an award notice -> re-tender",
    "trigger_type": "contract_expiry",
    "upstream_source": "TED award notices (eForms can-standard): contract end date or start + duration, per lot",
    "logic": "IF an award notice says buyer B's contract C ends on date E THEN expect a call for tenders from B (same Y-tunnus) with a similar title (title-stem Jaccard >= 0.5) WITHIN E - 270 days .. E + 90 days",
    "status": "backtested",
    "backtest": {
-    "population": "FI eForms award notices (can-standard) 2023-2025 with a real title and a stated contract end (end date or start + duration), deduplicated: 2840 usable; tested = those whose end falls where the window is observable; n = 634",
-    "n": 634,
-    "hits": 95,
-    "control_mean": 82.4,
-    "lift": 1.1529,
-    "window": "-270/+90 days around the stated contract end",
+    "population": "FI eForms award notices 2023-2025 with a real title and a stated contract end, deduplicated, without one-off works and discontinuation notices (as retender-1m), window inside the CN observation 2023-10-01..2026-11-27. Before that filter: 95/634 vs 82.4 (evidence/backtest-title-2026-11-28/results.json).",
+    "n": 561,
+    "hits": 91,
+    "control_mean": 77.95,
+    "lift": 1.1674,
+    "window": "-270/+90 days around predicted date",
     "median_lead_days": 248,
-    "evidence_path": "evidence/backtest-title-2026-11-28/results.json"
+    "evidence_path": "evidence/backtest-retender-variants-2026-11-28/results.json",
+    "base_rate": null,
+    "control_max": 83
    },
    "playbook": [
-    "Put the buyer and end date E in the pipeline the day the award notice is published (median 8+ months before the new call).",
-    "Read the old award: winner, value, lots, award criteria; this is the baseline your offer must beat.",
-    "Around E - 12 months, ask the buyer for a market dialogue or meeting; offer a product demo.",
-    "Watch for a PIN or market consultation from the same buyer; answer it so the spec reflects your product.",
-    "Prepare references and price before the call; the call comes a median 40 days before E."
+    "Request the current contract, award decision and comparison table",
+    "Set a Hilma alert on this buyer and check its procurement plan",
+    "Watch for the market consultation or PIN and register when it opens",
+    "Answer the RFI or comment on the draft documents",
+    "Line up references and partners",
+    "Bid / no-bid when the call is published"
    ],
    "case_ids": [
     "retender-534434-2025-277560-2026",
     "retender-782981-2024-370187-2025",
     "retender-618216-2024-683481-2025",
     "retender-414922-2025-178270-2026",
-    "retender-543076-2024-335248-2025"
-   ]
+    "retender-543076-2024-335248-2025",
+    "retender-575469-2024-261083-2025"
+   ],
+   "found_by": "Hand-built from TED notices, backtested on the TED API snapshot (FI)",
+   "beats_chance": false
   },
   {
    "rule_id": "rerun-failed",
-   "name": "Procedure closed without a winner -> same buyer runs it again",
+   "name": "Discontinued procedure -> re-tender",
    "trigger_type": "rerun_after_failed_procedure",
    "upstream_source": "TED award notices (eForms can-standard) where a lot is closed with no winner (BT-142 = clos-nw) and the reason (BT-144: no tenders, all rejected, need changed, technical error, ...)",
    "logic": "IF an award notice says a lot of buyer B's procedure closed with no winner THEN expect a call for tenders from B (same Y-tunnus, other procedure) with a similar title (title-stem Jaccard >= 0.5) WITHIN 365 days",
    "status": "backtested",
    "backtest": {
     "population": "FI eForms award notices 2023-10..2025-11 (open, restricted, negotiated with call, competitive dialogue) with a real title where at least one lot closed with no winner. Base rate for normal awards (winner, >= 2 tenders) is in the same evidence file. Most re-runs come fast: median 16 d, one in three after 30 d.",
-    "n": 1623,
-    "hits": 811,
-    "control_mean": 510,
-    "lift": 1.5902,
+    "n": 1627,
+    "hits": 813,
+    "control_mean": 512.75,
+    "lift": 1.5856,
     "window": "+1..+365 days after the award notice",
     "median_lead_days": 16,
-    "evidence_path": "evidence/backtest-rerun-2026-11-28/results.json"
+    "evidence_path": "evidence/backtest-rerun-2026-11-28/results.json",
+    "base_rate": "50.0 % of failed procedures re-run within 365 d vs 9.0 % similar calls after a normal award (443/4904, winner and >= 2 tenders)",
+    "control_max": 547
    },
    "playbook": [
-    "Read the failed procedure's documents now: they are the draft of the re-run spec.",
-    "Read the stated reason: no tenders or all rejected means the spec or price cap missed the market; tell the buyer what would make a valid bid.",
-    "Prepare a compliant bid against the old documents; the re-run usually reuses them (median 16 days).",
-    "If you did not bid the first time, contact the buyer before the re-run: they need bidders."
+    "Request the current contract, award decision and comparison table",
+    "Set a Hilma alert on this buyer and check its procurement plan",
+    "Line up references and partners",
+    "Bid / no-bid when the call is published"
    ],
    "case_ids": [
     "rerun-841862-2025-312406-2026",
@@ -99,37 +112,44 @@
     "rerun-292383-2025-263214-2026",
     "rerun-463089-2024-382443-2025",
     "rerun-201672-2025-88150-2026"
-   ]
+   ],
+   "found_by": "Hand-built from TED notices, backtested on the TED API snapshot (FI)",
+   "beats_chance": true
   },
   {
    "rule_id": "rerun-single-bid",
-   "name": "Only one tender received -> same buyer runs it again (2023-25 data: no)",
+   "name": "Single tender received -> re-run (candidate)",
    "trigger_type": "rerun_after_failed_procedure",
    "upstream_source": "TED award notices (eForms can-standard) with a winner and BT-759 received submissions = 1",
    "logic": "IF an award notice says buyer B received only one tender (and awarded it) THEN expect a call for tenders from B with a similar title WITHIN 365 days",
    "status": "candidate",
    "backtest": {
-    "population": "FI eForms award notices 2023-10..2025-11 (open, restricted, negotiated with call, competitive dialogue), winner chosen, a lot with one tender. Before the 2026 single-bid re-run rule, so this measures the old regime: no lift. Re-test on 2026 awards when observable.",
+    "population": "FI eForms award notices 2023-10..2025-11 (open, restricted, negotiated with call, competitive dialogue), winner chosen, a lot with one tender. This measures the regime before the hankintalaki § 125 single-bid duty, which applies only from 1.10.2026, to EU-threshold open procedures, once, with exceptions: no lift here. Re-test on awards after 1.10.2026.",
     "n": 1193,
     "hits": 94,
     "control_mean": 149.7,
     "lift": 0.6279,
     "window": "+1..+365 days after the award notice",
     "median_lead_days": 167.0,
-    "evidence_path": "evidence/backtest-rerun-2026-11-28/results.json"
+    "evidence_path": "evidence/backtest-rerun-2026-11-28/results.json",
+    "base_rate": null,
+    "control_max": 161
    },
    "playbook": [
-    "Single-bid awards mark weak competition: a second supplier is welcome at the next round (the old contract's end date, rule retender-1m)."
+    "Request the current contract, award decision and comparison table",
+    "Set a Hilma alert on this buyer and check its procurement plan"
    ],
    "case_ids": [
     "rerun-349822-2025-268213-2026",
     "rerun-105066-2025-811614-2025",
     "rerun-770803-2024-648482-2025"
-   ]
+   ],
+   "found_by": "Hand-built from TED notices, backtested on the TED API snapshot (FI)",
+   "beats_chance": null
   },
   {
    "rule_id": "pin-to-cn",
-   "name": "Prior information notice -> call for tenders (Viran's yardstick)",
+   "name": "Prior information notice -> call (Viran's yardstick)",
    "trigger_type": "other",
    "upstream_source": "TED prior information notices (pin-only, pin-rtl) and market consultations",
    "logic": "IF buyer B publishes a prior information notice with title t THEN expect a call for tenders from B (same Y-tunnus) with a similar title (title-stem Jaccard >= 0.5) WITHIN 365 days",
@@ -142,21 +162,27 @@
     "lift": 2.0384,
     "window": "+1..+365 days after the PIN",
     "median_lead_days": 87,
-    "evidence_path": "evidence/backtest-pin-to-cn-2026-11-28/results.json"
+    "evidence_path": "evidence/backtest-pin-to-cn-2026-11-28/results.json",
+    "base_rate": null,
+    "control_max": 478
    },
    "playbook": [
-    "Answer the market consultation; ask for the planned schedule.",
-    "The call follows a median ~3 months after the PIN: start the bid now."
+    "Watch for the market consultation or PIN and register when it opens",
+    "Answer the RFI or comment on the draft documents",
+    "Line up references and partners",
+    "Bid / no-bid when the call is published"
    ],
    "case_ids": [
     "pin-1255-2025-819062-2025",
     "pin-596201-2023-520453-2024",
     "pin-204124-2024-139099-2025"
-   ]
+   ],
+   "found_by": "Hand-built from TED notices, backtested on the TED API snapshot (FI)",
+   "beats_chance": true
   },
   {
    "rule_id": "retender-renewals",
-   "name": "Contract end + all renewal options -> re-tender (too few observable)",
+   "name": "Contract end + renewal options -> re-tender",
    "trigger_type": "contract_expiry",
    "upstream_source": "TED award notices: contract end and renewal-maximum-lot (BT-58), '1+1 vuotta' pattern",
    "logic": "IF an award notice says buyer B's contract ends on E with up to R renewals THEN expect a call for tenders from B with a similar title WITHIN (E + 12 months x R) - 270 .. + 90 days",
@@ -169,16 +195,23 @@
     "lift": 0.9756,
     "window": "-270/+90 days around predicted date",
     "median_lead_days": 677.5,
-    "evidence_path": "evidence/backtest-retender-variants-2026-11-28/results.json"
+    "evidence_path": "evidence/backtest-retender-variants-2026-11-28/results.json",
+    "base_rate": null,
+    "control_max": 6
    },
    "playbook": [
-    "Track both dates: E (options not used) and E' (all options used); ask the buyer which applies."
+    "Request the current contract, award decision and comparison table",
+    "Set a Hilma alert on this buyer and check its procurement plan",
+    "Watch for the market consultation or PIN and register when it opens",
+    "Bid / no-bid when the call is published"
    ],
    "case_ids": [
     "retender-675849-2023-613660-2025",
     "retender-730902-2023-238247-2026",
     "retender-97173-2024-751285-2025"
-   ]
+   ],
+   "found_by": "Hand-built from TED notices, backtested on the TED API snapshot (FI)",
+   "beats_chance": null
   }
  ],
  "cases": [
@@ -397,7 +430,7 @@
     "date": "2025-08-14",
     "source_type": "ted_award_notice",
     "source_url": "https://ted.europa.eu/en/notice/-/detail/534434-2025",
-    "title": "Award notice: 'Vuorisuolan hankinta', contract ends 2026-04-30",
+    "title": "Award notice: 'Vuorisuolan hankinta', contract ends 2026-04-30, value EUR 700,000",
     "quote": null,
     "quote_verified": null
    },
@@ -414,7 +447,7 @@
    "viran_earliest_date": "2026-04-23",
    "lead_vs_viran_days": 252,
    "link_reason": "same buyer Y-tunnus 0201256-6; title-stem similarity 1.00; call published -7 days from the stated contract end 2026-04-30",
-   "evidence_path": "evidence/backtest-title-2026-11-28/cases.json"
+   "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
   },
   {
    "case_id": "retender-782981-2024-370187-2025",
@@ -423,7 +456,7 @@
     "date": "2024-12-20",
     "source_type": "ted_award_notice",
     "source_url": "https://ted.europa.eu/en/notice/-/detail/782981-2024",
-    "title": "Award notice: 'Koulukuljetukset lukuvuosi 2024 - 2025', contract ends 2025-05-30",
+    "title": "Award notice: 'Koulukuljetukset lukuvuosi 2024 - 2025', contract ends 2025-05-30, value EUR 447,000",
     "quote": null,
     "quote_verified": null
    },
@@ -440,7 +473,7 @@
    "viran_earliest_date": "2025-06-10",
    "lead_vs_viran_days": 172,
    "link_reason": "same buyer Y-tunnus 0145626-1; title-stem similarity 1.00; call published +11 days from the stated contract end 2025-05-30",
-   "evidence_path": "evidence/backtest-title-2026-11-28/cases.json"
+   "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
   },
   {
    "case_id": "retender-618216-2024-683481-2025",
@@ -449,7 +482,7 @@
     "date": "2024-10-14",
     "source_type": "ted_award_notice",
     "source_url": "https://ted.europa.eu/en/notice/-/detail/618216-2024",
-    "title": "Award notice: 'Puutavara ja rakennuslevyt', contract ends 2025-10-31",
+    "title": "Award notice: 'Puutavara ja rakennuslevyt', contract ends 2025-10-31, value EUR 300,000",
     "quote": null,
     "quote_verified": null
    },
@@ -466,7 +499,7 @@
    "viran_earliest_date": "2025-10-17",
    "lead_vs_viran_days": 368,
    "link_reason": "same buyer Y-tunnus 0204819-8; title-stem similarity 1.00; call published -14 days from the stated contract end 2025-10-31",
-   "evidence_path": "evidence/backtest-title-2026-11-28/cases.json"
+   "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
   },
   {
    "case_id": "retender-414922-2025-178270-2026",
@@ -475,7 +508,7 @@
     "date": "2025-06-27",
     "source_type": "ted_award_notice",
     "source_url": "https://ted.europa.eu/en/notice/-/detail/414922-2025",
-    "title": "Award notice: 'Lastbil', contract ends 2026-02-17",
+    "title": "Award notice: 'Lastbil', contract ends 2026-02-17, value EUR 283,000",
     "quote": null,
     "quote_verified": null
    },
@@ -492,7 +525,7 @@
    "viran_earliest_date": "2026-03-16",
    "lead_vs_viran_days": 262,
    "link_reason": "same buyer Y-tunnus 0145076-7; title-stem similarity 1.00; call published +27 days from the stated contract end 2026-02-17",
-   "evidence_path": "evidence/backtest-title-2026-11-28/cases.json"
+   "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
   },
   {
    "case_id": "retender-543076-2024-335248-2025",
@@ -501,7 +534,7 @@
     "date": "2024-09-10",
     "source_type": "ted_award_notice",
     "source_url": "https://ted.europa.eu/en/notice/-/detail/543076-2024",
-    "title": "Award notice: 'Meripelastusveneiden päivityskorjaus', contract ends 2025-04-17",
+    "title": "Award notice: 'Meripelastusveneiden päivityskorjaus', contract ends 2025-04-17, value EUR 365,700",
     "quote": null,
     "quote_verified": null
    },
@@ -518,7 +551,33 @@
    "viran_earliest_date": "2025-05-23",
    "lead_vs_viran_days": 255,
    "link_reason": "same buyer Y-tunnus 0202217-4; title-stem similarity 1.00; call published +36 days from the stated contract end 2025-04-17",
-   "evidence_path": "evidence/backtest-title-2026-11-28/cases.json"
+   "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "retender-575469-2024-261083-2025",
+   "rule_id": "retender-title",
+   "signal": {
+    "date": "2024-09-25",
+    "source_type": "ted_award_notice",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/575469-2024",
+    "title": "Award notice: 'Sysmän kunnan koulukuljetukset', contract ends 2025-05-31, value EUR 300,000",
+    "quote": null,
+    "quote_verified": null
+   },
+   "tender": {
+    "date": "2025-04-23",
+    "notice_ref": "ted:261083-2025",
+    "url": "https://ted.europa.eu/en/notice/-/detail/261083-2025",
+    "title": "Sysmän kunnan koulukuljetukset",
+    "buyer": "Sysmän kunta",
+    "buyer_id": "0167352-2",
+    "value_eur": null
+   },
+   "lead_days": 210,
+   "viran_earliest_date": "2025-04-23",
+   "lead_vs_viran_days": 210,
+   "link_reason": "same buyer Y-tunnus 0167352-2; title-stem similarity 1.00; call published -38 days from the stated contract end 2025-05-31",
+   "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
   },
   {
    "case_id": "rerun-841862-2025-312406-2026",

@@ -314,8 +314,8 @@ def check(results):
     for k in ("n", "hits", "control_mean", "median_lead_days", "n_cases"):
         if results["primary"][k] != stored["primary"][k]:
             errs.append(f"primary {k}: recomputed {results['primary'][k]} != stored {stored['primary'][k]}")
-    if LANE.exists():
-        rules = [r for r in json.loads(LANE.read_text(encoding="utf-8")).get("rules", []) if r.get("rule_id") == RULE_ID]
+    if False:  # the lane's expiry rules now use the R6 rows of retender_variants.py; check_all.py compares them
+        rules = []
         if not rules:
             errs.append(f"{LANE.relative_to(ROOT)}: no rule {RULE_ID}")
         for r in rules:

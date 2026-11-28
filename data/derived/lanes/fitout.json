@@ -1,0 +1,230 @@
+{
+ "rules": [
+  {
+   "rule_id": "fitout-new-building",
+   "name": "Public building construction -> fit-out calls",
+   "trigger_type": "new_building_or_renovation",
+   "upstream_source": "TED calls for tenders with a building-construction CPV for public building types (45212 leisure/sport/culture, 45214 education/research, 45215 health/social, 45216 emergency)",
+   "logic": "IF buyer B publishes a call for tenders for construction of a public building (CPV 45212*, 45214*, 45215*, 45216*) THEN expect a call from B (same Y-tunnus) for furniture (391*), kitchen equipment (3931*), AV/IT equipment (322*, 323*, 302*), lab instruments (38*) or medical equipment (331*) WITHIN 6 - 30 months",
+   "status": "backtested",
+   "backtest": {
+    "population": "FI TED calls for tenders 2021-01..2024-05 (the 30-month window is observable only up to then), own procurements (<= 3 buyers), repeated construction calls of a buyer within 180 d merged. Lift 1.18 on 2021-22 and 1.20 on 2023-24 separately. TED only: fit-out calls below the EU threshold are on Hilma and not counted, so the hit rate is a lower bound.",
+    "n": 53,
+    "hits": 33,
+    "control_mean": 28.4,
+    "lift": 1.162,
+    "window": "+182..+913 days after the construction call",
+    "median_lead_days": 339,
+    "evidence_path": "evidence/backtest-fitout-2026-11-28/results.json",
+    "base_rate": "62.3 % after a construction call; same buyers in windows not following a construction call 56.1 %; all FI buyers at a random date 10.9 %",
+    "control_max": 32
+   },
+   "playbook": [
+    "Set a Hilma alert on this buyer and check its procurement plan",
+    "Watch for the market consultation or PIN and register when it opens",
+    "Answer the RFI or comment on the draft documents",
+    "Line up references and partners",
+    "Bid / no-bid when the call is published"
+   ],
+   "case_ids": [
+    "fitout-207825-2024-210810-2025",
+    "fitout-342325-2023-133943-2025",
+    "fitout-45321-2022-605313-2023"
+   ],
+   "found_by": "Hand-built from TED notices, backtested on the TED API snapshot (FI)",
+   "beats_chance": false
+  },
+  {
+   "rule_id": "fitout-small-buyer",
+   "name": "Small buyer builds -> fit-out calls (strongest segment)",
+   "trigger_type": "new_building_or_renovation",
+   "upstream_source": "as fitout-new-building, buyers with fewer than 50 own TED calls 2021-26",
+   "logic": "IF a buyer with fewer than 50 own TED calls publishes a call for tenders for construction of a public building (CPV 45212*, 45214*, 45215*, 45216*) THEN expect a fit-out call from the same buyer (CPV 391*, 3931*, 322*, 323*, 302*, 38*, 331*) WITHIN 6 - 30 months",
+   "status": "backtested",
+   "backtest": {
+    "population": "Subset of fitout-new-building: buyers with < 50 own TED calls 2021-26 (split fixed before the run). Small n: lift 1.82 on 2021-22 (5/12) and 1.94 on 2023-24 (6/12).",
+    "n": 24,
+    "hits": 11,
+    "control_mean": 6.15,
+    "lift": 1.7886,
+    "window": "+182..+913 days after the construction call",
+    "median_lead_days": 361,
+    "evidence_path": "evidence/backtest-fitout-2026-11-28/results.json",
+    "base_rate": "45.8 % after a construction call; same buyers in windows not following a construction call 31.7 %; all FI buyers at a random date 10.9 %",
+    "control_max": 10
+   },
+   "playbook": [
+    "Set a Hilma alert on this buyer and check its procurement plan",
+    "Watch for the market consultation or PIN and register when it opens",
+    "Answer the RFI or comment on the draft documents",
+    "Line up references and partners",
+    "Bid / no-bid when the call is published"
+   ],
+   "case_ids": [
+    "fitout-623135-2021-486446-2022",
+    "fitout-500281-2023-210810-2025",
+    "fitout-753116-2023-133943-2025"
+   ],
+   "found_by": "Hand-built from TED notices, backtested on the TED API snapshot (FI)",
+   "beats_chance": true
+  }
+ ],
+ "cases": [
+  {
+   "case_id": "fitout-207825-2024-210810-2025",
+   "rule_id": "fitout-new-building",
+   "signal": {
+    "date": "2024-04-09",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/207825-2024",
+    "title": "Call for tenders, building construction: 'Kerava-Sipoo Liikuntahallien yleisurheilu- ja sisäpelihallin sekä jalkapallohallin rakennusurakka (KVR-urakkana)' (CPV 45000000, 45212220, 45000000)",
+    "quote": null,
+    "quote_verified": null
+   },
+   "tender": {
+    "date": "2025-04-02",
+    "notice_ref": "ted:210810-2025",
+    "url": "https://ted.europa.eu/en/notice/-/detail/210810-2025",
+    "title": "Yleisurheilu- ja sisäpelihallin sekä jalkapallohallin varusteiden hankinta",
+    "buyer": "Kerava-Sipoo Liikuntahallit Oy",
+    "buyer_id": "3307983-5",
+    "value_eur": null
+   },
+   "lead_days": 358,
+   "viran_earliest_date": "2025-04-02",
+   "lead_vs_viran_days": 358,
+   "link_reason": "same buyer Y-tunnus 3307983-5; IT equipment call (CPV 37000000, 37400000, 37453000) 358 days after the construction call (rule window 182-913 d); both titles name the building: jalkap, sekä, sisäpe, yleisu; buyer has 4 own TED calls 2021-26",
+   "evidence_path": "evidence/backtest-fitout-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "fitout-342325-2023-133943-2025",
+   "rule_id": "fitout-new-building",
+   "signal": {
+    "date": "2023-06-09",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/342325-2023",
+    "title": "Call for tenders, building construction: 'Finland-Jomala: Construction work for school buildings' (CPV 45214200, 45214220, 45310000)",
+    "quote": null,
+    "quote_verified": null
+   },
+   "tender": {
+    "date": "2025-02-28",
+    "notice_ref": "ted:133943-2025",
+    "url": "https://ted.europa.eu/en/notice/-/detail/133943-2025",
+    "title": "Inventarier till Kyrkby högstadieskola",
+    "buyer": "Södra Ålands Utbildningsdistrikt",
+    "buyer_id": "0205024-7",
+    "value_eur": null
+   },
+   "lead_days": 630,
+   "viran_earliest_date": "2025-02-28",
+   "lead_vs_viran_days": 630,
+   "link_reason": "same buyer Y-tunnus 0205024-7; furniture call (CPV 39160000, 39160000, 39160000) 630 days after the construction call (rule window 182-913 d); buyer has 6 own TED calls 2021-26",
+   "evidence_path": "evidence/backtest-fitout-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "fitout-45321-2022-605313-2023",
+   "rule_id": "fitout-new-building",
+   "signal": {
+    "date": "2022-01-28",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/45321-2022",
+    "title": "Call for tenders, building construction: 'Finland-Nokia: Construction work for buildings relating to leisure, sports, culture, lodging and restaurants' (CPV 45212000)",
+    "quote": null,
+    "quote_verified": null
+   },
+   "tender": {
+    "date": "2023-10-06",
+    "notice_ref": "ted:605313-2023",
+    "url": "https://ted.europa.eu/en/notice/-/detail/605313-2023",
+    "title": "Nokian kaupungin palloiluhallin AV- ja esitystekniikka",
+    "buyer": "Nokian kaupunki",
+    "buyer_id": "0205717-4",
+    "value_eur": null
+   },
+   "lead_days": 616,
+   "viran_earliest_date": "2023-10-06",
+   "lead_vs_viran_days": 616,
+   "link_reason": "same buyer Y-tunnus 0205717-4; AV equipment call (CPV 32000000, 32350000, 51000000) 616 days after the construction call (rule window 182-913 d); buyer has 66 own TED calls 2021-26",
+   "evidence_path": "evidence/backtest-fitout-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "fitout-623135-2021-486446-2022",
+   "rule_id": "fitout-small-buyer",
+   "signal": {
+    "date": "2021-12-07",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/623135-2021",
+    "title": "Call for tenders, building construction: 'Finland-Ylihärmä: Construction work' (CPV 45000000, 45214200)",
+    "quote": null,
+    "quote_verified": null
+   },
+   "tender": {
+    "date": "2022-09-07",
+    "notice_ref": "ted:486446-2022",
+    "url": "https://ted.europa.eu/en/notice/-/detail/486446-2022",
+    "title": "Finland-Kauhava: Industrial kitchen equipment",
+    "buyer": "Kauhavan kaupunki",
+    "buyer_id": "0208852-8",
+    "value_eur": null
+   },
+   "lead_days": 274,
+   "viran_earliest_date": "2022-09-07",
+   "lead_vs_viran_days": 274,
+   "link_reason": "same buyer Y-tunnus 0208852-8; kitchen equipment call (CPV 39314000) 274 days after the construction call (rule window 182-913 d); buyer has 21 own TED calls 2021-26",
+   "evidence_path": "evidence/backtest-fitout-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "fitout-500281-2023-210810-2025",
+   "rule_id": "fitout-small-buyer",
+   "signal": {
+    "date": "2023-08-18",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/500281-2023",
+    "title": "Call for tenders, building construction: 'Finland-Kerava: Construction work' (CPV 45000000, 45212220)",
+    "quote": null,
+    "quote_verified": null
+   },
+   "tender": {
+    "date": "2025-04-02",
+    "notice_ref": "ted:210810-2025",
+    "url": "https://ted.europa.eu/en/notice/-/detail/210810-2025",
+    "title": "Yleisurheilu- ja sisäpelihallin sekä jalkapallohallin varusteiden hankinta",
+    "buyer": "Kerava-Sipoo Liikuntahallit Oy",
+    "buyer_id": "3307983-5",
+    "value_eur": null
+   },
+   "lead_days": 593,
+   "viran_earliest_date": "2025-04-02",
+   "lead_vs_viran_days": 593,
+   "link_reason": "same buyer Y-tunnus 3307983-5; IT equipment call (CPV 37000000, 37400000, 37453000) 593 days after the construction call (rule window 182-913 d); buyer has 4 own TED calls 2021-26",
+   "evidence_path": "evidence/backtest-fitout-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "fitout-753116-2023-133943-2025",
+   "rule_id": "fitout-small-buyer",
+   "signal": {
+    "date": "2023-12-12",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/753116-2023",
+    "title": "Call for tenders, building construction: 'VVS-upphandling för om- och tillbyggnad av KHS' (CPV 45214200, 45214200, 45214220)",
+    "quote": null,
+    "quote_verified": null
+   },
+   "tender": {
+    "date": "2025-02-28",
+    "notice_ref": "ted:133943-2025",
+    "url": "https://ted.europa.eu/en/notice/-/detail/133943-2025",
+    "title": "Inventarier till Kyrkby högstadieskola",
+    "buyer": "Kommunalförbundet Södra Ålands utbildningsdistrikt",
+    "buyer_id": "0205024-7",
+    "value_eur": null
+   },
+   "lead_days": 444,
+   "viran_earliest_date": "2025-02-28",
+   "lead_vs_viran_days": 444,
+   "link_reason": "same buyer Y-tunnus 0205024-7; furniture call (CPV 39160000, 39160000, 39160000) 444 days after the construction call (rule window 182-913 d); buyer has 6 own TED calls 2021-26",
+   "evidence_path": "evidence/backtest-fitout-2026-11-28/cases.json"
+  }
+ ]
+}
