@@ -1,0 +1,7 @@
+# The image gets watcher/ only: nothing else from the repo (data, evidence, .env, site, docs).
+*
+!Dockerfile
+!watcher
+!watcher/**
+watcher/__pycache__
+watcher/**/*.pyc

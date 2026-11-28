@@ -39,6 +39,7 @@ step "rule search recomputes" "$PY" -I scripts/search/search.py --check
 step "flags and checks build"  bash -c '"$0" -I pipeline/flags.py && "$0" -I pipeline/checks.py' "$PY"
 step "page builds"            "$PY" -I site/build.py
 step "hero moment (Edge)"     node tests/hero.spec.mjs
+step "watcher smoke (offline)" "$PY" -I tests/watcher_smoke.py
 
 if [ "$steps" -eq 0 ]; then
   echo "FAIL  no checks configured yet: add at least one step line to verify.sh"
