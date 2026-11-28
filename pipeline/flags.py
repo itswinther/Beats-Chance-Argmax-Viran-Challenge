@@ -55,37 +55,61 @@ REFS = "Line up references and partners"
 BID = "Bid / no-bid when the call is published"
 INHOUSE = "Check this contract in the State Treasury in-house list"
 COURT = "Check whether the ruling is final"
-DEFAULT_STEPS = {
-    "retender-1m": [REQ, ALERT, PINW, RFI, REFS, BID],
-    "retender-title": [REQ, ALERT, PINW, RFI, REFS, BID],
-    "rerun-failed": [REQ, ALERT, REFS, BID],
-    "pin-to-cn": [PINW, RFI, REFS, BID],
+# Steps by SIGNAL TYPE (critic finding 4): a PIN or market consultation is already open, so its first step is to
+# answer it; a failed procedure is re-run within weeks, so every due date falls inside its +1..+60 d window.
+STEPS_BY_KIND = {
+    "award": [REQ, ALERT, PINW, RFI, REFS, BID],          # award notice with a stated contract end
+    "pin": [RFI, REFS, BID],                               # PIN / market consultation: already open
+    "rerun": [ALERT, REQ, REFS, BID],                      # lot closed without a winner / discontinued
+    "register": [INHOUSE, ALERT, PINW, RFI, REFS, BID],    # State Treasury in-house register row
+    "transition": [ALERT, PINW, RFI, REFS, BID],           # transition direct award after in-house ended
+    "construction": [ALERT, PINW, RFI, REFS, BID],         # public building construction call (fit-out)
 }
 EVID = {  # rule -> (evidence cases file, filter on its rows) for the timing medians
-    "retender-1m": ("evidence/backtest-retender-variants-2026-11-28/cases.json", {"variant": "R6/>=1M/all 2023-25"}),
+    "retender-1m": ("evidence/backtest-retender-variants-2026-11-28/cases.json", {"variant": "R6/>=1M-noround/all 2023-25"}),
     "retender-title": ("evidence/backtest-retender-variants-2026-11-28/cases.json", {"variant": "R6/E/all 2023-25"}),
-    "rerun-failed": ("evidence/backtest-rerun-2026-11-28/cases.json", {"row": "failed/365d/all"}),
+    "rerun-failed": ("evidence/backtest-rerun-2026-11-28/cases.json", {"row": "failed/60d/all"}),
     "pin-to-cn": ("evidence/backtest-pin-to-cn-2026-11-28/cases.json", {}),
 }
+ROUND_VALUES = {1e6, 2e6, 5e6, 10e6}  # placeholder values the rule lane drops from retender-1m (R6 noround)
 WIN_EXPIRY = (-270, 90)
 WIN_AFTER = (1, 365)
+WIN_RERUN = (1, 60)
 HORIZON_DAYS = 365
 
 
 def due(step: str, s: dt.date, e: dt.date) -> dt.date:
-    """Brief section 10, playbook table."""
+    """Brief section 10, playbook table; every due date is kept inside [signal + 1 d, expected date]."""
     if step in (REQ, ALERT, INHOUSE, COURT):
-        return s + 14 * DAY
-    return {PINW: e - 113 * DAY, RFI: e - 60 * DAY, REFS: e - 45 * DAY, BID: e}[step]
+        x = s + 14 * DAY
+    else:
+        x = {PINW: e - 113 * DAY, RFI: e - 60 * DAY, REFS: e - 45 * DAY, BID: e}[step]
+    return min(max(x, s + DAY), e)
 
 
-def playbook(rule: dict | None, rule_id: str, s: dt.date, e: dt.date) -> list[dict]:
-    steps = [x for x in (rule or {}).get("playbook", []) if x in PLAYBOOK_STEPS]
-    if not steps:
-        steps = DEFAULT_STEPS.get(rule_id, [ALERT, PINW, BID])
-    out = [PlaybookStep(step=x, due=due(x, s, e).isoformat(), legal_basis=PLAYBOOK_STEPS[x]) for x in steps]
-    out.sort(key=lambda p: p.due)
+def playbook(kind: str, s: dt.date, e: dt.date) -> list[dict]:
+    steps = [x for x in STEPS_BY_KIND[kind] if x in PLAYBOOK_STEPS]
+    out, last = [], s + DAY
+    for x in steps:  # keep the order of the list: a step is never due before the one listed above it
+        last = max(due(x, s, e), last)
+        out.append(PlaybookStep(step=x, due=last.isoformat(), legal_basis=PLAYBOOK_STEPS[x]))
     return [dataclasses.asdict(p) for p in out]
+
+
+def tier_of(rule: dict | None):
+    """proven: beats chance, or an in-house rule (MAIN); watch: a backtest or dated cases but no proven timing;
+    None: neither (no flags)."""
+    if not rule:
+        return None
+    if rule.get("beats_chance") is True or rule["rule_id"].startswith("inhouse"):
+        return "proven"
+    if rule.get("backtest") or rule.get("case_ids"):
+        return "watch"
+    return None
+
+
+def next_due(f: dict, today: dt.date):
+    return next((p["due"] for p in sorted(f["playbook"], key=lambda p: p["due"]) if p["due"] >= today.isoformat()), None)
 
 
 def fmt_d(x: dt.date) -> str:
@@ -135,22 +159,31 @@ def build(today: dt.date, derived: Path = DERIVED):
                 out.append((t["date"], c["case_id"]))
         return [cid for _, cid in sorted(out)]
 
-    def add(rule_id, pubno, buyers, buyer_name, title, sig, basis, s, e, lo, hi, value, st, buyer_id=None):
+    def add(rule_id, pubno, buyers, buyer_name, title, sig, basis, s, e, lo, hi, value, st, buyer_id=None,
+            kind="award", exp=""):
         if rule_id not in rules:
             counts[f"{rule_id}: rule not in rules.json"] += 1
             return
+        tier = tier_of(rules[rule_id])
+        if tier is None:
+            counts[f"{rule_id}: no backtest and no cases, not flagged"] += 1
+            return
+        if tier == "watch":
+            exp = "Window only, no proven timing (the rule does not beat chance on when). " + exp
         fid = f"{rule_id}:{pubno}"
         if buyer_id is None and buyers:
             buyer_id = sorted(buyers)[0]
         f = Flag(flag_id=fid, rule_id=rule_id, buyer=first(buyer_name) or "", buyer_id=buyer_id or None,
                  what=title, signal=sig, basis=basis, expected_date=e.isoformat(), window_start=lo.isoformat(),
                  window_end=hi.isoformat(), value_eur=value, past_case_ids=past_cases(buyers, st),
-                 playbook=playbook(rules.get(rule_id), rule_id, s, e), crm=CrmState(), computed_at=today.isoformat())
+                 playbook=playbook(kind, s, e), crm=CrmState(), computed_at=today.isoformat(), tier=tier,
+                 expected_basis=exp.strip())
         flags[fid] = f
         counts[f"{rule_id}: flagged"] += 1
 
     # ---- expiry ----
-    off = {rid: statistics.median(timing(rid)) for rid in ("retender-1m", "retender-title")}
+    exp_offs = {rid: timing(rid) for rid in ("retender-1m", "retender-title")}
+    off = {rid: statistics.median(v) for rid, v in exp_offs.items()}
     timing_used.update({f"{rid}: median call date - stated end (d)": v for rid, v in off.items()})
     seen = set()
     for a in sorted(rv.load_awards(), key=lambda a: a["pub"], reverse=True):
@@ -179,20 +212,21 @@ def build(today: dt.date, derived: Path = DERIVED):
             counts["expiry: duplicate of a newer award"] += 1
             continue
         seen.add(key)
-        rid = "retender-1m" if (a["value_eur"] or 0) >= 1_000_000 else "retender-title"
+        rid = ("retender-1m" if (a["value_eur"] or 0) >= 1_000_000 and a["value_eur"] not in ROUND_VALUES
+               else "retender-title")
         e = a["e"] + round(off[rid]) * DAY
         if e < today:
             counts["expiry: expected date already passed (window open)"] += 1
-            continue
-        if rid not in live:
             continue
         sig = Signal(date=a["pub"].isoformat(), source_type="ted_award_notice", source_url=url(a["pubno"]),
                      title=f"Award notice {a['pubno']}: contract ends {fmt_d(a['e'])}")
         basis = f"Award notice {a['pubno']}, public {fmt_d(a['pub'])}, states the contract ends {fmt_d(a['e'])}."
         if rid == "retender-1m":
             basis = basis[:-1] + f"; total value EUR {a['value_eur']:,.0f}.".replace(",", " ")
+        exp = (f"≈ stated end {fmt_d(a['e'])} {round(off[rid]):+d} d: the median of the rule's "
+               f"{len(exp_offs[rid])} past hits ({EVID[rid][0]}).")
         add(rid, a["pubno"], a["buyers"], a["buyer_name"], a["title"], sig, basis, a["pub"], e, lo, hi,
-            a["value_eur"], a["st"])
+            a["value_eur"], a["st"], kind="award", exp=exp)
 
     # ---- rerun-failed (incl. discontinuation notices) ----
     leads = timing("rerun-failed")
@@ -201,17 +235,20 @@ def build(today: dt.date, derived: Path = DERIVED):
         if s_["cls"] != "failed":
             continue
         pub = s_["pub"]
-        if pub > today or (today - pub).days >= WIN_AFTER[1]:
+        if pub > today or (today - pub).days >= WIN_RERUN[1]:
             continue
-        counts["rerun-failed: failed lots, last 365 d"] += 1
-        lo, hi = pub + WIN_AFTER[0] * DAY, pub + WIN_AFTER[1] * DAY
+        counts[f"rerun-failed: failed lots, last {WIN_RERUN[1]} d"] += 1
+        lo, hi = pub + WIN_RERUN[0] * DAY, pub + WIN_RERUN[1] * DAY
         if already_called(s_["ms"], lo, today):
             counts["rerun-failed: re-run already published"] += 1
             continue
         m = cond_median(leads, (today - pub).days)
         if m is None:
             continue
-        e = pub + round(m) * DAY
+        e = max(pub + round(m) * DAY, today)
+        n_later = sum(1 for x in leads if x > (today - pub).days)
+        exp = (f"≈ notice + {round(m)} d: the median lead of the {n_later} past re-runs (of {len(leads)}) that came "
+               f"later than {(today - pub).days} d after their notice ({EVID['rerun-failed'][0]}).")
         kesk = s_["title"].lower().lstrip().startswith(("keskeytysilmoitus", "keskeytetty"))
         what = "lot closed with no winner" + (f" ({', '.join(s_['reasons'])})" if s_["reasons"] else "")
         sig = Signal(date=pub.isoformat(), source_type="ted_award_notice", source_url=url(s_["pubno"]),
@@ -219,7 +256,7 @@ def build(today: dt.date, derived: Path = DERIVED):
         basis = (f"Notice {s_['pubno']}, public {fmt_d(pub)}, discontinues the procedure." if kesk else
                  f"Award notice {s_['pubno']}, public {fmt_d(pub)}, states a lot closed with no winner.")
         add("rerun-failed", s_["pubno"], s_["buyers"], s_["buyer_name"], s_["title"], sig, basis, pub, e, lo, hi,
-            None, s_["st"])
+            None, s_["st"], kind="rerun", exp=exp)
 
     # ---- pin-to-cn ----
     leads = timing("pin-to-cn")
@@ -244,11 +281,15 @@ def build(today: dt.date, derived: Path = DERIVED):
         m = cond_median(leads, (today - pub).days)
         if m is None:
             continue
-        e = pub + round(m) * DAY
+        e = max(pub + round(m) * DAY, today)
+        n_later = sum(1 for x in leads if x > (today - pub).days)
+        exp = (f"≈ PIN + {round(m)} d: the median lead of the {n_later} past PIN -> call hits (of {len(leads)}) that "
+               f"came later than {(today - pub).days} d after the PIN ({EVID['pin-to-cn'][0]}).")
         sig = Signal(date=pub.isoformat(), source_type="ted_prior_information", source_url=url(n["publication-number"]),
                      title=f"Prior information notice {n['publication-number']}")
         basis = f"Prior information notice {n['publication-number']}, public {fmt_d(pub)}, announces this purchase."
-        add("pin-to-cn", n["publication-number"], buyers, n.get("buyer-name"), t, sig, basis, pub, e, lo, hi, None, st)
+        add("pin-to-cn", n["publication-number"], buyers, n.get("buyer-name"), t, sig, basis, pub, e, lo, hi, None, st,
+            kind="pin", exp=exp)
 
     # ---- in-house: State Treasury register rows and transition (VEAT) notices ----
     inhouse_flags(today, rules, live, add, counts, timing_used, url, stems)
@@ -269,8 +310,9 @@ def build(today: dt.date, derived: Path = DERIVED):
         kept.append(fs[0])
         for f in fs[1:]:
             counts[f"dedupe: {f.rule_id} flag dropped, same notice as {fs[0].rule_id}"] += 1
-    out = sorted(kept, key=lambda f: (f.expected_date, f.flag_id))
-    return [dataclasses.asdict(f) for f in out], counts, timing_used
+    out = [dataclasses.asdict(f) for f in kept]
+    out.sort(key=lambda f: (next_due(f, today) or "9999", f["expected_date"], f["flag_id"]))
+    return out, counts, timing_used
 
 
 def priority(rule: dict):
@@ -278,14 +320,15 @@ def priority(rule: dict):
     then the rest; higher lift first."""
     rid = rule["rule_id"]
     lift = (rule.get("backtest") or {}).get("lift") or 0
-    tier = 0 if rid.startswith("inhouse") else 1 if rid.startswith("search-") else 2 if rule.get("beats_chance") else 3
+    tier = 0 if rid.startswith("inhouse") else 1 if rid.startswith("search-") and rule.get("beats_chance") else \
+        2 if rule.get("beats_chance") else 3
     return (tier, -lift, rid)
 
 
 def headline_rule(rule: dict) -> bool:
     """MAIN's decision (Sat ~12:30): the top band counts flags only from rules that beat chance (search-* rules are
     held-out survivors and beat chance) plus the in-house rules."""
-    return rule.get("beats_chance") is True or rule["rule_id"].startswith("inhouse")
+    return tier_of(rule) == "proven"
 
 
 def cond_expected(p: dt.date, offsets: list, today: dt.date, lo: dt.date, hi: dt.date):
@@ -327,7 +370,9 @@ def inhouse_flags(today, rules, live, add, counts, timing_used, url, stems):
                  f"replacement 'Kilpailutus' (tender) by {fmt_d(e)}.")
         # PARALLAX-QUESTION: the register shows when a row was filed, not when it was first published; the dataset
         # was refreshed 2026-11-23. The register has no Y-tunnus, so buyer_id is empty.
-        add(rid, f"reg-{key}", frozenset(), [r["buyer"]], r["contract"], sig, basis, s, e, s, e, v, set(), buyer_id="")
+        add(rid, f"reg-{key}", frozenset(), [r["buyer"]], r["contract"], sig, basis, s, e, s, e, v, set(), buyer_id="",
+            kind="register", exp=(f"The register's target date for the replacement ({fmt_d(e)}): the call must come "
+                                  "before it."))
     # Transition notices (VEAT / award): the in-house deal has ended, the call is still to come.
     for r in csv.DictReader((ROOT / INHOUSE_EV / "forward_veat_flags.csv").open(encoding="utf-8")):
         counts["inhouse transition notices"] += 1
@@ -350,7 +395,10 @@ def inhouse_flags(today, rules, live, add, counts, timing_used, url, stems):
                      quote_verified=True if q else None)
         basis = (f"Notice {r['ted']}, public {fmt_d(s)}, buys the service as a transition after the in-house basis "
                  f"ended ({r['trigger']}); the call for tenders is still to come.")
-        add(rid, r["ted"], frozenset(), [r["buyer"]], title, sig, basis, s, e, lo, hi, None, set(), buyer_id="")
+        exp = ("Rule text: a call within 12-18 months; the notice states no end of the transition, so ≈ 12 months "
+               "after the notice." if priv else "The law ends in-house purchases of this kind by 30.6.2027.")
+        add(rid, r["ted"], frozenset(), [r["buyer"]], title, sig, basis, s, e, lo, hi, None, set(), buyer_id="",
+            kind="transition", exp=exp)
 
 
 def search_flags(today, rules, add, counts, timing_used, url):
@@ -387,6 +435,10 @@ def search_flags(today, rules, add, counts, timing_used, url):
             e = cond_expected(p, offs, today, lo, hi)
             if e is None:
                 continue
+            n_later = sum(1 for x in offs if p + round(x) * DAY >= today)
+            exp = (f"≈ the median of the rule's {n_later} held-out hits (of {len(offs)}) that would still lie ahead, "
+                   f"counted from the {'notice' if rule['anchor'] == 'publication' else 'stated contract end'} "
+                   "(evidence/rule-search-2026-11-28/final_cases.json).")
             kind = rule["signal"]["kind"]
             if kind == "award":
                 sig = Signal(date=n["pub"].isoformat(), source_type="ted_award_notice", source_url=url(n["pubno"]),
@@ -398,7 +450,7 @@ def search_flags(today, rules, add, counts, timing_used, url):
                              title=f"Prior information notice {n['pubno']} (CPV {n['main']})")
                 basis = f"Prior information notice {n['pubno']}, public {fmt_d(n['pub'])}, CPV {n['main']}."
             add(rid, n["pubno"], n["buyers"], n["buyer_name"], n["title"], sig, basis, n["pub"], e, lo, hi,
-                n.get("value"), n["st"])
+                n.get("value"), n["st"], kind="pin" if kind == "pin" else "award", exp=exp)
 
 
 def fitout_flags(today, rules, live, add, counts, timing_used, url, stems):
@@ -430,8 +482,6 @@ def fitout_flags(today, rules, live, add, counts, timing_used, url, stems):
             continue
         small = max(own[b] for b in r["buyers"]) < fo.SMALL_BUYER
         rid = "fitout-small-buyer" if small else "fitout-new-building"
-        if rid not in live:
-            continue
         e = cond_expected(x, offs[rid], today, lo, hi)
         if e is None:
             continue
@@ -440,7 +490,9 @@ def fitout_flags(today, rules, live, add, counts, timing_used, url, stems):
         basis = (f"Call for tenders {r['pubno']}, public {fmt_d(x)}, builds a public building"
                  + (f" (buyer has {max(own[b] for b in r['buyers'])} own TED calls 2021-26)" if small else "") + ".")
         add(rid, r["pubno"], r["buyers"], r["buyer_name"], f"Fit-out for: {r['title']}", sig, basis, x, e, lo, hi,
-            None, stems(r["real_title"] or ""))
+            None, stems(r["real_title"] or ""), kind="construction",
+            exp=(f"≈ the median lead of the rule's {len(offs[rid])} dated cases still ahead "
+                 "(evidence/backtest-fitout-2026-11-28/cases.json)."))
 
 
 def summary_counts(flags: list[dict], today: dt.date, only=None) -> dict:
@@ -451,6 +503,7 @@ def summary_counts(flags: list[dict], today: dt.date, only=None) -> dict:
         e = dt.date.fromisoformat(f["expected_date"])
         c["all"] += 1
         c[f"rule {f['rule_id']}"] += 1
+        c[f"tier {f['tier']}"] += 1
         if e <= today + 90 * DAY:
             c["expected within 90 d"] += 1
         if e <= today + 365 * DAY:

@@ -34,6 +34,9 @@ DERIVED = ROOT / "data/derived"
 ACT_NOW_DAYS = 14
 HERO_KAUNIAINEN = "385220-2026"
 HERO_STARA = "267626-2026"
+HERO_CRM_FLAG = None  # the owner's demo flag for the CRM push; None -> the first proven flag
+COVERAGE_FROM = "2024-01-01"
+MIN_COVER_LEAD = 30
 TED_URL = "https://ted.europa.eu/en/notice/-/detail/"
 
 
@@ -91,90 +94,115 @@ def med(xs):
     return round(statistics.median(xs)) if xs else None
 
 
+def proven_rule(r: dict) -> bool:
+    """Same tiers as pipeline/flags.py tier_of: proven = beats chance, or an in-house rule (MAIN's decision)."""
+    return r.get("beats_chance") is True or r["rule_id"].startswith("inhouse")
+
+
 def summarize(rules, cases, flags, checks, today: dt.date, src: Path) -> dict:
-    leads = [c["lead_days"] for c in cases]
-    vs = [c["lead_vs_viran_days"] for c in cases if c.get("lead_vs_viran_days") is not None]
+    """First-screen numbers (brief 6). Headline = proven rules only (critic findings 1, 2, 3, 5); the all-rules
+    numbers are kept as *_all_rules. Upcoming's chips count with the same `within` and `next_due` definitions."""
+    proven = sorted(r["rule_id"] for r in rules if proven_rule(r))
+    pset = set(proven)
+    pcases = [c for c in cases if c["rule_id"] in pset]
+    # "vs Viran" only where Viran's data holds a notice earlier than the tender (finding 2)
+    vs_cases = [c for c in pcases if c.get("lead_vs_viran_days") is not None and c.get("viran_earliest_date")
+                and c["viran_earliest_date"] < c["tender"]["date"]]
 
     def within(f, days):
         e, end = dt.date.fromisoformat(f["expected_date"]), dt.date.fromisoformat(f["window_end"])
         return end >= today and today <= e <= today + dt.timedelta(days=days)
 
+    def counts(fs):
+        due = [next_due(f, today) for f in fs]
+        return {"n": len(fs), "n_90": sum(1 for f in fs if within(f, 90)),
+                "n_365": sum(1 for f in fs if within(f, 365)),
+                "n_due_14": sum(1 for d in due if d and (d - today).days <= ACT_NOW_DAYS)}
+
+    tier = lambda f: f.get("tier") or ("proven" if f["rule_id"] in pset else "watch")  # noqa: E731
+    by_tier = {t: counts([f for f in flags if tier(f) == t]) for t in ("proven", "watch")}
+    allc = counts(flags)
+
+    # Coverage (finding 5): Viran-set tenders from 2024 on, covered by a proven rule with lead > 30 d.
     viran = [k for k in checks if k.get("in_viran_set")]
-    # Headline honesty (MAIN, Sat ~12:30): the top band counts flags only from rules that beat chance (search-*
-    # rules are held-out survivors) plus the in-house rules. All flags stay in Upcoming.
-    head_rules = sorted(r["rule_id"] for r in rules if r.get("beats_chance") is True or r["rule_id"].startswith("inhouse"))
-    hs_ = set(head_rules)
-    hflags = [f for f in flags if f["rule_id"] in hs_]
-    due = [next_due(f, today) for f in hflags]
-    due_all = [next_due(f, today) for f in flags]
+    v24 = [k for k in viran if k["tender_date"] >= COVERAGE_FROM]
+    cov = [k for k in v24 if any(x["rule_id"] in pset and x["lead_days"] > MIN_COVER_LEAD for x in k["signals"])]
+
     meta = ROOT / "data/ted/meta.json"
     pq = ROOT / "data/viran/notices.parquet"
     by_ref = {k["ref"]: k for k in checks}
     kau = by_ref.get(HERO_KAUNIAINEN)
-    kau_ok = bool(kau and any(s["date"] < kau["tender_date"] and s["source_url"] and s.get("quote_verified") is True
-                              for s in kau["signals"]))
+    kau_ok = bool(kau and any(x["date"] < kau["tender_date"] and x["source_url"] and x.get("quote_verified") is True
+                              for x in kau["signals"]))
     computed = sorted({f.get("computed_at") for f in flags if f.get("computed_at")})
+    first_proven = next((f["flag_id"] for f in flags if tier(f) == "proven"), None)
     s = {
         "today": today.isoformat(),
         "n_rules": len(rules),
         "n_beats": sum(1 for r in rules if r.get("beats_chance") is True),
-        "n_cases": len(cases),
-        "median_lead": med(leads),
-        "n_vs": len(vs),
-        "median_vs": med(vs),
-        "n_flags_90": sum(1 for f in hflags if within(f, 90)),
-        "n_due_14": sum(1 for d in due if d and (d - today).days <= ACT_NOW_DAYS),
-        "n_flags_365": sum(1 for f in hflags if within(f, 365)),
-        "headline_rules": head_rules,
-        "headline_rule_definition": "beats_chance true (lift >= 1.5 and hits > control_max) or an in-house rule",
-        "n_flags_90_all_rules": sum(1 for f in flags if within(f, 90)),
-        "n_due_14_all_rules": sum(1 for d in due_all if d and (d - today).days <= ACT_NOW_DAYS),
-        "n_flags_365_all_rules": sum(1 for f in flags if within(f, 365)),
-        "n_flags_all_rules": len(flags),
-        "k_covered": sum(1 for k in viran if k.get("covered")),
-        "n_viran_fi": len(viran),
+        "proven_rules": proven,
+        "proven_rule_definition": "beats_chance true (lift >= 1.5 and hits > control_max) or an in-house rule",
+        "n_cases": len(pcases),
+        "median_lead": med([c["lead_days"] for c in pcases]),
+        "n_vs": len(vs_cases),
+        "median_vs": med([c["lead_vs_viran_days"] for c in vs_cases]),
+        "n_cases_all_rules": len(cases),
+        "median_lead_all_rules": med([c["lead_days"] for c in cases]),
+        "n_flags_90": by_tier["proven"]["n_90"],
+        "n_due_14": by_tier["proven"]["n_due_14"],
+        "n_flags_365": by_tier["proven"]["n_365"],
+        "flags_by_tier": by_tier,
+        "flags_all_tiers": allc,
+        "k_covered": len(cov),
+        "n_viran_fi": len(v24),
+        "coverage_definition": (f"Viran-set Finnish tenders with a call from {COVERAGE_FROM} on, with a signal of a "
+                                f"proven rule more than {MIN_COVER_LEAD} days before the call"),
+        "coverage_from": COVERAGE_FROM,
+        "k_covered_all_rules": sum(1 for k in viran if k.get("covered")),
+        "n_viran_fi_all": len(viran),
         "ted_as_of": json.loads(meta.read_text(encoding="utf-8"))["fetched_at"][:10] if meta.exists() else None,
         "viran_as_of": dt.date.fromtimestamp(pq.stat().st_mtime).isoformat() if pq.exists() else None,
         "flags_computed_at": computed[-1] if computed else None,
         # Brief 8: Kauniainen only if its check has a dated signal with a source URL and a verified quote.
-        # PARALLAX-QUESTION: Kauniainen's rule (inhouse-provider-privatised) is a candidate, not backtested.
         "hero_seed": HERO_KAUNIAINEN if kau_ok else HERO_STARA,
         "hero_seed_guaranteed": HERO_STARA,
+        # The flag the demo pushes to the CRM: the owner sets HERO_CRM_FLAG; null -> the first proven flag.
+        "hero_crm_flag": HERO_CRM_FLAG or first_proven,
         "beats_chance_rules": [r["rule_id"] for r in rules if r.get("beats_chance") is True],
         "rules_by_status": {st: sum(1 for r in rules if r.get("status") == st) for st in ("backtested", "live", "candidate")},
     }
-    ev = {}
     if src.resolve() == DERIVED.resolve():
+        # A8: every headline number links to this file, rewritten on every build, so page and evidence agree.
         sp = f"evidence/coverage-{today.isoformat()}-summary.json"
-        for k in ("n_rules", "n_beats", "n_cases", "median_lead", "n_vs", "median_vs"):
-            ev[k] = sp
-        fp = f"evidence/flags-{(computed[-1] if computed else today.isoformat())}.json"
-        if (ROOT / fp).exists():
-            for k in ("n_flags_90", "n_due_14", "n_flags_365"):
-                ev[k] = fp
-        cp = f"evidence/coverage-{(computed[-1] if computed else today.isoformat())}.json"
-        for k in ("k_covered", "n_viran_fi"):
-            ev[k] = cp if (ROOT / cp).exists() else sp
-        s["evidence"] = ev
+        s["evidence"] = {k: sp for k in ("n_rules", "n_beats", "n_cases", "median_lead", "n_vs", "median_vs",
+                                         "n_flags_90", "n_due_14", "n_flags_365", "k_covered", "n_viran_fi")}
         detail = {"run_at": dt.datetime.now().isoformat(timespec="seconds"),
-                  "command": ".venv/Scripts/python.exe -I site/data.py (called by site/build.py)",
+                  "command": ".venv/Scripts/python.exe -I site/data.py (called by site/build.py on every build)",
                   "inputs": ["data/derived/rules.json", "data/derived/cases.json", "data/derived/flags.json",
                              "data/derived/checks.json"],
                   "summary": {k: v for k, v in s.items() if k != "evidence"},
                   "definitions": {
-                      "median_lead": "median cases[].lead_days (tender date - signal date)",
-                      "n_vs / median_vs": "cases with lead_vs_viran_days; median of it",
-                      "n_flags_90 / n_flags_365": "headline-rule flags with window_end >= today and today <= expected_date <= today + 90 / 365 d",
-                      "n_due_14": f"headline-rule flags whose first playbook step due today or later is due within {ACT_NOW_DAYS} d",
-                      "headline rules": "beats_chance true or an in-house rule; *_all_rules counts every flag",
-                      "k_covered / n_viran_fi": "checks with in_viran_set and covered / checks with in_viran_set",
+                      "proven rules": s["proven_rule_definition"],
+                      "n_cases / median_lead": "dated cases of proven rules; median of their lead_days",
+                      "n_vs / median_vs": ("proven-rule cases where Viran's data holds a notice earlier than the "
+                                           "tender (viran_earliest_date < tender.date); median lead_vs_viran_days"),
+                      "n_flags_90 / n_flags_365": ("proven-tier flags with window_end >= today and today <= "
+                                                   "expected_date <= today + 90 / 365 d (Upcoming's chips count the same)"),
+                      "n_due_14": f"proven-tier flags whose first playbook step due today or later is due within {ACT_NOW_DAYS} d",
+                      "k_covered / n_viran_fi": s["coverage_definition"],
                       "n_beats": "rules with beats_chance = true (lift >= 1.5 and hits > control_max)"},
                   "rules": [{"rule_id": r["rule_id"], "status": r.get("status"), "beats_chance": r.get("beats_chance"),
+                             "proven": r["rule_id"] in pset,
                              "evidence_path": (r.get("backtest") or {}).get("evidence_path")} for r in rules],
-                  "cases": [{"case_id": c["case_id"], "rule_id": c["rule_id"], "lead_days": c["lead_days"],
-                             "lead_vs_viran_days": c.get("lead_vs_viran_days"), "evidence_path": c["evidence_path"]}
-                            for c in cases],
-                  "flag_evidence": fp}
+                  "cases_counted": [{"case_id": c["case_id"], "rule_id": c["rule_id"], "lead_days": c["lead_days"],
+                                     "lead_vs_viran_days": c.get("lead_vs_viran_days"),
+                                     "viran_earliest_date": c.get("viran_earliest_date"),
+                                     "counted_vs_viran": c in vs_cases, "evidence_path": c["evidence_path"]}
+                                    for c in pcases],
+                  "covered_tenders": [{"ref": k["ref"], "tender_date": k["tender_date"],
+                                       "signal": next(x for x in k["signals"] if x["rule_id"] in pset
+                                                      and x["lead_days"] > MIN_COVER_LEAD)} for k in cov],
+                  "flag_files": ["data/derived/flags.json", f"evidence/flags-{computed[-1] if computed else today}.json"]}
         (ROOT / sp).write_text(json.dumps(detail, ensure_ascii=False, indent=1), encoding="utf-8")
     else:
         s["evidence"] = {}

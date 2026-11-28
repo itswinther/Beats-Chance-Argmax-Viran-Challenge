@@ -1390,6 +1390,35 @@
    "lead_vs_viran_days": 37
   },
   {
+   "ref": "75679-2026",
+   "aliases": [
+    "170792-2026",
+    "357858-2026",
+    "75679-2026",
+    "cloudia:FI:593735",
+    "hilma:FI:43216_20260311",
+    "hilma:FI:49765_20260524",
+    "ted:FI:170792-2026",
+    "ted:FI:357858-2026",
+    "ted:FI:75679-2026"
+   ],
+   "tender_date": "2026-02-02",
+   "buyer": "Pohjois-Karjalan hankintatoimi",
+   "buyer_id": "0242746-2",
+   "title": "Noljakan uusi päiväkoti, KVR-urakka",
+   "url": "https://ted.europa.eu/en/notice/-/detail/75679-2026",
+   "in_viran_set": true,
+   "viran_first": {
+    "date": "2026-02-02",
+    "notice_ref": "ted:FI:75679-2026",
+    "kind": "call"
+   },
+   "signals": [],
+   "covered": false,
+   "reason_if_not": "No earlier award or failed procedure of this buyer with a similar title (TED 2023-2026).",
+   "lead_vs_viran_days": null
+  },
+  {
    "ref": "757664-2025",
    "aliases": [],
    "tender_date": "2025-11-14",
@@ -1502,37 +1531,6 @@
    "covered": true,
    "reason_if_not": "",
    "lead_vs_viran_days": 159
-  },
-  {
-   "ref": "815896-2025",
-   "aliases": [
-    "317106-2026",
-    "75339-2026",
-    "815896-2025",
-    "838317-2025",
-    "cloudia:FI:574626",
-    "hilma:FI:39630_20260201",
-    "hilma:FI:48475_20260508",
-    "ted:FI:317106-2026",
-    "ted:FI:75339-2026",
-    "ted:FI:815896-2025",
-    "ted:FI:838317-2025"
-   ],
-   "tender_date": "2025-12-09",
-   "buyer": "Kauniaisten kaupunki",
-   "buyer_id": "0203026-2",
-   "title": "Kasavuoren koulukeskuksen korvaavan uudisrakennuksen rakentamien ja julkisivun peruskorjaus, kokonaisurakka",
-   "url": "https://ted.europa.eu/en/notice/-/detail/815896-2025",
-   "in_viran_set": true,
-   "viran_first": {
-    "date": "2025-12-09",
-    "notice_ref": "ted:FI:815896-2025",
-    "kind": "call"
-   },
-   "signals": [],
-   "covered": false,
-   "reason_if_not": "No earlier award or failed procedure of this buyer with a similar title (TED 2023-2026).",
-   "lead_vs_viran_days": null
   },
   {
    "ref": "819062-2025",
@@ -1648,20 +1646,19 @@
    "lead_vs_viran_days": 582
   },
   {
-   "ref": "hilma:FI:159272_20250812",
+   "ref": "hilma:FI:15784_20190128",
    "aliases": [
-    "cloudia:FI:569901",
-    "hilma:FI:159272_20250812"
+    "hilma:FI:15784_20190128"
    ],
-   "tender_date": "2025-08-12",
-   "buyer": "Kuusamon kaupunki",
-   "buyer_id": "0186418-5",
-   "title": "Nissinvaaran koulun keittiön koneiden ja kalusteiden hankinta",
-   "url": "https://www.hankintailmoitukset.fi/fi/public/procurement/110247/notice/159272/overview",
+   "tender_date": "2019-01-28",
+   "buyer": "Espoon kaupunki",
+   "buyer_id": "0101263-6",
+   "title": "Matinkylän uimahallin uudisrakennus, vedenkäsittelyn urakka ",
+   "url": "https://www.hankintailmoitukset.fi/fi/notice/15784",
    "in_viran_set": true,
    "viran_first": {
-    "date": "2025-08-12",
-    "notice_ref": "hilma:FI:159272_20250812",
+    "date": "2019-01-28",
+    "notice_ref": "hilma:FI:15784_20190128",
     "kind": "call"
    },
    "signals": [],
@@ -1695,20 +1692,23 @@
    "lead_vs_viran_days": null
   },
   {
-   "ref": "hilma:FI:37724_20200131",
+   "ref": "hilma:FI:36893_20200124",
    "aliases": [
-    "cloudia:FI:280903",
-    "hilma:FI:37724_20200131"
+    "107163-2026",
+    "cloudia:FI:250267",
+    "hilma:FI:36893_20200124",
+    "hilma:FI:41075_20260215",
+    "ted:FI:107163-2026"
    ],
-   "tender_date": "2020-01-31",
-   "buyer": "Pieksämäen kaupunki",
-   "buyer_id": "2048903-4",
-   "title": "Maaselän päiväkoti-koulun käsityökalusteet 280903 / 2020",
-   "url": "https://www.hankintailmoitukset.fi/fi/notice/37724",
+   "tender_date": "2020-01-24",
+   "buyer": "Jyväskylän kaupunki",
+   "buyer_id": "0174666-4",
+   "title": "Kone- ja kuljetuspalveluiden dynaaminen hankintajärjestelmä",
+   "url": "https://www.hankintailmoitukset.fi/fi/notice/36893",
    "in_viran_set": true,
    "viran_first": {
-    "date": "2020-01-31",
-    "notice_ref": "hilma:FI:37724_20200131",
+    "date": "2020-01-24",
+    "notice_ref": "hilma:FI:36893_20200124",
     "kind": "call"
    },
    "signals": [],
@@ -1747,25 +1747,22 @@
    "lead_vs_viran_days": null
   },
   {
-   "ref": "hilma:FI:52503_20260627",
+   "ref": "hilma:FI:52462_20260625",
    "aliases": [
-    "444469-2026",
-    "757151-2026",
-    "cloudia:FI:615655",
-    "hilma:FI:52503_20260627",
-    "hilma:FI:60789_20261101",
-    "ted:FI:444469-2026",
-    "ted:FI:757151-2026"
+    "cloudia:FI:600556",
+    "hilma:FI:52462_20260625",
+    "hilma:FI:54680_20260812",
+    "hilma:FI:61998_20261113"
    ],
-   "tender_date": "2026-06-27",
-   "buyer": "Helsingin kaupungin liikenneliikelaitos",
-   "buyer_id": "0201256-6",
-   "title": "Metroradan profilointipalvelu",
-   "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/34735/enotice/52503/",
+   "tender_date": "2026-06-25",
+   "buyer": "Pohjois-Karjalan hankintatoimi",
+   "buyer_id": "0242746-2",
+   "title": "Asianhallintajärjestelmän sähköinen arkisto, Joensuun kaupunki",
+   "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/34711/enotice/52462/",
    "in_viran_set": true,
    "viran_first": {
-    "date": "2026-06-27",
-    "notice_ref": "hilma:FI:52503_20260627",
+    "date": "2026-06-25",
+    "notice_ref": "hilma:FI:52462_20260625",
     "kind": "call"
    },
    "signals": [],

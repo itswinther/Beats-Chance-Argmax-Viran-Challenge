@@ -53,6 +53,11 @@
     <section class="view upcoming" id="view-upcoming" aria-label="Upcoming" hidden>
       <div class="filters" id="filters">
         <input class="search" id="search" type="search" placeholder="Buyer, title or Y-tunnus" aria-label="Search flags">
+        <div class="chips" role="group" aria-label="Rule strength">
+          <button class="chip" type="button" data-tier="proven">Proven rules</button>
+          <button class="chip" type="button" data-tier="watch">Watch list</button>
+          <button class="chip" type="button" data-tier="all">All</button>
+        </div>
         <div class="chips" role="group" aria-label="Window">
           <button class="chip" type="button" data-window="90">90 days</button>
           <button class="chip" type="button" data-window="182">6 months</button>

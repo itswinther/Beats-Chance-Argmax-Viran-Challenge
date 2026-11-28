@@ -231,7 +231,7 @@
    "lead_days": 342,
    "viran_earliest_date": "2025-01-02",
    "lead_vs_viran_days": 0,
-   "link_reason": "same buyer Y-tunnus 0131297-0; title-stem similarity 1.00",
+   "link_reason": "Same buyer (Y-tunnus 0131297-0), same title 'Oppilaskuljetukset 2026-2030 (2032)'. The prior information notice of 2.1.2025 announced it; the call came 342 days later.",
    "evidence_path": "evidence/backtest-pin-to-cn-2026-11-28/cases.json"
   },
   {
@@ -257,7 +257,7 @@
    "lead_days": 332,
    "viran_earliest_date": "2023-10-03",
    "lead_vs_viran_days": 0,
-   "link_reason": "same buyer Y-tunnus 2863261-6; title-stem similarity 1.00",
+   "link_reason": "Same buyer (Y-tunnus 2863261-6), same title 'Hatanpään Jukolan päiväkodin perusparannus'. The prior information notice of 3.10.2023 announced it; the call came 332 days later.",
    "evidence_path": "evidence/backtest-pin-to-cn-2026-11-28/cases.json"
   },
   {
@@ -283,7 +283,7 @@
    "lead_days": 329,
    "viran_earliest_date": "2024-04-08",
    "lead_vs_viran_days": 0,
-   "link_reason": "same buyer Y-tunnus 0245992-3, 0246003-5, 0952029-9, 2288666-6; title-stem similarity 1.00",
+   "link_reason": "Same buyer (Y-tunnus 0245992-3, 0246003-5, 0952029-9, 2288666-6), same title 'Joukkojenhallinnassa käytettävät suojavarusteet'. The prior information notice of 8.4.2024 announced it; the call came 329 days later.",
    "evidence_path": "evidence/backtest-pin-to-cn-2026-11-28/cases.json"
   },
   {
@@ -304,12 +304,15 @@
     "title": "Suomi – Henkilöstö- ja palkanlaskentapalvelut – Palkanlaskentapalveluiden ulkoistaminen (ml. liikkeenluovutus) ja HR-järjestelmän hankinta",
     "buyer": "Kauniaisten kaupunki",
     "buyer_id": "0203026-2",
-    "value_eur": 1000000.0
+    "value_eur": 1000000.0,
+    "kind": "call",
+    "quote": "Lisäksi osa palkanlaskentapalveluista ostetaan Sarastia Oy:ltä.",
+    "quote_verified": true
    },
    "lead_days": 346,
-   "viran_earliest_date": "2026-06-04",
-   "lead_vs_viran_days": 346,
-   "link_reason": "Kauniainen buys part of its payroll from Sarastia; after Sarastia's municipal payroll business was sold to a private company the in-house basis is gone, and the city tenders payroll + HR system (with transfer of staff) 346 days after the sale was announced. Buyer's words (Viran documents.parquet, ted:FI:385220-2026 / Liite 1 Hankinnan kohteen kuvaus palkanlaskentapalvelu ja HR-järjestelmä.pdf): \"Lisäksi osa palkanlaskentapalveluista ostetaan Sarastia Oy:ltä.\"",
+   "viran_earliest_date": "2026-03-30",
+   "lead_vs_viran_days": 280,
+   "link_reason": "Kauniainen buys part of its payroll from Sarastia; after Sarastia's municipal payroll business was sold to a private company the in-house basis is gone, and the city tenders payroll + HR system (with transfer of staff) 346 days after the sale was announced. Buyer's words (Viran documents.parquet, ted:FI:385220-2026 / Liite 1 Hankinnan kohteen kuvaus palkanlaskentapalvelu ja HR-järjestelmä.pdf): \"Lisäksi osa palkanlaskentapalveluista ostetaan Sarastia Oy:ltä.\" First notice Viran could see: PIN ted:FI:215109-2026 on 2026-03-30 (TED).",
    "evidence_path": "evidence/inhouse-2026-11-28/cases_verification.json"
   }
  ]

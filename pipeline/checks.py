@@ -254,7 +254,7 @@ def build(derived: Path = DERIVED, con=None):
             buyer_id=bid, title=title, url=main["url"] or "", in_viran_set=True, viran_first=vf, signals=sigs,
             covered=bool(sigs), reason_if_not=why,
             lead_vs_viran_days=((dt.date.fromisoformat(vf["date"]) - dt.date.fromisoformat(sigs[0].date)).days
-                                if vf and sigs else None)))
+                                if vf and sigs and vf["date"] < y.isoformat() else None)))
 
     for n in sorted(cn, key=lambda n: n["publication-date"]):
         pno = n["publication-number"]
@@ -281,7 +281,7 @@ def build(derived: Path = DERIVED, con=None):
             title=ct or n.get("notice-title") or "", url=url(pno), in_viran_set=False, viran_first=vf,
             signals=sigs, covered=bool(sigs), reason_if_not=reason(buyers, st, near, sigs),
             lead_vs_viran_days=((dt.date.fromisoformat(vf["date"]) - dt.date.fromisoformat(sigs[0].date)).days
-                                if sigs else None)))
+                                if sigs and vf and vf["date"] < y.isoformat() else None)))
     return [dataclasses.asdict(c) for c in checks], stats
 
 

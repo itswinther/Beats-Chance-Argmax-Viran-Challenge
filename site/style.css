@@ -243,7 +243,10 @@ blockquote.quote { margin: 0; padding: 0 0 0 12px; border-left: 3px solid var(--
   .col-rule { display: none; }
 }
 @media (min-width: 1600px) {
-  .found-by-line { display: none; }
+  .foundby-inline { display: none; }
+}
+@media (min-width: 1400px) {
+  .rule-inline { display: none; }
 }
 @media (max-width: 1599px) {
   .col-foundby { display: none; }
@@ -252,11 +255,9 @@ blockquote.quote { margin: 0; padding: 0 0 0 12px; border-left: 3px solid var(--
 /* Projector layout (1280 x 590): rules table shows Rule and Hits vs chance only, check controls
    under the figures line, panel 60 %. */
 @media (max-width: 1366px) {
-  .band { grid-template-columns: 1fr; gap: 8px; min-height: 136px; }
-  .check { flex-direction: row; align-items: center; gap: 12px; flex-wrap: wrap; }
-  .check-row { flex: 0 1 420px; }
-  .check-error { flex-basis: 100%; order: 5; }
-  .textbtn#random { align-self: center; }
+  /* Finding 13: the check stays beside the headline (narrow column) so the band keeps to ~130 px. */
+  .band { grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; padding: 8px var(--gutter); }
+  .figures { margin-top: 2px; }
   .col-upstream, .col-lead, .col-cases { display: none; }
   .panel { width: 60%; }
 }
@@ -316,3 +317,12 @@ blockquote.quote { margin: 0; padding: 0 0 0 12px; border-left: 3px solid var(--
 .chance-strip .cs-band { fill: var(--border); }
 .chance-strip .cs-hit { fill: var(--ink); }
 .source-label { overflow-wrap: normal; hyphens: none; }
+
+/* Critic run 1 fixes */
+.foundby-inline { color: var(--ink-muted); }
+.rule-logic { display: block; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--ink-muted); margin-top: 2px; }
+.basis-line { max-width: 180px; white-space: normal; }
+details.passed { margin-top: 8px; }
+details.passed summary { cursor: pointer; color: var(--ink-muted); }
+.rule-inline.always { display: block !important; }
+.psec-body > div > * + * { margin-top: 6px; }

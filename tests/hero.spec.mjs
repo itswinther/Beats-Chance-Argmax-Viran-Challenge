@@ -1,8 +1,12 @@
-// Hero test (brief section 8 and 13 "Hero check", "CRM push" in CSV mode).
+// Hero test (brief section 8 and 13 "Hero check", "CRM push" in CSV mode). Depends on no particular flag.
 // Starts site/serve.py --no-key on a spare port, opens the built page in Edge (Playwright channel msedge,
-// no browser download), types the hero seed, checks the timeline and the lead sentence within 1 s, then
-// opens the Stara flag and clicks the CRM button in CSV mode: two CSV files download, with the deal fields
-// and no e-mail or phone number. Exit 0 = PASS.
+// no browser download), types summary.hero_seed (Kauniainen 385220-2026 on real data), checks the timeline and the
+// lead sentence against that tender's checks.json entry within 1 s, then the CRM step:
+//   - a flag with a CRM state from data/derived/crm_log.json (if any) must show it: pushed -> "In HubSpot · Signal"
+//     with a hubspot.com deal link, failed -> "Retry", queued -> "Queued";
+//   - the CSV download runs on summary.hero_crm_flag (null -> the first proven flag) if it has no CRM state, else on
+//     the first proven flag without one: two CSV files with the deal fields and no e-mail or phone number.
+// The owner's crm_log.json is never reset by this test. Exit 0 = PASS.
 // Run: node tests/hero.spec.mjs   (needs site/index.html built by site/build.py, mock or real data)
 import { chromium } from "playwright";
 import { spawn } from "node:child_process";
@@ -13,9 +17,8 @@ import path from "node:path";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PORT = Number(process.env.HERO_PORT || 8799);
 const BASE = `http://127.0.0.1:${PORT}`;
-const SEED = "267626-2026";
-const FLAG = "retender-title:546591-2026";
 const PY = [".venv/Scripts/python.exe", ".venv/bin/python"].map((p) => path.join(ROOT, p)).find(existsSync);
+const fmt = (iso) => { const [y, m, d] = iso.split("-").map(Number); return `${d}.${m}.${y}`; };
 
 const results = [];
 const ok = (name, cond, detail = "") => {
@@ -52,8 +55,18 @@ try {
   await page.waitForSelector("#check-input");
   ok("panel closed at start", await page.locator("#panel").isHidden());
 
+  const D = await page.evaluate(() => {
+    const d = JSON.parse(document.getElementById("data").textContent);
+    return { summary: d.summary, checks: d.checks, rules: d.rules,
+      flags: d.flags.map((f) => ({ id: f.flag_id, rule: f.rule_id, tier: f.tier, crm: f.crm || { status: "none" } })) };
+  });
+  const seed = D.summary.hero_seed;
+  const chk = D.checks.find((k) => k.ref === seed || (k.aliases || []).includes(seed));
+  ok(`hero seed ${seed} is a covered check`, !!(chk && chk.covered && chk.signals.length));
+  const sig = chk.signals.reduce((a, b) => (a.date <= b.date ? a : b));
+
   // 0:05 type the seed and press Enter; 0:06 the panel shows the filled timeline within 1 s
-  await page.fill("#check-input", SEED);
+  await page.fill("#check-input", seed);
   const t0 = Date.now();
   await page.press("#check-input", "Enter");
   const lead = page.locator("#panel-body .lead-sentence").first();
@@ -61,40 +74,40 @@ try {
   const dt = Date.now() - t0;
   ok("panel opens within 1 s", dt < 1000, `${dt} ms`);
   const leadText = (await lead.innerText()).replace(/\s+/g, " ").trim();
-  ok("lead sentence", leadText.startsWith("Public 249 days before the tender"), leadText);
-  const tl = (await page.locator("#panel-body .timeline").first().innerText()).replace(/\s+/g, " ");
-  ok("timeline: signal 14.8.2025 (award 533050-2025)", tl.includes("14.8.2025") && /533050-2025/.test(await page.locator("#panel-body .timeline").first().innerHTML()));
-  ok("timeline: call 20.4.2026", tl.includes("20.4.2026"));
-  ok("timeline: signal before call", tl.indexOf("14.8.2025") < tl.indexOf("20.4.2026"));
+  ok("lead sentence", leadText.startsWith(`Public ${sig.lead_days} days before the tender`), leadText);
+  const tlBox = page.locator("#panel-body .timeline").first();
+  const tl = (await tlBox.innerText()).replace(/\s+/g, " ");
+  ok(`timeline: signal ${fmt(sig.date)}`, tl.includes(fmt(sig.date)) && (await tlBox.innerHTML()).includes(sig.source_url));
+  ok(`timeline: call ${fmt(chk.tender_date)}`, tl.includes(fmt(chk.tender_date)));
+  ok("timeline: signal before call", tl.indexOf(fmt(sig.date)) < tl.lastIndexOf(fmt(chk.tender_date)));
 
-  // 0:25 open the Stara flag. Its CRM cell shows the state the CRM log implies (the page merges
-  // data/derived/crm_log.json at build time): none -> "Add to CRM CSV", pushed -> "In HubSpot · Signal" with the
-  // deal link, failed -> "Retry". The CSV download is checked on the Stara flag when it has a button, else on the
-  // first flag with no CRM state (the owner's real log is never reset by this test).
-  const pageFlags = await page.evaluate(() => JSON.parse(document.getElementById("data").textContent).flags
-    .map((f) => ({ id: f.flag_id, crm: f.crm || { status: "none" } })));
-  const stara = pageFlags.find((f) => f.id === FLAG);
-  ok("Stara flag on the page", !!stara);
-  const st = stara ? stara.crm.status : "none";
-  await page.goto(`${BASE}/site/index.html#flag/${encodeURIComponent(FLAG)}`);
-  await page.locator("#panel-body").waitFor({ state: "visible", timeout: 5000 });
-  let csvFlag = FLAG;
-  if (st === "pushed") {
-    const link = page.locator('#panel a[href*="hubspot.com"]').first();
-    await link.waitFor({ state: "visible", timeout: 5000 });
-    const href = await link.getAttribute("href");
-    ok("CRM cell reads 'In HubSpot · Signal' with the deal link", (await link.innerText()).includes("In HubSpot · Signal")
-      && /^https:\/\/app\.hubspot\.com\/contacts\/\d+\/record\/0-3\/\d+$/.test(href || ""), href);
-    csvFlag = (pageFlags.find((f) => f.crm.status === "none") || {}).id;
-    ok("a flag with no CRM state for the CSV step", !!csvFlag, csvFlag);
-    await page.goto(`${BASE}/site/index.html#flag/${encodeURIComponent(csvFlag)}`);
+  // 0:25 CRM. A flag with a logged CRM state shows that state.
+  const logged = D.flags.find((f) => f.crm.status !== "none");
+  if (logged) {
+    await page.goto(`${BASE}/site/index.html#flag/${encodeURIComponent(logged.id)}`);
+    await page.locator("#panel-body").waitFor({ state: "visible", timeout: 5000 });
+    if (logged.crm.status === "pushed") {
+      const link = page.locator('#panel a[href*="hubspot.com"]').first();
+      await link.waitFor({ state: "visible", timeout: 5000 });
+      const href = await link.getAttribute("href");
+      ok(`${logged.id}: 'In HubSpot · Signal' with the deal link`, (await link.innerText()).includes("In HubSpot · Signal")
+        && /^https:\/\/app\.hubspot\.com\/contacts\/\d+\/record\/0-3\/\d+$/.test(href || ""), href);
+    } else {
+      const want = logged.crm.status === "failed" ? "Retry" : "Queued";
+      await page.waitForFunction((w) => (document.querySelector("#panel")?.textContent || "").includes(w), want, { timeout: 5000 });
+      ok(`${logged.id}: CRM cell shows '${want}'`, true);
+    }
   }
+  const proven = D.flags.filter((f) => f.tier === "proven" && f.crm.status === "none");
+  const pick = D.flags.find((f) => f.id === D.summary.hero_crm_flag && f.crm.status === "none") || proven[0];
+  ok("a flag for the CSV step (hero_crm_flag or the first proven flag)", !!pick, pick && pick.id);
+  const csvFlag = pick.id;
+  await page.goto(`${BASE}/site/index.html#flag/${encodeURIComponent(csvFlag)}`);
   const btn = page.locator(`#panel [data-crm="${csvFlag}"]`).first();
   await btn.waitFor({ state: "visible", timeout: 5000 });
-  const want = st === "failed" && csvFlag === FLAG ? /Retry/ : /Add to CRM CSV/;
-  await page.waitForFunction(([sel, re]) => new RegExp(re).test(document.querySelector(sel)?.textContent || ""),
-    [`#panel [data-crm="${csvFlag}"]`, want.source], { timeout: 5000 });
-  ok(`CRM button reads '${want.source}' (${csvFlag})`, want.test(await btn.innerText()));
+  await page.waitForFunction((sel) => /Add to CRM CSV/.test(document.querySelector(sel)?.textContent || ""),
+    `#panel [data-crm="${csvFlag}"]`, { timeout: 5000 });
+  ok(`CRM button reads 'Add to CRM CSV' (${csvFlag})`, (await btn.innerText()).includes("Add to CRM CSV"));
   const downloads = [];
   page.on("download", (d) => downloads.push(d));
   await btn.click();

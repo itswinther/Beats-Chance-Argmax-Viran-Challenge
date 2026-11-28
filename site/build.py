@@ -81,14 +81,14 @@ def figures(s: dict) -> str:
     ev = s.get("evidence") or {}
     sep = '<span class="sep"> · </span>'
     items = [
-        f'{link_num(s.get("n_rules", 0), "n_rules", ev)} {plural(s.get("n_rules", 0), "rule", "rules")}',
-        f'{link_num(s.get("n_beats", 0), "n_beats", ev)} beat chance',
-        f'{link_num(s.get("n_cases", 0), "n_cases", ev)} dated {plural(s.get("n_cases", 0), "case", "cases")}',
+        # Finding 14: the headline already gives the rule and case counts; say only what it doesn't.
+        f'{link_num(s.get("n_beats", 0), "n_beats", ev)} of {num(s.get("n_rules", 0))} rules beat chance',
         f'covers {link_num(s.get("k_covered", 0), "k_covered", ev)} of '
         f'{link_num(s.get("n_viran_fi", 0), "n_viran_fi", ev)} Finnish tenders in Viran\'s set',
         f'{link_num(s.get("n_flags_90", 0), "n_flags_90", ev)} expected within 90 days, '
         f'{link_num(s.get("n_flags_365", 0), "n_flags_365", ev)} within 12 months',
-        f'{link_num(s.get("n_due_14", 0), "n_due_14", ev)} need a step within 14 days',
+        f'{link_num(s.get("n_due_14", 0), "n_due_14", ev)} need a step within 14 days'
+        + (" (proven rules)" if s.get("headline_rules") else ""),
     ]
     return sep.join(items)
 

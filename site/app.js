@@ -57,6 +57,11 @@
   const ext = (url, text, cls = "") => url && /^https?:\/\//i.test(url) ? `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${text}</a>` : cls ? `<span class="${cls}">${text}</span>` : text;
   const evLink = (path, text, cls = "") => path ? `<a class="${cls}" href="${esc(EV + path)}" target="_blank" rel="noopener">${text}</a>` : cls ? `<span class="${cls}">${text}</span>` : text;
   const mono = (s) => `<span class="mono">${esc(s)}</span>`;
+  // Free text from the data: ISO dates become d.m.yyyy and "1,000,000" becomes "1 000 000" (finding 12).
+  const dmy = (text) => String(text == null ? "" : text)
+    .replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, (m, y, mo, d) => `${+d}.${+mo}.${y}`)
+    .replace(/(\d),(?=\d{3}\b)/g, "$1\u00a0");
+  const tx = (text) => esc(dmy(text));
   const tedUrl = (ref) => {
     const m = String(ref || "").match(/(\d{1,8}-\d{4})$/);
     return m ? `https://ted.europa.eu/en/notice/-/detail/${m[1]}` : null;
@@ -88,7 +93,9 @@
     const b = r.backtest;
     if (!b) return `<span class="small muted">not backtested</span>`;
     if (r.beats_chance === true) return `<span class="small beats">beats chance</span>`;
-    if (b.lift < 1) return `<span class="small muted">no better than chance</span>`;
+    // PARALLAX-QUESTION: the brief says "no better than chance" for lift < 1; finding 14 asks to say
+    // "below chance" when the rule did worse than the random dates.
+    if (b.lift < 1) return `<span class="small muted">below chance</span>`;
     return `<span class="small muted">weak</span>`;
   }
   function hitsCell(r) {
@@ -152,7 +159,8 @@
     tab: "proof",
     rule: SORTED_RULES.length ? SORTED_RULES[0].rule_id : null,
     caseSort: { key: "lead", dir: -1 },
-    flagSort: { key: "expected", dir: 1 },
+    flagSort: { key: "next", dir: 1 }, // finding 4: soonest actionable step first
+    tier: "proven", // finding 3: default "Proven rules" (the headline's flags)
     window: 365,
     search: "",
     ruleFilter: "",
@@ -190,11 +198,12 @@
       const n = (casesByRule.get(r.rule_id) || []).length;
       return `<tr data-rule="${esc(r.rule_id)}" class="${r.rule_id === state.rule ? "selected" : ""}">
         <td class="flex col-name"><div class="rule-name">${esc(r.name)}</div>
+          ${r.found_by ? `<div class="small foundby-inline clamp2" title="${esc(r.found_by)}">${esc(foundByText(r))}</div>` : ""}
           <div class="small muted clamp2" title="${esc(r.logic)}">${esc(r.logic)}</div></td>
         <td class="flex col-upstream"><div class="small source-label" title="${esc(r.upstream_source)}">${esc(sourceLabel(r.upstream_source))}</div></td>
         <td class="flex col-foundby"><div class="small clamp2" title="${esc(r.found_by)}">${esc(r.found_by || "—")}</div></td>
         <td class="fit col-hits">${hitsCell(r)}</td>
-        <td class="fit col-lead">${b && b.median_lead_days != null ? evLink(b.evidence_path, `${int(b.median_lead_days)} d`, "mono n") : '<span class="muted">—</span>'}</td>
+        <td class="fit col-lead">${b && b.median_lead_days != null ? evLink(b.evidence_path, `${int(b.median_lead_days)} d`, "mono n") : `<span class="small muted">${b ? "not measured" : "—"}</span>`}</td>
         <td class="fit col-cases"><span class="mono">${n}</span>${b && b.evidence_path ? `<div class="small">${evLink(b.evidence_path, "Evidence")}</div>` : ""}</td>
       </tr>`;
     }).join("");
@@ -215,11 +224,15 @@
           ${ext(t.url, esc(t.notice_ref), "mono")}</div>
         <div class="ell" title="${esc(t.buyer)}">${esc(t.buyer)}</div></td>
       <td class="fit"><span class="num-strong">${int(c.lead_days)} d</span><div class="bar" style="width:${w}px"></div></td>
-      ${showVs ? `<td class="fit">${c.lead_vs_viran_days != null ? `<span class="mono">${int(c.lead_vs_viran_days)} d earlier</span>` : '<span class="muted">—</span>'}</td>` : ""}
+      ${showVs ? `<td class="fit">${vsViranKnown(c) ? `<span class="mono">${int(c.lead_vs_viran_days)} d earlier</span>` : '<span class="small muted">no earlier notice</span>'}</td>` : ""}
     </tr>`;
   }
 
-  const foundByLine = (r) => (r.found_by ? `<span class="found-by-line">${/^found by/i.test(r.found_by) ? "" : "Found by: "}${esc(r.found_by)}</span>` : "");
+  const foundByText = (r) => (/^found by/i.test(r.found_by) ? r.found_by : `Found by: ${r.found_by}`);
+  // Finding 10: the full IF/THEN of the selected rule, never clamped.
+  const ruleLogicLine = (r) => (r.logic ? `<span class="rule-logic">${tx(r.logic)}</span>` : "");
+  // Finding 2: Viran's earliest notice counts as "earlier" only when it came before the call.
+  const vsViranKnown = (c) => c.lead_vs_viran_days != null && c.lead_vs_viran_days !== c.lead_days;
 
   function renderCases() {
     const r = ruleById.get(state.rule);
@@ -229,7 +242,7 @@
     const t = $("cases");
     if (!list.length) {
       const b = r.backtest;
-      $("cases-heading").innerHTML = `0 dated cases · ${esc(r.name)}` + foundByLine(r);
+      $("cases-heading").innerHTML = `0 dated cases · ${esc(r.name)}` + ruleLogicLine(r);
       t.innerHTML = "";
       empty.hidden = false;
       empty.innerHTML = `<p>No dated cases yet for this rule. ${b ? `Its backtest: <span class="mono">${b.hits}</span> hits in <span class="mono">${b.n}</span>.` : "It has not been backtested yet."}</p>
@@ -237,13 +250,13 @@
       return;
     }
     empty.hidden = true;
-    const known = list.filter((c) => c.lead_vs_viran_days != null).length;
+    const known = list.filter(vsViranKnown).length;
     const showVs = known / list.length >= 0.2;
     const { key, dir } = state.caseSort;
     const val = (c) => (key === "signal" ? c.signal.date : key === "tender" ? c.tender.date : c.lead_days);
     list.sort((a, b) => (val(a) < val(b) ? -dir : val(a) > val(b) ? dir : a.case_id < b.case_id ? -1 : 1));
     $("cases-heading").innerHTML = `${list.length} dated ${list.length === 1 ? "case" : "cases"} · ${esc(r.name)}` +
-      (showVs ? "" : ` <span class="muted"> · first notice before the call known for ${known} of ${list.length} cases</span>`) + foundByLine(r);
+      (showVs ? "" : ` <span class="muted"> · first notice before the call known for ${known} of ${list.length} cases</span>`) + ruleLogicLine(r);
     const arrow = (k) => (key === k ? (dir > 0 ? " ↑" : " ↓") : "");
     t.innerHTML = `<thead><tr>
         <th class="sortable col-signal" data-sort="signal">Signal (X)${arrow("signal")}</th>
@@ -256,14 +269,32 @@
   // ------------------------------------------------------------------ 6.2 Upcoming
   const crmOf = (f) => state.crmLocal.get(f.flag_id) || f.crm || { status: "none" };
   const nextStep = (f) => [...(f.playbook || [])].sort((a, b) => (a.due < b.due ? -1 : 1)).find((s) => s.due >= TODAY) || null;
+  // Flag.tier from the data; until the logic lane writes it, a flag is proven when its rule counts in the
+  // headline (summary.headline_rules), else when the rule beats chance.
+  const tierOf = (f) => f.tier || (S.headline_rules ? (S.headline_rules.includes(f.rule_id) ? "proven" : "watch")
+    : ((ruleById.get(f.rule_id) || {}).beats_chance === true ? "proven" : "watch"));
+  const showWindowOnly = (f) => tierOf(f) === "watch" || (ruleById.get(f.rule_id) || {}).status === "candidate";
+  function strengthText(f) {
+    if (tierOf(f) === "watch") return "Watch list: lead time only";
+    const b = (ruleById.get(f.rule_id) || {}).backtest;
+    return b ? `${b.lift.toFixed(2)}× vs chance` : "not backtested";
+  }
+  const TIER_NAME = { proven: "Proven rules", watch: "Watch list", all: "All" };
   const inWindow = (f, days) => f.window_end >= TODAY && f.expected_date <= addDays(TODAY, days);
   const WINDOW_NAME = { 90: "90 days", 182: "6 months", 365: "12 months" };
 
-  function visibleFlags() {
-    const q = state.search.trim().toLowerCase();
-    return FLAGS.filter((f) => inWindow(f, state.window))
+  const inTier = (f) => state.tier === "all" || tierOf(f) === state.tier;
+  // Search matches at the start of a word ("Stara" finds Stara, not "alustara"; finding 14).
+  const matcher = (q) => {
+    if (!q) return () => true;
+    const re = new RegExp(`(^|[^\\p{L}\\p{N}])${q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "iu");
+    return (v) => v != null && re.test(String(v));
+  };
+  function visibleFlags(windowDays = state.window) {
+    const m = matcher(state.search.trim());
+    return FLAGS.filter((f) => inWindow(f, windowDays) && inTier(f))
       .filter((f) => !state.ruleFilter || f.rule_id === state.ruleFilter)
-      .filter((f) => !q || [f.buyer, f.buyer_id, f.what].some((v) => v && String(v).toLowerCase().includes(q)));
+      .filter((f) => [f.buyer, f.buyer_id, f.what].some(m));
   }
 
   function crmCell(f) {
@@ -278,33 +309,45 @@
 
   function dueText(due) {
     const n = daysFrom(TODAY, due);
-    return n <= state.actNowDays ? `<span class="act-now nowrap">due in ${n} d</span>` : `<span class="nowrap">due <span class="num-strong">${fmtDate(due)}</span></span>`;
+    return n <= state.actNowDays ? `<span class="act-now nowrap"><span class="num-strong">${fmtDate(due)}</span> due in ${n} d</span>` : `<span class="nowrap">due <span class="num-strong">${fmtDate(due)}</span></span>`;
+  }
+  // Act-now threshold (brief 12, project addition 1): the largest of 14 / 7 / 3 / 1 / 0 days that colours
+  // at most a quarter of the rows of the active tier (finding 4: the brief's 14 -> 7 alone still
+  // coloured more than a quarter).
+  function actNowThreshold(rows) {
+    const dues = rows.map((f) => { const s = nextStep(f); return s ? daysFrom(TODAY, s.due) : Infinity; });
+    for (const d of [14, 7, 3, 1, 0]) if (!rows.length || dues.filter((n) => n <= d).length / rows.length <= 0.25) return d;
+    return -1;
   }
 
   function renderUpcoming() {
     const all = visibleFlags();
-    // Act-now threshold (brief 12, project addition 1): colour at most about a quarter of the rows.
-    const within = (d) => all.filter((f) => { const s = nextStep(f); return s && daysFrom(TODAY, s.due) <= d; }).length;
-    state.actNowDays = all.length && within(14) / all.length > 0.25 ? 7 : 14;
+    state.actNowDays = actNowThreshold(FLAGS.filter((f) => inWindow(f, state.window) && inTier(f)));
     const flagRules = [...new Set(FLAGS.map((f) => f.rule_id))];
     const visRules = new Set(all.map((f) => f.rule_id));
     const ruleConstant = flagRules.length === 1 || (visRules.size <= 1 && all.length > 0);
     const notes = [];
     if (flagRules.length === 1) notes.push(`All flags from: ${esc(ruleName(flagRules[0]))}`);
-    if (state.actNowDays === 7) notes.push("highlight: due within 7 days");
+    if (state.actNowDays < 14) notes.push(state.actNowDays < 0 ? "no due-soon highlight (more than a quarter of rows due today)"
+      : `highlight: due within ${state.actNowDays} ${state.actNowDays === 1 ? "day" : "days"}`);
     const computed = S.flags_computed_at || (FLAGS[0] && FLAGS[0].computed_at);
     if (computed && isStale(computed)) notes.push(`<span class="stale">Flags computed ${fmtDate(computed)}</span>`);
     notes.push(state.crm.mode === "hubspot" ? "CRM: HubSpot" : `CRM: CSV mode (${esc(state.crm.reason)})`);
     $("filter-note").innerHTML = notes.join(" · ");
     $("flag-count").textContent = `${all.length} ${all.length === 1 ? "flag" : "flags"}`;
-    for (const ch of document.querySelectorAll(".chip")) ch.setAttribute("aria-pressed", String(+ch.dataset.window === state.window));
+    for (const ch of document.querySelectorAll("#filters [data-window]")) {
+      const w = +ch.dataset.window;
+      ch.setAttribute("aria-pressed", String(w === state.window));
+      ch.innerHTML = `${WINDOW_NAME[w]} <span class="mono">${int(visibleFlags(w).length)}</span>`;
+    }
+    for (const ch of document.querySelectorAll("#filters [data-tier]")) ch.setAttribute("aria-pressed", String(ch.dataset.tier === state.tier));
     const sel = $("rule-filter");
     sel.innerHTML = `<option value="">All rules</option>` + flagRules.map((id) => `<option value="${esc(id)}">${esc(ruleName(id))}</option>`).join("");
     sel.value = state.ruleFilter;
     sel.hidden = flagRules.length <= 1;
 
     const { key, dir } = state.flagSort;
-    const val = (f) => (key === "buyer" ? f.buyer.toLowerCase() : key === "next" ? ((nextStep(f) || {}).due || "9999") : f.expected_date);
+    const val = (f) => (key === "buyer" ? f.buyer.toLowerCase() : key === "next" ? ((nextStep(f) || {}).due || "9999") + f.expected_date : f.expected_date);
     all.sort((a, b) => (val(a) < val(b) ? -dir : val(a) > val(b) ? dir : a.flag_id < b.flag_id ? -1 : 1));
 
     const empty = $("flags-empty");
@@ -315,7 +358,7 @@
       const inWin = FLAGS.filter((f) => inWindow(f, state.window)).length;
       // PARALLAX-QUESTION: the brief has no text for "search or rule filter matches nothing"; this one says so plainly.
       empty.innerHTML = !FLAGS.length ? "<p>No live rule has fired yet.</p>" :
-        inWin ? `<p>No flags in the next ${WINDOW_NAME[state.window]} match this search or rule.</p>` :
+        inWin ? `<p>No flags in the next ${WINDOW_NAME[state.window]} match this search, rule or list (${TIER_NAME[state.tier]}).</p>` :
         `<p>No tenders expected in the next ${WINDOW_NAME[state.window]}. Widen the window:</p>
          <p class="chips">${[90, 182, 365].map((w) => `<button class="chip" type="button" data-window="${w}" aria-pressed="${w === state.window}">${WINDOW_NAME[w]}</button>`).join("")}</p>`;
       return;
@@ -325,14 +368,20 @@
     const rows = all.map((f) => {
       const s = nextStep(f);
       const act = s && daysFrom(TODAY, s.due) <= state.actNowDays;
+      // Finding 7: proven rules show the expected date and how it was derived; watch-list and candidate
+      // rules show the window only (no point date for a rule without proven timing).
+      const exp = showWindowOnly(f)
+        ? `<span class="mono">${fmtDate(f.window_start)} – ${fmtDate(f.window_end)}</span><div class="small muted">window</div>`
+        : `<span class="num-strong">≈ ${fmtDate(f.expected_date)}</span>
+          <div class="mono small muted">${fmtDate(f.window_start)} – ${fmtDate(f.window_end)}</div>`;
       return `<tr data-flag="${esc(f.flag_id)}">
-        <td class="fit"><span class="num-strong">≈ ${fmtDate(f.expected_date)}</span>
-          <div class="mono small muted">${fmtDate(f.window_start)} – ${fmtDate(f.window_end)}</div></td>
+        <td class="fit">${exp}${f.expected_basis && !showWindowOnly(f) ? `<div class="small muted basis-line clamp2" title="${esc(f.expected_basis)}">${esc(f.expected_basis)}</div>` : ""}</td>
         <td class="flex w-buyer"><div class="ell" title="${esc(f.buyer)}">${esc(f.buyer)}</div>${f.buyer_id ? `<div class="mono small">${esc(f.buyer_id)}</div>` : ""}</td>
-        <td class="flex w-what"><div class="ell" title="${esc(f.what)}">${esc(f.what)}</div></td>
-        ${ruleConstant ? "" : `<td class="flex col-rule w-rule"><div class="ell" title="${esc(ruleName(f.rule_id))}">${esc(ruleName(f.rule_id))}</div></td>`}
+        <td class="flex w-what"><div class="ell" title="${esc(f.what)}">${esc(f.what)}</div>
+          <div class="small muted ell rule-inline${ruleConstant ? " always" : ""}" title="${esc(ruleName(f.rule_id))}">${ruleConstant ? "" : `${esc(ruleName(f.rule_id))} · `}${esc(strengthText(f))}</div></td>
+        ${ruleConstant ? "" : `<td class="flex col-rule w-rule"><div class="ell" title="${esc(ruleName(f.rule_id))}">${esc(ruleName(f.rule_id))}</div><div class="small muted">${esc(strengthText(f))}</div></td>`}
         <td class="fit"><span class="mono">${fmtDate(f.signal.date)}</span> ${ext(f.signal.source_url, "notice", "small")}</td>
-        <td class="flex w-next${act ? " act-now-cell" : ""}">${s ? `<div class="ell" title="${esc(s.step)}">${esc(s.step)}</div><div class="due">${dueText(s.due)}</div>` : '<span class="muted">—</span>'}</td>
+        <td class="flex w-next">${s ? `<div class="ell" title="${esc(s.step)}">${esc(s.step)}</div><div class="due">${dueText(s.due)}</div>` : '<span class="muted">—</span>'}</td>
         <td class="fit cell-crm" data-crmcell="${esc(f.flag_id)}">${crmCell(f)}</td>
       </tr>`;
     }).join("");
@@ -447,7 +496,9 @@
 
   // ------------------------------------------------------------------ 6.3 panel
   const sec = (n, title, body) => `<section class="psec"><div class="psec-n">${n}</div><div class="psec-body"><h3 class="psec-title">${title}</h3>${body}</div></section>`;
-  const strongNums = (text) => esc(text).replace(/(\d{1,2}\.\d{1,2}\.\d{4}|\d{1,8}-\d{4}|\d+)/g, '<span class="num-strong">$1</span>');
+  // Finding 8: split the raw text first and escape each piece, so digits inside "&#39;" are never wrapped.
+  const strongNums = (text) => dmy(text).split(/(\d{1,2}\.\d{1,2}\.\d{4}|\d{1,8}-\d{4}|\d+)/)
+    .map((p, i) => (i % 2 ? `<span class="num-strong">${esc(p)}</span>` : esc(p))).join("");
 
   function timeline(events) {
     events.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.order - b.order));
@@ -460,7 +511,7 @@
     return `<dl class="kv">
       <dt>Ref</dt><dd>${ext(t.url, esc(t.ref), "mono")}</dd>
       <dt>Buyer</dt><dd>${esc(t.buyer)}${t.buyer_id ? ` <span class="mono">${esc(t.buyer_id)}</span>` : ""}</dd>
-      <dt>Title</dt><dd>${esc(t.title)}</dd>
+      <dt>Title</dt><dd>${tx(t.title)}</dd>
       <dt>Published</dt><dd class="mono">${fmtDate(t.date)}</dd>
       ${t.in_viran_set == null ? "" : `<dt>In Viran's set</dt><dd>${t.in_viran_set ? "yes" : "no"}</dd>`}
     </dl>`;
@@ -470,7 +521,7 @@
   function traceSections(t, signals, viranFirst, leadVsViran) {
     const ev = signals.map((s) => ({
       date: s.date, order: 0, notice: false,
-      label: `${esc(ruleName(s.rule_id))}: ${esc(s.title)}`, link: ext(s.source_url, "source", "small"),
+      label: `${esc(ruleName(s.rule_id))}: ${tx(s.title)}`, link: ext(s.source_url, "source", "small"),
     }));
     const viranIsCall = viranFirst && viranFirst.date === t.date && (viranFirst.kind === "call" || !viranFirst.kind);
     if (viranFirst && !viranIsCall) {
@@ -484,20 +535,33 @@
     if (signals.length) {
       const first = signals.reduce((a, b) => (a.date <= b.date ? a : b));
       lead = `<p class="lead-sentence">Public <span class="num-strong">${int(first.lead_days)}</span> days before the tender` +
-        (viranFirst && viranFirst.date < t.date && leadVsViran != null ? `, <span class="num-strong">${int(leadVsViran)}</span> days before the first notice in Viran's data` : "") + "</p>";
+        (viranFirst && viranFirst.date < t.date && leadVsViran > 0 && leadVsViran !== first.lead_days ? `, <span class="num-strong">${int(leadVsViran)}</span> days before the first notice in Viran's data` : "") + "</p>";
     }
     return { timeline: timeline(ev), lead };
   }
 
+  // Finding 11: the rule's key parameter. No contract field carries it yet, so it is read from the signal's
+  // own one-line title (e.g. "contract ends 2026-04-30").
+  // PARALLAX-QUESTION: ask MAIN for Signal.key_date + key_label instead of parsing the title.
+  function keyParameter(title) {
+    const m = String(title || "").match(/(contract ends|ends|end date|deadline|closed with no winner|cancelled|discontinued|register(?:ed)?)\D{0,20}(\d{4}-\d{2}-\d{2}|\d{1,2}\.\d{1,2}\.\d{4})/i);
+    if (!m) return "";
+    const label = /end/i.test(m[1]) ? "Stated contract end" : /deadline/i.test(m[1]) ? "Deadline" : /register/i.test(m[1]) ? "Register date" : "Procedure failed";
+    return `<p>${label}: <span class="num-strong">${esc(dmy(m[2]))}</span></p>`;
+  }
   function whySection(signals, t) {
     return signals.map((s) => {
       const r = ruleById.get(s.rule_id) || {};
       const q = s.quote && s.quote_verified === true
         ? `<blockquote class="quote">${esc(s.quote)}</blockquote><p class="small">Quote checked against the source · ${ext(s.source_url, "source")}</p>` : "";
+      const tq = t.quote && t.quote_verified === true && t.quote !== s.quote
+        ? `<p>The buyer's own words in the tender:</p><blockquote class="quote">${esc(t.quote)}</blockquote><p class="small">Quote checked against the source · ${ext(t.url, esc(t.ref), "mono")}</p>` : "";
       return `<div><p class="heading">${esc(r.name || s.rule_id)}</p>
-        <p>${esc(r.logic || "")}</p>
+        <p>${tx(r.logic || "")}</p>
+        <p>The signal says: ${tx(s.title)}</p>
+        ${keyParameter(s.title)}
         <p>Here: signal public <span class="mono">${fmtDate(s.date)}</span>, call for tenders <span class="mono">${fmtDate(t.date)}</span>: <span class="mono">${int(s.lead_days)}</span> days.</p>
-        ${q}</div>`;
+        ${q}${tq}</div>`;
     }).join("");
   }
 
@@ -525,7 +589,9 @@
          ${tedUrl(res.ref) ? `<p>${ext(tedUrl(res.ref), `Open ${esc(res.ref)} on TED`)}</p>` : ""}`) };
     }
     const k = res.check;
-    const t = { ref: k.ref, url: k.url, buyer: k.buyer, buyer_id: k.buyer_id, title: k.title, date: k.tender_date, in_viran_set: k.in_viran_set };
+    const kc = (k.signals || []).map((s) => caseById.get(s.case_id)).find((c) => c && c.tender.quote_verified === true);
+    const t = { ref: k.ref, url: k.url, buyer: k.buyer, buyer_id: k.buyer_id, title: k.title, date: k.tender_date, in_viran_set: k.in_viran_set,
+      quote: kc ? kc.tender.quote : null, quote_verified: kc ? true : null };
     const signals = k.covered ? k.signals : [];
     const tr = traceSections(t, signals, k.viran_first, k.lead_vs_viran_days);
     let body = sec(1, "Tender", tenderSection(t));
@@ -543,7 +609,8 @@
   function panelCase(id) {
     const c = caseById.get(id);
     if (!c) return null;
-    const t = { ref: c.tender.notice_ref, url: c.tender.url, buyer: c.tender.buyer, buyer_id: c.tender.buyer_id, title: c.tender.title, date: c.tender.date, in_viran_set: null };
+    const t = { ref: c.tender.notice_ref, url: c.tender.url, buyer: c.tender.buyer, buyer_id: c.tender.buyer_id, title: c.tender.title, date: c.tender.date, in_viran_set: null,
+      quote: c.tender.quote, quote_verified: c.tender.quote_verified };
     const sig = { rule_id: c.rule_id, date: c.signal.date, source_url: c.signal.source_url, title: c.signal.title,
       quote: c.signal.quote, quote_verified: c.signal.quote_verified, lead_days: c.lead_days };
     const vf = c.viran_earliest_date ? { date: c.viran_earliest_date, notice_ref: null, kind: null } : null;
@@ -551,7 +618,7 @@
     const body = sec(1, "Tender", tenderSection(t)) +
       sec(2, "Timeline", tr.timeline + tr.lead) +
       sec(3, "Why", whySection([sig], t)) +
-      sec(4, "Link", `<p>${esc(c.link_reason || "—")}</p>`) +
+      sec(4, "Link", `<p>${tx(c.link_reason || "—")}</p>`) +
       sec(5, "Evidence", `<p>${evLink(c.evidence_path, esc(c.evidence_path), "mono")}</p>`);
     return { kind: "Case", title: `${esc(c.tender.notice_ref)} · ${esc(c.tender.buyer)}`, body };
   }
@@ -562,10 +629,10 @@
     const r = ruleById.get(f.rule_id) || {};
     const b = r.backtest;
     let body = sec(1, "Why flagged", `<p class="why-flagged">${strongNums(f.basis)}</p>
-      <p>Rule: ${esc(r.logic || f.rule_id)}</p>
-      <p class="small muted">Expected tender ≈ ${mono(fmtDate(f.expected_date))}</p>
-      <p class="small muted">Window ${mono(`${fmtDate(f.window_start)} – ${fmtDate(f.window_end)}`)}</p>
-      <p class="small muted">${esc(r.name || "")}</p>`);
+      <p>Rule: ${tx(r.logic || f.rule_id)}</p>
+      ${showWindowOnly(f) ? "" : `<p>Expected tender ≈ <span class="num-strong">${fmtDate(f.expected_date)}</span>${f.expected_basis ? `: ${tx(f.expected_basis)}` : ""}</p>`}
+      <p>${showWindowOnly(f) ? "Expected window" : "Window"} ${mono(`${fmtDate(f.window_start)} – ${fmtDate(f.window_end)}`)}</p>
+      <p class="small muted">${esc(r.name || "")} · ${esc(strengthText(f))}</p>`);
     const q = f.signal.quote && f.signal.quote_verified === true;
     let n = 2;
     if (q) body += sec(n++, "Quote", `<blockquote class="quote">${esc(f.signal.quote)}</blockquote>
@@ -579,13 +646,17 @@
         : `<p class="muted">No earlier cycle for this buyer in our data.</p>`}`);
     const steps = [...(f.playbook || [])].sort((a, c) => (a.due < c.due ? -1 : 1));
     const nx = nextStep(f);
-    body += sec(n++, "Playbook", `<ol class="playbook">${steps.map((s) => {
+    const stepLi = (s) => {
       const st = s.due < TODAY ? "window passed" : s === nx ? "next" : "later";
       const act = s === nx && daysFrom(TODAY, s.due) <= state.actNowDays;
       return `<li><span class="${st === "next" ? "step-next" : st === "window passed" ? "muted" : ""}">${esc(s.step)}</span>
         <span class="nowrap">${act ? `<span class="num-strong act-now">${fmtDate(s.due)}</span> <span class="act-now">due in ${daysFrom(TODAY, s.due)} d</span>` : `<span class="${st === "next" ? "num-strong" : "mono"}">${fmtDate(s.due)}</span>`} · <span class="${st === "next" ? "heading" : "muted small"}">${st}</span></span>
         ${s.legal_basis ? `<span class="small muted basis">${esc(s.legal_basis)}</span>` : ""}</li>`;
-    }).join("")}</ol>`);
+    };
+    // Finding 12: the next step first; passed steps collapsed under it.
+    const ahead = steps.filter((s) => s.due >= TODAY), passed = steps.filter((s) => s.due < TODAY);
+    body += sec(n++, "Playbook", `${ahead.length ? `<ol class="playbook">${ahead.map(stepLi).join("")}</ol>` : `<p class="muted">No step ahead: the window for every step has passed.</p>`}
+      ${passed.length ? `<details class="passed"><summary class="small">${passed.length} earlier ${passed.length === 1 ? "step" : "steps"}, window passed</summary><ol class="playbook">${passed.map(stepLi).join("")}</ol></details>` : ""}`);
     const fields = dealFields(f);
     body += sec(n++, "CRM", `<div data-crmcell="${esc(f.flag_id)}">${crmCell(f)}</div>
       <p class="label">${state.crm.mode === "hubspot" ? "Will create in HubSpot:" : "Will create in HubSpot (CSV import):"}</p>
@@ -655,7 +726,7 @@
     state.panel = null;
     if (head === "upcoming") {
       state.tab = "upcoming";
-      if (rest[0] === "rule" && rest[1]) state.ruleFilter = rest.slice(1).join("/");
+      if (rest[0] === "rule" && rest[1]) { state.ruleFilter = rest.slice(1).join("/"); state.tier = "all"; }
     } else if (head === "flag" && tail) {
       state.tab = "upcoming";
       state.panel = { kind: "flag", id: tail };
@@ -737,6 +808,8 @@
   $("view-upcoming").addEventListener("click", (e) => {
     const chip = e.target.closest("[data-window]");
     if (chip) { state.window = +chip.dataset.window; renderUpcoming(); return; }
+    const tierBtn = e.target.closest("[data-tier]");
+    if (tierBtn) { state.tier = tierBtn.dataset.tier; renderUpcoming(); return; }
     const th = e.target.closest("th[data-fsort]");
     if (th) {
       const k = th.dataset.fsort;
