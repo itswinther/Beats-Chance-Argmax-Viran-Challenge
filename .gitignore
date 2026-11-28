@@ -1,0 +1,30 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+
+# Dependencies and builds
+node_modules/
+.venv/
+__pycache__/
+dist/
+build/
+.next/
+.vite/
+coverage/
+
+# Test output
+test-results/
+playwright-report/
+
+# OS
+.DS_Store
+Thumbs.db
+*.log
+
+# Large datasets (download with scripts)
+data/viran/
+data/ted/probe/

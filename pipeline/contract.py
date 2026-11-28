@@ -1,0 +1,89 @@
+"""The contract between lanes. Only MAIN edits this file.
+
+Every lane writes its output in these shapes; `pipeline/check_cases.py` (run by verify.sh)
+validates them. Files:
+
+  data/derived/rules.json  -> {"rules": [Rule, ...]}
+  data/derived/cases.json  -> {"cases": [Case, ...]}
+
+A Case is one dated proof: a public signal on date X, then a tender on date Y (X < Y).
+A Rule is an explicit, human-readable trigger with its measured backtest.
+Dates are ISO "YYYY-MM-DD". URLs must be public (http/https). Numbers come from a file in
+evidence/ named in `evidence_path`; never typed by hand.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Literal, Optional
+
+SourceType = Literal[
+    "ted_award_notice",       # a TED award notice stating the contract end / duration
+    "ted_prior_information",  # a TED PIN / market consultation
+    "national_notice",        # Hilma or another national portal notice
+    "inhouse_register",       # State Treasury list of in-house contracts continued by exception
+    "court_or_authority",     # Market Court, KHO, KKV decision or proposal
+    "funding_decision",       # grant / EU fund / budget decision
+    "law_or_regulation",      # law passed / in force, directive deadline
+    "council_or_board",       # municipal council or board decision, minutes
+    "tender_document",        # the buyer's own words in an earlier document
+    "other_public",
+]
+
+
+@dataclass
+class Signal:
+    date: str                      # when it became public (X)
+    source_type: SourceType
+    source_url: str
+    title: str                     # one line: what the signal says
+    quote: Optional[str] = None    # verbatim text from the source, if any
+    quote_verified: Optional[bool] = None  # True only if checked against the source text
+
+
+@dataclass
+class Tender:
+    date: str                      # call for tenders published (Y)
+    notice_ref: str                # e.g. "ted:FI:385220-2026" or TED publication number
+    url: str
+    title: str
+    buyer: str
+    buyer_id: Optional[str] = None  # Y-tunnus / national id
+    value_eur: Optional[float] = None
+
+
+@dataclass
+class Case:
+    case_id: str                   # stable, e.g. "inhouse-kauniainen-payroll"
+    rule_id: str                   # must exist in rules.json
+    signal: Signal
+    tender: Tender
+    lead_days: int                 # tender.date - signal.date, > 0
+    viran_earliest_date: Optional[str] = None  # earliest notice Viran would have seen (PIN or call)
+    lead_vs_viran_days: Optional[int] = None   # viran_earliest_date - signal.date
+    link_reason: str = ""          # why we say the signal and the tender are the same need
+    evidence_path: str = ""        # file in evidence/ that produced this case
+
+
+@dataclass
+class Backtest:
+    population: str                # which signals were tested, e.g. "FI award notices 2023-25 with end date"
+    n: int                         # signals tested
+    hits: int                      # signals followed by a matching tender in the window
+    control_mean: float            # hits for the same signals at random dates (mean over draws)
+    lift: float                    # hits / control_mean
+    window: str                    # e.g. "-270/+90 days around the predicted date"
+    median_lead_days: Optional[float] = None
+    evidence_path: str = ""
+
+
+@dataclass
+class Rule:
+    rule_id: str
+    name: str                      # short, plain words
+    trigger_type: str              # one of mine_reasons.TRIGGER_TYPES, or "inhouse", "rerun"
+    upstream_source: str           # where a supplier watches for the signal
+    logic: str                     # the explicit rule, readable by a judge: IF ... THEN expect ... WITHIN ...
+    status: Literal["candidate", "backtested", "live"] = "candidate"
+    backtest: Optional[Backtest] = None
+    playbook: list[str] = field(default_factory=list)  # what a supplier does, in order
+    case_ids: list[str] = field(default_factory=list)
