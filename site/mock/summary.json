@@ -2,27 +2,312 @@
  "today": "2026-11-28",
  "n_rules": 3,
  "n_beats": 1,
- "n_cases": 12,
- "median_lead": 319,
- "n_vs": 12,
- "median_vs": 248,
- "n_flags_90": 15,
- "n_due_14": 14,
- "n_flags_365": 40,
- "k_covered": 2,
- "n_viran_fi": 12,
+ "proven_rules": [
+  "pin-to-cn"
+ ],
+ "proven_rule_definition": "beats_chance true (lift >= 1.5 and hits > control_max)",
+ "n_cases": 3,
+ "median_lead": 332,
+ "n_vs": 3,
+ "median_vs": 0,
+ "n_cases_all_rules": 12,
+ "median_lead_all_rules": 319,
+ "n_flags_90": 10,
+ "n_due_14": 8,
+ "n_flags_365": 10,
+ "flags_by_tier": {
+  "proven": {
+   "n": 10,
+   "n_90": 10,
+   "n_365": 10,
+   "n_due_14": 8
+  },
+  "watch": {
+   "n": 30,
+   "n_90": 7,
+   "n_365": 30,
+   "n_due_14": 4
+  }
+ },
+ "flags_all_tiers": {
+  "n": 40,
+  "n_90": 17,
+  "n_365": 40,
+  "n_due_14": 12
+ },
+ "k_covered": 0,
+ "n_viran_fi": 10,
+ "coverage_definition": "Viran-set Finnish tenders with a call from 2024-01-01 on, with a signal of a proven rule more than 30 days before the call",
+ "coverage_from": "2024-01-01",
+ "k_covered_all_rules": 2,
+ "n_viran_fi_all": 12,
  "ted_as_of": "2026-11-27",
  "viran_as_of": "2026-11-28",
  "flags_computed_at": "2026-11-28",
  "hero_seed": "385220-2026",
  "hero_seed_guaranteed": "267626-2026",
+ "hero_crm_flag": "pin-to-cn:830317-2025",
  "beats_chance_rules": [
   "pin-to-cn"
  ],
  "rules_by_status": {
-  "backtested": 2,
+  "backtested": 1,
   "live": 0,
-  "candidate": 1
+  "candidate": 2
+ },
+ "segments": [
+  {
+   "id": "ict",
+   "name": "ICT services & software",
+   "cpv": [
+    "48",
+    "72"
+   ],
+   "proven_90": 0,
+   "proven_365": 0,
+   "proven_due_14": 0,
+   "watch_365": 4,
+   "value_eur_proven": 0,
+   "value_eur_watch": 2250000,
+   "flags_with_value": 2,
+   "inhouse_register": {
+    "contracts": 2719,
+    "value_eur": 1390556207,
+    "planned_tender": 709,
+    "nearest_deadline": "2027-01-01",
+    "source": "evidence/inhouse-2026-11-28/register_raw.json"
+   },
+   "cases_proven": [],
+   "cases_all": 1
+  },
+  {
+   "id": "construction",
+   "name": "Construction works",
+   "cpv": [
+    "45"
+   ],
+   "proven_90": 1,
+   "proven_365": 1,
+   "proven_due_14": 0,
+   "watch_365": 2,
+   "value_eur_proven": 0,
+   "value_eur_watch": 125880,
+   "flags_with_value": 1,
+   "inhouse_register": {
+    "contracts": 0,
+    "value_eur": 0,
+    "planned_tender": 0,
+    "nearest_deadline": null,
+    "source": "evidence/inhouse-2026-11-28/register_raw.json"
+   },
+   "cases_proven": [
+    "pin-596201-2023-520453-2024"
+   ],
+   "cases_all": 1
+  },
+  {
+   "id": "health",
+   "name": "Health & medical",
+   "cpv": [
+    "33"
+   ],
+   "proven_90": 3,
+   "proven_365": 3,
+   "proven_due_14": 3,
+   "watch_365": 3,
+   "value_eur_proven": 0,
+   "value_eur_watch": 516000,
+   "flags_with_value": 2,
+   "inhouse_register": {
+    "contracts": 0,
+    "value_eur": 0,
+    "planned_tender": 0,
+    "nearest_deadline": null,
+    "source": "evidence/inhouse-2026-11-28/register_raw.json"
+   },
+   "cases_proven": [],
+   "cases_all": 1
+  },
+  {
+   "id": "consulting",
+   "name": "Consulting & business services",
+   "cpv": [
+    "79"
+   ],
+   "proven_90": 0,
+   "proven_365": 0,
+   "proven_due_14": 0,
+   "watch_365": 1,
+   "value_eur_proven": 0,
+   "value_eur_watch": 140000,
+   "flags_with_value": 1,
+   "inhouse_register": {
+    "contracts": 281,
+    "value_eur": 319564817,
+    "planned_tender": 124,
+    "nearest_deadline": "2027-01-01",
+    "source": "evidence/inhouse-2026-11-28/register_raw.json"
+   },
+   "cases_proven": [],
+   "cases_all": 1
+  },
+  {
+   "id": "transport",
+   "name": "Transport",
+   "cpv": [
+    "60"
+   ],
+   "proven_90": 0,
+   "proven_365": 0,
+   "proven_due_14": 0,
+   "watch_365": 2,
+   "value_eur_proven": 0,
+   "value_eur_watch": 579900,
+   "flags_with_value": 2,
+   "inhouse_register": {
+    "contracts": 11,
+    "value_eur": 40926568,
+    "planned_tender": 4,
+    "nearest_deadline": "2027-12-31",
+    "source": "evidence/inhouse-2026-11-28/register_raw.json"
+   },
+   "cases_proven": [
+    "pin-1255-2025-819062-2025"
+   ],
+   "cases_all": 1
+  },
+  {
+   "id": "cleaning",
+   "name": "Cleaning & facility",
+   "cpv": [
+    "90"
+   ],
+   "proven_90": 0,
+   "proven_365": 0,
+   "proven_due_14": 0,
+   "watch_365": 0,
+   "value_eur_proven": 0,
+   "value_eur_watch": 0,
+   "flags_with_value": 0,
+   "inhouse_register": {
+    "contracts": 99,
+    "value_eur": 49696126,
+    "planned_tender": 5,
+    "nearest_deadline": "2027-04-30",
+    "source": "evidence/inhouse-2026-11-28/register_raw.json"
+   },
+   "cases_proven": [],
+   "cases_all": 0
+  },
+  {
+   "id": "energy",
+   "name": "Energy",
+   "cpv": [
+    "09",
+    "65"
+   ],
+   "proven_90": 0,
+   "proven_365": 0,
+   "proven_due_14": 0,
+   "watch_365": 1,
+   "value_eur_proven": 0,
+   "value_eur_watch": 976410,
+   "flags_with_value": 1,
+   "inhouse_register": {
+    "contracts": 0,
+    "value_eur": 0,
+    "planned_tender": 0,
+    "nearest_deadline": null,
+    "source": "evidence/inhouse-2026-11-28/register_raw.json"
+   },
+   "cases_proven": [],
+   "cases_all": 0
+  },
+  {
+   "id": "furniture",
+   "name": "Furniture & fit-out",
+   "cpv": [
+    "39"
+   ],
+   "proven_90": 1,
+   "proven_365": 1,
+   "proven_due_14": 1,
+   "watch_365": 2,
+   "value_eur_proven": 0,
+   "value_eur_watch": 738550,
+   "flags_with_value": 1,
+   "inhouse_register": {
+    "contracts": 0,
+    "value_eur": 0,
+    "planned_tender": 0,
+    "nearest_deadline": null,
+    "source": "evidence/inhouse-2026-11-28/register_raw.json"
+   },
+   "cases_proven": [],
+   "cases_all": 0
+  }
+ ],
+ "flag_segments": {
+  "pin-to-cn:867531-2025": [
+   "health"
+  ],
+  "pin-to-cn:152349-2026": [
+   "health"
+  ],
+  "retender-title:373295-2025": [
+   "construction"
+  ],
+  "pin-to-cn:180584-2026": [
+   "health"
+  ],
+  "retender-title:784634-2025": [
+   "energy"
+  ],
+  "pin-to-cn:695395-2026": [
+   "furniture"
+  ],
+  "retender-title:412473-2026": [
+   "consulting"
+  ],
+  "pin-to-cn:813304-2026": [
+   "construction"
+  ],
+  "retender-title:404448-2025": [
+   "ict"
+  ],
+  "retender-title:570853-2026": [
+   "furniture"
+  ],
+  "retender-title:471316-2026": [
+   "ict"
+  ],
+  "retender-title:550762-2025": [
+   "transport"
+  ],
+  "retender-title:553346-2025": [
+   "health"
+  ],
+  "retender-title:653131-2026": [
+   "health"
+  ],
+  "retender-title:588600-2025": [
+   "ict"
+  ],
+  "retender-title:734860-2025": [
+   "construction"
+  ],
+  "retender-title:701637-2026": [
+   "transport"
+  ],
+  "retender-title:759843-2025": [
+   "furniture"
+  ],
+  "retender-title:7345-2024": [
+   "health"
+  ],
+  "retender-title:36217-2026": [
+   "ict"
+  ]
  },
  "evidence": {}
 }

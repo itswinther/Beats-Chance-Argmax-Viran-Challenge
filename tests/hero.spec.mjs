@@ -13,9 +13,14 @@ import { spawn } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import net from "node:net";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const PORT = Number(process.env.HERO_PORT || 8799);
+// A free port by default, so a second run (another lane's verify) never talks to this run's server.
+const PORT = Number(process.env.HERO_PORT) || await new Promise((res) => {
+  const sv = net.createServer();
+  sv.listen(0, "127.0.0.1", () => { const { port } = sv.address(); sv.close(() => res(port)); });
+});
 const BASE = `http://127.0.0.1:${PORT}`;
 const PY = [".venv/Scripts/python.exe", ".venv/bin/python"].map((p) => path.join(ROOT, p)).find(existsSync);
 const fmt = (iso) => { const [y, m, d] = iso.split("-").map(Number); return `${d}.${m}.${y}`; };

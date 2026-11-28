@@ -95,8 +95,62 @@ def med(xs):
 
 
 def proven_rule(r: dict) -> bool:
-    """Same tiers as pipeline/flags.py tier_of: proven = beats chance, or an in-house rule (MAIN's decision)."""
-    return r.get("beats_chance") is True or r["rule_id"].startswith("inhouse")
+    """Same tiers as pipeline/flags.py tier_of: proven = beats chance only (MAIN, Sat ~13:35)."""
+    return r.get("beats_chance") is True
+
+
+REGISTER = ROOT / "evidence/inhouse-2026-11-28/register_raw.json"
+
+
+def supplier_segments(src, flags, cases, pset, today, tier, within, next_due, ev_path=None):
+    """Supplier lens (owner approved): per CPV segment, the proven and watch flags, their EUR value where known, the
+    State Treasury in-house register contracts of that segment and the segment's past dated cases. Reads
+    src/segments.json (pipeline/flags.py; site/mock/make_mock.py for mock data). Returns (segments, flag_segments)."""
+    sp = src / "segments.json"
+    if not sp.exists():
+        return None
+    sys.path.insert(0, str(ROOT / "pipeline"))
+    from flags import CLASS_CPV, segments_of  # noqa: E402
+    seg = json.loads(sp.read_text(encoding="utf-8"))
+    fseg, cseg = seg["flags"], seg["cases"]
+    reg = json.loads(REGISTER.read_text(encoding="utf-8"))["rows"] if REGISTER.exists() else []
+    reg_seg = [(r, segments_of(CLASS_CPV.get(r.get("Palvelu- tai hankintaluokka"), ()))) for r in reg]
+    out = []
+    for sg in seg["segments"]:
+        fs = [f for f in flags if sg["id"] in fseg.get(f["flag_id"], [])]
+        pr = [f for f in fs if tier(f) == "proven"]
+        wa = [f for f in fs if tier(f) == "watch"]
+        due = [next_due(f, today) for f in pr]
+        rows = [r for r, ss in reg_seg if sg["id"] in ss]
+        ahead = sorted(r.get("Korvaavan ratkaisun tavoiteaikataulu") for r in rows
+                       if (r.get("Korvaavan ratkaisun tavoiteaikataulu") or "") >= today.isoformat())
+        cs = [c for c in cases if sg["id"] in cseg.get(c["case_id"], [])]
+        out.append({
+            "id": sg["id"], "name": sg["name"], "cpv": sg["cpv"],
+            "proven_90": sum(1 for f in pr if within(f, 90)), "proven_365": sum(1 for f in pr if within(f, 365)),
+            "proven_due_14": sum(1 for d in due if d and (d - today).days <= ACT_NOW_DAYS),
+            "watch_365": sum(1 for f in wa if within(f, 365)),
+            "value_eur_proven": round(sum(f["value_eur"] or 0 for f in pr)),
+            "value_eur_watch": round(sum(f["value_eur"] or 0 for f in wa)),
+            "flags_with_value": sum(1 for f in fs if f.get("value_eur")),
+            "inhouse_register": {
+                "contracts": len(rows), "value_eur": round(sum(r.get("Sopimuksen arvo (* arvio)") or 0 for r in rows)),
+                "planned_tender": sum(1 for r in rows if r.get("Suunniteltu korvaava ratkaisu") in ("Kilpailutus", "Konkurrensutsättning")),
+                "nearest_deadline": ahead[0] if ahead else None,
+                "source": "evidence/inhouse-2026-11-28/register_raw.json"},
+            "cases_proven": [c["case_id"] for c in cs if c["rule_id"] in pset],
+            "cases_all": len(cs),
+            # shape the UI's supplier-lens picker reads (MAIN, Sat ~15:40)
+            "flag_ids": [f["flag_id"] for f in fs],
+            "case_ids": [c["case_id"] for c in cs],
+            "inhouse_contracts": len(rows),
+            "inhouse_value_eur": round(sum(r.get("Sopimuksen arvo (* arvio)") or 0 for r in rows)),
+            "inhouse_deadline": ahead[0] if ahead else None,
+            "inhouse_evidence": "evidence/inhouse-2026-11-28/register_raw.json",
+            "evidence_path": ev_path,
+        })
+    ids = {f["flag_id"] for f in flags}
+    return out, {k: v for k, v in fseg.items() if v and k in ids}
 
 
 def summarize(rules, cases, flags, checks, today: dt.date, src: Path) -> dict:
@@ -141,7 +195,7 @@ def summarize(rules, cases, flags, checks, today: dt.date, src: Path) -> dict:
         "n_rules": len(rules),
         "n_beats": sum(1 for r in rules if r.get("beats_chance") is True),
         "proven_rules": proven,
-        "proven_rule_definition": "beats_chance true (lift >= 1.5 and hits > control_max) or an in-house rule",
+        "proven_rule_definition": "beats_chance true (lift >= 1.5 and hits > control_max)",
         "n_cases": len(pcases),
         "median_lead": med([c["lead_days"] for c in pcases]),
         "n_vs": len(vs_cases),
@@ -171,6 +225,10 @@ def summarize(rules, cases, flags, checks, today: dt.date, src: Path) -> dict:
         "beats_chance_rules": [r["rule_id"] for r in rules if r.get("beats_chance") is True],
         "rules_by_status": {st: sum(1 for r in rules if r.get("status") == st) for st in ("backtested", "live", "candidate")},
     }
+    seg = supplier_segments(src, flags, cases, pset, today, tier, within, next_due,
+                            f"evidence/coverage-{today.isoformat()}-summary.json" if src.resolve() == DERIVED.resolve() else None)
+    if seg:
+        s["segments"], s["flag_segments"] = seg
     if src.resolve() == DERIVED.resolve():
         # A8: every headline number links to this file, rewritten on every build, so page and evidence agree.
         sp = f"evidence/coverage-{today.isoformat()}-summary.json"
@@ -190,7 +248,10 @@ def summarize(rules, cases, flags, checks, today: dt.date, src: Path) -> dict:
                                                    "expected_date <= today + 90 / 365 d (Upcoming's chips count the same)"),
                       "n_due_14": f"proven-tier flags whose first playbook step due today or later is due within {ACT_NOW_DAYS} d",
                       "k_covered / n_viran_fi": s["coverage_definition"],
-                      "n_beats": "rules with beats_chance = true (lift >= 1.5 and hits > control_max)"},
+                      "n_beats": "rules with beats_chance = true (lift >= 1.5 and hits > control_max)",
+                      "segments": ("CPV prefix segments (pipeline/flags.py SEGMENTS); a flag belongs to every segment "
+                                   "whose prefix one of its signal notice's CPV codes starts with; register rows via "
+                                   "their service class; value = sum of value_eur where the notice states it")},
                   "rules": [{"rule_id": r["rule_id"], "status": r.get("status"), "beats_chance": r.get("beats_chance"),
                              "proven": r["rule_id"] in pset,
                              "evidence_path": (r.get("backtest") or {}).get("evidence_path")} for r in rules],

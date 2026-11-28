@@ -71,7 +71,8 @@ def extra_hits(live: set, rules: dict, url) -> dict:
     """TED call number -> [(rule_id, signal date, source url, title)], earliest signal per rule, for the rules whose
     hits are computed by the rule lanes' own code: search-* award rules (scripts/search/rulelang.py) and the fit-out
     rules (scripts/backtest/fitout.py). PIN-based search rules are left out for the same reason as pin-to-cn."""
-    import fitout as fo  # noqa: E402
+    from flags import load_fitout, load_rulelang
+    fo, rows = load_fitout()
     out = collections.defaultdict(dict)
 
     def put(no, rid, x, src, title):
@@ -79,15 +80,12 @@ def extra_hits(live: set, rules: dict, url) -> dict:
         if cur is None or x < cur[1]:
             out[no][rid] = (rid, x, src, title)
 
-    sys.path.insert(0, str(ROOT / "scripts/search"))
-    import rulelang  # noqa: E402
-    sys.path.pop(0)
     ev = json.loads((ROOT / "evidence/rule-search-2026-11-28/final_test.json").read_text(encoding="utf-8"))
     by_name = {r["name"][:60]: rid for rid, r in rules.items() if rid.startswith("search-") and rid in live}
     fins = [f for f in ev["finalists"] if f.get("survives") and f["rule"]["signal"]["kind"] == "award"
             and by_name.get(f["name"][:60])]
     if fins:
-        data = rulelang.Data()
+        rulelang, data = load_rulelang()
         for fin in fins:
             rid, rule = by_name[fin["name"][:60]], fin["rule"]
             a, b = rule["window"]
@@ -99,7 +97,6 @@ def extra_hits(live: set, rules: dict, url) -> dict:
                     if n["pub"] < cd and p + a * DAY <= cd <= p + b * DAY:
                         put(rec[4], rid, n["pub"], url(n["pubno"]),
                             f"Award notice {n['pubno']}: '{n['title']}', contract ends {n['end'].isoformat()}")
-    rows = fo.notices()
     own = collections.Counter(b for r in rows for b in r["buyers"])
     fit_by = collections.defaultdict(list)
     for r in rows:
@@ -140,14 +137,15 @@ def build(derived: Path = DERIVED, con=None):
         case_by_ref[short_ref(c["tender"]["notice_ref"])].append(c)
 
     awards_by = collections.defaultdict(list)
-    for a in rv.load_awards():
+    from flags import load_awards, load_rerun_signals
+    for a in load_awards():
         cycle = any(cd < a["pub"] for cd, _, _ in a["prior"])
         if a["keskeytys"] or (a["works"] and not cycle):
             continue
         for b in a["buyers"]:
             awards_by[b].append(a)
     failed_by = collections.defaultdict(list)
-    for s in rr.load_signals():
+    for s in load_rerun_signals():
         if s["cls"] == "failed":
             for b in s["buyers"]:
                 failed_by[b].append(s)

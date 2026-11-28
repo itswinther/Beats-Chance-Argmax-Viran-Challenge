@@ -1,0 +1,167 @@
+{
+ "segments": [
+  {
+   "id": "ict",
+   "name": "ICT services & software",
+   "cpv": [
+    "48",
+    "72"
+   ]
+  },
+  {
+   "id": "construction",
+   "name": "Construction works",
+   "cpv": [
+    "45"
+   ]
+  },
+  {
+   "id": "health",
+   "name": "Health & medical",
+   "cpv": [
+    "33"
+   ]
+  },
+  {
+   "id": "consulting",
+   "name": "Consulting & business services",
+   "cpv": [
+    "79"
+   ]
+  },
+  {
+   "id": "transport",
+   "name": "Transport",
+   "cpv": [
+    "60"
+   ]
+  },
+  {
+   "id": "cleaning",
+   "name": "Cleaning & facility",
+   "cpv": [
+    "90"
+   ]
+  },
+  {
+   "id": "energy",
+   "name": "Energy",
+   "cpv": [
+    "09",
+    "65"
+   ]
+  },
+  {
+   "id": "furniture",
+   "name": "Furniture & fit-out",
+   "cpv": [
+    "39"
+   ]
+  }
+ ],
+ "flags": {
+  "pin-to-cn:830317-2025": [],
+  "pin-to-cn:867531-2025": [
+   "health"
+  ],
+  "retender-title:270812-2024": [],
+  "retender-title:605903-2026": [],
+  "pin-to-cn:110018-2026": [],
+  "pin-to-cn:152349-2026": [
+   "health"
+  ],
+  "retender-title:373295-2025": [
+   "construction"
+  ],
+  "pin-to-cn:259614-2026": [],
+  "pin-to-cn:180584-2026": [
+   "health"
+  ],
+  "retender-title:784634-2025": [
+   "energy"
+  ],
+  "retender-title:816026-2026": [],
+  "pin-to-cn:748467-2026": [],
+  "pin-to-cn:695395-2026": [
+   "furniture"
+  ],
+  "pin-to-cn:786552-2026": [],
+  "retender-title:412473-2026": [
+   "consulting"
+  ],
+  "retender-title:546591-2026": [],
+  "pin-to-cn:813304-2026": [
+   "construction"
+  ],
+  "retender-title:682246-2025": [],
+  "retender-title:404448-2025": [
+   "ict"
+  ],
+  "retender-title:570853-2026": [
+   "furniture"
+  ],
+  "retender-title:667353-2026": [],
+  "retender-title:471316-2026": [
+   "ict"
+  ],
+  "retender-title:550762-2025": [
+   "transport"
+  ],
+  "retender-title:553346-2025": [
+   "health"
+  ],
+  "retender-title:653131-2026": [
+   "health"
+  ],
+  "retender-title:588600-2025": [
+   "ict"
+  ],
+  "retender-title:581134-2025": [],
+  "retender-title:734860-2025": [
+   "construction"
+  ],
+  "retender-title:701637-2026": [
+   "transport"
+  ],
+  "retender-title:759843-2025": [
+   "furniture"
+  ],
+  "retender-title:7345-2024": [
+   "health"
+  ],
+  "retender-title:229525-2025": [],
+  "retender-title:158429-2025": [],
+  "retender-title:36217-2026": [
+   "ict"
+  ],
+  "retender-title:4579-2026": [],
+  "retender-title:614788-2026": [],
+  "retender-title:720535-2026": [],
+  "retender-title:798675-2025": [],
+  "retender-title:209250-2026": [],
+  "retender-title:190308-2026": []
+ },
+ "cases": {
+  "retender-533050-2025-267626-2026": [],
+  "retender-482872-2024-248010-2025": [],
+  "retender-337296-2024-614064-2026": [],
+  "retender-398536-2024-89249-2026": [],
+  "retender-3961-2024-679236-2024": [],
+  "retender-56627-2025-645439-2025": [],
+  "retender-87231-2025-564444-2025": [
+   "health"
+  ],
+  "retender-841862-2025-312406-2026": [],
+  "pin-1255-2025-819062-2025": [
+   "transport"
+  ],
+  "pin-596201-2023-520453-2024": [
+   "construction"
+  ],
+  "pin-204124-2024-139099-2025": [],
+  "inhouse-kauniainen-payroll": [
+   "ict",
+   "consulting"
+  ]
+ }
+}

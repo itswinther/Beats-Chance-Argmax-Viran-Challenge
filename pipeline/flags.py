@@ -61,6 +61,7 @@ STEPS_BY_KIND = {
     "award": [REQ, ALERT, PINW, RFI, REFS, BID],          # award notice with a stated contract end
     "pin": [RFI, REFS, BID],                               # PIN / market consultation: already open
     "rerun": [ALERT, REQ, REFS, BID],                      # lot closed without a winner / discontinued
+    "cancellation": [ALERT, REFS, BID],                    # cancellation notice: alert = watch for the re-run call
     "register": [INHOUSE, ALERT, PINW, RFI, REFS, BID],    # State Treasury in-house register row
     "transition": [ALERT, PINW, RFI, REFS, BID],           # transition direct award after in-house ended
     "construction": [ALERT, PINW, RFI, REFS, BID],         # public building construction call (fit-out)
@@ -76,6 +77,57 @@ WIN_EXPIRY = (-270, 90)
 WIN_AFTER = (1, 365)
 WIN_RERUN = (1, 60)
 HORIZON_DAYS = 365
+
+
+CACHE = DERIVED / "cache"
+_KEY = {}
+
+
+def cached(name: str, fn):
+    """Result of fn() pickled in data/derived/cache/<name>-<key>.pkl, the key a sha256 of every input and code file:
+    flags.py and checks.py share the TED / Viran loaders (verify.sh runs both). Old files of `name` are removed."""
+    # pickle is safe here: the files are written only by this function on this machine, in the gitignored
+    # data/derived/cache/, never downloaded or shared.
+    import pickle
+    if "key" not in _KEY:
+        _KEY["key"] = digest(INPUTS + CODE, "cache")[:16]
+    key = _KEY["key"]
+    fp = CACHE / f"{name}-{key}.pkl"
+    if fp.exists():
+        try:
+            return pickle.loads(fp.read_bytes())
+        except Exception:  # noqa: BLE001  (stale or partial file: rebuild)
+            pass
+    val = fn()
+    CACHE.mkdir(parents=True, exist_ok=True)
+    for old in CACHE.glob(f"{name}-*.pkl"):
+        old.unlink()
+    tmp = fp.with_suffix(".tmp")
+    tmp.write_bytes(pickle.dumps(val, protocol=pickle.HIGHEST_PROTOCOL))
+    tmp.replace(fp)
+    return val
+
+
+def load_awards():
+    import retender_variants as rv  # noqa: E402
+    return cached("awards", rv.load_awards)
+
+
+def load_rerun_signals():
+    import rerun as rr  # noqa: E402
+    return cached("rerun_signals", rr.load_signals)
+
+
+def load_rulelang():
+    sys.path.insert(0, str(ROOT / "scripts/search"))
+    import rulelang  # noqa: E402
+    sys.path.pop(0)
+    return rulelang, cached("rulelang", rulelang.Data)
+
+
+def load_fitout():
+    import fitout as fo  # noqa: E402
+    return fo, cached("fitout_notices", fo.notices)
 
 
 def due(step: str, s: dt.date, e: dt.date) -> dt.date:
@@ -97,11 +149,11 @@ def playbook(kind: str, s: dt.date, e: dt.date) -> list[dict]:
 
 
 def tier_of(rule: dict | None):
-    """proven: beats chance, or an in-house rule (MAIN); watch: a backtest or dated cases but no proven timing;
-    None: neither (no flags)."""
+    """proven: the rule beats chance (MAIN, Sat ~13:35: beats_chance only); watch: a backtest or dated cases but no
+    proven timing (incl. unbacktested in-house rules); None: neither (no flags)."""
     if not rule:
         return None
-    if rule.get("beats_chance") is True or rule["rule_id"].startswith("inhouse"):
+    if rule.get("beats_chance") is True:
         return "proven"
     if rule.get("backtest") or rule.get("case_ids"):
         return "watch"
@@ -149,7 +201,9 @@ def build(today: dt.date, derived: Path = DERIVED):
     live = {k for k, r in rules.items() if r.get("status") in ("backtested", "live")}
     counts = collections.Counter()
     flags = {}
+    flag_cpvs = {}
     timing_used = {}
+    can_cpv = {n["publication-number"]: n.get("classification-cpv") or [] for n in load("can_2023_2025") + load("can_2026")}
 
     def past_cases(buyers, st):
         out = []
@@ -160,13 +214,16 @@ def build(today: dt.date, derived: Path = DERIVED):
         return [cid for _, cid in sorted(out)]
 
     def add(rule_id, pubno, buyers, buyer_name, title, sig, basis, s, e, lo, hi, value, st, buyer_id=None,
-            kind="award", exp=""):
+            kind="award", exp="", cpvs=()):
         if rule_id not in rules:
             counts[f"{rule_id}: rule not in rules.json"] += 1
             return
         tier = tier_of(rules[rule_id])
         if tier is None:
             counts[f"{rule_id}: no backtest and no cases, not flagged"] += 1
+            return
+        if e < today:
+            counts[f"{rule_id}: expected date already passed"] += 1
             return
         if tier == "watch":
             exp = "Window only, no proven timing (the rule does not beat chance on when). " + exp
@@ -179,6 +236,7 @@ def build(today: dt.date, derived: Path = DERIVED):
                  playbook=playbook(kind, s, e), crm=CrmState(), computed_at=today.isoformat(), tier=tier,
                  expected_basis=exp.strip())
         flags[fid] = f
+        flag_cpvs[fid] = [str(c) for c in cpvs if c]
         counts[f"{rule_id}: flagged"] += 1
 
     # ---- expiry ----
@@ -186,7 +244,7 @@ def build(today: dt.date, derived: Path = DERIVED):
     off = {rid: statistics.median(v) for rid, v in exp_offs.items()}
     timing_used.update({f"{rid}: median call date - stated end (d)": v for rid, v in off.items()})
     seen = set()
-    for a in sorted(rv.load_awards(), key=lambda a: a["pub"], reverse=True):
+    for a in sorted(load_awards(), key=lambda a: a["pub"], reverse=True):
         if a["pub"] > today:
             continue
         counts["expiry: awards with a stated end"] += 1
@@ -226,12 +284,12 @@ def build(today: dt.date, derived: Path = DERIVED):
         exp = (f"≈ stated end {fmt_d(a['e'])} {round(off[rid]):+d} d: the median of the rule's "
                f"{len(exp_offs[rid])} past hits ({EVID[rid][0]}).")
         add(rid, a["pubno"], a["buyers"], a["buyer_name"], a["title"], sig, basis, a["pub"], e, lo, hi,
-            a["value_eur"], a["st"], kind="award", exp=exp)
+            a["value_eur"], a["st"], kind="award", exp=exp, cpvs=a["n"].get("classification-cpv") or [])
 
     # ---- rerun-failed (incl. discontinuation notices) ----
     leads = timing("rerun-failed")
     timing_used["rerun-failed: backtest hits"] = len(leads)
-    for s_ in rr.load_signals():
+    for s_ in load_rerun_signals():
         if s_["cls"] != "failed":
             continue
         pub = s_["pub"]
@@ -245,7 +303,7 @@ def build(today: dt.date, derived: Path = DERIVED):
         m = cond_median(leads, (today - pub).days)
         if m is None:
             continue
-        e = max(pub + round(m) * DAY, today)
+        e = pub + round(m) * DAY  # > today: the median of hits later than the elapsed days
         n_later = sum(1 for x in leads if x > (today - pub).days)
         exp = (f"≈ notice + {round(m)} d: the median lead of the {n_later} past re-runs (of {len(leads)}) that came "
                f"later than {(today - pub).days} d after their notice ({EVID['rerun-failed'][0]}).")
@@ -256,7 +314,7 @@ def build(today: dt.date, derived: Path = DERIVED):
         basis = (f"Notice {s_['pubno']}, public {fmt_d(pub)}, discontinues the procedure." if kesk else
                  f"Award notice {s_['pubno']}, public {fmt_d(pub)}, states a lot closed with no winner.")
         add("rerun-failed", s_["pubno"], s_["buyers"], s_["buyer_name"], s_["title"], sig, basis, pub, e, lo, hi,
-            None, s_["st"], kind="rerun", exp=exp)
+            None, s_["st"], kind="rerun", exp=exp, cpvs=can_cpv.get(s_["pubno"], []))
 
     # ---- pin-to-cn ----
     leads = timing("pin-to-cn")
@@ -281,7 +339,7 @@ def build(today: dt.date, derived: Path = DERIVED):
         m = cond_median(leads, (today - pub).days)
         if m is None:
             continue
-        e = max(pub + round(m) * DAY, today)
+        e = pub + round(m) * DAY  # > today: the median of hits later than the elapsed days
         n_later = sum(1 for x in leads if x > (today - pub).days)
         exp = (f"≈ PIN + {round(m)} d: the median lead of the {n_later} past PIN -> call hits (of {len(leads)}) that "
                f"came later than {(today - pub).days} d after the PIN ({EVID['pin-to-cn'][0]}).")
@@ -289,7 +347,7 @@ def build(today: dt.date, derived: Path = DERIVED):
                      title=f"Prior information notice {n['publication-number']}")
         basis = f"Prior information notice {n['publication-number']}, public {fmt_d(pub)}, announces this purchase."
         add("pin-to-cn", n["publication-number"], buyers, n.get("buyer-name"), t, sig, basis, pub, e, lo, hi, None, st,
-            kind="pin", exp=exp)
+            kind="pin", exp=exp, cpvs=n.get("classification-cpv") or [])
 
     # ---- in-house: State Treasury register rows and transition (VEAT) notices ----
     inhouse_flags(today, rules, live, add, counts, timing_used, url, stems)
@@ -299,6 +357,9 @@ def build(today: dt.date, derived: Path = DERIVED):
 
     # ---- fit-out after a public building construction call ----
     fitout_flags(today, rules, live, add, counts, timing_used, url, stems)
+
+    # ---- miner-rerun: cancellation / discontinuation notices in Viran's set ----
+    cancellation_flags(today, rules, add, counts, timing_used, url, stems, jacc, core_title)
 
     # One flag per signal notice: when several rules fire on the same notice, keep the strongest rule.
     by_sig = collections.defaultdict(list)
@@ -312,6 +373,7 @@ def build(today: dt.date, derived: Path = DERIVED):
             counts[f"dedupe: {f.rule_id} flag dropped, same notice as {fs[0].rule_id}"] += 1
     out = [dataclasses.asdict(f) for f in kept]
     out.sort(key=lambda f: (next_due(f, today) or "9999", f["expected_date"], f["flag_id"]))
+    write_segments(out, flag_cpvs, cases, load)
     return out, counts, timing_used
 
 
@@ -326,8 +388,7 @@ def priority(rule: dict):
 
 
 def headline_rule(rule: dict) -> bool:
-    """MAIN's decision (Sat ~12:30): the top band counts flags only from rules that beat chance (search-* rules are
-    held-out survivors and beat chance) plus the in-house rules."""
+    """MAIN's decision (Sat ~13:35): the top band counts flags only from rules that beat chance."""
     return tier_of(rule) == "proven"
 
 
@@ -337,10 +398,126 @@ def cond_expected(p: dt.date, offsets: list, today: dt.date, lo: dt.date, hi: dt
     if not later:
         return None
     e = p + round(statistics.median(later)) * DAY
-    return min(max(e, lo, today), hi)
+    return min(max(e, lo), hi)  # never moved to today: a step or date that has passed stays passed
 
 
 INHOUSE_EV = "evidence/inhouse-2026-11-28"
+FITOUT_CPV = ("391", "3931", "322", "323", "302", "331", "38")  # the fit-out rule's target CPVs (scripts/backtest/fitout.py)
+CLASS_CPV = {  # register service class -> CPV prefixes (scripts/inhouse/backtest_register.py CLASS_CPV)
+    "ICT-palvelut (CPV 48, 72)": ("48", "72"), "ICT-tjänster (CPV 48, 72)": ("48", "72"),
+    "Taloushallinto (CPV 66, 79)": ("792", "4844", "4845"), "Ekonomiförvaltning (CPV 66, 79)": ("792", "4844", "4845"),
+    "Henkilöstöhallinto (CPV 79)": ("79211", "7963", "4845"), "Personalförvaltning (CPV 79)": ("79211", "7963", "4845"),
+    "Jätehuolto (CPV 90)": ("905",), "Avfallshantering (CPV 90)": ("905",), "Ruokapalvelut (CPV 55)": ("55", "158"),
+    "Pesulapalvelut (CPV 98)": ("9831",), "Kiinteistö- ja toimitilapalvelut (CPV 70, 71)": ("70", "5070", "5071"),
+    "Fastighets- och lokaltjänster (CPV 70, 71)": ("70", "5070", "5071"),
+    "Siivous- ja puhtauspalvelut (CPV 90)": ("909",), "Logistiikka ja kuljetus (CPV 60, 63)": ("60", "63"),
+    "Laboratorio- ja kuvantamispalvelut (CPV 71, 85)": ("851", "7190"),
+}
+# Supplier lens (owner approved, MAIN Sat ~13:35): fixed segments by CPV prefix.
+SEGMENTS = [
+    {"id": "ict", "name": "ICT services & software", "cpv": ["48", "72"]},
+    {"id": "construction", "name": "Construction works", "cpv": ["45"]},
+    {"id": "health", "name": "Health & medical", "cpv": ["33"]},
+    {"id": "consulting", "name": "Consulting & business services", "cpv": ["79"]},
+    {"id": "transport", "name": "Transport", "cpv": ["60"]},
+    {"id": "cleaning", "name": "Cleaning & facility", "cpv": ["90"]},
+    {"id": "energy", "name": "Energy", "cpv": ["09", "65"]},
+    {"id": "furniture", "name": "Furniture & fit-out", "cpv": ["39"]},
+]
+
+
+def segments_of(cpvs) -> list[str]:
+    """Segments whose CPV prefix matches a code (or a coarser class prefix such as '905' matching '90')."""
+    out = []
+    for sg in SEGMENTS:
+        if any(str(c).startswith(tuple(sg["cpv"])) or any(px.startswith(str(c)) and len(str(c)) >= 2 for px in sg["cpv"])
+               for c in cpvs if c):
+            out.append(sg["id"])
+    return out
+
+
+def write_segments(flags, flag_cpvs, cases, load):
+    """data/derived/segments.json: segment definitions, flag_id -> segments, case_id -> segments (tender CPV)."""
+    cn_cpv = {n["publication-number"]: n.get("classification-cpv") or [] for n in load("cn_2021_2022") + load("cn_2023_2026")}
+    import duckdb
+    con = duckdb.connect()
+    v_cpv = {r[0]: list(r[1] or []) for r in con.execute(
+        "select notice_ref, cpv_codes from read_parquet(?) where country = ?",
+        [(ROOT / "data/viran/notices.parquet").as_posix(), "FI"]).fetchall()}
+    case_seg = {}
+    for c in cases:
+        ref = c["tender"]["notice_ref"]
+        cp = cn_cpv.get(ref.split(":")[-1]) if ref.startswith("ted:") else None
+        cp = cp or v_cpv.get(ref) or v_cpv.get(f"ted:FI:{ref.split(':')[-1]}") or []
+        case_seg[c["case_id"]] = segments_of(cp)
+    out = {"segments": SEGMENTS, "flags": {f["flag_id"]: segments_of(flag_cpvs.get(f["flag_id"], [])) for f in flags},
+           "cases": case_seg}
+    (DERIVED / "segments.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+def cancellation_flags(today, rules, add, counts, timing_used, url, stems, jacc, core_title):
+    """miner-rerun: a Finnish cancellation notice (or a 'Keskeytysilmoitus' / 'Keskeytetty' title) in Viran's set;
+    one per tender, the earliest; expect a call from the same buyer with a similar title within +1..+183 d. Same
+    definition as scripts/backtest/miner_discontinued.py; a similar call already published since closes the flag."""
+    import re
+    import duckdb
+    from engine import cn_index
+    rid = "miner-rerun"
+    if rid not in rules:
+        return
+    prefix = re.compile(r"^\s*(keskeytysilmoitus|keskeytetty|keskeytys)\b[\s:_\-–]*", re.I)
+    n_ = (ROOT / "data/viran/notices.parquet").as_posix()
+    con = duckdb.connect()
+    sig_rows = con.execute(
+        "select tender_id, notice_ref, published_at::date, buyer_id, buyer_name, title, url, cpv_codes from read_parquet(?) "
+        "where country = ? and buyer_id is not null and published_at is not null and "
+        "(notice_type = ? or regexp_matches(lower(title), ?)) order by published_at",
+        [n_, "FI", "cancellation", r"^\s*(keskeytysilmoitus|keskeytetty|keskeytys)"]).fetchall()
+    hist = collections.defaultdict(set)
+    for tid, ref in con.execute("select tender_id, notice_ref from read_parquet(?) where country = ?", [n_, "FI"]).fetchall():
+        hist[tid].add(ref.split(":")[-1] if ref.startswith("ted:") else ref)
+    comp = collections.defaultdict(list)
+    for tid, pd_, bid, t in con.execute(
+            "select tender_id, published_at::date, buyer_id, title from read_parquet(?) where country = ? and "
+            "notice_type = ? and buyer_id is not null and published_at is not null", [n_, "FI", "competition"]).fetchall():
+        comp[bid].append((pd_, tid, stems(core_title(t) or t or "")))
+    ev = json.loads((ROOT / "evidence/backtest-miner-discontinued-2026-11-28/cases.json").read_text(encoding="utf-8"))
+    leads = [c["signal_lead_days"] for c in ev if c.get("kind") == "backtest hit"]
+    timing_used[f"{rid}: backtest hits for the timing"] = len(leads)
+    seen = set()
+    for tid, ref, pub, bid, bname, t, u, cpv in sig_rows:
+        if tid in seen:
+            continue
+        seen.add(tid)
+        if pub > today or (today - pub).days >= 183:
+            continue
+        counts[f"{rid}: cancellation notices, last 183 d"] += 1
+        title = prefix.sub("", core_title(t) or t or "").strip()
+        st = stems(title)
+        own = hist.get(tid, set())
+        lo, hi = pub + DAY, pub + 183 * DAY
+        done = any(lo <= cd <= today and pno not in own and jacc(st, cst) >= 0.5 for cd, _, cst, _, pno in cn_index().get(bid, [])) \
+            or any(lo <= cd <= today and t2 != tid and jacc(st, cst) >= 0.5 for cd, t2, cst in comp.get(bid, []))
+        if done:
+            counts[f"{rid}: re-tender already published"] += 1
+            continue
+        elapsed = (today - pub).days
+        later = [x for x in leads if x > elapsed]
+        if not later:
+            counts[f"{rid}: no past hit came this late"] += 1
+            continue
+        m = statistics.median(later)
+        e = pub + round(m) * DAY  # > today: the median of hits later than the elapsed days
+        exp = (f"≈ notice + {round(m)} d: the median lead of the {len(later)} past re-tenders (of {len(leads)}) that "
+               f"came later than {elapsed} d after their cancellation notice "
+               "(evidence/backtest-miner-discontinued-2026-11-28/cases.json).")
+        sig = Signal(date=pub.isoformat(), source_type="national_notice" if ref.startswith("hilma") else "ted_call_or_cancellation",
+                     source_url=u or "", title=f"Cancellation notice {ref}: '{title}'")
+        basis = f"Cancellation notice {ref}, public {fmt_d(pub)}, ends the procedure '{title}' without a contract."
+        if not sig.source_url.startswith("http"):
+            continue
+        add(rid, ref, frozenset([bid]), [bname or ""], title, sig, basis, pub, e, lo, hi, None, st,
+            kind="cancellation", exp=exp, cpvs=list(cpv or []))
 REGISTER_URL = "https://www.tutkihallintoa.fi/julkiset-hankinnat/poikkeuksellisesti-jatkettavat-sidosyksikkosopimukset/"
 LAW_END = dt.date(2027, 6, 30)
 
@@ -353,6 +530,8 @@ def inhouse_flags(today, rules, live, add, counts, timing_used, url, stems):
     # column ted_calls_since_2026-06-18) means the purchase is already out: those rows are not flagged.
     rid = "inhouse-law-transition"
     path = ROOT / INHOUSE_EV / "forward_list_2027.csv"
+    ft = json.loads((ROOT / INHOUSE_EV / "ted_fulltext.json").read_text(encoding="utf-8"))["notices"]
+    veat_cpv = {n.get("publication-number"): n.get("classification-cpv") or [] for n in ft}
     for r in csv.DictReader(path.open(encoding="utf-8")):
         counts["inhouse register: rows planned tender, target by 2027"] += 1
         if r["ted_calls_since_2026-06-18"].strip():
@@ -371,6 +550,7 @@ def inhouse_flags(today, rules, live, add, counts, timing_used, url, stems):
         # PARALLAX-QUESTION: the register shows when a row was filed, not when it was first published; the dataset
         # was refreshed 2026-11-23. The register has no Y-tunnus, so buyer_id is empty.
         add(rid, f"reg-{key}", frozenset(), [r["buyer"]], r["contract"], sig, basis, s, e, s, e, v, set(), buyer_id="",
+            cpvs=CLASS_CPV.get(r["service_class"], ()),
             kind="register", exp=(f"The register's target date for the replacement ({fmt_d(e)}): the call must come "
                                   "before it."))
     # Transition notices (VEAT / award): the in-house deal has ended, the call is still to come.
@@ -386,7 +566,6 @@ def inhouse_flags(today, rules, live, add, counts, timing_used, url, stems):
         e = s + 365 * DAY if priv else LAW_END
         if hi < today:
             continue
-        e = max(e, today)
         title = r["title"].split(" – ")[-1]
         q = r["quote"] if r["quote_verified"] == "True" else None
         sig = Signal(date=s.isoformat(), source_type="ted_call_or_cancellation" if r["notice_type"] == "veat"
@@ -398,13 +577,11 @@ def inhouse_flags(today, rules, live, add, counts, timing_used, url, stems):
         exp = ("Rule text: a call within 12-18 months; the notice states no end of the transition, so ≈ 12 months "
                "after the notice." if priv else "The law ends in-house purchases of this kind by 30.6.2027.")
         add(rid, r["ted"], frozenset(), [r["buyer"]], title, sig, basis, s, e, lo, hi, None, set(), buyer_id="",
+            cpvs=veat_cpv.get(r["ted"], []),
             kind="transition", exp=exp)
 
 
 def search_flags(today, rules, add, counts, timing_used, url):
-    sys.path.insert(0, str(ROOT / "scripts/search"))
-    import rulelang  # noqa: E402  (the search lane's rule language: same IF/THEN as the backtest)
-    sys.path.pop(0)
     ev = json.loads((ROOT / "evidence/rule-search-2026-11-28/final_test.json").read_text(encoding="utf-8"))
     hits = json.loads((ROOT / "evidence/rule-search-2026-11-28/final_cases.json").read_text(encoding="utf-8"))
     by_name = {r["name"][:60]: rid for rid, r in rules.items() if rid.startswith("search-")}
@@ -414,7 +591,7 @@ def search_flags(today, rules, add, counts, timing_used, url):
         if not rid or not fin.get("survives"):
             continue
         if data is None:
-            data = rulelang.Data()
+            rulelang, data = load_rulelang()  # the search lane's rule language: same IF/THEN as the backtest
         rule = fin["rule"]
         a, b = rule["window"]
         offs = [h["offset_vs_predicted_days"] for h in hits.get(fin["id"], [])]
@@ -450,12 +627,11 @@ def search_flags(today, rules, add, counts, timing_used, url):
                              title=f"Prior information notice {n['pubno']} (CPV {n['main']})")
                 basis = f"Prior information notice {n['pubno']}, public {fmt_d(n['pub'])}, CPV {n['main']}."
             add(rid, n["pubno"], n["buyers"], n["buyer_name"], n["title"], sig, basis, n["pub"], e, lo, hi,
-                n.get("value"), n["st"], kind="pin" if kind == "pin" else "award", exp=exp)
+                n.get("value"), n["st"], kind="pin" if kind == "pin" else "award", exp=exp, cpvs=n["cpvs"])
 
 
 def fitout_flags(today, rules, live, add, counts, timing_used, url, stems):
-    import fitout as fo  # noqa: E402  (rule lane's fit-out definitions)
-    rows = fo.notices()
+    fo, rows = load_fitout()  # rule lane's fit-out definitions
     own = collections.Counter(b for r in rows for b in r["buyers"])
     fit_by = collections.defaultdict(list)
     for r in rows:
@@ -490,7 +666,7 @@ def fitout_flags(today, rules, live, add, counts, timing_used, url, stems):
         basis = (f"Call for tenders {r['pubno']}, public {fmt_d(x)}, builds a public building"
                  + (f" (buyer has {max(own[b] for b in r['buyers'])} own TED calls 2021-26)" if small else "") + ".")
         add(rid, r["pubno"], r["buyers"], r["buyer_name"], f"Fit-out for: {r['title']}", sig, basis, x, e, lo, hi,
-            None, stems(r["real_title"] or ""), kind="construction",
+            None, stems(r["real_title"] or ""), kind="construction", cpvs=FITOUT_CPV,
             exp=(f"≈ the median lead of the rule's {len(offs[rid])} dated cases still ahead "
                  "(evidence/backtest-fitout-2026-11-28/cases.json)."))
 
@@ -525,7 +701,8 @@ INPUTS = ["data/derived/rules.json", "data/derived/cases.json", "data/ted/probe/
           "evidence/backtest-rerun-2026-11-28/input_can_results.json",
           "evidence/backtest-fitout-2026-11-28/cases.json", "evidence/rule-search-2026-11-28/final_test.json",
           "evidence/rule-search-2026-11-28/final_cases.json", "evidence/inhouse-2026-11-28/forward_list_2027.csv",
-          "evidence/inhouse-2026-11-28/forward_veat_flags.csv"] + sorted({p for p, _ in EVID.values()})
+          "evidence/inhouse-2026-11-28/forward_veat_flags.csv", "evidence/inhouse-2026-11-28/ted_fulltext.json",
+          "evidence/backtest-miner-discontinued-2026-11-28/cases.json"] + sorted({p for p, _ in EVID.values()})
 
 
 def digest(paths: list[str], extra: str = "") -> str:
@@ -557,7 +734,7 @@ def main() -> int:
     today = dt.date.fromisoformat(args.today)
     dg = digest(INPUTS + CODE, f"flags {today}")
     evp = ROOT / f"evidence/flags-{today}.json"
-    if not args.force and up_to_date(evp, [DERIVED / "flags.json"], dg):
+    if not args.force and up_to_date(evp, [DERIVED / "flags.json", DERIVED / "segments.json"], dg):
         print(f"flags.json up to date (inputs unchanged, sha256 {dg[:12]}); --force recomputes")
         return 0
     flags, counts, timing_used = build(today)
@@ -578,8 +755,7 @@ def main() -> int:
           "written_to_flags_json": f"expected_date <= {horizon} (today + {HORIZON_DAYS} d)",
           "forward_flags": summary_counts(flags, today),
           "headline_rules": head,
-          "headline_rule_definition": ("beats_chance true (lift >= 1.5 and hits > control_max; search-* rules are "
-                                       "held-out survivors) or an in-house rule (MAIN, Sat ~12:30)"),
+          "headline_rule_definition": "beats_chance true (lift >= 1.5 and hits > control_max); MAIN, Sat ~13:35",
           "headline_before": summary_counts(flags, today),
           "headline_after": summary_counts(flags, today, only=set(head))}
     evp.write_text(json.dumps(ev, ensure_ascii=False, indent=1), encoding="utf-8")

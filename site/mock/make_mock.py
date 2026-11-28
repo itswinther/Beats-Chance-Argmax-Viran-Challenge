@@ -154,6 +154,11 @@ def main() -> int:
     checks += stride(with_pin, 5) + stride(no_pin, 5)
     checks.sort(key=lambda c: c["ref"])
 
+    real_seg = load("data/derived/segments.json")
+    seg = {"segments": real_seg["segments"],
+           "flags": {f["flag_id"]: real_seg["flags"].get(f["flag_id"], []) for f in mflags},
+           "cases": {c["case_id"]: real_seg["cases"].get(c["case_id"], []) for c in cases}}
+    (HERE / "segments.json").write_text(json.dumps(seg, ensure_ascii=False, indent=1), encoding="utf-8")
     for name, key, val in (("rules", "rules", rules), ("cases", "cases", cases), ("flags", "flags", mflags),
                            ("checks", "checks", checks)):
         (HERE / f"{name}.json").write_text(json.dumps({key: val}, ensure_ascii=False, indent=1), encoding="utf-8")

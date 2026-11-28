@@ -44,3 +44,7 @@ data/derived/*.csv
 
 # Raw miner rows contain officials names from tender text: local only (owner decision Sat 13:00)
 data/derived/reasons_*.jsonl
+
+# Build cache and generated segment map
+data/derived/cache/
+data/derived/segments.json
