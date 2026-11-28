@@ -1,0 +1,36 @@
+# Pitch (5 min demo + Q&A) · DRAFT Sat 16:10 — numbers are re-checked at the freeze
+
+Structure agreed with the owner (Sat 16:05): **finding → machine → angle → win → live agent**. Each beat answers one Viran criterion. About 150 words per minute; the screen shows, the presenter tells. Every number below has its evidence file in the table further down; re-check them all after the freeze (`bash verify.sh` first).
+
+| Time | Criterion | On screen | Say |
+| --- | --- | --- | --- |
+| 0:00 | Proof (hook) | Proof tab, the expiry rule's chance strip: mark inside the random ticks | "We tested the signal the whole industry sells, contract expiry, against random dates. It's no better than chance: 1.16 times, and 147 of 1,000 random runs did as well. So we built a machine that finds signals that do beat chance, and proves every one." |
+| 0:20 | Creativity: "ways to find them automatically" | Method funnel line at the top of Proof, then the rules table | "An AI reads tender documents and keeps only the buyer's own stated reason, quoted word for word: 37 % of Finnish tenders say why they buy. Reasons become explicit IF-THEN rules; a search proposed 64 more. Every rule is tested against random dates on years it never saw." |
+| 0:50 | Interpretability | Chance strips: miner-rerun (2.8×) next to expiry (1.16×) | "Here is one the machine found by itself: when a buyer cancels a procedure, it re-tenders the same need 31 times out of 36; chance gives 11. And here is the obvious one that fails. You can see both on one line: the bold mark is us, the ticks are a thousand random dates." |
+| 1:35 | Creativity + Proof | In-house rule; Taivassalo `#check/757560-2026` with the head-start track | "The angle it found that nobody sells: the 2026 procurement law forces in-house contracts to market. The State Treasury register lists 3,311 of them, EUR 2.1 billion, by buyer. It beats chance 1.51 times after removing the season. Taivassalo says it in its own words: we bought from Tiera, the law changed, the contract ends 30.6.2027. Public 270 days before the call." |
+| 2:15 | Proof vs Viran | Sastamala `#check/688870-2026`, track to scale | "Would you have seen it anyway? Sastamala: our signal is 104 days before the first notice in your own data." |
+| 2:40 | Bonus: "how would a supplier use it to win?" | Supplier lens → ICT; Upcoming; Loppi flag; playbook; "Add to HubSpot" | "I'm an ICT supplier. 2,719 in-house ICT contracts, EUR 1.39 billion, must change hands. Loppi buys from Tiera, must replace it by 12 January, and nothing is on TED yet. The playbook says what to do and when, each step with its legal basis: no private spec previews. One click and it's a deal in HubSpot, with the quote, the sources and the track record in the note." |
+| 3:40 | Creativity + Proof, Maritime | Live agent view (watcher record) or `maritime chat argmax-tender-watch-v2 "status"` | "This keeps working after we close the laptop. Our agent on Maritime scans new Finnish notices every morning with only the rules that beat chance, and grades itself: every flag becomes a hit or a miss. It has already called one: a lot closed with no winner on 26 November, the re-run came out the next day. This week it flagged Salo: on the in-house register, and it just opened a market consultation." |
+| 4:30 | What's next | Proof tab | "Plug Viran's 80 countries into the same loop and it finds each country's angles, and tells you which ones are real." |
+
+## Where the numbers come from
+- **Expiry 1.16×, 147/1000:** `evidence/backtest-retender-variants-2026-11-28/results.json` (retender-1m, fair control, 1000 draws)
+- **37 % state a reason (208/564 FI, CI 32.9-40.9 %):** `evidence/reasons-sample-FI_all_v2.json`; 861 tenders incl. 297 from 11 countries: `evidence/reasons-sample-INTL11x27_v2.json`
+- **64 rules tried, held-out 2025-26:** `evidence/rule-search-2026-11-28/summary.txt`, `final_test.json`
+- **Cancellation → re-tender 31/36 vs 11.07 (2.80×, 0/1000):** `evidence/backtest-miner-discontinued-2026-11-28/`
+- **Register 3,311 contracts, EUR 2.112bn; ICT 2,719, EUR 1.39bn:** `evidence/inhouse-2026-11-28/README.md`, `register_raw.json`; segments in `evidence/coverage-2026-11-28-summary.json`
+- **In-house 1.51× seasonal (53/290 vs 35.0, max 38):** `evidence/inhouse-2026-11-28/backtest_register.json`
+- **Taivassalo 270 d, Sastamala 104 d before Viran:** `data/derived/cases.json` (inhouse lane), `evidence/inhouse-2026-11-28/cases_verification.json`
+- **Watcher first scan 361 notices, 58 flags, 1 hit (821957-2026 → 827570-2026):** Maritime agent `argmax-tender-watch-v2`, `maritime chat ... "status"`; snapshot to be saved in `data/derived/watcher_status.json`
+
+## Hardest questions (prepared answers)
+- **"Your rules cover only ~5 % of Finnish tenders."** Yes: 55 of 1,169 tenders from 2024 had a proven signal more than 30 days ahead. We'd rather show 5 % that is real than 50 % that is chance; expiry would add coverage but we showed it doesn't beat random dates.
+- **"The law is a one-off."** The wave runs to 30.6.2027 and 30.6.2030, EUR 2.1bn. The durable part is the machine: it found the law angle from the buyers' own words, and it will find the next one.
+- **"How do you match the same need across notices?"** Same buyer (Y-tunnus) and title similarity; it finds about 2 of 3 true re-tenders (checked against 573 explicit PIN links), for the rule and the random control alike, so lifts are fair and hit rates are lower bounds.
+- **"Is the AI a black box?"** The AI only extracts quotes, checked character for character against the source. Every rule is IF-THEN and every claim is a count against random dates.
+- **"Single-bid re-runs under the new law?"** Too early: 15 eligible awards since 1.10.2026. It stays a candidate; that's in the rules table.
+
+## Fallbacks
+- Offline page: `site/index.html` (file://, CSV mode for the CRM button)
+- Watcher: saved status snapshot if Maritime or the Wi-Fi is down
+- Recorded video: to record after the freeze
