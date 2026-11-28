@@ -1,0 +1,343 @@
+{
+ "rules": [
+  {
+   "rule_id": "search-pin-in-it-and-software-same-field",
+   "name": "PIN in IT and software: same-field call later",
+   "trigger_type": "replacement_or_renewal",
+   "upstream_source": "TED prior information notices (PIN) of Finnish buyers",
+   "logic": "IF a TED prior information notice (PIN) of a Finnish buyer B has CPV starting 48/72 THEN expect a call for tenders from B (same Y-tunnus) with the same 3-digit CPV and a similar title (title-stem Jaccard >= 0.3) WITHIN 60 days after .. 365 days after the notice",
+   "status": "backtested",
+   "backtest": {
+    "population": "Held-out TEST: FI TED pin notices published 2025-2026 matching the IF part, whose window is observable (CN data to 2026-11-27). Selected on TRAIN 2023-24 (n=296, lift 2.3389) out of 64 proposed rules; scored on TEST once.",
+    "n": 189,
+    "hits": 69,
+    "control_mean": 30.05,
+    "lift": 2.2962,
+    "window": "+60/+365 days from the notice",
+    "median_lead_days": 173,
+    "evidence_path": "evidence/rule-search-2026-11-28/final_test.json",
+    "base_rate": "15.9 % of the same signals hit at a random date (20 seeded draws)",
+    "control_max": 37
+   },
+   "playbook": [
+    "Set a Hilma alert on this buyer and check its procurement plan",
+    "Watch for the market consultation or PIN and register when it opens",
+    "Answer the RFI or comment on the draft documents",
+    "Line up references and partners",
+    "Bid / no-bid when the call is published"
+   ],
+   "case_ids": [
+    "search-pin-in-it-and-software-same-field-347815-2025-39762-2026",
+    "search-pin-in-it-and-software-same-field-67548-2025-561420-2025",
+    "search-pin-in-it-and-software-same-field-412599-2025-11120-2026"
+   ],
+   "found_by": "Found by automated rule search (64 rules tried, held-out 2025-26)",
+   "beats_chance": true
+  },
+  {
+   "rule_id": "search-pin-in-consulting-and-social",
+   "name": "PIN in consulting and social services: same-field call",
+   "trigger_type": "strategy_or_programme",
+   "upstream_source": "TED prior information notices (PIN) of Finnish buyers",
+   "logic": "IF a TED prior information notice (PIN) of a Finnish buyer B has CPV starting 79/80/98 THEN expect a call for tenders from B (same Y-tunnus) with the same 3-digit CPV and a similar title (title-stem Jaccard >= 0.3) WITHIN 60 days after .. 365 days after the notice",
+   "status": "backtested",
+   "backtest": {
+    "population": "Held-out TEST: FI TED pin notices published 2025-2026 matching the IF part, whose window is observable (CN data to 2026-11-27). Selected on TRAIN 2023-24 (n=114, lift 2.1446) out of 64 proposed rules; scored on TEST once.",
+    "n": 79,
+    "hits": 27,
+    "control_mean": 12.4,
+    "lift": 2.1774,
+    "window": "+60/+365 days from the notice",
+    "median_lead_days": 106,
+    "evidence_path": "evidence/rule-search-2026-11-28/final_test.json",
+    "base_rate": "15.7 % of the same signals hit at a random date (20 seeded draws)",
+    "control_max": 16
+   },
+   "playbook": [
+    "Set a Hilma alert on this buyer and check its procurement plan",
+    "Watch for the market consultation or PIN and register when it opens",
+    "Answer the RFI or comment on the draft documents",
+    "Line up references and partners",
+    "Bid / no-bid when the call is published"
+   ],
+   "case_ids": [
+    "search-pin-in-consulting-and-social-116124-2025-769348-2025",
+    "search-pin-in-consulting-and-social-67548-2025-561420-2025",
+    "search-pin-in-consulting-and-social-432610-2025-17496-2026"
+   ],
+   "found_by": "Found by automated rule search (64 rules tried, held-out 2025-26)",
+   "beats_chance": true
+  },
+  {
+   "rule_id": "search-open-procedure-award-of-500k-ends",
+   "name": "Open-procedure award of 500k+ ends: same-field call",
+   "trigger_type": "contract_expiry",
+   "upstream_source": "TED award notices (eForms can-standard) of Finnish buyers: lot results, values, contract end",
+   "logic": "IF a TED award notice of a Finnish buyer B has total value >= EUR 500,000; procedure open; winner chosen in every lot; stated contract end 9..48 months after the notice THEN expect a call for tenders from B (same Y-tunnus) with the same 3-digit CPV and a similar title (title-stem Jaccard >= 0.35) WITHIN 365 days before .. 60 days before the stated contract end",
+   "status": "backtested",
+   "backtest": {
+    "population": "Held-out TEST: FI TED award notices published 2025-2026 matching the IF part, whose window is observable (CN data to 2026-11-27). Selected on TRAIN 2023-24 (n=187, lift 1.6867) out of 64 proposed rules; scored on TEST once.",
+    "n": 103,
+    "hits": 24,
+    "control_mean": 9.6,
+    "lift": 2.5,
+    "window": "-365/-60 days from the stated contract end",
+    "median_lead_days": 238.0,
+    "evidence_path": "evidence/rule-search-2026-11-28/final_test.json",
+    "base_rate": "9.3 % of the same signals hit at a random date (20 seeded draws)",
+    "control_max": 13
+   },
+   "playbook": [
+    "Request the current contract, award decision and comparison table",
+    "Set a Hilma alert on this buyer and check its procurement plan",
+    "Watch for the market consultation or PIN and register when it opens",
+    "Answer the RFI or comment on the draft documents",
+    "Line up references and partners",
+    "Bid / no-bid when the call is published"
+   ],
+   "case_ids": [
+    "search-open-procedure-award-of-500k-ends-56627-2025-645439-2025",
+    "search-open-procedure-award-of-500k-ends-142270-2026-750016-2026",
+    "search-open-procedure-award-of-500k-ends-31582-2026-543250-2026"
+   ],
+   "found_by": "Found by automated rule search (64 rules tried, held-out 2025-26)",
+   "beats_chance": true
+  }
+ ],
+ "cases": [
+  {
+   "case_id": "search-pin-in-it-and-software-same-field-347815-2025-39762-2026",
+   "rule_id": "search-pin-in-it-and-software-same-field",
+   "signal": {
+    "date": "2025-05-30",
+    "source_type": "ted_prior_information",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/347815-2025",
+    "title": "TED prior information notice (PIN): 'Pelastustoimen sähköinen asiointi'",
+    "quote": null,
+    "quote_verified": null
+   },
+   "tender": {
+    "date": "2026-01-20",
+    "notice_ref": "ted:39762-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/39762-2026",
+    "title": "Pelastustoimen sähköinen asiointi",
+    "buyer": "Sisäministeriö",
+    "buyer_id": "0245992-3",
+    "value_eur": null
+   },
+   "lead_days": 235,
+   "viran_earliest_date": "2026-01-20",
+   "lead_vs_viran_days": 235,
+   "link_reason": "same buyer Y-tunnus 0245992-3; held-out 2025-26 hit of rule r5-3; title-stem similarity 1.00; call published 235 days after the rule's anchor date",
+   "evidence_path": "evidence/rule-search-2026-11-28/final_cases.json"
+  },
+  {
+   "case_id": "search-pin-in-it-and-software-same-field-67548-2025-561420-2025",
+   "rule_id": "search-pin-in-it-and-software-same-field",
+   "signal": {
+    "date": "2025-01-31",
+    "source_type": "ted_prior_information",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/67548-2025",
+    "title": "TED prior information notice (PIN): 'Kyberturvan ja tietosuojan asiantuntijapalvelut 2025 (00751)'",
+    "quote": null,
+    "quote_verified": null
+   },
+   "tender": {
+    "date": "2025-08-28",
+    "notice_ref": "ted:561420-2025",
+    "url": "https://ted.europa.eu/en/notice/-/detail/561420-2025",
+    "title": "Kyberturvan ja tietosuojan asiantuntijapalvelut 2025 (00751)",
+    "buyer": "Hansel Oy",
+    "buyer_id": "0988084-1",
+    "value_eur": null
+   },
+   "lead_days": 209,
+   "viran_earliest_date": "2025-08-28",
+   "lead_vs_viran_days": 209,
+   "link_reason": "same buyer Y-tunnus 0988084-1; held-out 2025-26 hit of rule r5-3; title-stem similarity 1.00; call published 209 days after the rule's anchor date",
+   "evidence_path": "evidence/rule-search-2026-11-28/final_cases.json"
+  },
+  {
+   "case_id": "search-pin-in-it-and-software-same-field-412599-2025-11120-2026",
+   "rule_id": "search-pin-in-it-and-software-same-field",
+   "signal": {
+    "date": "2025-06-26",
+    "source_type": "ted_prior_information",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/412599-2025",
+    "title": "TED prior information notice (PIN): 'M365 Varmistusratkaisu'",
+    "quote": null,
+    "quote_verified": null
+   },
+   "tender": {
+    "date": "2026-01-08",
+    "notice_ref": "ted:11120-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/11120-2026",
+    "title": "M365 Varmistusratkaisu",
+    "buyer": "2M-IT Oy",
+    "buyer_id": "2859795-3",
+    "value_eur": null
+   },
+   "lead_days": 196,
+   "viran_earliest_date": "2026-01-08",
+   "lead_vs_viran_days": 196,
+   "link_reason": "same buyer Y-tunnus 2859795-3; held-out 2025-26 hit of rule r5-3; title-stem similarity 1.00; call published 196 days after the rule's anchor date",
+   "evidence_path": "evidence/rule-search-2026-11-28/final_cases.json"
+  },
+  {
+   "case_id": "search-pin-in-consulting-and-social-116124-2025-769348-2025",
+   "rule_id": "search-pin-in-consulting-and-social",
+   "signal": {
+    "date": "2025-02-20",
+    "source_type": "ted_prior_information",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/116124-2025",
+    "title": "TED prior information notice (PIN): 'Merenkulun laivasimulaattoripalvelut'",
+    "quote": null,
+    "quote_verified": null
+   },
+   "tender": {
+    "date": "2025-11-20",
+    "notice_ref": "ted:769348-2025",
+    "url": "https://ted.europa.eu/en/notice/-/detail/769348-2025",
+    "title": "Merenkulun laivasimulaattoripalvelut",
+    "buyer": "Finnpilot Pilotage Oy",
+    "buyer_id": "2375854-3",
+    "value_eur": null
+   },
+   "lead_days": 273,
+   "viran_earliest_date": "2025-11-20",
+   "lead_vs_viran_days": 273,
+   "link_reason": "same buyer Y-tunnus 2375854-3; held-out 2025-26 hit of rule r7-2; title-stem similarity 1.00; call published 273 days after the rule's anchor date",
+   "evidence_path": "evidence/rule-search-2026-11-28/final_cases.json"
+  },
+  {
+   "case_id": "search-pin-in-consulting-and-social-67548-2025-561420-2025",
+   "rule_id": "search-pin-in-consulting-and-social",
+   "signal": {
+    "date": "2025-01-31",
+    "source_type": "ted_prior_information",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/67548-2025",
+    "title": "TED prior information notice (PIN): 'Kyberturvan ja tietosuojan asiantuntijapalvelut 2025 (00751)'",
+    "quote": null,
+    "quote_verified": null
+   },
+   "tender": {
+    "date": "2025-08-28",
+    "notice_ref": "ted:561420-2025",
+    "url": "https://ted.europa.eu/en/notice/-/detail/561420-2025",
+    "title": "Kyberturvan ja tietosuojan asiantuntijapalvelut 2025 (00751)",
+    "buyer": "Hansel Oy",
+    "buyer_id": "0988084-1",
+    "value_eur": null
+   },
+   "lead_days": 209,
+   "viran_earliest_date": "2025-08-28",
+   "lead_vs_viran_days": 209,
+   "link_reason": "same buyer Y-tunnus 0988084-1; held-out 2025-26 hit of rule r7-2; title-stem similarity 1.00; call published 209 days after the rule's anchor date",
+   "evidence_path": "evidence/rule-search-2026-11-28/final_cases.json"
+  },
+  {
+   "case_id": "search-pin-in-consulting-and-social-432610-2025-17496-2026",
+   "rule_id": "search-pin-in-consulting-and-social",
+   "signal": {
+    "date": "2025-07-03",
+    "source_type": "ted_prior_information",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/432610-2025",
+    "title": "TED prior information notice (PIN): 'Lakiasiantuntijapalvelujen yhteishankinta'",
+    "quote": null,
+    "quote_verified": null
+   },
+   "tender": {
+    "date": "2026-01-12",
+    "notice_ref": "ted:17496-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/17496-2026",
+    "title": "Lakiasiantuntijapalvelujen yhteishankinta",
+    "buyer": "TeeSe Botnia Oy Ab",
+    "buyer_id": "2859365-3",
+    "value_eur": null
+   },
+   "lead_days": 193,
+   "viran_earliest_date": "2026-01-12",
+   "lead_vs_viran_days": 193,
+   "link_reason": "same buyer Y-tunnus 2859365-3; held-out 2025-26 hit of rule r7-2; title-stem similarity 1.00; call published 193 days after the rule's anchor date",
+   "evidence_path": "evidence/rule-search-2026-11-28/final_cases.json"
+  },
+  {
+   "case_id": "search-open-procedure-award-of-500k-ends-56627-2025-645439-2025",
+   "rule_id": "search-open-procedure-award-of-500k-ends",
+   "signal": {
+    "date": "2025-01-27",
+    "source_type": "ted_award_notice",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/56627-2025",
+    "title": "TED award notice: 'Pakettiautot'",
+    "quote": null,
+    "quote_verified": null
+   },
+   "tender": {
+    "date": "2025-10-02",
+    "notice_ref": "ted:645439-2025",
+    "url": "https://ted.europa.eu/en/notice/-/detail/645439-2025",
+    "title": "Pakettiautot",
+    "buyer": "Helsingin kaupungin rakentamispalveluliikelaitos Stara",
+    "buyer_id": "0201256-6",
+    "value_eur": null
+   },
+   "lead_days": 248,
+   "viran_earliest_date": "2025-10-02",
+   "lead_vs_viran_days": 248,
+   "link_reason": "same buyer Y-tunnus 0201256-6; held-out 2025-26 hit of rule r4-5; title-stem similarity 1.00; call published -90 days after the rule's anchor date",
+   "evidence_path": "evidence/rule-search-2026-11-28/final_cases.json"
+  },
+  {
+   "case_id": "search-open-procedure-award-of-500k-ends-142270-2026-750016-2026",
+   "rule_id": "search-open-procedure-award-of-500k-ends",
+   "signal": {
+    "date": "2026-03-02",
+    "source_type": "ted_award_notice",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/142270-2026",
+    "title": "TED award notice: 'Sähkönjakeluverkon rakentamismateriaalit'",
+    "quote": null,
+    "quote_verified": null
+   },
+   "tender": {
+    "date": "2026-10-29",
+    "notice_ref": "ted:750016-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/750016-2026",
+    "title": "Sähkönjakeluverkon rakentamismateriaalit",
+    "buyer": "Fincopower Oy",
+    "buyer_id": "0871329-1",
+    "value_eur": null
+   },
+   "lead_days": 241,
+   "viran_earliest_date": "2026-10-29",
+   "lead_vs_viran_days": 241,
+   "link_reason": "same buyer Y-tunnus 0871329-1; held-out 2025-26 hit of rule r4-5; title-stem similarity 1.00; call published -63 days after the rule's anchor date",
+   "evidence_path": "evidence/rule-search-2026-11-28/final_cases.json"
+  },
+  {
+   "case_id": "search-open-procedure-award-of-500k-ends-31582-2026-543250-2026",
+   "rule_id": "search-open-procedure-award-of-500k-ends",
+   "signal": {
+    "date": "2026-01-16",
+    "source_type": "ted_award_notice",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/31582-2026",
+    "title": "TED award notice: 'Ylioppilaskylä 1 A - D Perusparannus'",
+    "quote": null,
+    "quote_verified": null
+   },
+   "tender": {
+    "date": "2026-08-05",
+    "notice_ref": "ted:543250-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/543250-2026",
+    "title": "Ylioppilaskylä 2, 3 ja 4 Perusparannushanke",
+    "buyer": "Turun Ylioppilaskyläsäätiö",
+    "buyer_id": "0142348-6",
+    "value_eur": null
+   },
+   "lead_days": 201,
+   "viran_earliest_date": "2026-08-05",
+   "lead_vs_viran_days": 201,
+   "link_reason": "same buyer Y-tunnus 0142348-6; held-out 2025-26 hit of rule r4-5; title-stem similarity 1.00; call published -112 days after the rule's anchor date",
+   "evidence_path": "evidence/rule-search-2026-11-28/final_cases.json"
+  }
+ ]
+}

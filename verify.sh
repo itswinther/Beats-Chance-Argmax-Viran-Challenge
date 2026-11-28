@@ -34,6 +34,7 @@ step "contract imports"       "$PY" -I -c "import sys; sys.path.insert(0,'pipeli
 step "lanes merge"            "$PY" -I pipeline/merge_lanes.py
 step "cases and rules valid"  "$PY" -I pipeline/check_cases.py --min-cases 1
 step "rule lifts recompute"   "$PY" -I scripts/backtest/check_all.py
+step "rule search recomputes" "$PY" -I scripts/search/search.py --check
 
 if [ "$steps" -eq 0 ]; then
   echo "FAIL  no checks configured yet: add at least one step line to verify.sh"
