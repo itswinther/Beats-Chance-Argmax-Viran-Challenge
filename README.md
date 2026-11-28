@@ -28,6 +28,23 @@ A rule counts as proven if it does at least 1.5× better than its control **and*
 ## Does it travel?
 The two core rules, run unchanged on Sweden and Spain with the same random-date control (`evidence/backtest-countries-2026-11-28/`): a failed procedure is re-run within 60 days at 6.4× chance in Sweden and 2.5× in Spain; a PIN leads to a call within a year at 1.9× and 1.7×. The two PIN sector rules the search found in Finland do not transfer (1.3-1.9×, not proven). The in-house rule is Finland-only by design: its signal is Finland's 2026 law and register.
 
+## Repository layout
+| Folder | What it holds |
+| --- | --- |
+| `pipeline/` | The product: the reason miner (`mine_reasons.py`), the data contract (`contract.py`), rule merging and checks, flags and tender checks |
+| `scripts/backtest/` | One backtest per rule family, the fair random-date engine, the cycle rule, tuning, the Sweden + Spain run; `check_all.py` recomputes them |
+| `scripts/search/` | The rule language and the automated rule search (train 2023-24, held-out 2025-26) |
+| `scripts/inhouse/` | The State Treasury in-house register: fetch, cases, seasonal backtest |
+| `scripts/signal_ideas/` + `scripts/test_signal.py` | Test any new signal idea against chance in about 30 s |
+| `scripts/probe/` | The TED API client and the first data probes |
+| `evidence/` | One folder or file per measured result, cited by every number in this README and the pitch |
+| `data/derived/` | Pipeline outputs (rule lanes; the rest is rebuilt by `verify.sh`); `data/snapshots/` packs the large inputs |
+| `site/` | The one-page tool (`build.py` inlines the data; `serve.py` adds the HubSpot push) |
+| `watcher/` + `Dockerfile` | The Maritime agent |
+| `tests/` | The Edge hero test and the watcher smoke test |
+| `docs/` | Pitch, write-up, how it was built |
+| `scripts/archive/` | Superseded scripts, kept for the record |
+
 ## Run
 ```bash
 uv venv .venv --python 3.12 && uv pip install --python .venv duckdb tzdata
