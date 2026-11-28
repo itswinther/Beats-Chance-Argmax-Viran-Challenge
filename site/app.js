@@ -238,6 +238,7 @@
   function renderCases() {
     const r = ruleById.get(state.rule);
     if (!r) return;
+    inhouseStrip($("inhouse-proof"), r.rule_id === INHOUSE_RULE);
     const ruleCases = casesByRule.get(r.rule_id) || [];
     const list = ruleCases.filter(inSegCase);
     const segNote = state.seg && segById.get(state.seg)
@@ -370,7 +371,120 @@
     return -1;
   }
 
+  // In-house deadline strip (owner's pick, COORD Sat 15:33): today .. 2030 with the law's two deadlines and
+  // the proven flags of the in-house rule as ticks at their expected date; ink = buyer has no TED notice
+  // yet (signal from the in-house register), lighter = already on TED. A tick opens its flag.
+  const INHOUSE_RULE = "inhouse-law-transition";
+  const LAW_DATES = [["2027-06-30", "30.6.2027 deadline", "start"], ["2030-06-30", "30.6.2030 exceptions", "end"]];
+  function inhouseStrip(el, show) {
+    const flags = show ? FLAGS.filter((f) => f.rule_id === INHOUSE_RULE && tierOf(f) === "proven" && inSegFlag(f)) : [];
+    el.hidden = !flags.length;
+    if (!flags.length) { el.innerHTML = ""; return; }
+    const lo = dayNum(TODAY), hi = dayNum("2030-12-31");
+    const x = (d) => (((Math.min(Math.max(dayNum(d), lo), hi) - lo) / (hi - lo)) * 100).toFixed(2);
+    const fresh = flags.filter((f) => f.signal.source_type === "inhouse_register").length;
+    // Flags on the same date sit side by side, 5 px apart, so each one stays visible and clickable.
+    const byDate = new Map();
+    for (const f of [...flags].sort((a, b) => (a.flag_id < b.flag_id ? -1 : 1))) {
+      if (!byDate.has(f.expected_date)) byDate.set(f.expected_date, []);
+      byDate.get(f.expected_date).push(f);
+    }
+    const placed = [...byDate.values()].flatMap((g) => g.map((f, i) => [f, Math.round((i - (g.length - 1) / 2) * 5)]));
+    const years = ["2027", "2028", "2029", "2030"];
+    el.innerHTML = `<p class="small">In-house deadlines, Act 519/2026: <span class="mono">${flags.length}</span> proven flags at their expected date ·
+        dark ticks: no notice on TED yet (<span class="mono">${fresh}</span>) · light ticks: already on TED (<span class="mono">${flags.length - fresh}</span>)</p>
+      <div class="ih-labels">${LAW_DATES.map(([d, t, a]) => `<span class="ih-law-label ${a} mono small" style="left:${x(d)}%">${t}</span>`).join("")}</div>
+      <div class="ih-axis">
+        <span class="ih-line"></span>
+        ${LAW_DATES.map(([d]) => `<span class="ih-law" style="left:${x(d)}%"></span>`).join("")}
+        ${placed.map(([f, dx]) => `<a class="ih-tick${f.signal.source_type === "inhouse_register" ? " fresh" : ""}" style="left:calc(${x(f.expected_date)}% + ${dx}px)" href="#flag/${encodeURIComponent(f.flag_id)}" title="${esc(`${f.buyer} · ${f.what} · ≈ ${fmtDate(f.expected_date)}`)}" aria-label="${esc(`${f.buyer}, expected ${fmtDate(f.expected_date)}`)}"></a>`).join("")}
+      </div>
+      <div class="ih-years">${years.map((y) => `<span class="mono small" style="left:${x(`${y}-01-01`)}%">${y}</span>`).join("")}</div>`;
+  }
+
+  // ---- Method funnel (owner's demo flow, beat 0:20).
+  function renderFunnel() {
+    // summary.funnel (logic lane): {steps: [{id, label, n, evidence: [paths]}], notable_failures: [{what, lift, evidence}]}.
+    const el = $("funnel");
+    const F = S.funnel || {};
+    const steps = new Map((F.steps || []).map((st) => [st.id, st]));
+    // A step without its own evidence (beat_chance lists per-rule evidence) links to the headline's file for that count.
+    const pathOf = (st) => (st && (Array.isArray(st.evidence) ? st.evidence[0] : st.evidence || st.evidence_path))
+      || (st && st.id === "beat_chance" && (S.evidence || {}).n_beats) || "";
+    const num = (st) => (st && st.n != null ? evLink(pathOf(st), int(st.n), "n") : "");
+    const parts = [];
+    if (steps.has("mined")) parts.push(`${num(steps.get("mined"))} tenders mined`);
+    if (steps.has("stated_reason")) parts.push(`${num(steps.get("stated_reason"))} state their reason`);
+    if (steps.has("search") || steps.has("miner_rules")) {
+      parts.push([steps.get("search"), steps.get("miner_rules")].filter(Boolean).map(num).join("+") + " rules proposed");
+    }
+    if (steps.has("backtested")) parts.push(`${num(steps.get("backtested"))} catalogue rules tested against random dates`);
+    if (steps.has("beat_chance")) parts.push(`${num(steps.get("beat_chance"))} beat chance`);
+    // Steps with other ids: shown with their own label, so nothing the logic lane adds is dropped silently.
+    for (const st of F.steps || []) {
+      if (!["mined", "stated_reason", "clusters", "search", "miner_rules", "backtested", "beat_chance"].includes(st.id) && st.n != null) {
+        parts.push(`${num(st)} ${esc(st.label || st.id)}`);
+      }
+    }
+    el.hidden = !parts.length;
+    if (!parts.length) return;
+    const fail = (F.notable_failures || [])[0];
+    el.innerHTML = parts.map((p) => `<span class="nowrap">${p}</span>`).join(' <span class="muted">→</span> ') +
+      (fail ? `<span class="sep"> · </span><span class="nowrap">failed: ${esc(fail.what || fail.rule_id)} ${evLink(fail.evidence || fail.evidence_path, `${Number(fail.lift).toFixed(2)}×`, "mono n")}</span>` : "");
+  }
+
+  // ---- Live agent tab (owner's demo flow, last beat): summary.watcher, the logic lane's snapshot of the
+  // Maritime agent (scripts/watcher_pull.py -> data/derived/watcher_status.json).
+  function renderLive() {
+    const W = S.watcher;
+    const el = $("live-body");
+    if (!W) {
+      el.innerHTML = `<h2 class="live-head">Live agent on Maritime</h2>
+        <p>This build has no record from the Maritime agent (summary.watcher is missing). Run <code>python -I scripts/watcher_pull.py</code>, then <code>python -I site/build.py</code>.</p>`;
+      return;
+    }
+    const ev = W.evidence_path || "data/derived/watcher_status.json";
+    const o = W.outcomes || {};
+    const scan = W.last_scan || {};
+    const hits = W.hits || [];
+    const top = (W.top_flags || []).slice(0, 12);
+    const nRules = W.n_rules != null ? W.n_rules : (S.beats_chance_rules || []).length;
+    const when = (iso) => (iso ? `${fmtDate(iso)}${String(iso).length > 10 ? ` ${String(iso).slice(11, 16)}` : ""}` : "");
+    const n = (v) => evLink(ev, int(v || 0), "num-strong n");
+    el.innerHTML = `<h2 class="live-head">Running on Maritime: scans new Finnish TED notices every morning with the
+        ${evLink(ev, int(nRules), "n")} rules that beat chance, and grades itself</h2>
+      <p class="small muted meta-line">${[
+        W.agent ? `Agent ${mono(W.agent)}` : "",
+        scan.time ? `last scan <span class="mono">${esc(when(scan.time))}</span>` : "",
+        scan.notices != null ? `<span class="mono">${int(scan.notices)}</span> notices scanned` : "",
+        W.record_since ? `record since <span class="mono">${esc(when(W.record_since))}</span>` : "",
+        W.pulled_at ? `snapshot <span class="mono">${esc(when(W.pulled_at))}</span>` : "",
+      ].filter(Boolean).map((t) => `<span class="nowrap">${t}</span>`).join('<span aria-hidden="true">·</span>')}</p>
+      <p class="live-board meta-line"><span class="nowrap">Its predictions: ${n(o.open)} open</span>
+        <span class="nowrap">· ${n(o.call_arrived)} arrived</span>
+        <span class="nowrap">· ${n(o.window_closed)} missed</span>
+        ${o.call_published ? `<span class="nowrap muted">· ${int(o.call_published)} already called when flagged</span>` : ""}</p>
+      <h3 class="psec-title">Predictions that arrived</h3>
+      ${hits.length ? `<table class="tbl live-tbl"><thead><tr><th class="fit">Signal (X)</th><th class="fit">Call (Y)</th><th class="fit">Lead</th><th>Buyer</th><th>Rule</th></tr></thead><tbody>
+        ${hits.map((h) => `<tr>
+          <td class="fit"><span class="mono">${fmtDate(h.signal_date)}</span> ${ext(h.signal_url, esc(h.signal_notice || "notice"), "mono")}</td>
+          <td class="fit"><span class="mono">${fmtDate(h.call_date)}</span> ${ext(h.call_url, esc(h.call_notice || "notice"), "mono")}</td>
+          <td class="fit"><span class="num-strong">${h.lead_days != null ? `${int(h.lead_days)} d` : "—"}</span></td>
+          <td class="flex"><div class="ell" title="${esc(h.buyer)}">${esc(h.buyer)}</div></td>
+          <td class="flex"><div class="ell" title="${esc(ruleName(h.rule_id))}">${esc(ruleName(h.rule_id))}</div></td></tr>`).join("")}
+        </tbody></table>` : `<p class="muted">None yet: an open prediction becomes "arrived" when the call shows up on TED, or "missed" when its window ends.</p>`}
+      <h3 class="psec-title">Latest scan: top flags</h3>
+      ${top.length ? `<table class="tbl live-tbl"><thead><tr><th>Buyer</th><th>Rule</th><th>Why</th><th class="fit">Signal</th></tr></thead><tbody>
+        ${top.map((f) => `<tr>
+          <td class="flex"><div class="ell" title="${esc(f.buyer)}">${esc(f.buyer)}</div><div class="small muted ell" title="${esc(f.what)}">${esc(f.what)}</div></td>
+          <td class="flex"><div class="ell" title="${esc(f.rule || "")}">${esc(ruleName(f.rule_id))}</div></td>
+          <td class="flex"><div class="clamp2" title="${esc(dmy(f.why))}">${tx(f.why)}</div>${f.next_step ? `<div class="small muted ell" title="${esc(f.next_step)}">Next: ${tx(f.next_step)}</div>` : ""}</td>
+          <td class="fit"><span class="mono">${fmtDate(f.signal_date)}</span> ${ext(f.signal_url, "notice", "small")}</td></tr>`).join("")}
+        </tbody></table>` : `<p class="muted">No flags in the latest scan.</p>`}`;
+  }
+
   function renderUpcoming() {
+    inhouseStrip($("inhouse-upcoming"), state.ruleFilter === INHOUSE_RULE);
     const all = visibleFlags();
     state.actNowDays = actNowThreshold(FLAGS.filter((f) => inWindow(f, state.window) && inTier(f)));
     const flagRules = [...new Set(FLAGS.map((f) => f.rule_id))];
@@ -568,6 +682,62 @@
   }
 
   // Shape used by both Check result and Case.
+  // Head-start track (owner's pick, COORD Sat 15:33): one day axis drawn to scale. marks: {date, kind:
+  // signal|notice|call|expected|today, name, row: top|bottom, align: start|center|end, prio}; gaps: {from, to,
+  // text}; band: {from, to}. Labels that collide after layout are hidden by priority (fitTracks); every
+  // date stays in the list below the track.
+  function headStart(marks, gaps = [], band = null, aria = "") {
+    const dates = [...marks.map((m) => m.date), ...(band ? [band.from, band.to] : [])].filter(Boolean);
+    const lo = Math.min(...dates.map(dayNum)), hi = Math.max(...dates.map(dayNum));
+    const span = Math.max(1, hi - lo);
+    const x = (d) => (((dayNum(d) - lo) / span) * 100).toFixed(2);
+    const label = (m) => `<span class="hs-label ${m.align}" data-prio="${m.prio || 1}" style="left:${x(m.date)}%">
+      <span class="hs-name">${m.name}</span><span class="mono small">${m.prefix || ""}${fmtDate(m.date)}</span></span>`;
+    const row = (r) => marks.filter((m) => m.row === r && m.name);
+    const top = row("top"), bottom = row("bottom");
+    const lineFrom = Math.min(...marks.filter((m) => m.kind !== "today").map((m) => dayNum(m.date)));
+    return `<div class="hs" role="img" aria-label="${esc(aria)}">
+      ${top.length ? `<div class="hs-row hs-top">${top.map(label).join("")}</div>` : ""}
+      <div class="hs-axis">
+        ${gaps.map((g) => `<span class="hs-gap" style="left:${x(g.from)}%;width:${(x(g.to) - x(g.from)).toFixed(2)}%"><span>${g.text}</span></span>`).join("")}
+        <span class="hs-line" style="left:${(((lineFrom - lo) / span) * 100).toFixed(2)}%;right:0"></span>
+        ${band ? `<span class="hs-band" style="left:${x(band.from)}%;width:${(x(band.to) - x(band.from)).toFixed(2)}%"></span>` : ""}
+        ${marks.map((m) => `<span class="hs-mk ${m.kind}" style="left:${x(m.date)}%" title="${esc(`${m.title || m.name || ""} ${fmtDate(m.date)}`)}"></span>`).join("")}
+      </div>
+      ${bottom.length ? `<div class="hs-row hs-bottom">${bottom.map(label).join("")}</div>` : ""}
+    </div>`;
+  }
+  // After layout: keep labels inside the track, hide the lower-priority one of two that overlap, hide gap
+  // texts wider than their gap.
+  function fitTracks(root) {
+    for (const hs of root.querySelectorAll(".hs")) {
+      const box = hs.getBoundingClientRect();
+      for (const g of hs.querySelectorAll(".hs-gap")) {
+        const t = g.firstElementChild;
+        t.hidden = false;
+        if (t.scrollWidth + 8 > g.clientWidth) t.hidden = true;
+      }
+      for (const rowEl of hs.querySelectorAll(".hs-row")) {
+        const labels = [...rowEl.querySelectorAll(".hs-label")];
+        for (const l of labels) {
+          l.hidden = false;
+          l.style.transform = "";
+          const r = l.getBoundingClientRect();
+          if (r.left < box.left) l.style.transform = `translateX(${box.left - r.left}px)`;
+          else if (r.right > box.right) l.style.transform = `translateX(${box.right - r.right}px)`;
+        }
+        const shown = labels.slice().sort((a, b) => b.dataset.prio - a.dataset.prio);
+        const kept = [];
+        for (const l of shown) {
+          const r = l.getBoundingClientRect();
+          if (kept.some((k) => r.left < k.right + 8 && r.right + 8 > k.left)) l.hidden = true;
+          else kept.push(r);
+        }
+      }
+    }
+  }
+  window.addEventListener("resize", () => fitTracks(document));
+
   function traceSections(t, signals, viranFirst, leadVsViran) {
     const ev = signals.map((s) => ({
       date: s.date, order: 0, notice: false,
@@ -581,13 +751,27 @@
     }
     ev.push({ date: t.date, order: 2, notice: true,
       label: `Call for tenders${viranIsCall ? " (first notice in Viran's data)" : ""}`, link: ext(t.url, esc(t.ref), "mono") });
-    let lead = "";
+    let lead = "", track = "";
     if (signals.length) {
       const first = signals.reduce((a, b) => (a.date <= b.date ? a : b));
+      // Viran's first notice is drawn only when it came before the call (lead_vs_viran < lead).
+      const vDays = leadVsViran != null && leadVsViran > 0 && leadVsViran < first.lead_days ? leadVsViran : null;
+      const vDate = vDays != null ? (viranFirst && viranFirst.date < t.date ? viranFirst.date : addDays(first.date, vDays)) : null;
+      const marks = [
+        ...signals.filter((s) => s !== first).map((s) => ({ date: s.date, kind: "signal", title: "Signal" })),
+        { date: first.date, kind: "signal", name: "Signal public", row: "bottom", align: "start", prio: 3 },
+        ...(vDate ? [{ date: vDate, kind: "notice", name: `Viran's first notice${viranFirst && viranFirst.kind && viranFirst.kind !== "call" ? ` (${esc(viranFirst.kind)})` : ""}`, row: "top", align: "center", prio: 2 }] : []),
+        { date: t.date, kind: "call", name: "Call for tenders", row: "bottom", align: "end", prio: 3 },
+      ];
+      const gaps = vDate
+        ? [{ from: first.date, to: vDate, text: `${int(vDays)} d` }, { from: vDate, to: t.date, text: `${int(daysFrom(vDate, t.date))} d` }]
+        : [{ from: first.date, to: t.date, text: `${int(first.lead_days)} d` }];
+      track = headStart(marks, gaps, null,
+        `Signal public ${fmtDate(first.date)}, ${vDate ? `Viran's first notice ${fmtDate(vDate)}, ` : ""}call for tenders ${fmtDate(t.date)}: ${first.lead_days} days`);
       lead = `<p class="lead-sentence">Public <span class="num-strong">${int(first.lead_days)}</span> days before the tender` +
         (viranFirst && viranFirst.date < t.date && leadVsViran > 0 && leadVsViran !== first.lead_days ? `, <span class="num-strong">${int(leadVsViran)}</span> days before the first notice in Viran's data` : "") + "</p>";
     }
-    return { timeline: timeline(ev), lead };
+    return { timeline: track + timeline(ev), lead };
   }
 
   // Finding 11: the rule's key parameter. No contract field carries it yet, so it is read from the signal's
@@ -678,7 +862,18 @@
     if (!f) return null;
     const r = ruleById.get(f.rule_id) || {};
     const b = r.backtest;
-    let body = sec(1, "Why flagged", `<p class="why-flagged">${strongNums(f.basis)}</p>
+    const proven = !showWindowOnly(f);
+    const fMarks = [
+      { date: f.signal.date, kind: "signal", name: "Signal public", row: "bottom", align: "start", prio: 3 },
+      { date: TODAY, kind: "today", name: "today", row: "bottom", align: "center", prio: 1 },
+      ...(proven ? [{ date: f.expected_date, kind: "expected", name: "Expected tender", prefix: "≈ ", row: "top", align: "center", prio: 2 }] : []),
+      { date: f.window_end, kind: "end", name: "Window ends", row: "bottom", align: "end", prio: 3 },
+    ];
+    const goal = proven ? f.expected_date : f.window_end;
+    const fGaps = goal > TODAY ? [{ from: TODAY, to: goal, text: `${int(daysFrom(TODAY, goal))} d ${proven ? "head start" : "to window end"}` }] : [];
+    const fTrack = headStart(fMarks, fGaps, { from: f.window_start, to: f.window_end },
+      `Signal public ${fmtDate(f.signal.date)}; window ${fmtDate(f.window_start)} to ${fmtDate(f.window_end)}${proven ? `; expected ${fmtDate(f.expected_date)}` : ""}; today ${fmtDate(TODAY)}`);
+    let body = sec(1, "Why flagged", `<p class="why-flagged">${strongNums(f.basis)}</p>${fTrack}
       <p>Rule: ${tx(r.logic || f.rule_id)}</p>
       ${showWindowOnly(f) ? "" : `<p>Expected tender ≈ <span class="num-strong">${fmtDate(f.expected_date)}</span>${f.expected_basis ? `: ${tx(f.expected_basis)}` : ""}</p>`}
       <p>${showWindowOnly(f) ? "Expected window" : "Window"} ${mono(`${fmtDate(f.window_start)} – ${fmtDate(f.window_end)}`)}</p>
@@ -725,6 +920,8 @@
     $("panel-title").innerHTML = out.title;
     $("panel-body").innerHTML = out.body;
     $("panel-body").scrollTop = 0;
+    p.hidden = false;
+    fitTracks($("panel-body"));
     $("panel-stale").hidden = !out.stale;
     $("panel-stale").textContent = out.stale || "";
     p.hidden = false;
@@ -776,7 +973,9 @@
     const [head, ...rest] = h.split("/");
     const tail = rest.join("/");
     state.panel = null;
-    if (head === "upcoming") {
+    if (head === "live") {
+      state.tab = "live";
+    } else if (head === "upcoming") {
       state.tab = "upcoming";
       if (rest[0] === "rule" && rest[1]) { state.ruleFilter = rest.slice(1).join("/"); state.tier = "all"; }
     } else if (head === "flag" && tail) {
@@ -797,6 +996,7 @@
     }
   }
   function baseHash() {
+    if (state.tab === "live") return "#live";
     return state.tab === "upcoming" ? (state.ruleFilter ? `#upcoming/rule/${encodeURIComponent(state.ruleFilter)}` : "#upcoming")
       : `#proof/rule/${encodeURIComponent(state.rule || "")}`;
   }
@@ -805,13 +1005,15 @@
   }
 
   function render() {
-    $("view-proof").hidden = state.tab !== "proof";
-    $("view-upcoming").hidden = state.tab !== "upcoming";
-    $("tab-proof").toggleAttribute("aria-current", false);
-    $("tab-upcoming").toggleAttribute("aria-current", false);
-    $(state.tab === "proof" ? "tab-proof" : "tab-upcoming").setAttribute("aria-current", "page");
+    for (const t of ["proof", "upcoming", "live"]) {
+      $(`view-${t}`).hidden = state.tab !== t;
+      $(`tab-${t}`).toggleAttribute("aria-current", false);
+    }
+    $(`tab-${state.tab}`).setAttribute("aria-current", "page");
     renderSegment();
-    if (state.tab === "proof") { renderRules(); renderCases(); } else renderUpcoming();
+    if (state.tab === "proof") { renderFunnel(); renderRules(); renderCases(); }
+    else if (state.tab === "live") renderLive();
+    else renderUpcoming();
     renderPanel();
   }
 

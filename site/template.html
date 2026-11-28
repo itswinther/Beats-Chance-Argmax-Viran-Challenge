@@ -13,6 +13,7 @@
     <nav class="tabs" aria-label="Views">
       <a class="tab" id="tab-proof" href="#proof">Proof</a>
       <a class="tab" id="tab-upcoming" href="#upcoming">Upcoming</a>
+      <a class="tab" id="tab-live" href="#live">Live agent</a>
     </nav>
     <span class="asof" id="asof"></span>
   </header>
@@ -40,6 +41,7 @@
 
   <main class="content" id="content">
     <section class="view proof" id="view-proof" aria-label="Proof">
+      <p class="funnel" id="funnel" hidden></p>
       <div class="region rules-region">
         <div class="scroll" id="rules-scroll" tabindex="0" aria-label="Rules">
           <table class="tbl rules" id="rules"></table>
@@ -47,11 +49,16 @@
       </div>
       <div class="region cases-region" id="cases-region">
         <h2 class="cases-heading" id="cases-heading"></h2>
+        <div class="inhouse-strip" id="inhouse-proof" hidden></div>
         <div class="scroll" id="cases-scroll">
           <table class="tbl cases" id="cases"></table>
           <div class="empty" id="cases-empty" hidden></div>
         </div>
       </div>
+    </section>
+
+    <section class="view live" id="view-live" aria-label="Live agent" hidden>
+      <div class="live-body" id="live-body"></div>
     </section>
 
     <section class="view upcoming" id="view-upcoming" aria-label="Upcoming" hidden>
@@ -71,6 +78,7 @@
         <span class="filter-note" id="filter-note"></span>
         <span class="count" id="flag-count"></span>
       </div>
+      <div class="inhouse-strip" id="inhouse-upcoming" hidden></div>
       <div class="scroll queue" id="flags-scroll">
         <table class="tbl flags" id="flags"></table>
         <div class="empty" id="flags-empty" hidden></div>
