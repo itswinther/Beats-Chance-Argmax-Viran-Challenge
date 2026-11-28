@@ -30,6 +30,7 @@ elif [ -x .venv/bin/python ]; then PY=.venv/bin/python
 else echo "FAIL  no .venv: run 'uv venv .venv && uv pip install --python .venv duckdb tzdata'"; echo FAIL; exit 1; fi
 export PYTHONIOENCODING=utf-8
 
+step "no personal e-mails"    "$PY" -I scripts/check_no_personal.py
 step "contract imports"       "$PY" -I -c "import sys; sys.path.insert(0,'pipeline'); import contract, check_cases"
 step "lanes merge"            "$PY" -I pipeline/merge_lanes.py
 step "cases and rules valid"  "$PY" -I pipeline/check_cases.py --min-cases 1
