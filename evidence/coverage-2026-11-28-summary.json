@@ -1,5 +1,5 @@
 {
- "run_at": "2026-11-28T21:11:19",
+ "run_at": "2026-11-28T21:29:28",
  "command": ".venv/Scripts/python.exe -I site/data.py (called by site/build.py on every build)",
  "inputs": [
   "data/derived/rules.json",
@@ -805,7 +805,7 @@
    ]
   },
   "watcher": {
-   "pulled_at": "2026-11-28T16:09:25+02:00",
+   "pulled_at": "2026-11-28T21:20:30+02:00",
    "agent": "argmax-tender-watch-v2",
    "source": "maritime chat argmax-tender-watch-v2 \"status\" / \"today\"",
    "rules": [
@@ -821,21 +821,21 @@
      "flags": 19,
      "calls_arrived": 0,
      "windows_closed": 0,
-     "track_record": "943 / 2138 vs 457.8 by chance (2.06×) · median lead 87 d"
+     "track_record": "917 / 2138 vs 443.2 by chance (2.07×) · median lead 85 d"
     },
     {
      "rule_id": "rerun-failed",
      "flags": 26,
      "calls_arrived": 1,
      "windows_closed": 0,
-     "track_record": "887 / 2458 vs 157.6 by chance (5.63×) · median lead 11 d"
+     "track_record": "862 / 2458 vs 154.4 by chance (5.58×) · median lead 11 d"
     },
     {
      "rule_id": "search-pin-in-consulting-and-social",
      "flags": 1,
      "calls_arrived": 0,
      "windows_closed": 0,
-     "track_record": "27 / 79 vs 12.8 by chance (2.11×) · median lead 106 d"
+     "track_record": "22 / 79 vs 10.5 by chance (2.10×) · median lead 102 d"
     }
    ],
    "record_since": "2026-11-28T15:54:29+02:00",
@@ -846,10 +846,10 @@
     "open": 50
    },
    "last_scan": {
-    "time": "2026-11-28T15:54:25+02:00",
+    "time": "2026-11-28T21:20:17+02:00",
     "status": "ok",
     "notices": 361,
-    "new_flags": 58
+    "new_flags": 0
    },
    "top_flags": [
     {
@@ -1052,7 +1052,7 @@
     "rules": [
      {
       "rule_id": "inhouse-law-transition",
-      "name": "In-house contract must end by 30.6.2027",
+      "name": "Register lists in-house contract to go to tender",
       "flags": 129,
       "hits": 1,
       "missed": 0,
@@ -1241,7 +1241,7 @@
       "call_notice": "816479-2026"
      }
     ],
-    "source": "local replay 2026-11-28 20:46 FLEST with the fixed title matcher (codes/IDs ignored, >= 2 shared content stems): watcher.app.run_replay('2026-09-01', '2026-11-27') with DATA_DIR in a temp folder, code watcher/app.py, rules watcher/rules_bundle.json; only api.ted.europa.eu contacted. Replaces the Maritime run of 2026-11-28 16:24 (old matcher: rerun-failed matured 26/80, 623279 -> 777182 counted as a hit). Not yet redeployed to Maritime.",
+    "source": "Maritime argmax-tender-watch-v2, deployment 7d3a7513, replay json, 2026-11-28 21:19",
     "evidence_path": "evidence/watcher-replay-2026-11-28.json"
    }
   },
