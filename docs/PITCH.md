@@ -30,6 +30,10 @@ Structure agreed with the owner (Sat 16:05): **finding → machine → angle →
 - **"Is the AI a black box?"** The AI only extracts quotes, checked character for character against the source. Every rule is IF-THEN and every claim is a count against random dates.
 - **"Single-bid re-runs under the new law?"** Too early: 15 eligible awards since 1.10.2026. It stays a candidate; that's in the rules table.
 
+## Notes
+- TED publishes no notices at weekends (FI counts: Fri 27.11 = 77, Sat/Sun = 0; TED API, Sat 16:10), so the Sunday 06:00 scan finds nothing new. The watcher's track record for the pitch comes from its replay of 1.9.-27.11.2026 (evidence/watcher-replay-2026-11-28.txt, being built), labelled per rule "overlaps backtest" / "outside backtest".
+- HubSpot: two deals on the owner's account: Stara (test, watch tier) and Loppi (in-house, the demo flag), pushed Sat 16:08 with the owner's OK.
+
 ## Fallbacks
 - Offline page: `site/index.html` (file://, CSV mode for the CRM button)
 - Watcher: saved status snapshot if Maritime or the Wi-Fi is down
