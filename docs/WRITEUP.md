@@ -24,7 +24,7 @@ Working today, on Finnish data:
 - **A reason miner.** An LLM reads tender documents and keeps the buyer's own stated reason, quoted word for word. 305 of 861 tenders state one.
 - **A source nobody sells.** The 2026 procurement law forces in-house contracts to market. The State Treasury register lists 3,311 of them by buyer; 818 say they plan to tender, 585 in ICT (EUR 256.5M, buyer-filed values).
 - **Explicit rules tested against chance.** 13 IF-THEN rules have been backtested and 6 beat chance: 3 found by the machine (the reason miner and a rule search), 3 written by hand. The failures stay on the page.
-- **26 dated cases**, each linking both public notices.
+- **25 dated cases** from the rules that beat chance (median 86 days ahead), each linking both public notices.
 - **A tender check.** Paste a notice number to get its first public signal and the buyer's words, or the rules that found nothing.
 - **A supplier view.** Expected tenders by segment (for example ICT), each with a playbook whose every step names its legal basis. One click makes a HubSpot deal or a Salesforce import CSV.
 - **A Maritime agent** that runs the proven rules on new TED notices every morning and grades its own flags.
@@ -71,7 +71,7 @@ Use the Proof tab's first screen at about 1440 px wide. It has the "Tested again
 | 305 of 861 tenders state a verified reason | `data/derived/summary.json` (`stated_reason`), from `evidence/reasons-sample-FI_all_v2.json` + `evidence/reasons-sample-INTL11x27_v2.json` |
 | 13 rules backtested, 6 beat chance | `docs/STATE.md` v9 row; `README.md` "Rules that beat chance"; `data/derived/rules.json` |
 | 64 rules proposed by the search, 2023-24 train / 2025-26 held-out | `evidence/rule-search-2026-11-28/summary.txt`, `final_test.json` |
-| 26 dated cases | `docs/STATE.md` v9 row; `data/derived/cases.json` |
+| 25 dated cases, median 86 d (after the owner cut Sastamala, Sat 23:20) | `data/derived/summary.json`; `data/derived/cases.json` |
 | Proven = ≥ 1.5× control and beats best of 1,000 random draws | `README.md` "Rules that beat chance" |
 | Contract end 1.06×, 388 of 1,000 random dates as good | `evidence/backtest-retender-variants-2026-11-28/results.json` row `R6/>=1M-noround/all 2023-25` |
 | Cancellation 3.0×, 31 of 36 vs 10.35, 0 of 1,000 | `evidence/backtest-miner-discontinued-2026-11-28/summary.txt` (line `183d/TED + Viran`, lift 2.9952) |

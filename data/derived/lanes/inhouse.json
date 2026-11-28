@@ -20,8 +20,7 @@
    "beats_chance": true,
    "case_ids": [
     "inhouse-polkka-finance-hr",
-    "inhouse-taivassalo-ict",
-    "inhouse-sastamala-ict"
+    "inhouse-taivassalo-ict"
    ],
    "status": "backtested",
    "backtest": {
@@ -231,35 +230,6 @@
    "viran_earliest_date": "2026-11-02",
    "lead_vs_viran_days": 31,
    "link_reason": "The first buyer-specific public fact is Taivassalo's own register row: filed 30.9.2026 and public on the State Treasury register page by 2.10.2026. The call (2.11.2026) then says it: it bought these ICT services from in-house company Tiera, the law change forces a new supplier, and the Tiera contract ends 30.6.2027. Buyer's words (TED 757560-2026 notice text): \"Tilaaja on jo vuosia hankkinut hankinnan kohteena olevia palveluita mm. Tiera Oy:ltä, mutta hankintalainsäädännön muuttuessa, Taivassalon on haettava itselleen uusi palveluntuottaja. Nykyinen palvelusopimus Tieran kanssa on irtisanottu, ja sopimus päättyy 30.6.2027.\" First notice Viran could see: call ted:FI:757560-2026 on 2026-11-02 (TED). Register timeline (State Treasury, 3 rows for this buyer, public by 2.10.2026): Taivassalo: 'Tieran ICT-palvelut Puitesopimus Taivassalon kunta / 3763/2022' from Tiera Oy (ICT services, ownership 0.0533 %, EUR 0, planned: tender, target 7.1.2027, filed 30.9.2026); Taivassalo: 'Ulkoistuspalvelut Palvelusopimus Taivassalon kunta / 3778/2022' from Tiera Oy (ICT services, ownership 0.0533 %, EUR 380,000, planned: tender, target 7.1.2027, filed 30.9.2026). Context, not the signal: the government proposal of 5.2.2026 (a buyer must own >= 10 % of an in-house company) and the law in force 18.6.2026 (contracts end by 30.6.2027, by exception 2030) name no buyer.",
-   "evidence_path": "evidence/inhouse-2026-11-28/cases_verification.json"
-  },
-  {
-   "case_id": "inhouse-sastamala-ict",
-   "rule_id": "inhouse-law-transition",
-   "signal": {
-    "date": "2026-10-02",
-    "source_type": "inhouse_register",
-    "source_url": "https://www.tutkihallintoa.fi/julkiset-hankinnat/poikkeuksellisesti-jatkettavat-sidosyksikkosopimukset/",
-    "title": "State Treasury register: Sastamala, ICT services from Tiera Oy, ownership 0.077 %, planned: tender (target 30.6.2030); 2 contracts, EUR 2,500,000; filed 23.9.2026, register public by 2.10.2026",
-    "quote": "Tiera Infrapalvelut",
-    "quote_verified": true
-   },
-   "tender": {
-    "date": "2026-10-06",
-    "notice_ref": "ted:FI:688870-2026",
-    "url": "https://ted.europa.eu/en/notice/-/detail/688870-2026",
-    "title": "Suomi – Tietokonepalvelut – Sastamalan ja Punkalaitumen hankintarenkaan perustietotekniikkapalvelut",
-    "buyer": "Sastamalan kaupunki Sastamalan Vuokratalot Oy Sastamalan kaupunki Sastamalan Vesi liikelaitos Punkalaitumen kunta Suomen kirjainstituutin säätiö Sastamalan Ruoka- ja Puhtauspalvelut Oy Servi Punkalaitumen Vuokra-asunnot Oy Kiinteistö Oy Sastamalan Palvelukiinteistöt Kiinteistö Oy Sastamalan Uima- ja Liikuntakeskus Sastamalan Lämpö Oy",
-    "buyer_id": "0144411-3",
-    "value_eur": null,
-    "kind": "call",
-    "quote": "Hankintarenkaalla on tällä hetkellä käytössä Tiera Oy:n (entinen Kuntien Tiera) tarjoamat käyttäjätukipalvelut",
-    "quote_verified": true
-   },
-   "lead_days": 4,
-   "viran_earliest_date": "2026-05-20",
-   "lead_vs_viran_days": -135,
-   "link_reason": "Sastamala-Punkalaidun buying ring currently gets service desk, server and M365 services from in-house company Tiera. Its own request for information (TED 343340-2026, 20.5.2026) came first but does not name Tiera; the first public fact naming Sastamala as a Tiera customer is its register row (filed 23.9.2026, public by 2.10.2026), 4 days before the call. Viran saw the RFI 135 days before that, so this case shows no lead over Viran. Buyer's words (TED 688870-2026 notice text): \"Hankintarenkaalla on tällä hetkellä käytössä Tiera Oy:n (entinen Kuntien Tiera) tarjoamat käyttäjätukipalvelut\" First notice Viran could see: PIN ted:FI:343340-2026 on 2026-05-20 (TED). Register timeline (State Treasury, 17 rows for this buyer, public by 2.10.2026): Punkalaidun: 'ICT-palveluiden Puitesopimus Punkalaitumen kunta 4725/2020' from Tiera Oy (ICT services, ownership 0.00948 %, EUR 0, planned: other, target 30.6.2030, filed 22.9.2026); Punkalaidun: 'Tiera Vesseli Palvelusopimus / Punkalaitumen kunta' from Tiera Oy (ICT services, ownership 0.00948 %, EUR 88,000, planned: tender, target 30.6.2030, filed 22.9.2026); Punkalaidun: 'Tiera_Infrapalvelut_Palvelusopimus_Punkalaitumen 4726/2020' from Tiera Oy (ICT services, ownership 0.00948 %, EUR 512,000, planned: other, target 30.6.2030, filed 22.9.2026); Sastamalan Ruoka- ja Puhtauspalvelut Oy: 'Kuntien Tiera Oy Ulkoistuspalvelut  Puitesopimus Sastamalan Ruoka- ja Puhtauspalvelut Oy  4808/2020' from Tiera Oy (ICT services, ownership 0.077 %, EUR 0, planned: tender, target 30.6.2030, filed 22.9.2026). Context, not the signal: the government proposal of 5.2.2026 (a buyer must own >= 10 % of an in-house company) and the law in force 18.6.2026 (contracts end by 30.6.2027, by exception 2030) name no buyer.",
    "evidence_path": "evidence/inhouse-2026-11-28/cases_verification.json"
   },
   {

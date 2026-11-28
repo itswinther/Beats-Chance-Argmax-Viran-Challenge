@@ -1,5 +1,5 @@
 {
- "run_at": "2026-11-28T23:00:10",
+ "run_at": "2026-11-28T23:22:16",
  "command": ".venv/Scripts/python.exe -I site/data.py (called by site/build.py on every build)",
  "inputs": [
   "data/derived/rules.json",
@@ -20,12 +20,12 @@
    "search-pin-in-it-and-software-same-field"
   ],
   "proven_rule_definition": "beats_chance true (lift >= 1.5 and hits > control_max)",
-  "n_cases": 26,
-  "median_lead": 76,
-  "n_vs": 13,
+  "n_cases": 25,
+  "median_lead": 86,
+  "n_vs": 12,
   "median_vs": 0,
-  "n_cases_all_rules": 87,
-  "median_lead_all_rules": 341,
+  "n_cases_all_rules": 86,
+  "median_lead_all_rules": 342,
   "n_flags_90": 378,
   "n_due_14": 291,
   "n_flags_365": 401,
@@ -173,7 +173,7 @@
    "n_rules_tested": 13,
    "n_rules_candidate": 13,
    "n_rules_tested_not_beating": 7,
-   "n_cases_from_beating_rules": 26,
+   "n_cases_from_beating_rules": 25,
    "definition": "n_beats: beats_chance true (lift >= 1.5 and hits > control_max); n_rules_tested: rules with a backtest in rules.json; n_rules_candidate: status 'candidate'; n_rules: all rules in rules.json"
   },
   "rule_demand": {
@@ -271,27 +271,25 @@
     "evidence_path": "evidence/backtest-fitout-2026-11-28/results.json"
    },
    "inhouse-law-transition": {
-    "median_lead_days": 31,
+    "median_lead_days": 48.5,
     "median_from": "median lead of the shown cases (no backtest median)",
     "case_ids": [
-     "inhouse-taivassalo-ict",
-     "inhouse-sastamala-ict",
-     "inhouse-polkka-finance-hr"
+     "inhouse-polkka-finance-hr",
+     "inhouse-taivassalo-ict"
     ],
     "leads": [
-     31,
-     4,
-     66
+     66,
+     31
     ],
-    "n_cases_shown": 3,
+    "n_cases_shown": 2,
     "n_backtest_hits": 53,
     "n_backtest_signals": 290,
     "shown_lead_range": [
-     4,
+     31,
      66
     ],
     "selection": "spans the median",
-    "label": "3 dated of 53 hits",
+    "label": "2 dated of 53 hits",
     "evidence_path": "evidence/inhouse-2026-11-28/backtest_register.json"
    },
    "inhouse-provider-privatised": {
@@ -1305,7 +1303,6 @@
     "cases_proven": [
      "inhouse-polkka-finance-hr",
      "inhouse-taivassalo-ict",
-     "inhouse-sastamala-ict",
      "miner-rerun-hilma-fi-35975-20251217-hilma-fi-45455-20260404",
      "pin-739481-2025-686250-2026",
      "search-pin-in-it-and-software-same-field-739481-2025-686250-2026",
@@ -1313,7 +1310,7 @@
      "search-pin-in-it-and-software-same-field-416746-2025-289970-2026",
      "search-pin-in-consulting-and-social-67548-2025-561420-2025"
     ],
-    "cases_all": 17,
+    "cases_all": 16,
     "flag_ids": [
      "pin-to-cn:807162-2025",
      "rerun-failed:671856-2026",
@@ -1561,7 +1558,6 @@
      "inhouse-kauniainen-payroll",
      "inhouse-polkka-finance-hr",
      "inhouse-taivassalo-ict",
-     "inhouse-sastamala-ict",
      "miner-pin-to-call-ted-fi-115842-2026",
      "miner-stated-expiry-ted-fi-788132-2026",
      "miner-reorg-shared-service-ted-fi-305322-2026",
@@ -6362,15 +6358,6 @@
    "lead_vs_viran_days": 31,
    "viran_earliest_date": "2026-11-02",
    "counted_vs_viran": false,
-   "evidence_path": "evidence/inhouse-2026-11-28/cases_verification.json"
-  },
-  {
-   "case_id": "inhouse-sastamala-ict",
-   "rule_id": "inhouse-law-transition",
-   "lead_days": 4,
-   "lead_vs_viran_days": -135,
-   "viran_earliest_date": "2026-05-20",
-   "counted_vs_viran": true,
    "evidence_path": "evidence/inhouse-2026-11-28/cases_verification.json"
   },
   {

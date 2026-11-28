@@ -1,5 +1,5 @@
 {
- "run_at": "2026-11-28T17:29:29",
+ "run_at": "2026-11-28T23:19:42",
  "method": "quotes compared after collapsing whitespace; case-sensitive substring match",
  "register_public": {
   "date": "2026-10-02",
@@ -448,7 +448,8 @@
     "Sastamala: 'ICT-palveluiden Puitesopimus' from Tiera Oy (ICT services, ownership 0.077 %, EUR 0, planned: tender, target 30.6.2030, filed 23.9.2026)",
     "Sastamala: 'Tiera Infrapalvelut' from Tiera Oy (ICT services, ownership 0.077 %, EUR 2,500,000, planned: tender, target 30.6.2030, filed 23.9.2026)",
     "Sastamala: 'Liittymissopimus osakassopimukseen' from Tuomi Logistiikka Oy (Logistiikka ja kuljetus (CPV 60, 63), ownership 0.06 %, EUR 500,000, planned: other, target 30.6.2030, filed 23.9.2026)"
-   ]
+   ],
+   "held": "owner cut Sat 23:20: the register row (public by 2.10.2026) came only 4 days before the call (6.10.2026), and Viran's set already had the buyer's RFI of 20.5.2026, 135 days before our signal"
   },
   {
    "case_id": "inhouse-provincia-ict",
@@ -571,6 +572,7 @@
  "dropped": [],
  "held": {
   "inhouse-siun-tyoterveys-finance-hr": "no buyer-specific public fact before the first call (13.4.2026): the call's TED text does not name Meita, and the register row was filed 10.9.2026, after both calls",
-  "inhouse-provincia-ict": "no buyer-specific public fact naming Meita before the PIN (9.10.2026): Provincia Oy has no register row, and its earlier PIN 444044-2026 (29.6.2026, basic ICT) does not name Meita"
+  "inhouse-provincia-ict": "no buyer-specific public fact naming Meita before the PIN (9.10.2026): Provincia Oy has no register row, and its earlier PIN 444044-2026 (29.6.2026, basic ICT) does not name Meita",
+  "inhouse-sastamala-ict": "owner cut Sat 23:20: the register row (public by 2.10.2026) came only 4 days before the call (6.10.2026), and Viran's set already had the buyer's RFI of 20.5.2026, 135 days before our signal"
  }
 }

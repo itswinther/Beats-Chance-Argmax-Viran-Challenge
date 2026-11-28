@@ -1,5 +1,5 @@
 {
- "run_at": "2026-11-28T22:55:36",
+ "run_at": "2026-11-28T23:22:12",
  "command": ".venv/Scripts/python.exe -I pipeline/checks.py",
  "inputs": [
   "data/derived/rules.json",
@@ -36,16 +36,16 @@
   "scripts/backtest/fitout.py",
   "scripts/search/rulelang.py"
  ],
- "inputs_sha256": "0fb835dc7081844a74453a9e82eb84174ac4b1fc1d7af8748473b3d619817517",
+ "inputs_sha256": "84c79c38140a5c5190089d866b217c4be2f21dd2ced68b885e92a47c0899f2b1",
  "population": {
   "viran FI tenders": 1615,
   "viran: no call for tenders in the set": 373,
   "TED-only FI calls": 24083,
-  "case tenders applied": 87,
+  "case tenders applied": 86,
   "checks built from a case tender": 5
  },
  "titles_cut_to_160": 118,
- "checks_json_bytes": 12543029,
+ "checks_json_bytes": 12542640,
  "coverage": {
   "headline": {
    "k": 53,
@@ -120,14 +120,14 @@
   },
   "viran_fi_covered_by_backtested_rules": 90,
   "ted_only_fi_calls": {
-   "covered": 1761,
+   "covered": 1760,
    "n": 24088,
    "share": 0.0731
   },
   "all": {
-   "covered": 1860,
+   "covered": 1859,
    "n": 25703,
-   "share": 0.0724
+   "share": 0.0723
   },
   "viran_first_kind": {
    "PIN": 180,
@@ -167,7 +167,7 @@
    "retender-renewals": 3,
    "rerun-single-bid": 3,
    "pin-to-cn": 3,
-   "inhouse-law-transition": 3
+   "inhouse-law-transition": 2
   }
  },
  "hero_267626_2026": {

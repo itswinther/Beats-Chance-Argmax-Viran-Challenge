@@ -141,6 +141,9 @@ HOLD = {
     "inhouse-provincia-ict":
         "no buyer-specific public fact naming Meita before the PIN (9.10.2026): Provincia Oy has no register row, "
         "and its earlier PIN 444044-2026 (29.6.2026, basic ICT) does not name Meita",
+    "inhouse-sastamala-ict":
+        "owner cut Sat 23:20: the register row (public by 2.10.2026) came only 4 days before the call (6.10.2026), and "
+        "Viran's set already had the buyer's RFI of 20.5.2026, 135 days before our signal",
 }
 CLASS_EN = {"ICT-palvelut (CPV 48, 72)": "ICT services", "Taloushallinto (CPV 66, 79)": "finance services",
             "Henkilöstöhallinto (CPV 79)": "HR services", "Muu": "other services"}
