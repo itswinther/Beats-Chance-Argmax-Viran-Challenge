@@ -1,0 +1,11 @@
+{
+ "question": "Our general finding is that contract end dates do not beat random dates. Is insurance (CPV 66) an exception in Finland, with the same window as our contract-end rule?",
+ "note": "Same anchor and window as the expiry rule family (stated contract end, -270..+90 d); only the CPV filter differs.",
+ "rule": {
+  "name": "Insurance contract ends: re-tender",
+  "signal": {"kind": "award", "outcome": "awarded", "cpv_prefix": ["665"], "end_months_min": 6, "end_months_max": 48},
+  "anchor": "contract_end",
+  "window": [-270, 90],
+  "target": {"title_sim_min": 0.3, "same_cpv_digits": 3}
+ }
+}

@@ -1,0 +1,13 @@
+command .venv/Scripts/python.exe -I scripts/test_signal.py insurance-contract-end
+signal idea: insurance-contract-end  (Insurance contract ends: re-tender)
+question: Our general finding is that contract end dates do not beat random dates. Is insurance (CPV 66) an exception in Finland, with the same window as our contract-end rule?
+rule: IF a TED award notice of a Finnish buyer B has CPV starting 665; winner chosen in every lot; stated contract end 6..48 months after the notice THEN expect a call for tenders from B (same Y-tunnus) with the same 3-digit CPV and a similar title (title-stem Jaccard >= 0.3) WITHIN 270 days before .. 90 days after the stated contract end
+notices that fire the IF part (all years, before eligibility): 8
+  train 2023-24          n=    2  hits    0 (0.0 %)  chance mean 0 (max 0 in 1000 draws)  lift -  draws >= hits 1000/1000  median lead None d
+  held-out 2025-26       n=0 (no signal of this kind is eligible: its whole window must lie in 2023-10 .. 2026-11)
+median lead (signal notice -> call, all hits): - d over 0 hits
+dated example hits (signal public on X -> call published on Y):
+  none
+note: Same anchor and window as the expiry rule family (stated contract end, -270..+90 d); only the CPV filter differs.
+VERDICT: too few cases (n < 30): 0 held-out signals, nothing can be claimed either way
+(control: same signals, random date in the eligible range, 1000 seeded draws; title matcher finds about 2 of 3 true re-tenders, for rule and control alike; ran in 6 s)
