@@ -149,6 +149,10 @@ class Flag:
     playbook: list[PlaybookStep] = field(default_factory=list)
     crm: CrmState = field(default_factory=CrmState)
     computed_at: str = ""
+    # "proven": rule beats chance (or held-out survivor / in-house): counted in the headline.
+    # "watch": lead time only, no proven timing (e.g. contract-expiry rules after the fair control); owner decision Sat 13:25.
+    tier: Literal["proven", "watch"] = "proven"
+    expected_basis: str = ""   # one plain sentence: how expected_date was derived, e.g. "median of past hits after today"
 
 
 @dataclass

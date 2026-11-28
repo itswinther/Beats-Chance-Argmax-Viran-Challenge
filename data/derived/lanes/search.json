@@ -137,7 +137,7 @@
    "lead_days": 235,
    "viran_earliest_date": "2026-01-20",
    "lead_vs_viran_days": 235,
-   "link_reason": "same buyer Y-tunnus 0245992-3; held-out 2025-26 hit of rule r5-3; title-stem similarity 1.00; call published 235 days after the rule's anchor date",
+   "link_reason": "Same buyer (Y-tunnus 0245992-3), same title 'Pelastustoimen sähköinen asiointi'. The prior information notice was public on 30.5.2025; the call came on 20.1.2026, 235 days later. This case is from the held-out years 2025-26.",
    "evidence_path": "evidence/rule-search-2026-11-28/final_cases.json"
   },
   {
@@ -163,7 +163,7 @@
    "lead_days": 209,
    "viran_earliest_date": "2025-08-28",
    "lead_vs_viran_days": 209,
-   "link_reason": "same buyer Y-tunnus 0988084-1; held-out 2025-26 hit of rule r5-3; title-stem similarity 1.00; call published 209 days after the rule's anchor date",
+   "link_reason": "Same buyer (Y-tunnus 0988084-1), same title 'Kyberturvan ja tietosuojan asiantuntijapalvelut 2025 (00751)'. The prior information notice was public on 31.1.2025; the call came on 28.8.2025, 209 days later. This case is from the held-out years 2025-26.",
    "evidence_path": "evidence/rule-search-2026-11-28/final_cases.json"
   },
   {
@@ -189,7 +189,7 @@
    "lead_days": 196,
    "viran_earliest_date": "2026-01-08",
    "lead_vs_viran_days": 196,
-   "link_reason": "same buyer Y-tunnus 2859795-3; held-out 2025-26 hit of rule r5-3; title-stem similarity 1.00; call published 196 days after the rule's anchor date",
+   "link_reason": "Same buyer (Y-tunnus 2859795-3), same title 'M365 Varmistusratkaisu'. The prior information notice was public on 26.6.2025; the call came on 8.1.2026, 196 days later. This case is from the held-out years 2025-26.",
    "evidence_path": "evidence/rule-search-2026-11-28/final_cases.json"
   },
   {
@@ -215,7 +215,7 @@
    "lead_days": 273,
    "viran_earliest_date": "2025-11-20",
    "lead_vs_viran_days": 273,
-   "link_reason": "same buyer Y-tunnus 2375854-3; held-out 2025-26 hit of rule r7-2; title-stem similarity 1.00; call published 273 days after the rule's anchor date",
+   "link_reason": "Same buyer (Y-tunnus 2375854-3), same title 'Merenkulun laivasimulaattoripalvelut'. The prior information notice was public on 20.2.2025; the call came on 20.11.2025, 273 days later. This case is from the held-out years 2025-26.",
    "evidence_path": "evidence/rule-search-2026-11-28/final_cases.json"
   },
   {
@@ -241,7 +241,7 @@
    "lead_days": 209,
    "viran_earliest_date": "2025-08-28",
    "lead_vs_viran_days": 209,
-   "link_reason": "same buyer Y-tunnus 0988084-1; held-out 2025-26 hit of rule r7-2; title-stem similarity 1.00; call published 209 days after the rule's anchor date",
+   "link_reason": "Same buyer (Y-tunnus 0988084-1), same title 'Kyberturvan ja tietosuojan asiantuntijapalvelut 2025 (00751)'. The prior information notice was public on 31.1.2025; the call came on 28.8.2025, 209 days later. This case is from the held-out years 2025-26.",
    "evidence_path": "evidence/rule-search-2026-11-28/final_cases.json"
   },
   {
@@ -267,7 +267,7 @@
    "lead_days": 193,
    "viran_earliest_date": "2026-01-12",
    "lead_vs_viran_days": 193,
-   "link_reason": "same buyer Y-tunnus 2859365-3; held-out 2025-26 hit of rule r7-2; title-stem similarity 1.00; call published 193 days after the rule's anchor date",
+   "link_reason": "Same buyer (Y-tunnus 2859365-3), same title 'Lakiasiantuntijapalvelujen yhteishankinta'. The prior information notice was public on 3.7.2025; the call came on 12.1.2026, 193 days later. This case is from the held-out years 2025-26.",
    "evidence_path": "evidence/rule-search-2026-11-28/final_cases.json"
   }
  ]

@@ -371,7 +371,7 @@
    "lead_days": 822,
    "viran_earliest_date": "2026-09-07",
    "lead_vs_viran_days": 822,
-   "link_reason": "same buyer Y-tunnus 0136082-5; title-stem similarity 1.00; call published +39 days from the stated contract end 2026-07-30",
+   "link_reason": "Same buyer (Y-tunnus 0136082-5), same title 'Köp av platser inom småbarnspedagogik och förskoleundervisning'. The award notice stated the contract ends 30.7.2026. The new call came on 7.9.2026, 822 days after the award notice.",
    "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
   },
   {
@@ -397,7 +397,7 @@
    "lead_days": 777,
    "viran_earliest_date": "2024-06-06",
    "lead_vs_viran_days": 106,
-   "link_reason": "same buyer Y-tunnus 0149669-3; title-stem similarity 1.00; call published -60 days from the stated contract end 2026-06-07; Viran's first sighting: call 334783-2024 (2024-06-06)",
+   "link_reason": "Same buyer (Y-tunnus 0149669-3), same title 'Joukkoliikenteen tarjouskilpailu, kohde 18'. The award notice stated the contract ends 7.6.2026. The new call came on 8.4.2026, 777 days after the award notice. Viran's first sighting of this need: a call on 6.6.2024.",
    "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
   },
   {
@@ -423,7 +423,7 @@
    "lead_days": 200,
    "viran_earliest_date": "2025-08-29",
    "lead_vs_viran_days": 200,
-   "link_reason": "same buyer Y-tunnus 1567535-0, 3221065-1, 3221308-6, 3221326-2; title-stem similarity 1.00; call published -124 days from the stated contract end 2025-12-31",
+   "link_reason": "Same buyer (Y-tunnus 1567535-0, 3221065-1, 3221308-6, 3221326-2), same title 'CAR-T-soluterapiavalmisteet hankintakaudelle 1.1.2026 – 31.12.2027'. The award notice stated the contract ends 31.12.2025. The new call came on 29.8.2025, 200 days after the award notice.",
    "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
   },
   {
@@ -449,7 +449,7 @@
    "lead_days": 602,
    "viran_earliest_date": "2026-03-12",
    "lead_vs_viran_days": 602,
-   "link_reason": "same buyer Y-tunnus 2274241-9; title-stem similarity 1.00; call published -126 days from the stated contract end 2026-07-16",
+   "link_reason": "Same buyer (Y-tunnus 2274241-9), same title 'Jätevedenpuhdistuksessa käytettävä vaahdonestokemikaali 2026 - 2028, TP 8/26'. The award notice stated the contract ends 16.7.2026. The new call came on 12.3.2026, 602 days after the award notice.",
    "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
   },
   {
@@ -475,7 +475,7 @@
    "lead_days": 576,
    "viran_earliest_date": "2025-09-17",
    "lead_vs_viran_days": 576,
-   "link_reason": "same buyer Y-tunnus 3221308-6; title-stem similarity 1.00; call published -136 days from the stated contract end 2026-01-31",
+   "link_reason": "Same buyer (Y-tunnus 3221308-6), same title 'Radioaktiivisten lääkevalmisteiden hankinta kaudella 1.2.2026–31.1.2028'. The award notice stated the contract ends 31.1.2026. The new call came on 17.9.2025, 576 days after the award notice.",
    "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
   },
   {
@@ -501,7 +501,7 @@
    "lead_days": 98,
    "viran_earliest_date": "2024-05-07",
    "lead_vs_viran_days": 98,
-   "link_reason": "same buyer Y-tunnus 3221325-4, 3221326-2, 3221331-8, 3221332-6; title-stem similarity 1.00; call published -238 days from the stated contract end 2024-12-31",
+   "link_reason": "Same buyer (Y-tunnus 3221325-4, 3221326-2, 3221331-8, 3221332-6), same title 'Monoklonaaliset vasta-aineet ajalle 1.1.-31.12.2025 + optiovuosi 2026'. The award notice stated the contract ends 31.12.2024. The new call came on 7.5.2024, 98 days after the award notice.",
    "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
   },
   {
@@ -527,7 +527,7 @@
    "lead_days": 460,
    "viran_earliest_date": "2025-04-23",
    "lead_vs_viran_days": 287,
-   "link_reason": "same buyer Y-tunnus 0510438-6; title-stem similarity 0.71; call published -77 days from the stated contract end 2025-12-29; Viran's first sighting: call 260799-2025 (2025-04-23)",
+   "link_reason": "Same buyer (Y-tunnus 0510438-6), similar title: 'Oulun Sivakka Oy / Järvitie 10 perusparannuksen LVIA-urakka' and later 'Oulun Sivakka Oy / Maahisentie 2 perusparannuksen LVIA-urakka'. The award notice stated the contract ends 29.12.2025. The new call came on 13.10.2025, 460 days after the award notice. Viran's first sighting of this need: a call on 23.4.2025.",
    "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
   },
   {
@@ -553,7 +553,7 @@
    "lead_days": 307,
    "viran_earliest_date": "2024-09-11",
    "lead_vs_viran_days": 29,
-   "link_reason": "same buyer Y-tunnus 1565281-0; title-stem similarity 0.60; call published +17 days from the stated contract end 2025-05-30; Viran's first sighting: call 546275-2024 (2024-09-11)",
+   "link_reason": "Same buyer (Y-tunnus 1565281-0), similar title: 'Espoon Asunnot Oy / Niittykummuntie 1 Rakennusurakka' and later 'Espoon Asunnot Oy / Savikuja 2 Rakennusurakka'. The award notice stated the contract ends 30.5.2025. The new call came on 16.6.2025, 307 days after the award notice. Viran's first sighting of this need: a call on 11.9.2024.",
    "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
   },
   {
@@ -579,7 +579,7 @@
    "lead_days": 247,
    "viran_earliest_date": "2025-04-16",
    "lead_vs_viran_days": 247,
-   "link_reason": "same buyer Y-tunnus 0201256-6; title-stem similarity 1.00; call published -14 days from the stated contract end 2025-04-30",
+   "link_reason": "Same buyer (Y-tunnus 0201256-6), same title 'Hiekoitussepelin hankinta'. The award notice stated the contract ends 30.4.2025. The new call came on 16.4.2025, 247 days after the award notice.",
    "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
   },
   {
@@ -605,7 +605,7 @@
    "lead_days": 368,
    "viran_earliest_date": "2025-10-17",
    "lead_vs_viran_days": 368,
-   "link_reason": "same buyer Y-tunnus 0204819-8; title-stem similarity 1.00; call published -14 days from the stated contract end 2025-10-31",
+   "link_reason": "Same buyer (Y-tunnus 0204819-8), same title 'Puutavara ja rakennuslevyt'. The award notice stated the contract ends 31.10.2025. The new call came on 17.10.2025, 368 days after the award notice.",
    "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
   },
   {
@@ -631,7 +631,7 @@
    "lead_days": 564,
    "viran_earliest_date": "2025-05-23",
    "lead_vs_viran_days": 102,
-   "link_reason": "same buyer Y-tunnus 0211675-2; title-stem similarity 1.00; call published +42 days from the stated contract end 2026-07-17; Viran's first sighting: call 334244-2025 (2025-05-23)",
+   "link_reason": "Same buyer (Y-tunnus 0211675-2), same title 'Joukkoliikenteen hankinta 2/2026'. The award notice stated the contract ends 17.7.2026. The new call came on 28.8.2026, 564 days after the award notice. Viran's first sighting of this need: a call on 23.5.2025.",
    "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
   },
   {
@@ -657,7 +657,7 @@
    "lead_days": 290,
    "viran_earliest_date": "2025-10-03",
    "lead_vs_viran_days": 290,
-   "link_reason": "same buyer Y-tunnus 3221323-8, 3329087-6; title-stem similarity 1.00; call published -58 days from the stated contract end 2025-11-30",
+   "link_reason": "Same buyer (Y-tunnus 3221323-8, 3329087-6), same title 'Perunoiden hankinta kaudelle 1.12.2025 -30.11.2026'. The award notice stated the contract ends 30.11.2025. The new call came on 3.10.2025, 290 days after the award notice.",
    "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
   },
   {
@@ -683,7 +683,7 @@
    "lead_days": 616,
    "viran_earliest_date": "2026-01-23",
    "lead_vs_viran_days": 616,
-   "link_reason": "same buyer Y-tunnus 0201256-6; title-stem similarity 1.00; call published -66 days from the stated contract end 2026-03-30",
+   "link_reason": "Same buyer (Y-tunnus 0201256-6), same title 'Kasvualustat'. The award notice stated the contract ends 30.3.2026. The new call came on 23.1.2026, 616 days after the award notice.",
    "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
   },
   {
@@ -709,7 +709,7 @@
    "lead_days": 668,
    "viran_earliest_date": "2025-10-13",
    "lead_vs_viran_days": 668,
-   "link_reason": "same buyer Y-tunnus 0191866-5, 0848438-8; title-stem similarity 1.00; call published -79 days from the stated contract end 2025-12-31",
+   "link_reason": "Same buyer (Y-tunnus 0191866-5, 0848438-8), same title 'Sähköenergian hankinta'. The award notice stated the contract ends 31.12.2025. The new call came on 13.10.2025, 668 days after the award notice.",
    "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
   },
   {
@@ -735,7 +735,7 @@
    "lead_days": 245,
    "viran_earliest_date": "2026-04-14",
    "lead_vs_viran_days": 245,
-   "link_reason": "same buyer Y-tunnus 3313879-4; title-stem similarity 1.00; call published -108 days from the stated contract end 2026-07-31",
+   "link_reason": "Same buyer (Y-tunnus 3313879-4), same title 'TUOREET LEIPÄ- JA LEIPOMOTUOTTEET'. The award notice stated the contract ends 31.7.2026. The new call came on 14.4.2026, 245 days after the award notice.",
    "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
   },
   {
@@ -761,7 +761,7 @@
    "lead_days": 60,
    "viran_earliest_date": "2025-04-29",
    "lead_vs_viran_days": 60,
-   "link_reason": "same buyer Y-tunnus 0125645-4; title-stem similarity 1.00",
+   "link_reason": "Same buyer (Y-tunnus 0125645-4), same title 'Hyvinkään lämpövaraston maanrakennusurakka (pääurakka)'. The award notice of 28.2.2025 said a lot closed without a winner because the need changed; the new call came 60 days later.",
    "evidence_path": "evidence/backtest-rerun-2026-11-28/cases.json"
   },
   {
@@ -787,7 +787,7 @@
    "lead_days": 60,
    "viran_earliest_date": "2026-06-19",
    "lead_vs_viran_days": 60,
-   "link_reason": "same buyer Y-tunnus 0139533-1; title-stem similarity 0.75",
+   "link_reason": "Same buyer (Y-tunnus 0139533-1), similar title: 'Keskeytysilmoitus: Henkilösuojainten, suojavaatteiden ja jalkineiden hankinta' and later 'Henkilösuojainten, suojavaatteiden ja jalkineiden hankinta'. The award notice of 20.4.2026 said a lot closed without a winner because of a technical or procedural error; the new call came 60 days later.",
    "evidence_path": "evidence/backtest-rerun-2026-11-28/cases.json"
   },
   {
@@ -813,7 +813,7 @@
    "lead_days": 60,
    "viran_earliest_date": "2026-11-09",
    "lead_vs_viran_days": 60,
-   "link_reason": "same buyer Y-tunnus 3549684-3; title-stem similarity 0.50",
+   "link_reason": "Same buyer (Y-tunnus 3549684-3), similar title: 'KESKEYTYSILMOITUS: MLNRV3 (Artic X34) raitiovaunujen pysäkkinäytöt' and later 'MLNRV3 (ARTIC X34) -raitiovaunun vaunuvälikaapelit'. The award notice of 10.9.2026 said a lot closed without a winner because of a technical or procedural error; the new call came 60 days later.",
    "evidence_path": "evidence/backtest-rerun-2026-11-28/cases.json"
   },
   {
@@ -839,7 +839,7 @@
    "lead_days": 58,
    "viran_earliest_date": "2024-05-16",
    "lead_vs_viran_days": 58,
-   "link_reason": "same buyer Y-tunnus 0992445-3; title-stem similarity 1.00",
+   "link_reason": "Same buyer (Y-tunnus 0992445-3), same title 'Puhdistuspalvelut'. The award notice of 19.3.2024 said a lot closed without a winner because of a review body decision; the new call came 58 days later.",
    "evidence_path": "evidence/backtest-rerun-2026-11-28/cases.json"
   },
   {
@@ -865,7 +865,7 @@
    "lead_days": 56,
    "viran_earliest_date": "2024-02-12",
    "lead_vs_viran_days": 56,
-   "link_reason": "same buyer Y-tunnus 0244629-2; title-stem similarity 1.00",
+   "link_reason": "Same buyer (Y-tunnus 0244629-2), same title 'Laboratoriolaitteiden hankinta 2024-2026 Luonnonvarakeskukselle'. The award notice of 18.12.2023 said a lot closed without a winner because all tenders were rejected / the buyer reviewed its decision / of a technical or procedural error; the new call came 56 days later.",
    "evidence_path": "evidence/backtest-rerun-2026-11-28/cases.json"
   },
   {
@@ -891,7 +891,7 @@
    "lead_days": 56,
    "viran_earliest_date": "2024-06-20",
    "lead_vs_viran_days": 56,
-   "link_reason": "same buyer Y-tunnus 0201256-6, 1567535-0, 3221309-4, 3221311-5, 3221313-1, 3221339-3, 3221340-6, 3221347-3, 3221356-1; title-stem similarity 1.00",
+   "link_reason": "Same buyer (Y-tunnus 0201256-6, 1567535-0, 3221309-4, 3221311-5, 3221313-1, 3221339-3, 3221340-6, 3221347-3, 3221356-1), same title 'Inkontinenssituotteiden hankinta koti- ja laitosjakeluun'. The award notice of 25.4.2024 said a lot closed without a winner because of a review body decision; the new call came 56 days later.",
    "evidence_path": "evidence/backtest-rerun-2026-11-28/cases.json"
   },
   {
@@ -917,7 +917,7 @@
    "lead_days": 56,
    "viran_earliest_date": "2024-08-27",
    "lead_vs_viran_days": 56,
-   "link_reason": "same buyer Y-tunnus 2367681-2; title-stem similarity 1.00",
+   "link_reason": "Same buyer (Y-tunnus 2367681-2), same title 'Riikinnevan bio- ja kiertotalousterminaalin kentän rakentaminen'. The award notice of 2.7.2024 said a lot closed without a winner because funds ran short; the new call came 56 days later.",
    "evidence_path": "evidence/backtest-rerun-2026-11-28/cases.json"
   },
   {
@@ -943,7 +943,7 @@
    "lead_days": 56,
    "viran_earliest_date": "2026-09-17",
    "lead_vs_viran_days": 56,
-   "link_reason": "same buyer Y-tunnus 2947618-4; title-stem similarity 1.00",
+   "link_reason": "Same buyer (Y-tunnus 2947618-4), same title 'Steriloinnin tarvikkeet 2'. The award notice of 23.7.2026 said a lot closed without a winner because all tenders were rejected; the new call came 56 days later.",
    "evidence_path": "evidence/backtest-rerun-2026-11-28/cases.json"
   },
   {
@@ -969,7 +969,7 @@
    "lead_days": 325,
    "viran_earliest_date": "2026-04-20",
    "lead_vs_viran_days": 325,
-   "link_reason": "same buyer Y-tunnus 2364760-8, 2567601-5, 3221315-8; title-stem similarity 1.00",
+   "link_reason": "Same buyer (Y-tunnus 2364760-8, 2567601-5, 3221315-8), same title 'Tukkuelintarvikkeet'. The award notice of 30.5.2025 said only one tender was received; the new call came 325 days later.",
    "evidence_path": "evidence/backtest-rerun-2026-11-28/cases.json"
   },
   {
@@ -995,7 +995,7 @@
    "lead_days": 294,
    "viran_earliest_date": "2025-12-08",
    "lead_vs_viran_days": 294,
-   "link_reason": "same buyer Y-tunnus 0245894-7; title-stem similarity 1.00",
+   "link_reason": "Same buyer (Y-tunnus 0245894-7), same title 'Palvelinvirtualisoinnin ratkaisu palveluineen 2026'. The award notice of 17.2.2025 said only one tender was received; the new call came 294 days later.",
    "evidence_path": "evidence/backtest-rerun-2026-11-28/cases.json"
   },
   {
@@ -1021,7 +1021,7 @@
    "lead_days": 290,
    "viran_earliest_date": "2025-10-03",
    "lead_vs_viran_days": 290,
-   "link_reason": "same buyer Y-tunnus 3221323-8, 3329087-6; title-stem similarity 1.00",
+   "link_reason": "Same buyer (Y-tunnus 3221323-8, 3329087-6), same title 'Perunoiden hankinta kaudelle 1.12.2025 -30.11.2026'. The award notice of 17.12.2024 said only one tender was received; the new call came 290 days later.",
    "evidence_path": "evidence/backtest-rerun-2026-11-28/cases.json"
   },
   {
@@ -1047,7 +1047,7 @@
    "lead_days": 342,
    "viran_earliest_date": "2025-01-02",
    "lead_vs_viran_days": 0,
-   "link_reason": "same buyer Y-tunnus 0131297-0; title-stem similarity 1.00",
+   "link_reason": "Same buyer (Y-tunnus 0131297-0), same title 'Oppilaskuljetukset 2026-2030 (2032)'. The prior information notice of 2.1.2025 announced it; the call came 342 days later.",
    "evidence_path": "evidence/backtest-pin-to-cn-2026-11-28/cases.json"
   },
   {
@@ -1073,7 +1073,7 @@
    "lead_days": 332,
    "viran_earliest_date": "2023-10-03",
    "lead_vs_viran_days": 0,
-   "link_reason": "same buyer Y-tunnus 2863261-6; title-stem similarity 1.00",
+   "link_reason": "Same buyer (Y-tunnus 2863261-6), same title 'Hatanpään Jukolan päiväkodin perusparannus'. The prior information notice of 3.10.2023 announced it; the call came 332 days later.",
    "evidence_path": "evidence/backtest-pin-to-cn-2026-11-28/cases.json"
   },
   {
@@ -1099,7 +1099,7 @@
    "lead_days": 329,
    "viran_earliest_date": "2024-04-08",
    "lead_vs_viran_days": 0,
-   "link_reason": "same buyer Y-tunnus 0245992-3, 0246003-5, 0952029-9, 2288666-6; title-stem similarity 1.00",
+   "link_reason": "Same buyer (Y-tunnus 0245992-3, 0246003-5, 0952029-9, 2288666-6), same title 'Joukkojenhallinnassa käytettävät suojavarusteet'. The prior information notice of 8.4.2024 announced it; the call came 329 days later.",
    "evidence_path": "evidence/backtest-pin-to-cn-2026-11-28/cases.json"
   },
   {
@@ -1125,7 +1125,7 @@
    "lead_days": 682,
    "viran_earliest_date": "2025-09-19",
    "lead_vs_viran_days": 682,
-   "link_reason": "same buyer Y-tunnus 0193249-1; title-stem similarity 1.00; call published -223 days from the stated contract end 2026-04-30",
+   "link_reason": "Same buyer (Y-tunnus 0193249-1), same title 'Kunnan jääkenttien talvikunnossapito'. The award notice stated the contract ends 30.4.2026. The new call came on 19.9.2025, 682 days after the award notice.",
    "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
   },
   {
@@ -1151,7 +1151,7 @@
    "lead_days": 859,
    "viran_earliest_date": "2024-11-05",
    "lead_vs_viran_days": 340,
-   "link_reason": "same buyer Y-tunnus 0150783-1, 2397232-0; title-stem similarity 0.50; call published -114 days from the stated contract end 2026-07-31; Viran's first sighting: call 672423-2024 (2024-11-05)",
+   "link_reason": "Same buyer (Y-tunnus 0150783-1, 2397232-0), similar title: 'Lempäälän kunnan koulukuljetukset' and later 'Lempäälän kunnan kiviainekset'. The award notice stated the contract ends 31.7.2026. The new call came on 8.4.2026, 859 days after the award notice. Viran's first sighting of this need: a call on 5.11.2024.",
    "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
   },
   {
@@ -1177,7 +1177,7 @@
    "lead_days": 636,
    "viran_earliest_date": "2025-10-31",
    "lead_vs_viran_days": 624,
-   "link_reason": "same buyer Y-tunnus 2392519-6, 2722581-6, 3221308-6; title-stem similarity 1.00; call published -49 days from the stated contract end 2025-12-31; Viran's first sighting: call 721084-2025 (2025-10-31)",
+   "link_reason": "Same buyer (Y-tunnus 2392519-6, 2722581-6, 3221308-6), same title 'Leasingautot'. The award notice stated the contract ends 31.12.2025. The new call came on 12.11.2025, 636 days after the award notice. Viran's first sighting of this need: a call on 31.10.2025.",
    "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
   }
  ]

@@ -226,6 +226,44 @@ def load_primary(spec):
     return {**r, "population": spec["population"], "base_rate": base}
 
 
+NO_AWARD = {"no-rece": "no tenders were received", "all-rej": "all tenders were rejected",
+            "tch-pr-error": "of a technical or procedural error", "other": "of another reason",
+            "chan-need": "the need changed", "one-admis": "only one admissible tender came", "ins-fund": "funds ran short",
+            "rev-buyer": "the buyer reviewed its decision", "rev-body": "of a review body decision",
+            "no-signed": "the contract was not signed"}
+
+
+def fi(d):
+    d = dt.date.fromisoformat(str(d)[:10])
+    return f"{d.day}.{d.month}.{d.year}"
+
+
+def days(n):
+    return f"{n} day" if n == 1 else f"{n} days"
+
+
+def plain_reason(rule_id, c, x, y, ids, end):
+    """Finding 11: one plain sentence a judge can check against the two notices."""
+    s, t = c["signal"], c["tender"]
+    who = f"Same buyer (Y-tunnus {', '.join(ids)})" if ids else "Same buyer"
+    same = (c.get("title_similarity") or 0) >= 0.999
+    titles = (f"same title '{t['title']}'" if same else f"similar title: '{s['title']}' and later '{t['title']}'")
+    lead = days((y - x).days)
+    if rule_id.startswith("rerun"):
+        why = [NO_AWARD.get(r, r) for r in (c.get("reasons") or [])]
+        what = ("a lot closed without a winner because " + " / ".join(why) if why else "a lot closed without a winner") \
+            if c.get("rule_class") == "failed" else "only one tender was received"
+        return f"{who}, {titles}. The award notice of {fi(x)} said {what}; the new call came {lead} later."
+    if rule_id.startswith("fitout"):
+        named = " Both titles name the same building." if c.get("shared_words") else ""
+        return (f"{who}. The construction call '{s['title']}' ({fi(x)}) was followed by a fit-out call for {t.get('kind')} "
+                f"'{t['title']}' on {fi(y)}, {lead} later.{named}")
+    if rule_id == "pin-to-cn":
+        return f"{who}, {titles}. The prior information notice of {fi(x)} announced it; the call came {lead} later."
+    tail = f" The award notice stated the contract ends {fi(end)}." if end else ""
+    return f"{who}, {titles}.{tail} The new call came on {fi(y)}, {lead} after the award notice."
+
+
 def to_case(rule_id, c, evidence_path):
     s, t = c["signal"], c["tender"]
     x, y = dt.date.fromisoformat(s["published"]), dt.date.fromisoformat(t["published"])
@@ -245,22 +283,12 @@ def to_case(rule_id, c, evidence_path):
     else:
         val = f", value EUR {c['value_eur']:,.0f}" if c.get("value_eur") else ""
         sig_title, src = f"Award notice: '{s['title']}', contract ends {end}{val}", "ted_award_notice"
-    if c.get("title_similarity") is not None:
-        reason = f"same buyer Y-tunnus {', '.join(ids)}; title-stem similarity {c['title_similarity']:.2f}"
-    else:
-        reason = (f"same buyer Y-tunnus {', '.join(ids)}; {t.get('kind')} call (CPV {', '.join(t.get('cpv', [])[:3])}) "
-                  f"{(y - x).days} days after the construction call (rule window 182-913 d)")
-        if c.get("shared_words"):
-            reason += f"; both titles name the building: {', '.join(c['shared_words'])}"
-        reason += f"; buyer has {c.get('buyer_own_cns')} own TED calls 2021-26"
-    off = c.get("cn_minus_predicted_end_days")
-    if off is not None:
-        reason += f"; call published {off:+d} days from the stated contract end {end}"
+    reason = plain_reason(rule_id, c, x, y, ids, end)
     # Viran's first sighting (advisory 12:10/12:36): earliest call, PIN or market consultation of the same buyer
     # with a similar title between X and Y, in the TED snapshot or Viran's notices; else the tender itself.
     vf = None if rule_id == "pin-to-cn" else viran_first(frozenset(ids), stems(t["title"] or ""), x, y)
     if vf:
-        reason += f"; Viran's first sighting: {vf['kind']} {vf['notice']} ({vf['date']})"
+        reason += f" Viran's first sighting of this need: a {vf['kind']} on {fi(vf['date'])}."
     viran = str(vf["date"]) if vf else str(x if rule_id == "pin-to-cn" else y)  # a PIN is itself Viran's sighting
     return {
         "case_id": f"{rule_id.split('-')[0]}-{s['notice']}-{t['notice']}".replace(':', '-'),

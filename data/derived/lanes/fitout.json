@@ -138,7 +138,7 @@
    "lead_days": 358,
    "viran_earliest_date": "2025-04-02",
    "lead_vs_viran_days": 358,
-   "link_reason": "same buyer Y-tunnus 3307983-5; IT equipment call (CPV 37000000, 37400000, 37453000) 358 days after the construction call (rule window 182-913 d); both titles name the building: jalkap, sekä, sisäpe, yleisu; buyer has 4 own TED calls 2021-26",
+   "link_reason": "Same buyer (Y-tunnus 3307983-5). The construction call 'Kerava-Sipoo Liikuntahallien yleisurheilu- ja sisäpelihallin sekä jalkapallohallin rakennusurakka (KVR-urakkana)' (9.4.2024) was followed by a fit-out call for IT equipment 'Yleisurheilu- ja sisäpelihallin sekä jalkapallohallin varusteiden hankinta' on 2.4.2025, 358 days later. Both titles name the same building.",
    "evidence_path": "evidence/backtest-fitout-2026-11-28/cases.json"
   },
   {
@@ -164,7 +164,7 @@
    "lead_days": 379,
    "viran_earliest_date": "2025-03-07",
    "lead_vs_viran_days": 379,
-   "link_reason": "same buyer Y-tunnus 0181367-9; kitchen equipment call (CPV 39314000) 379 days after the construction call (rule window 182-913 d); both titles name the building: daghem, pjelax; buyer has 47 own TED calls 2021-26",
+   "link_reason": "Same buyer (Y-tunnus 0181367-9). The construction call 'Pjelax skola och daghem - Sähkötekniset työt / eltekniska arbeten' (22.2.2024) was followed by a fit-out call for kitchen equipment 'Köksutrustning till Pjelax skola och daghem' on 7.3.2025, 379 days later. Both titles name the same building.",
    "evidence_path": "evidence/backtest-fitout-2026-11-28/cases.json"
   },
   {
@@ -190,7 +190,7 @@
    "lead_days": 630,
    "viran_earliest_date": "2025-02-28",
    "lead_vs_viran_days": 630,
-   "link_reason": "same buyer Y-tunnus 0205024-7; furniture call (CPV 39160000, 39160000, 39160000) 630 days after the construction call (rule window 182-913 d); buyer has 6 own TED calls 2021-26",
+   "link_reason": "Same buyer (Y-tunnus 0205024-7). The construction call 'Finland-Jomala: Construction work for school buildings' (9.6.2023) was followed by a fit-out call for furniture 'Inventarier till Kyrkby högstadieskola' on 28.2.2025, 630 days later.",
    "evidence_path": "evidence/backtest-fitout-2026-11-28/cases.json"
   },
   {
@@ -216,7 +216,7 @@
    "lead_days": 616,
    "viran_earliest_date": "2023-10-06",
    "lead_vs_viran_days": 616,
-   "link_reason": "same buyer Y-tunnus 0205717-4; AV equipment call (CPV 32000000, 32350000, 51000000) 616 days after the construction call (rule window 182-913 d); buyer has 66 own TED calls 2021-26",
+   "link_reason": "Same buyer (Y-tunnus 0205717-4). The construction call 'Finland-Nokia: Construction work for buildings relating to leisure, sports, culture, lodging and restaurants' (28.1.2022) was followed by a fit-out call for AV equipment 'Nokian kaupungin palloiluhallin AV- ja esitystekniikka' on 6.10.2023, 616 days later.",
    "evidence_path": "evidence/backtest-fitout-2026-11-28/cases.json"
   },
   {
@@ -242,7 +242,7 @@
    "lead_days": 274,
    "viran_earliest_date": "2022-09-07",
    "lead_vs_viran_days": 274,
-   "link_reason": "same buyer Y-tunnus 0208852-8; kitchen equipment call (CPV 39314000) 274 days after the construction call (rule window 182-913 d); buyer has 21 own TED calls 2021-26",
+   "link_reason": "Same buyer (Y-tunnus 0208852-8). The construction call 'Finland-Ylihärmä: Construction work' (7.12.2021) was followed by a fit-out call for kitchen equipment 'Finland-Kauhava: Industrial kitchen equipment' on 7.9.2022, 274 days later.",
    "evidence_path": "evidence/backtest-fitout-2026-11-28/cases.json"
   },
   {
@@ -268,7 +268,7 @@
    "lead_days": 593,
    "viran_earliest_date": "2025-04-02",
    "lead_vs_viran_days": 593,
-   "link_reason": "same buyer Y-tunnus 3307983-5; IT equipment call (CPV 37000000, 37400000, 37453000) 593 days after the construction call (rule window 182-913 d); buyer has 4 own TED calls 2021-26",
+   "link_reason": "Same buyer (Y-tunnus 3307983-5). The construction call 'Finland-Kerava: Construction work' (18.8.2023) was followed by a fit-out call for IT equipment 'Yleisurheilu- ja sisäpelihallin sekä jalkapallohallin varusteiden hankinta' on 2.4.2025, 593 days later.",
    "evidence_path": "evidence/backtest-fitout-2026-11-28/cases.json"
   },
   {
@@ -294,7 +294,7 @@
    "lead_days": 444,
    "viran_earliest_date": "2025-02-28",
    "lead_vs_viran_days": 444,
-   "link_reason": "same buyer Y-tunnus 0205024-7; furniture call (CPV 39160000, 39160000, 39160000) 444 days after the construction call (rule window 182-913 d); buyer has 6 own TED calls 2021-26",
+   "link_reason": "Same buyer (Y-tunnus 0205024-7). The construction call 'VVS-upphandling för om- och tillbyggnad av KHS' (12.12.2023) was followed by a fit-out call for furniture 'Inventarier till Kyrkby högstadieskola' on 28.2.2025, 444 days later.",
    "evidence_path": "evidence/backtest-fitout-2026-11-28/cases.json"
   }
  ]
