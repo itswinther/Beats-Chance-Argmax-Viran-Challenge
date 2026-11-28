@@ -47,7 +47,7 @@ Two dated cases:
 Limits: only 53 of 1,169 Finnish calls for tenders in Viran's set since 2024 (4.5 %) had a proven signal more than 30 days ahead. Failed or cancelled procedures give weeks of lead. Prior information notices and the in-house register give months.
 
 ### What's next
-- Run the same loop on Viran's 80+ countries. The miner already reads tenders from 12; the rules are tested on Finland so far.
+- Run the same loop on Viran's 80+ countries. A first step is done: the two core rules beat chance unchanged in Sweden (6.4× and 1.9×) and Spain (2.5× and 1.7×); the PIN sector rules found in Finland did not transfer.
 - Let customers test their own signal ideas. `scripts/test_signal.py` does it in about 30 s today.
 
 ## 3. Maritime note (how we used Maritime)

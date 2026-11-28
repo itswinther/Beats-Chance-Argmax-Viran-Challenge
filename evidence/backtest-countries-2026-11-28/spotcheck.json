@@ -1,0 +1,326 @@
+{
+ "SWE": [
+  {
+   "rule": "rerun-failed",
+   "signal": "Ortopedteknisk Verksamhet",
+   "tender": "Ortopedteknisk Verksamhet",
+   "sim": 1.0,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/263492-2024",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/287720-2024"
+  },
+  {
+   "rule": "rerun-failed",
+   "signal": "Pickup med flak",
+   "tender": "Pickup med flak",
+   "sim": 1.0,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/696869-2025",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/706624-2025"
+  },
+  {
+   "rule": "rerun-failed",
+   "signal": "Teleradiologi Elektiv",
+   "tender": "Teleradiologi Elektiv",
+   "sim": 1.0,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/636816-2026",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/680141-2026"
+  },
+  {
+   "rule": "rerun-failed",
+   "signal": "DIS Tekniska konsulter och landskapsarkitekter",
+   "tender": "DIS Tekniska konsulter och landskapsarkitekter",
+   "sim": 1.0,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/437951-2026",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/440929-2026"
+  },
+  {
+   "rule": "rerun-failed",
+   "signal": "Renovering, separering och nyanläggning av VA-ledningar på begravningsplatser",
+   "tender": "Renovering, separering och nyanläggning av VA-ledningar på begravningsplatser (Ny upphandling)",
+   "sim": 1.0,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/341736-2026",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/356103-2026"
+  },
+  {
+   "rule": "rerun-failed",
+   "signal": "Byggnation av laddstationer för tunga fordon",
+   "tender": "Byggnation av laddstationer för tunga fordon",
+   "sim": 1.0,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/116925-2024",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/144861-2024"
+  },
+  {
+   "rule": "rerun-failed",
+   "signal": "CF, Centrala fördelningsstationen",
+   "tender": "CF, Centrala fördelningsstationen - Ny krafttransformator T1 och T2",
+   "sim": 0.67,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/655016-2024",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/678072-2024"
+  },
+  {
+   "rule": "rerun-failed",
+   "signal": "Väderskydd/cykelställ",
+   "tender": "Väderskydd och Cykelställ",
+   "sim": 1.0,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/224127-2024",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/242607-2024"
+  },
+  {
+   "rule": "rerun-failed",
+   "signal": "Askims simhall och Kortedala simhall, Ny upphandling",
+   "tender": "Askims simhall och Kortedala simhall",
+   "sim": 1.0,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/432871-2025",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/442039-2025"
+  },
+  {
+   "rule": "rerun-failed",
+   "signal": "Spol- och Diskdesinfektorer, Autoklaver, Endoskopidikmaskiner",
+   "tender": "Spol- och Diskdesinfektorer, Autoklaver, Edoskopidiskmaskiner",
+   "sim": 0.6,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/330027-2026",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/430105-2026"
+  },
+  {
+   "rule": "pin-to-cn",
+   "signal": "Cirkulära Kistinge - återvinningsanläggning i Halmstad",
+   "tender": "Utveckling och drift av deponi samt återvinningsverksamhet i Cirkulära Kistinge, Halmstad",
+   "sim": 0.57,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/133134-2024",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/352030-2024"
+  },
+  {
+   "rule": "pin-to-cn",
+   "signal": "RFI - Automated Biometric Identification System (ABIS)",
+   "tender": "Automated Biometric Identification System (ABIS)",
+   "sim": 1.0,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/160049-2025",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/674173-2025"
+  },
+  {
+   "rule": "pin-to-cn",
+   "signal": "RFI - Drift och underhåll av offentlig belysning",
+   "tender": "Drift och underhåll av offentlig belysning",
+   "sim": 1.0,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/692664-2025",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/837109-2025"
+  },
+  {
+   "rule": "pin-to-cn",
+   "signal": "RFI - Lokalvårdstjänster",
+   "tender": "Lokalvårdstjänster",
+   "sim": 1.0,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/632941-2025",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/87043-2026"
+  },
+  {
+   "rule": "pin-to-cn",
+   "signal": "RFI Radioaktiva läkemedel",
+   "tender": "Radioaktiva läkemedel",
+   "sim": 1.0,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/571844-2025",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/840830-2025"
+  },
+  {
+   "rule": "pin-to-cn",
+   "signal": "Inbjudan till leverantörspresentation - Stereotaktisk ram, Region Skåne",
+   "tender": "Stereotaktisk ram till Neurokirurgi i Lund, Region Skåne",
+   "sim": 0.5,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/789146-2023",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/192866-2024"
+  },
+  {
+   "rule": "pin-to-cn",
+   "signal": "Lunds nya ridanläggning - förhandsinformation",
+   "tender": "Lunds nya ridanläggning",
+   "sim": 0.75,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/347480-2024",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/364511-2024"
+  },
+  {
+   "rule": "pin-to-cn",
+   "signal": "Extern remiss: Ambulatorisk Arytmidiagnostik",
+   "tender": "Ambulatorisk arytmidiagnostik",
+   "sim": 0.5,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/114849-2024",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/338007-2024"
+  },
+  {
+   "rule": "pin-to-cn",
+   "signal": "Kämpingeskolan, ombyggnad till Järva SDF förvaltningskontor - samverkansentreprenad",
+   "tender": "Kämpingeskolan, ombyggnad till Järva SDF förvaltningskontor - samverkansentreprenad",
+   "sim": 1.0,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/74445-2025",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/140810-2025"
+  },
+  {
+   "rule": "pin-to-cn",
+   "signal": "Förhandsannons: Markentreprenad industriområde Rönnåsen 2.0 genom partnering",
+   "tender": "Markentreprenad industriområde Rönnåsen 2.0 genom partnering",
+   "sim": 0.83,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/570299-2025",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/663568-2025"
+  }
+ ],
+ "ESP": [
+  {
+   "rule": "rerun-failed",
+   "signal": "Servicio de Gestión del Animalario",
+   "tender": "Servicio de Gestión del Animalario",
+   "sim": 1.0,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/556608-2024",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/606655-2024"
+  },
+  {
+   "rule": "rerun-failed",
+   "signal": "El objeto del contrato es adjudicar la prestación de un servicio municipal integral y conjunto en el que están integrados la recogida y transporte de residuos urbanos, la limpieza viaria y gestión del punto limpio, todos ellos en el término municipal de La Bañeza. En consecuencia, serán beneficiarios y usuarios de este servicio los residentes en el Ayuntamiento de La Bañeza.",
+   "tender": "El objeto del contrato es adjudicar la prestación de un servicio municipal integral y conjunto en el que están integrados la recogida y transporte de residuos urbanos, la limpieza viaria y gestión del punto limpio, todos ellos en el término municipal de La Bañeza. En consecuencia, serán beneficiarios y usuarios de este servicio los residentes en el Ayuntamiento de La Bañeza.",
+   "sim": 1.0,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/211522-2024",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/217194-2024"
+  },
+  {
+   "rule": "rerun-failed",
+   "signal": "Prestación del servicio de agencia de viajes.",
+   "tender": "Prestación del servicio de agencia de viajes.",
+   "sim": 1.0,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/290915-2025",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/333694-2025"
+  },
+  {
+   "rule": "rerun-failed",
+   "signal": "SUMINISTRO, INSTALACION Y PUESTA EN FUNCIONAMIENTO DEL BLOQUE QUIRÚRGICO DE TIPOLOGÍA CONSTRUCTIVA MODULAR, ASÍ COMO TODOS LOS SISTEMAS Y EQUIPAMIENTO NECESARIOS, EN EL CEP HNOS. GARCIA NOBLEJAS",
+   "tender": "Suministro, instalación y puesta en funcionamiento del Bloque Quirúrgico de Tipología Constructiva Modular, así como todos los sistemas y equipamiento necesarios, en el CEP Hnos. Garcia Noblejas, dependiente del Hospital Universitario de La Princesa",
+   "sim": 0.78,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/430247-2024",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/469598-2024"
+  },
+  {
+   "rule": "rerun-failed",
+   "signal": "Concierto Social para el servicio de Atención Temprana en la provincia de Sevilla",
+   "tender": "Concierto Social para el servicio de Atención Temprana en Andalucía",
+   "sim": 0.62,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/550455-2026",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/657892-2026"
+  },
+  {
+   "rule": "rerun-failed",
+   "signal": "Servicio de administración de base de datos Progress.",
+   "tender": "Servicio de administración de base de datos Progress",
+   "sim": 1.0,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/343518-2026",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/382129-2026"
+  },
+  {
+   "rule": "rerun-failed",
+   "signal": "Suministros (CCA. 6.CMDN2BA)",
+   "tender": "Contrato de Suministros (CONTR 2026 0000270470)",
+   "sim": 1.0,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/447563-2026",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/561790-2026"
+  },
+  {
+   "rule": "rerun-failed",
+   "signal": "Suministro y reposición de vestuario, equipamiento y calzado para la plantilla trabajadora de la Sociedad municipal de Aparcamientos de Las Palmas de Gran Canaria S.A",
+   "tender": "Suministro y reposición de vestuario, equipamiento y calzado para la plantilla trabajadora de la Sociedad municipal de Aparcamientos de Las Palmas de Gran Canaria S.A (SAGULPA)",
+   "sim": 1.0,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/54137-2026",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/141117-2026"
+  },
+  {
+   "rule": "rerun-failed",
+   "signal": "Servicio de Mantenimiento Preventivo y Correctivo, Prevención y Control de Legionelosis y Control de Calidad de las Aguas de Consumo Humano de las principales instalaciones de abastecimiento de agua, Grupos de Bombeo, Protección Contra Incendios y Fuentes Ornamentales",
+   "tender": "Servicio de Mantenimiento Preventivo y Correctivo, Prevención y Control de Legionelosis y Control de Calidad de las Aguas de Consumo Humano de las principales instalaciones de abastecimiento de agua, Grupos de Bombeo, Protección Contra Incendios y Fuentes Ornamentales",
+   "sim": 1.0,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/93036-2025",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/96252-2025"
+  },
+  {
+   "rule": "rerun-failed",
+   "signal": "30.370/23; AT-S-6050; Control y vigilancia de las obras clave: 14-S-6050 Autovía A-67. Ampliación de capacidad. Tramo: Polanco - Santander. Provincia de Cantabria.",
+   "tender": "30.394/24; AT-S-6050.2; Control y vigilancia de las obras: Autovía A-67. Ampliación de capacidad. Tramo: Polanco-Santander. Provincia de Cantabria.",
+   "sim": 0.92,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/335029-2024",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/346750-2024"
+  },
+  {
+   "rule": "pin-to-cn",
+   "signal": "Diseño y producción de campañas publicitarias y de promoción turística, la realización de material audiovisual de promoción turística, la generación de contenidos y apoyo en la gestión de redes sociales y otros trabajos de apoyo y asesoramiento para la comunicación turística de la Comunidad de Madrid",
+   "tender": "Diseño y producción de campañas publicitarias y de promoción turística, la realización de material audiovisual de promoción turística, la generación de contenidos y apoyo en la gestión de redes sociales y otros trabajos de apoyo y asesoramiento para la comunicación turística de la Comunidad de Madrid",
+   "sim": 1.0,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/257696-2024",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/538590-2024"
+  },
+  {
+   "rule": "pin-to-cn",
+   "signal": "Suministro de munición 9 mm para diversas Unidades de la Guardia Civil.",
+   "tender": "Suministro de munición 9 mm para diversas Unidades de la Guardia Civil.",
+   "sim": 1.0,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/114387-2024",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/224613-2024"
+  },
+  {
+   "rule": "pin-to-cn",
+   "signal": "Servicio de calidad y control en materia de seguridad alimentaria y en materia higiénico-sanitaria y servicio de dinamización y gestión del vivero de empresas Madrid Food Innovation Hub dirigido a fomentar el emprendimiento, la innovación y la tecnología del sector de la alimentación 2 lotes.",
+   "tender": "Servicio de calidad y control en materia de seguridad alimentaria y en materia higiénico-sanitaria y servicio de dinamización y gestión del vivero de empresas Madrid Food Innovation Hub dirigido a fomentar el emprendimiento, la innovación y la tecnología del sector de la alimentación (2 lotes).",
+   "sim": 1.0,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/700049-2024",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/115140-2025"
+  },
+  {
+   "rule": "pin-to-cn",
+   "signal": "El objeto del presente Pliego es regular las condiciones técnicas a las que ha de sujetarse la prestación de los servicios de mantenimiento integral que resultan necesarios para el normal funcionamiento de las actividades que se desarrollen en los equipamientos adscritos al Distrito.",
+   "tender": "El objeto del presente contrato es la prestación de los servicios de conservación y mantenimiento que resultan necesarios para el normal funcionamiento de las actividades que se desarrollen en los equipamientos adscritos o competencia del Distrito de Latina.",
+   "sim": 0.65,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/224844-2024",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/139316-2025"
+  },
+  {
+   "rule": "pin-to-cn",
+   "signal": "La limpieza integral, el suministro, mantenimiento, retirada, reposición y correcto vaciado e higienización de 68 contenedores higiénico-sanitarios y la recogida de papel para su destrucción en 61 contenedores de los edificios y oficinas dependientes de esta Dirección Provincial.",
+   "tender": "La limpieza integral, el suministro, mantenimiento, retirada, reposición y correcto vaciado e higienización de 68 contenedores higiénico-sanitarios y la recogida de papel para su destrucción en 61 contenedores de los edificios y oficinas dependientes de esta Dirección Provincial.",
+   "sim": 1.0,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/648697-2025",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/776950-2025"
+  },
+  {
+   "rule": "pin-to-cn",
+   "signal": "Suministro de Olanzapina Oral Bucodispensable distintas prestaciones.",
+   "tender": "Suministro de Olanzapina Oral Bucodispensable distintas prestaciones.",
+   "sim": 1.0,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/461622-2025",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/545124-2025"
+  },
+  {
+   "rule": "pin-to-cn",
+   "signal": "Alojamiento para los portales Veiasa.es + Directo Línea + Portal Formación",
+   "tender": "SERVICIO DE ALOJAMIENTO PARA LOS PORTALES VEIASA.ES + DIRECTO LINEA + PORTAL FORMACIÓN",
+   "sim": 0.86,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/546729-2025",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/251346-2026"
+  },
+  {
+   "rule": "pin-to-cn",
+   "signal": "Suministro de catorce autobuses GNC-Híbridos para AUCORSA",
+   "tender": "Suministro de once autobuses GNC-Híbridos para AUCORSA",
+   "sim": 0.67,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/240635-2025",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/74140-2026"
+  },
+  {
+   "rule": "pin-to-cn",
+   "signal": "CLOTRA- Suministro repuesto necesidades talleres aviónica",
+   "tender": "CLOTRA- Suministro repuesto necesidades talleres aviónica",
+   "sim": 1.0,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/485639-2024",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/492541-2024"
+  },
+  {
+   "rule": "pin-to-cn",
+   "signal": "Contratación de determinados servicios bancarios para la Mutualidad General de Funcionarios Civiles del Estado (MUFACE) mediante tramitación ordinaria de procedimiento con negociación y publicidad",
+   "tender": "Contratación de determinados servicios bancarios para la Mutualidad General de Funcionarios Civiles del Estado (MUFACE)",
+   "sim": 0.73,
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/164551-2024",
+   "tender_url": "https://ted.europa.eu/en/notice/-/detail/323735-2024"
+  }
+ ]
+}

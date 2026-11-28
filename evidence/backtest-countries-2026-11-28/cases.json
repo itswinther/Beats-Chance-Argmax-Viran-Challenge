@@ -1,0 +1,1048 @@
+[
+ {
+  "country": "SWE",
+  "rule": "rerun-failed",
+  "buyer": [
+   "Äldreförvaltningen"
+  ],
+  "buyer_id": [
+   "2120000142"
+  ],
+  "signal": {
+   "notice": "645607-2024",
+   "published": "2024-10-24",
+   "title": "Systemstöd för utförare inom socialtjänsten, äldreomsorgen och kommunal hälso- och sjukvård",
+   "url": "https://ted.europa.eu/en/notice/-/detail/645607-2024"
+  },
+  "tender": {
+   "notice": "787790-2024",
+   "published": "2024-12-23",
+   "title": "Systemstöd för utförare inom socialtjänsten, äldreomsorgen och kommunal hälso- och sjukvård",
+   "url": "https://ted.europa.eu/en/notice/-/detail/787790-2024"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 60
+ },
+ {
+  "country": "SWE",
+  "rule": "rerun-failed",
+  "buyer": [
+   "Täby kommun"
+  ],
+  "buyer_id": [
+   "2120000118"
+  ],
+  "signal": {
+   "notice": "711746-2024",
+   "published": "2024-11-21",
+   "title": "parkeringsövervakning",
+   "url": "https://ted.europa.eu/en/notice/-/detail/711746-2024"
+  },
+  "tender": {
+   "notice": "36327-2025",
+   "published": "2025-01-20",
+   "title": "parkeringsövervakning",
+   "url": "https://ted.europa.eu/en/notice/-/detail/36327-2025"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 60
+ },
+ {
+  "country": "SWE",
+  "rule": "rerun-failed",
+  "buyer": [
+   "Sala kommun"
+  ],
+  "buyer_id": [
+   "2120002098"
+  ],
+  "signal": {
+   "notice": "83132-2024",
+   "published": "2024-02-08",
+   "title": "Ramavtal Bygg",
+   "url": "https://ted.europa.eu/en/notice/-/detail/83132-2024"
+  },
+  "tender": {
+   "notice": "204220-2024",
+   "published": "2024-04-08",
+   "title": "Ramavtal Bygg 2024",
+   "url": "https://ted.europa.eu/en/notice/-/detail/204220-2024"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 60
+ },
+ {
+  "country": "SWE",
+  "rule": "rerun-failed",
+  "buyer": [
+   "Värmdö kommun"
+  ],
+  "buyer_id": [
+   "2120000035"
+  ],
+  "signal": {
+   "notice": "172369-2025",
+   "published": "2025-03-18",
+   "title": "Städ 2024",
+   "url": "https://ted.europa.eu/en/notice/-/detail/172369-2025"
+  },
+  "tender": {
+   "notice": "315280-2025",
+   "published": "2025-05-16",
+   "title": "Städ 2025",
+   "url": "https://ted.europa.eu/en/notice/-/detail/315280-2025"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 59
+ },
+ {
+  "country": "SWE",
+  "rule": "rerun-failed",
+  "buyer": [
+   "TIERPS KOMMUN",
+   "Tierpsbyggen AB",
+   "Älvkarleby Kommun",
+   "ENKÖPINGS KOMMUN",
+   "Heby kommun",
+   "AB Älvkarlebyhus",
+   "Tierp Kommunfastigheter AB",
+   "Tierps Energi &amp; Miljö AB",
+   "Östhammars Kommun",
+   "Knivsta kommun"
+  ],
+  "buyer_id": [
+   "2120000258",
+   "2120000266",
+   "2120000282",
+   "2120000290",
+   "2120002049",
+   "2120003013",
+   "5560882325",
+   "5565374757",
+   "5569012171",
+   "5590314315"
+  ],
+  "signal": {
+   "notice": "286471-2026",
+   "published": "2026-04-27",
+   "title": "DIS Tekniska konsulter och landskapsarkitekter",
+   "url": "https://ted.europa.eu/en/notice/-/detail/286471-2026"
+  },
+  "tender": {
+   "notice": "434943-2026",
+   "published": "2026-06-25",
+   "title": "DIS Tekniska konsulter och landskapsarkitekter",
+   "url": "https://ted.europa.eu/en/notice/-/detail/434943-2026"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 59
+ },
+ {
+  "country": "SWE",
+  "rule": "pin-to-cn",
+  "buyer": [
+   "VA SYD"
+  ],
+  "buyer_id": [
+   "2220002378"
+  ],
+  "signal": {
+   "notice": "199265-2024",
+   "published": "2024-04-04",
+   "title": "RFI: Nybyggnation Sjölunda ARV - MAXIMA",
+   "url": "https://ted.europa.eu/en/notice/-/detail/199265-2024"
+  },
+  "tender": {
+   "notice": "208546-2025",
+   "published": "2025-04-01",
+   "title": "Nybyggnation Sjölunda ARV",
+   "url": "https://ted.europa.eu/en/notice/-/detail/208546-2025"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 362
+ },
+ {
+  "country": "SWE",
+  "rule": "pin-to-cn",
+  "buyer": [
+   "Varuförsörjningen"
+  ],
+  "buyer_id": [
+   "2321000024"
+  ],
+  "signal": {
+   "notice": "652659-2025",
+   "published": "2025-10-06",
+   "title": "RFI Kateterburen intervention PCI",
+   "url": "https://ted.europa.eu/en/notice/-/detail/652659-2025"
+  },
+  "tender": {
+   "notice": "646617-2026",
+   "published": "2026-09-21",
+   "title": "Kateterburen intervention PCI",
+   "url": "https://ted.europa.eu/en/notice/-/detail/646617-2026"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 350
+ },
+ {
+  "country": "SWE",
+  "rule": "pin-to-cn",
+  "buyer": [
+   "Kretslopp och vatten, Göteborgs stad"
+  ],
+  "buyer_id": [
+   "2120001355"
+  ],
+  "signal": {
+   "notice": "412921-2024",
+   "published": "2024-07-10",
+   "title": "RFI Elektrifierad rörspräckning",
+   "url": "https://ted.europa.eu/en/notice/-/detail/412921-2024"
+  },
+  "tender": {
+   "notice": "396810-2025",
+   "published": "2025-06-19",
+   "title": "Elektrifierad rörspräckning",
+   "url": "https://ted.europa.eu/en/notice/-/detail/396810-2025"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 344
+ },
+ {
+  "country": "SWE",
+  "rule": "pin-to-cn",
+  "buyer": [
+   "Adda Inköpscentral AB"
+  ],
+  "buyer_id": [
+   "5568194798"
+  ],
+  "signal": {
+   "notice": "328431-2025",
+   "published": "2025-05-21",
+   "title": "Laborativt material 2026",
+   "url": "https://ted.europa.eu/en/notice/-/detail/328431-2025"
+  },
+  "tender": {
+   "notice": "200127-2026",
+   "published": "2026-03-24",
+   "title": "Laborativt material 2026",
+   "url": "https://ted.europa.eu/en/notice/-/detail/200127-2026"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 307
+ },
+ {
+  "country": "SWE",
+  "rule": "pin-to-cn",
+  "buyer": [
+   "Region Stockholm - Serviceförvaltningen"
+  ],
+  "buyer_id": [
+   "2321000016"
+  ],
+  "signal": {
+   "notice": "84736-2024",
+   "published": "2024-02-09",
+   "title": "Drivenhet för patientvärmning SLL511",
+   "url": "https://ted.europa.eu/en/notice/-/detail/84736-2024"
+  },
+  "tender": {
+   "notice": "759618-2024",
+   "published": "2024-12-12",
+   "title": "Drivenhet för Patientvärmning SLL511 2024",
+   "url": "https://ted.europa.eu/en/notice/-/detail/759618-2024"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 307
+ },
+ {
+  "country": "SWE",
+  "rule": "search-pin-it-software",
+  "buyer": [
+   "Region Halland"
+  ],
+  "buyer_id": [
+   "2321000115"
+  ],
+  "signal": {
+   "notice": "189812-2025",
+   "published": "2025-03-25",
+   "title": "RFI Inköpssystem",
+   "url": "https://ted.europa.eu/en/notice/-/detail/189812-2025"
+  },
+  "tender": {
+   "notice": "842700-2025",
+   "published": "2025-12-18",
+   "title": "Inköpssystem",
+   "url": "https://ted.europa.eu/en/notice/-/detail/842700-2025"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 268
+ },
+ {
+  "country": "SWE",
+  "rule": "search-pin-it-software",
+  "buyer": [
+   "Migrationsverket"
+  ],
+  "buyer_id": [
+   "2021002163"
+  ],
+  "signal": {
+   "notice": "160049-2025",
+   "published": "2025-03-12",
+   "title": "RFI - Automated Biometric Identification System (ABIS)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/160049-2025"
+  },
+  "tender": {
+   "notice": "674173-2025",
+   "published": "2025-10-14",
+   "title": "Automated Biometric Identification System (ABIS)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/674173-2025"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 216
+ },
+ {
+  "country": "SWE",
+  "rule": "search-pin-it-software",
+  "buyer": [
+   "Post- och Telestyrelsen"
+  ],
+  "buyer_id": [
+   "2021004359"
+  ],
+  "signal": {
+   "notice": "171583-2025",
+   "published": "2025-03-17",
+   "title": "RFI avseende ärendehanteringssystem",
+   "url": "https://ted.europa.eu/en/notice/-/detail/171583-2025"
+  },
+  "tender": {
+   "notice": "581918-2025",
+   "published": "2025-09-05",
+   "title": "Upphandling av ärendehanteringssystem",
+   "url": "https://ted.europa.eu/en/notice/-/detail/581918-2025"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 172
+ },
+ {
+  "country": "SWE",
+  "rule": "search-pin-it-software",
+  "buyer": [
+   "Eskilstuna Strängnäs Energi och Miljö Aktiebolag"
+  ],
+  "buyer_id": [
+   "5569357501"
+  ],
+  "signal": {
+   "notice": "429045-2025",
+   "published": "2025-07-02",
+   "title": "RFI Webbar",
+   "url": "https://ted.europa.eu/en/notice/-/detail/429045-2025"
+  },
+  "tender": {
+   "notice": "831681-2025",
+   "published": "2025-12-15",
+   "title": "Webbar",
+   "url": "https://ted.europa.eu/en/notice/-/detail/831681-2025"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 166
+ },
+ {
+  "country": "SWE",
+  "rule": "search-pin-it-software",
+  "buyer": [
+   "European Commission, DG DIGIT - Digital Services",
+   "Court of Justice of the European Union",
+   "EDPS - European Data Protection Supervisor",
+   "EP - European Parliament",
+   "European Court of Auditors",
+   "European External Action Service (EEAS)",
+   "Agence Exécutive du Conseil Européen de la Recherche",
+   "European Education and Culture Executive Agency (EACEA)",
+   "European Innovation Council and SMEs Executive Agency (EISMEA)",
+   "European Research Executive Agency (REA)",
+   "Health and Digital Executive Agency (HaDEA)",
+   "AMLA - Authority for Anti-Money Laundering and Countering the Financing of Terrorism",
+   "Agency for Support for BEREC (BEREC Office)",
+   "Chips Joint Undertaking",
+   "Circular Bio-based Europe Joint Undertaking",
+   "Clean Aviation Joint Undertaking",
+   "Clean Hydrogen Joint Undertaking",
+   "Community Plant Variety Office",
+   "EDCTP3 JU - Global Health EDCTP3 Joint Undertaking",
+   "ESA - Euratom Supply Agency",
+   "EUI - European University Institute",
+   "Eurojust",
+   "European Agency for Safety and Health at Work (EU-OSHA)",
+   "European Border and Coast Guard Agency (FRONTEX)",
+   "European Centre for Disease Prevention and Control",
+   "European Centre for the Development of Vocational Training",
+   "European Chemicals Agency",
+   "European Cybersecurity Industrial, Technology and Research Competence Centre",
+   "European Defence Agency",
+   "European Environment Agency (EEA)",
+   "European Food Safety Authority",
+   "European High-Performance Computing Joint Undertaking",
+   "European Institute for Gender Equality",
+   "European Insurance and Occupational Pensions Authority",
+   "European Investment Bank",
+   "European Investment Fund",
+   "European Labour Authority (ELA)",
+   "European Medicines Agency",
+   "European Public Prosecutor’s Office",
+   "European Securities and Markets Authority",
+   "European Training Foundation (ETF)",
+   "European Union Agency For Law Enforcement Training",
+   "European Union Agency for Asylum",
+   "European Union Agency for Cybersecurity (ENISA)",
+   "European Union Agency for Fundamental Rights",
+   "European Union Agency for Law Enforcement Cooperation",
+   "European Union Agency for Railways",
+   "European Union Agency for the Operational Management of Large-Scale IT Systems in the Area of Freedom, Security and Justice (eu-LISA)",
+   "European Union Aviation Safety Agency",
+   "European Union Drugs Agency",
+   "European Union Intellectual Property Office",
+   "F4E - Fusion for Energy Joint Undertaking",
+   "Innovative Health Initiative Joint Undertaking (IHI JU)",
+   "Office of he Secretary General of the European Schools",
+   "SESAR3 Joint Undertaking",
+   "SNS JU - Smart Networks and Services Joint Undertaking",
+   "Translation Centre for the Bodies of the European Union",
+   "Committee of the Regions of the European Union",
+   "European Economic and Social Committee"
+  ],
+  "buyer_id": [
+   "3"
+  ],
+  "signal": {
+   "notice": "248904-2025",
+   "published": "2025-04-16",
+   "title": "High-level advice and consultancy services (HACS)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/248904-2025"
+  },
+  "tender": {
+   "notice": "470379-2025",
+   "published": "2025-07-18",
+   "title": "High-level advice and consultancy services (HACS)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/470379-2025"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 93
+ },
+ {
+  "country": "SWE",
+  "rule": "search-pin-consulting-social",
+  "buyer": [
+   "Adda Inköpscentral AB"
+  ],
+  "buyer_id": [
+   "5568194798"
+  ],
+  "signal": {
+   "notice": "328431-2025",
+   "published": "2025-05-21",
+   "title": "Laborativt material 2026",
+   "url": "https://ted.europa.eu/en/notice/-/detail/328431-2025"
+  },
+  "tender": {
+   "notice": "200127-2026",
+   "published": "2026-03-24",
+   "title": "Laborativt material 2026",
+   "url": "https://ted.europa.eu/en/notice/-/detail/200127-2026"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 307
+ },
+ {
+  "country": "SWE",
+  "rule": "search-pin-consulting-social",
+  "buyer": [
+   "Göteborgs universitet"
+  ],
+  "buyer_id": [
+   "2021003153"
+  ],
+  "signal": {
+   "notice": "680993-2025",
+   "published": "2025-10-16",
+   "title": "RFI Tvätt- och textilservicetjänster",
+   "url": "https://ted.europa.eu/en/notice/-/detail/680993-2025"
+  },
+  "tender": {
+   "notice": "284432-2026",
+   "published": "2026-04-27",
+   "title": "Tvätt- och textilservicetjänster",
+   "url": "https://ted.europa.eu/en/notice/-/detail/284432-2026"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 193
+ },
+ {
+  "country": "SWE",
+  "rule": "search-pin-consulting-social",
+  "buyer": [
+   "Västtrafik AB"
+  ],
+  "buyer_id": [
+   "5565585873"
+  ],
+  "signal": {
+   "notice": "305016-2025",
+   "published": "2025-05-13",
+   "title": "RFI Undersökningstjänster",
+   "url": "https://ted.europa.eu/en/notice/-/detail/305016-2025"
+  },
+  "tender": {
+   "notice": "759691-2025",
+   "published": "2025-11-17",
+   "title": "Undersökningstjänster 2026",
+   "url": "https://ted.europa.eu/en/notice/-/detail/759691-2025"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 188
+ },
+ {
+  "country": "SWE",
+  "rule": "search-pin-consulting-social",
+  "buyer": [
+   "Västerviks kommun"
+  ],
+  "buyer_id": [
+   "2120000779"
+  ],
+  "signal": {
+   "notice": "346603-2025",
+   "published": "2025-05-30",
+   "title": "RFI Distribution inkontinensprodukter",
+   "url": "https://ted.europa.eu/en/notice/-/detail/346603-2025"
+  },
+  "tender": {
+   "notice": "760999-2025",
+   "published": "2025-11-17",
+   "title": "Distribution inkontinensprodukter",
+   "url": "https://ted.europa.eu/en/notice/-/detail/760999-2025"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 171
+ },
+ {
+  "country": "SWE",
+  "rule": "search-pin-consulting-social",
+  "buyer": [
+   "Solna stad"
+  ],
+  "buyer_id": [
+   "2120000183"
+  ],
+  "signal": {
+   "notice": "304739-2025",
+   "published": "2025-05-13",
+   "title": "RFI Bevakningstjänster",
+   "url": "https://ted.europa.eu/en/notice/-/detail/304739-2025"
+  },
+  "tender": {
+   "notice": "534614-2025",
+   "published": "2025-08-14",
+   "title": "Bevakningstjänster",
+   "url": "https://ted.europa.eu/en/notice/-/detail/534614-2025"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 93
+ },
+ {
+  "country": "ESP",
+  "rule": "rerun-failed",
+  "buyer": [
+   "Gerencia de la Empresa Municipal de Aguas y Saneamiento de Murcia S.A."
+  ],
+  "buyer_id": [
+   "51056080149368",
+   "A30054209"
+  ],
+  "signal": {
+   "notice": "175847-2026",
+   "published": "2026-03-13",
+   "title": "Servicio de seguro de salud de atención primaria y ginecología para el personal de EMUASA",
+   "url": "https://ted.europa.eu/en/notice/-/detail/175847-2026"
+  },
+  "tender": {
+   "notice": "323988-2026",
+   "published": "2026-05-12",
+   "title": "Servicio de seguro de salud de atención primaria y ginecología para el personal de EMUASA II",
+   "url": "https://ted.europa.eu/en/notice/-/detail/323988-2026"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 60
+ },
+ {
+  "country": "ESP",
+  "rule": "rerun-failed",
+  "buyer": [
+   "Comisión ejecutiva del Consejo de Administración de la Empresa Municipal de Transportes de Fuenlabrada, S.A."
+  ],
+  "buyer_id": [
+   "51054390149199",
+   "A28854289"
+  ],
+  "signal": {
+   "notice": "353750-2025",
+   "published": "2025-06-02",
+   "title": "Servicio de seguro de incendio en reposo y circulación de autobuses de la Empresa Municipal de Transportes de Fuenlabrada, S.A.",
+   "url": "https://ted.europa.eu/en/notice/-/detail/353750-2025"
+  },
+  "tender": {
+   "notice": "504944-2025",
+   "published": "2025-08-01",
+   "title": "Servicio de seguro de incendio en reposo y circulación de autobuses de la Empresa Municipal de Transportes de Fuenlabrada, S.A. (EMTF)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/504944-2025"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 60
+ },
+ {
+  "country": "ESP",
+  "rule": "rerun-failed",
+  "buyer": [
+   "Ayuntamiento de Andoain - Ayuntamiento de Andoain"
+  ],
+  "buyer_id": [
+   "P2001000E"
+  ],
+  "signal": {
+   "notice": "576945-2025",
+   "published": "2025-09-04",
+   "title": "Adjudicación por concurso del servicio de Ayuda domiciliaria, entendiendo la misma tanto la que se presta en los domicilios de las personas usuarias como la que se ofrece en los apartamentos tutelados pertenecientes a este Ayuntamiento.",
+   "url": "https://ted.europa.eu/en/notice/-/detail/576945-2025"
+  },
+  "tender": {
+   "notice": "726328-2025",
+   "published": "2025-11-03",
+   "title": "Adjudicación por concurso del servicio de Ayuda domiciliaria, entendiendo la misma tanto la que se presta en los domicilios de las personas usuarias como la que se ofrece en los apartamentos tutelados pertenecientes a este Ayuntamiento.",
+   "url": "https://ted.europa.eu/en/notice/-/detail/726328-2025"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 60
+ },
+ {
+  "country": "ESP",
+  "rule": "rerun-failed",
+  "buyer": [
+   "Presidencia de European Aviation College, S.A."
+  ],
+  "buyer_id": [
+   "61734890217249",
+   "A37290269"
+  ],
+  "signal": {
+   "notice": "646987-2025",
+   "published": "2025-10-03",
+   "title": "El objeto del contrato es el suministro de combustible para la escuela de pilotos de European Aviation College, S.A., en concreto de combustible AVGAS 100 LL.",
+   "url": "https://ted.europa.eu/en/notice/-/detail/646987-2025"
+  },
+  "tender": {
+   "notice": "799321-2025",
+   "published": "2025-12-02",
+   "title": "El objeto del contrato es el suministro de combustible para la escuela de pilotos de European Aviation College, S.A., en concreto de combustible AVGAS 100 LL.",
+   "url": "https://ted.europa.eu/en/notice/-/detail/799321-2025"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 60
+ },
+ {
+  "country": "ESP",
+  "rule": "rerun-failed",
+  "buyer": [
+   "Dirección de la Agencia Española de Medicamentos y Productos Sanitarios"
+  ],
+  "buyer_id": [
+   "10000440051781",
+   "Q2827023I"
+  ],
+  "signal": {
+   "notice": "457242-2025",
+   "published": "2025-07-14",
+   "title": "Servicio de mantenimiento de los sitios web y la sede electrónica de la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS).",
+   "url": "https://ted.europa.eu/en/notice/-/detail/457242-2025"
+  },
+  "tender": {
+   "notice": "594278-2025",
+   "published": "2025-09-11",
+   "title": "Servicio de mantenimiento de los sitios web y la sede electrónica de la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS).",
+   "url": "https://ted.europa.eu/en/notice/-/detail/594278-2025"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 59
+ },
+ {
+  "country": "ESP",
+  "rule": "pin-to-cn",
+  "buyer": [
+   "Presidencia del Instituto de Atención Social y Sociosanitaria del Cabildo Insular de gran Canaria"
+  ],
+  "buyer_id": [
+   "31065410150301",
+   "P8500012C"
+  ],
+  "signal": {
+   "notice": "98771-2024",
+   "published": "2024-02-16",
+   "title": "Suministro gases medicinales para los centros dependientes del IAS",
+   "url": "https://ted.europa.eu/en/notice/-/detail/98771-2024"
+  },
+  "tender": {
+   "notice": "100770-2025",
+   "published": "2025-02-14",
+   "title": "Suministro gases medicinales para los centros dependientes del IAS",
+   "url": "https://ted.europa.eu/en/notice/-/detail/100770-2025"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 364
+ },
+ {
+  "country": "ESP",
+  "rule": "pin-to-cn",
+  "buyer": [
+   "Ayuntamiento de Barcelona"
+  ],
+  "buyer_id": [
+   "P0801900B"
+  ],
+  "signal": {
+   "notice": "415718-2025",
+   "published": "2025-06-27",
+   "title": "Prestación del servicio de conservación y restauración de fondos documentales en archivos municipales de Barcelona (2026-2027).",
+   "url": "https://ted.europa.eu/en/notice/-/detail/415718-2025"
+  },
+  "tender": {
+   "notice": "426425-2026",
+   "published": "2026-06-22",
+   "title": "Prestación del servicio de conservación y restauración de fondos documentales en archivos municipales de Barcelona (2026-2027).",
+   "url": "https://ted.europa.eu/en/notice/-/detail/426425-2026"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 360
+ },
+ {
+  "country": "ESP",
+  "rule": "pin-to-cn",
+  "buyer": [
+   "Administrador de Infraestructuras Ferroviarias"
+  ],
+  "buyer_id": [
+   "Q2801660H"
+  ],
+  "signal": {
+   "notice": "108126-2024",
+   "published": "2024-02-21",
+   "title": "Ejecución de las obras del proyecto de construcción para la duplicación de vía entre la Carrera y Pola de Siero, en la línea Oviedo – Santander. Vía y electrificación",
+   "url": "https://ted.europa.eu/en/notice/-/detail/108126-2024"
+  },
+  "tender": {
+   "notice": "99109-2025",
+   "published": "2025-02-13",
+   "title": "Obras de Ejecución del Proyecto de Construcción para la Duplicación de Vía entre La Carrera y Pola de Siero, en la línea Oviedo - Santander. Vía y electrificación.",
+   "url": "https://ted.europa.eu/en/notice/-/detail/99109-2025"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 358
+ },
+ {
+  "country": "ESP",
+  "rule": "pin-to-cn",
+  "buyer": [
+   "Presidencia Ejecutiva de la Agencia E.F.E. S.A.U., S.M.E."
+  ],
+  "buyer_id": [
+   "50183610030201",
+   "A28028744"
+  ],
+  "signal": {
+   "notice": "136025-2024",
+   "published": "2024-03-06",
+   "title": "Pólizas de seguros.",
+   "url": "https://ted.europa.eu/en/notice/-/detail/136025-2024"
+  },
+  "tender": {
+   "notice": "132311-2025",
+   "published": "2025-02-27",
+   "title": "Pólizas de seguros.",
+   "url": "https://ted.europa.eu/en/notice/-/detail/132311-2025"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 358
+ },
+ {
+  "country": "ESP",
+  "rule": "pin-to-cn",
+  "buyer": [
+   "Gerencia de la Entidad Estatal de Derecho Público Trabajo Penitenciario y Formación para el Empleo, M.P."
+  ],
+  "buyer_id": [
+   "40426210078901",
+   "Q2813006J"
+  ],
+  "signal": {
+   "notice": "269910-2025",
+   "published": "2025-04-28",
+   "title": "Contrato de adquisición de suministros diversos para la reposición del equipamiento de los talleres productivos de varios Centros Penitenciarios.",
+   "url": "https://ted.europa.eu/en/notice/-/detail/269910-2025"
+  },
+  "tender": {
+   "notice": "252365-2026",
+   "published": "2026-04-14",
+   "title": "Contrato de adquisición de suministros diversos para la reposición del equipamiento de los talleres productivos de varios Centros Penitenciarios.",
+   "url": "https://ted.europa.eu/en/notice/-/detail/252365-2026"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 351
+ },
+ {
+  "country": "ESP",
+  "rule": "search-pin-it-software",
+  "buyer": [
+   "Consejería de Economía, Hacienda, Fondos Europeos y Transformación Digital de la Región de Murcia"
+  ],
+  "buyer_id": [
+   "21437560187516",
+   "S3011001I"
+  ],
+  "signal": {
+   "notice": "44702-2025",
+   "published": "2025-01-22",
+   "title": "Actualización licencias SAP 2025",
+   "url": "https://ted.europa.eu/en/notice/-/detail/44702-2025"
+  },
+  "tender": {
+   "notice": "26774-2026",
+   "published": "2026-01-14",
+   "title": "Actualización de licencias SAP 2026-2027",
+   "url": "https://ted.europa.eu/en/notice/-/detail/26774-2026"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 357
+ },
+ {
+  "country": "ESP",
+  "rule": "search-pin-it-software",
+  "buyer": [
+   "Organismo Autónomo Informática del Ayuntamiento de Madrid"
+  ],
+  "buyer_id": [
+   "31010880144848",
+   "P2800031C"
+  ],
+  "signal": {
+   "notice": "633562-2025",
+   "published": "2025-09-29",
+   "title": "Contrato mixto de suministros y servicios para la plataforma de gestión jurídica del Ayuntamiento de Madrid",
+   "url": "https://ted.europa.eu/en/notice/-/detail/633562-2025"
+  },
+  "tender": {
+   "notice": "589669-2026",
+   "published": "2026-08-26",
+   "title": "Contrato mixto de suministros y servicios para la Plataforma de gestión jurídica del Ayuntamiento de Madrid",
+   "url": "https://ted.europa.eu/en/notice/-/detail/589669-2026"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 331
+ },
+ {
+  "country": "ESP",
+  "rule": "search-pin-it-software",
+  "buyer": [
+   "DIPUTACION DE TARRAGONA"
+  ],
+  "buyer_id": [
+   "P4300000I"
+  ],
+  "signal": {
+   "notice": "222884-2025",
+   "published": "2025-04-07",
+   "title": "APLICACION GESTION HORARIA",
+   "url": "https://ted.europa.eu/en/notice/-/detail/222884-2025"
+  },
+  "tender": {
+   "notice": "66810-2026",
+   "published": "2026-01-29",
+   "title": "APLICACION GESTION HORARIA",
+   "url": "https://ted.europa.eu/en/notice/-/detail/66810-2026"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 297
+ },
+ {
+  "country": "ESP",
+  "rule": "search-pin-it-software",
+  "buyer": [
+   "Consorci de Salut i d’Atenció Social de Catalunya"
+  ],
+  "buyer_id": [
+   "P0800004D"
+  ],
+  "signal": {
+   "notice": "713054-2025",
+   "published": "2025-10-29",
+   "title": "Pre-commercial Procurement of an innovative Systemic Sustainability Transition Solution for Health Care Organisations (suHCO)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/713054-2025"
+  },
+  "tender": {
+   "notice": "454632-2026",
+   "published": "2026-07-02",
+   "title": "Pre-commercial Procurement of an innovative Systemic Sustainability Transition Solution for Health Care Organisations (suHCO)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/454632-2026"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 246
+ },
+ {
+  "country": "ESP",
+  "rule": "search-pin-it-software",
+  "buyer": [
+   "JUNTA DE ANDALUCIA CONSEJERIA DE AGRICULTURA, PESCA, AGUA Y DESARROLLO RURAL"
+  ],
+  "buyer_id": [
+   "S4111001F"
+  ],
+  "signal": {
+   "notice": "175914-2025",
+   "published": "2025-03-19",
+   "title": "SERVICIOS DE DESARROLLO Y EVOLUCIÓN DE SISTEMAS DE INFORMACIÓN PARA EL CONTROL DE RIESGOS DEL ORGANISMO PAGADOR DE FONDOS EUROPEOS AGRARIOS DE ANDALUCÍA",
+   "url": "https://ted.europa.eu/en/notice/-/detail/175914-2025"
+  },
+  "tender": {
+   "notice": "764839-2025",
+   "published": "2025-11-18",
+   "title": "SERVICIOS DE DESARROLLO Y EVOLUCIÓN DE SISTEMAS DE INFORMACIÓN PARA EL CONTROL DE RIESGOS DEL ORGANISMO PAGADOR DE FONDOS EUROPEOS AGRARIOS DE ANDALUCÍA.",
+   "url": "https://ted.europa.eu/en/notice/-/detail/764839-2025"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 244
+ },
+ {
+  "country": "ESP",
+  "rule": "search-pin-consulting-social",
+  "buyer": [
+   "Ayuntamiento de Barcelona"
+  ],
+  "buyer_id": [
+   "P0801900B"
+  ],
+  "signal": {
+   "notice": "213476-2025",
+   "published": "2025-04-02",
+   "title": "Servicio de relaciones públicas para eventos y actos coordinados por la Dirección de Comunicación.",
+   "url": "https://ted.europa.eu/en/notice/-/detail/213476-2025"
+  },
+  "tender": {
+   "notice": "88301-2026",
+   "published": "2026-02-06",
+   "title": "Servicio de relaciones públicas para eventos y actos coordinados por la Dirección de Comunicación.",
+   "url": "https://ted.europa.eu/en/notice/-/detail/88301-2026"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 310
+ },
+ {
+  "country": "ESP",
+  "rule": "search-pin-consulting-social",
+  "buyer": [
+   "DIPUTACIÓN DE BARCELONA"
+  ],
+  "buyer_id": [
+   "P0800000B"
+  ],
+  "signal": {
+   "notice": "237335-2025",
+   "published": "2025-04-11",
+   "title": "Servicios de impresión, encuadernación, manipulación y distribución de la Agenda Escolar Europea del Medio Ambiente y del calendario escolar de pared",
+   "url": "https://ted.europa.eu/en/notice/-/detail/237335-2025"
+  },
+  "tender": {
+   "notice": "11010-2026",
+   "published": "2026-01-08",
+   "title": "Servicios de impresión, encuadernación, manipulación y distribución de la Agenda Escolar Europea del Medio Ambiente y del calendario escolar de pared",
+   "url": "https://ted.europa.eu/en/notice/-/detail/11010-2026"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 272
+ },
+ {
+  "country": "ESP",
+  "rule": "search-pin-consulting-social",
+  "buyer": [
+   "Consorci de Salut i d’Atenció Social de Catalunya"
+  ],
+  "buyer_id": [
+   "P0800004D"
+  ],
+  "signal": {
+   "notice": "713054-2025",
+   "published": "2025-10-29",
+   "title": "Pre-commercial Procurement of an innovative Systemic Sustainability Transition Solution for Health Care Organisations (suHCO)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/713054-2025"
+  },
+  "tender": {
+   "notice": "454632-2026",
+   "published": "2026-07-02",
+   "title": "Pre-commercial Procurement of an innovative Systemic Sustainability Transition Solution for Health Care Organisations (suHCO)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/454632-2026"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 246
+ },
+ {
+  "country": "ESP",
+  "rule": "search-pin-consulting-social",
+  "buyer": [
+   "Diputación de Tarragona"
+  ],
+  "buyer_id": [
+   "P4300000I"
+  ],
+  "signal": {
+   "notice": "194263-2025",
+   "published": "2025-03-26",
+   "title": "Servicio publicidad y planificación institucional",
+   "url": "https://ted.europa.eu/en/notice/-/detail/194263-2025"
+  },
+  "tender": {
+   "notice": "754010-2025",
+   "published": "2025-11-13",
+   "title": "Servicio publicidad y planificación institucional",
+   "url": "https://ted.europa.eu/en/notice/-/detail/754010-2025"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 232
+ },
+ {
+  "country": "ESP",
+  "rule": "search-pin-consulting-social",
+  "buyer": [
+   "Área de Gobierno de Economía, Innovación y Hacienda del Ayuntamiento de Madrid"
+  ],
+  "buyer_id": [
+   "31606240204384",
+   "P2807900B"
+  ],
+  "signal": {
+   "notice": "74952-2025",
+   "published": "2025-02-04",
+   "title": "Servicios de apoyo a la oficina de atención al inversor extranjero del Ayuntamiento de Madrid (2 lotes).",
+   "url": "https://ted.europa.eu/en/notice/-/detail/74952-2025"
+  },
+  "tender": {
+   "notice": "624815-2025",
+   "published": "2025-09-24",
+   "title": "Servicios de apoyo a la oficina de atención al inversor extranjero del Ayuntamiento de Madrid (2 lotes).",
+   "url": "https://ted.europa.eu/en/notice/-/detail/624815-2025"
+  },
+  "title_similarity": 1.0,
+  "lead_days": 232
+ }
+]

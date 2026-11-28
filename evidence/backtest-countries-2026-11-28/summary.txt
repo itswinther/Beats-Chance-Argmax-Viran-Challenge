@@ -1,0 +1,52 @@
+run_at 2026-11-29T00:26:44
+command .venv/Scripts/python.exe -I scripts/backtest/countries.py
+
+Country transfer of rerun-failed (failed/60d/all) and pin-to-cn (pin/365d/all); same engine, same control
+
+FIN/rerun-failed                               n= 2458  hits  862 =  35.1%  control   154.4 =   6.3% [119-194]  lift 5.58  draws>=hits 0/1000  median lead 11.0  beats chance: yes
+FIN/pin-to-cn                                  n= 2138  hits  917 =  42.9%  control   443.2 =  20.7% [398-503]  lift 2.07  draws>=hits 0/1000  median lead 85  beats chance: yes
+FIN/search-pin-it-software                     n=  189  hits   64 =  33.9%  control    30.8 =  16.3% [18-44]  lift 2.08  draws>=hits 0/1000  median lead 168.5  beats chance: yes
+FIN/search-pin-consulting-social               n=   79  hits   22 =  27.9%  control    10.5 =  13.3% [3-20]  lift 2.10  draws>=hits 0/1000  median lead 102.0  beats chance: yes
+  data period: FI reference (scripts/backtest/rerun.py, pin_to_cn.py); search-pin rows: signals 2025-26 (held-out split)
+  buyer-id coverage: can 99.9% of 20405 (name fallback 0); cn 100.0% of 24592 (name fallback 0); pin 99.9% of 3871 (name fallback 0)
+  signals: 2643 failed awards, 3168 PIN/pmc (first per buyer+title); calls with a real title 21283
+
+FIN path reproduces the Finnish evidence (hits, n): {'rerun-failed': (862, 2458), 'pin-to-cn': (917, 2138), 'search-pin-it-software': (64, 189), 'search-pin-consulting-social': (22, 79)}
+
+SWE/rerun-failed                               n= 3117  hits  878 =  28.2%  control   137.6 =   4.4% [93-177]  lift 6.38  draws>=hits 0/1000  median lead 15.0  beats chance: yes
+SWE/pin-to-cn                                  n= 1251  hits  451 =  36.0%  control   231.4 =  18.5% [196-267]  lift 1.95  draws>=hits 0/1000  median lead 103  beats chance: yes
+SWE/search-pin-it-software                     n=  123  hits   12 =   9.8%  control     9.1 =   7.4% [2-15]  lift 1.32  draws>=hits 153/1000  median lead 169.0  beats chance: no
+SWE/search-pin-consulting-social               n=   50  hits   12 =  24.0%  control     6.3 =  12.6% [1-13]  lift 1.90  draws>=hits 3/1000  median lead 168.5  beats chance: no
+  data period: signals and calls 2023-10-01 .. 2026-11-27 (eForms titles from late 2023; FI period); search-pin rows: signals 2025-26 (held-out split)
+  buyer-id coverage: can 99.2% of 35272 (name fallback 287); cn 99.6% of 48029 (name fallback 186); pin 99.2% of 2378 (name fallback 18)
+  signals: 3310 failed awards, 1694 PIN/pmc (first per buyer+title); calls with a real title 39999
+
+ESP/rerun-failed                               n= 4734  hits 1051 =  22.2%  control   420.2 =   8.9% [373-479]  lift 2.50  draws>=hits 0/1000  median lead 22  beats chance: yes
+ESP/pin-to-cn                                  n= 8082  hits 4328 =  53.5%  control  2546.0 =  31.5% [2447-2652]  lift 1.70  draws>=hits 0/1000  median lead 63.0  beats chance: yes
+ESP/search-pin-it-software                     n=  518  hits  205 =  39.6%  control   157.1 =  30.3% [130-181]  lift 1.30  draws>=hits 0/1000  median lead 96  beats chance: no
+ESP/search-pin-consulting-social               n=  546  hits  197 =  36.1%  control   140.7 =  25.8% [120-164]  lift 1.40  draws>=hits 0/1000  median lead 102  beats chance: no
+  data period: signals and calls 2023-10-01 .. 2026-11-27 (eForms titles from late 2023; FI period); search-pin rows: signals 2025-26 (held-out split)
+  buyer-id coverage: can 97.1% of 102235 (name fallback 3008); cn 98.3% of 95141 (name fallback 1592); pin 97.2% of 17104 (name fallback 471)
+  signals: 4990 failed awards, 11594 PIN/pmc (first per buyer+title); calls with a real title 76235
+
+ESP sensitivity: contract-type words ['contra', 'obras', 'servic', 'sumini'] also treated as stopwords
+ESP/generic-stop/rerun-failed                  n= 4734  hits  950 =  20.1%  control   319.3 =   6.7% [261-373]  lift 2.98  draws>=hits 0/1000  median lead 24.0  beats chance: yes
+ESP/generic-stop/pin-to-cn                     n= 8082  hits 4295 =  53.1%  control  2481.3 =  30.7% [2386-2576]  lift 1.73  draws>=hits 0/1000  median lead 63  beats chance: yes
+ESP/generic-stop/search-pin-it-software        n=  518  hits  195 =  37.6%  control   150.4 =  29.0% [128-173]  lift 1.30  draws>=hits 0/1000  median lead 96  beats chance: no
+ESP/generic-stop/search-pin-consulting-social  n=  546  hits  192 =  35.2%  control   135.6 =  24.8% [113-161]  lift 1.42  draws>=hits 0/1000  median lead 103.5  beats chance: no
+  data period: signals and calls 2023-10-01 .. 2026-11-27 (eForms titles from late 2023; FI period); search-pin rows: signals 2025-26 (held-out split)
+  buyer-id coverage: can 97.1% of 102235 (name fallback 3008); cn 98.3% of 95141 (name fallback 1592); pin 97.2% of 17104 (name fallback 471)
+  signals: 4990 failed awards, 11594 PIN/pmc (first per buyer+title); calls with a real title 76235
+
+ESP sensitivity: period sliced to 2025-01-01 .. 2026-11-27 (signals, calls and control dates)
+ESP/slice-2025-26/rerun-failed                 n= 3101  hits  666 =  21.5%  control   316.0 =  10.2% [257-365]  lift 2.11  draws>=hits 0/1000  median lead 23.0  beats chance: yes
+ESP/slice-2025-26/pin-to-cn                    n= 3830  hits 2099 =  54.8%  control  1651.7 =  43.1% [1598-1715]  lift 1.27  draws>=hits 0/1000  median lead 62  beats chance: no
+ESP/slice-2025-26/search-pin-it-software       n=  535  hits  208 =  38.9%  control   210.3 =  39.3% [183-235]  lift 0.99  draws>=hits 633/1000  median lead 96.0  beats chance: no
+ESP/slice-2025-26/search-pin-consulting-social n=  567  hits  203 =  35.8%  control   190.0 =  33.5% [164-210]  lift 1.07  draws>=hits 44/1000  median lead 103  beats chance: no
+  data period: signals and calls 2025-01-01 .. 2026-11-27 (slice); search-pin rows: signals 2025-26 (held-out split)
+  buyer-id coverage: can 100.0% of 53625 (name fallback 5); cn 99.9% of 50104 (name fallback 29); pin 99.9% of 8090 (name fallback 5)
+  signals: 3359 failed awards, 7375 PIN/pmc (first per buyer+title); calls with a real title 50104
+
+SE/miner-rerun: not run: data/viran/notices.parquet has 6 cancellation notices for SE (< 30 needed); no title-prefix equivalent of KESKEYTYSILMOITUS found either
+ES/miner-rerun: not run: data/viran/notices.parquet has 10 cancellation notices for ES (< 30 needed); no title-prefix equivalent of KESKEYTYSILMOITUS found either
+SE, ES/inhouse: not applicable: Finland-only by design (Finnish in-house register / hankintalaki)

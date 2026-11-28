@@ -25,6 +25,9 @@ Every number below links to the file it comes from. `bash verify.sh` recomputes 
 ## Rules that beat chance
 A rule counts as proven if it does at least 1.5× better than its control **and** beats the best of the 1,000 random draws. The in-house rule is the one exception: its control is the same buyers' last three seasons (and difference-in-differences against buyers not on the register), because its signal exists only since October 2026. Of the 6 proven rules, 3 were found by the machine (reason miner: cancellation → re-tender; rule search: two PIN sector rules) and 3 were written by hand. The current numbers are in `data/derived/rules.json`. On the page, the Proof tab shows the 6 proven rules, the 7 that were tested and not proven (including near misses), and 6 untested candidates.
 
+## Does it travel?
+The two core rules, run unchanged on Sweden and Spain with the same random-date control (`evidence/backtest-countries-2026-11-28/`): a failed procedure is re-run within 60 days at 6.4× chance in Sweden and 2.5× in Spain; a PIN leads to a call within a year at 1.9× and 1.7×. The two PIN sector rules the search found in Finland do not transfer (1.3-1.9×, not proven). The in-house rule is Finland-only by design: its signal is Finland's 2026 law and register.
+
 ## Run
 ```bash
 uv venv .venv --python 3.12 && uv pip install --python .venv duckdb tzdata
