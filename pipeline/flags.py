@@ -590,6 +590,8 @@ def cancellation_flags(today, rules, add, counts, timing_used, url, stems, jacc,
             continue
         add(rid, ref, frozenset([bid]), [bname or ""], title, sig, basis, pub, e, lo, hi, None, st,
             kind="cancellation", exp=exp, cpvs=list(cpv or []))
+# Register publication: the page version of 2.10.2026 lists the filed contracts (evidence/inhouse-2026-11-28/sources_dated/).
+REGISTER_PUBLIC = dt.date(2026, 10, 2)
 REGISTER_URL = "https://www.tutkihallintoa.fi/julkiset-hankinnat/poikkeuksellisesti-jatkettavat-sidosyksikkosopimukset/"
 LAW_END = dt.date(2027, 6, 30)
 REFORM = dt.date(2026, 6, 18)  # the in-house reform in force (scripts/inhouse/backtest_register.py REFORM)
@@ -732,14 +734,15 @@ def inhouse_flags(today, rules, live, add, counts, timing_used, url, stems):
         if r["ted_calls_since_2026-06-18"].strip():
             counts["inhouse register: call or consultation already published"] += 1
             continue
-        e, s = dt.date.fromisoformat(r["target_date"]), dt.date.fromisoformat(r["filed"])
+        e, filed = dt.date.fromisoformat(r["target_date"]), dt.date.fromisoformat(r["filed"])
+        s = max(filed, REGISTER_PUBLIC)  # a row is public signal only once the register is published
         if e < today:
             continue
         key = hashlib.sha1(f"{r['buyer']}|{r['inhouse_provider']}|{r['contract']}|{r['target_date']}".encode()).hexdigest()[:10]
         v = float(r["value_eur"]) if r["value_eur"] not in ("", "0") else None
         sig = Signal(date=s.isoformat(), source_type="inhouse_register", source_url=REGISTER_URL,
                      title=f"In-house register: {r['contract']} ({r['inhouse_provider']}), target date {fmt_d(e)}")
-        basis = (f"The State Treasury in-house register (filed {fmt_d(s)}) lists {r['buyer']}'s contract with "
+        basis = (f"The State Treasury in-house register (filed {fmt_d(filed)}, public by {fmt_d(s)}) lists {r['buyer']}'s contract with "
                  f"{r['inhouse_provider']}, ownership {float(r['ownership_share'] or 0) * 100:.3f} %, with planned "
                  f"replacement 'Kilpailutus' (tender) by {fmt_d(e)}.")
         # PARALLAX-QUESTION: the register shows when a row was filed, not when it was first published; the dataset

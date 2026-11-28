@@ -148,8 +148,13 @@ def deal_fields(f: dict, data: Data) -> dict:
         "buyer_y_tunnus": f.get("buyer_id") or "",
         "signal_quote": quote or "",
         "rule_track_record": track_record(r),
-        "last_tender_url": past[0]["tender"]["url"] if past else "",
+        "last_tender_url": next((c["tender"]["url"] for c in past if same_buyer(c, f)), ""),
     }
+
+
+def same_buyer(c: dict, f: dict) -> bool:
+    b = (c.get("tender") or {}).get("buyer_id") or ""
+    return bool(b) and b == (f.get("buyer_id") or "")
 
 
 def no_personal_data(values) -> None:
@@ -176,9 +181,14 @@ def note_html(f: dict, data: Data) -> str:
                      f"{e((r.get('backtest') or {}).get('evidence_path', ''))}</p>")
     past = past_cases(f, data)
     if past:
-        items = "".join(f"<li>{fmt_d(c['signal']['date'])} {a(c['signal']['source_url'], c['signal']['title'])} → "
-                        f"{fmt_d(c['tender']['date'])} {a(c['tender']['url'], c['tender']['notice_ref'])}</li>" for c in past)
-        parts.append(f"<p><strong>Same buyer, same need, before:</strong></p><ul>{items}</ul>")
+        li = lambda c: (f"<li>{fmt_d(c['signal']['date'])} {a(c['signal']['source_url'], c['signal']['title'])} → "  # noqa: E731
+                        f"{fmt_d(c['tender']['date'])} {a(c['tender']['url'], c['tender']['notice_ref'])}</li>")
+        own = [c for c in past if same_buyer(c, f)]
+        other = [c for c in past if not same_buyer(c, f)]
+        if own:
+            parts.append(f"<p><strong>Same buyer, same need, before:</strong></p><ul>{''.join(map(li, own))}</ul>")
+        if other:
+            parts.append(f"<p><strong>Past cases of this rule (other buyers):</strong></p><ul>{''.join(map(li, other))}</ul>")
     steps = "".join(f"<li>{fmt_d(s['due'])} · {e(s['step'])}" + (f" ({e(s['legal_basis'])})" if s["legal_basis"] else "")
                     + "</li>" for s in sorted(f["playbook"], key=lambda s: s["due"]))
     parts.append(f"<p><strong>Playbook:</strong></p><ol>{steps}</ol>")

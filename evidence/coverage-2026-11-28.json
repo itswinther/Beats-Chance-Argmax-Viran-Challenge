@@ -1,5 +1,5 @@
 {
- "run_at": "2026-11-28T21:02:38",
+ "run_at": "2026-11-28T21:11:15",
  "command": ".venv/Scripts/python.exe -I pipeline/checks.py",
  "inputs": [
   "data/derived/rules.json",
@@ -36,7 +36,7 @@
   "scripts/backtest/fitout.py",
   "scripts/search/rulelang.py"
  ],
- "inputs_sha256": "830a22205cc3f94cf17260292370565ddb883c68ee5b675db6a157dff2a571d5",
+ "inputs_sha256": "8e09692e66546fafeb40d6b852ec286616e0dcde1f48bfa80278bb4acc3f0fc3",
  "population": {
   "viran FI tenders": 1615,
   "viran: no call for tenders in the set": 373,

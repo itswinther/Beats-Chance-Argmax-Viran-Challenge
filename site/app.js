@@ -695,9 +695,18 @@
     return `${b.hits} / ${b.n} vs ${b.control_mean.toFixed(1)} by chance (${b.lift.toFixed(2)}×)` +
       (b.median_lead_days != null ? ` · median lead ${Math.round(b.median_lead_days)} d` : "");
   }
+  function pastList(label, cs, empty) {
+    if (!cs.length) return empty ? `<p>${label}</p><p class="muted">${empty}</p>` : "";
+    return `<p>${label}</p><ul class="past">${cs.map((c) => `<li><span class="mono">${fmtDate(c.signal.date)}</span> ${ext(c.signal.source_url, "signal", "small")} → <span class="mono">${fmtDate(c.tender.date)}</span> ${ext(c.tender.url, esc(c.tender.notice_ref), "mono")}</li>`).join("")}</ul>`;
+  }
   function lastTenderUrl(f) {
     const past = (f.past_case_ids || []).map((id) => caseById.get(id)).filter(Boolean).sort((a, b) => (a.tender.date < b.tender.date ? 1 : -1));
-    return past.length ? past[0].tender.url : "";
+    const own = past.filter((c) => sameBuyer(c, f));
+    return own.length ? own[0].tender.url : "";
+  }
+  function sameBuyer(c, f) {
+    const b = (c.tender && c.tender.buyer_id) || "";
+    return !!b && b === (f.buyer_id || "");
   }
   function dealFields(f) {
     const r = ruleById.get(f.rule_id);
@@ -1038,9 +1047,8 @@
     body += sec(n++, "Track record", `<p>${b ? `${evLink(b.evidence_path, `${b.hits} / ${b.n} vs ${b.control_mean.toFixed(1)}`, "mono n")} by chance (<span class="mono">${b.lift.toFixed(2)}×</span>)` +
         (b.median_lead_days != null ? ` · median lead <span class="mono">${int(b.median_lead_days)} d</span>` : "") +
         (b.evidence_path ? ` · ${evLink(b.evidence_path, "Evidence")}` : "") : "Not backtested yet."}</p>
-      <p>Same buyer, same need, before:</p>
-      ${past.length ? `<ul class="past">${past.map((c) => `<li><span class="mono">${fmtDate(c.signal.date)}</span> ${ext(c.signal.source_url, "signal", "small")} → <span class="mono">${fmtDate(c.tender.date)}</span> ${ext(c.tender.url, esc(c.tender.notice_ref), "mono")}</li>`).join("")}</ul>`
-        : `<p class="muted">No earlier cycle for this buyer in our data.</p>`}`);
+      ${pastList("Same buyer, same need, before:", past.filter((c) => sameBuyer(c, f)), "No earlier cycle for this buyer in our data.")}
+      ${pastList("Past cases of this rule (other buyers):", past.filter((c) => !sameBuyer(c, f)), "")}`);
     const steps = [...(f.playbook || [])].sort((a, c) => (a.due < c.due ? -1 : 1));
     const nx = nextStep(f);
     const stepLi = (s) => {
