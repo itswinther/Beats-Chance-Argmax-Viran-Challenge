@@ -14,7 +14,7 @@ sys.path.insert(0, str(HERE))
 import build_lane  # noqa: E402
 
 SCRIPTS = ["title_retender.py", "retender_variants.py", "rerun.py", "pin_to_cn.py", "fitout.py", "rerun_2026.py",
-           "miner_discontinued.py"]
+           "miner_discontinued.py", "tuning.py", "cycle.py"]
 
 
 def main():

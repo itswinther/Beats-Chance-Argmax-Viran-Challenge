@@ -3,7 +3,8 @@
 Question: do buyers on the register (contracts continued by exception) tender the registered service
 on TED more often in the window after the register closed than in random windows before the reform?
   population : distinct (buyer, service class) pairs on the register, class mappable to CPV
-  hit        : a TED call / PIN / market consultation by that buyer with a CPV of that class in the window
+  hit        : a TED call / PIN / market consultation by that buyer with a CPV of that class in the window;
+               reported twice: TED only, and TED + Hilma (Viran's notices.parquet, source='hilma')
   window     : 2026-10-01 .. 2026-11-28 (59 days, after the register's filing deadline 30.9.2026)
   controls   : (1) the same pairs, 30 random 59-day windows starting 2023-01-01 .. 2025-06-01 (seed 7)
                (2) seasonal: the same calendar window 1.10-28.11 in 2023, 2024, 2025
@@ -33,6 +34,9 @@ SEASON_YEARS = (2023, 2024, 2025)  # same calendar window in earlier years (autu
 CONTROL_RANGE = (dt.date(2023, 1, 1), dt.date(2025, 6, 1))
 N_CONTROL, SEED = 30, 7
 REFORM = dt.date(2026, 6, 18)
+CONTROL_WORDING = ("same buyers' same service in the same calendar window of 3 past seasons (1.10-28.11 of "
+                   "2023, 2024 and 2025); difference-in-differences vs non-register buyers")
+NOTICES = (ROOT / "data/viran/notices.parquet").as_posix()
 
 # register service class -> CPV prefixes (from the class labels' own CPV hints, narrowed where the
 # division is very broad, e.g. 79 -> accounting 792 / payroll 79211, 7963 / HR software 4845)
@@ -87,9 +91,8 @@ def ted_matches(keys, ted_names: list[str]) -> bool:
     return False
 
 
-def main() -> None:
-    reg = json.loads((EV / "register_raw.json").read_text(encoding="utf-8"))
-    ted = json.loads((EV / "ted_fi_calls_2023_2026.json").read_text(encoding="utf-8"))["notices"]
+def run(reg: dict, ted: list[dict]) -> dict:
+    """The backtest on one notice set (TED only, or TED + Hilma)."""
     for n in ted:
         n["d"] = dt.date.fromisoformat(n["date"])
 
@@ -180,28 +183,76 @@ def main() -> None:
            "planned_tender": measure(tend, "pairs whose planned replacement is 'Kilpailutus' (tender)"),
            "planned_tender_by_2027": measure(soon, "pairs planning a tender with target date <= 2027-12-31")}
 
-    main_bt = res["planned_tender"]
-    d = main_bt["did_seasonal"]
-    se = main_bt["seasonal"]
-    contract_bt = None
-    if se["lift"] is not None:
-        # headline = the conservative one: the same pairs in the same calendar window of 2023, 2024 and 2025
-        # (autumn is busy). Difference-in-differences and random windows are reported in base_rate.
-        contract_bt = {"population": f"State Treasury in-house register, (buyer, service) pairs planning a tender "
-                                     f"(register snapshot {reg['dataset_last_refresh_utc'][:10]})",
-                       "n": main_bt["n"], "hits": main_bt["hits"], "control_mean": se["mean"], "lift": se["lift"],
-                       "window": f"TED call/PIN by the buyer with the service's CPV, {WINDOW[0]}..{WINDOW[1]} "
-                                 f"(after the register closed 30.9.2026) vs the same calendar window in "
-                                 f"{', '.join(map(str, SEASON_YEARS))}",
-                       "median_lead_days": None,
-                       "control_max": float(max(se["hits_by_year"].values())),
-                       "base_rate": (f"seasonal control {list(se['hits_by_year'].values())}; buyers not on the register, "
-                                     f"same classes: {nonreg_res['seasonal_lift']} vs season, "
-                                     f"{nonreg_res['random_lift']} vs random windows; difference-in-differences "
-                                     f"{d['lift']} (seasonal) to {main_bt['did_random']['lift']} (random windows); "
-                                     f"plain random-window lift {main_bt['lift']}")}
+    return {"pairs": pairs, "pair_hits": pair_hits, "allp": allp, "res": res, "non_register": nonreg_res,
+            "matched_buyers": matched_buyers,
+            "notices": {"total": len(ted), "in_window": sum(1 for n in ted if WINDOW[0] <= n["d"] <= WINDOW[1]),
+                        "by_season": {y: sum(1 for n in ted if season(y)[0] <= n["d"] <= season(y)[1])
+                                      for y in SEASON_YEARS}}}
 
-    # forward list: every register row, with any TED call for that pair since the reform
+
+def contract_row(reg: dict, r: dict, label: str) -> dict:
+    main_bt = r["res"]["planned_tender"]
+    d, se, nr = main_bt["did_seasonal"], main_bt["seasonal"], r["non_register"]
+    return {"population": f"State Treasury in-house register, (buyer, service) pairs planning a tender "
+                          f"(register snapshot {reg['dataset_last_refresh_utc'][:10]}); hit = {label} call/PIN by "
+                          f"the buyer with the service's CPV in {WINDOW[0]}..{WINDOW[1]}; control = {CONTROL_WORDING}",
+            "n": main_bt["n"], "hits": main_bt["hits"], "control_mean": se["mean"], "lift": se["lift"],
+            "window": f"{label} call/PIN by the buyer with the service's CPV, {WINDOW[0]}..{WINDOW[1]} "
+                      f"(after the register closed 30.9.2026) vs the same calendar window in "
+                      f"{', '.join(map(str, SEASON_YEARS))}",
+            "median_lead_days": None,
+            "control_max": float(max(se["hits_by_year"].values())),
+            "base_rate": (f"Control: {CONTROL_WORDING}. Same buyers' same service in past seasons "
+                          f"{list(se['hits_by_year'].values())} (mean {se['mean']}); non-register buyers moved "
+                          f"{nr['seasonal_lift']}x against their own seasons, so difference-in-differences expects "
+                          f"{d['expected']} hits: lift {d['lift']}. Not random-date draws.")}
+
+
+def class_counts(rows) -> dict:
+    """Register rows by service class: all rows and rows planning a tender, with EUR."""
+    out = {}
+    for r in rows:
+        c = out.setdefault(r.get("Palvelu- tai hankintaluokka") or "(none)",
+                           {"rows": 0, "eur": 0, "rows_planned_tender": 0, "eur_planned_tender": 0,
+                            "rows_planned_tender_by_2027": 0, "eur_planned_tender_by_2027": 0})
+        v = r.get("Sopimuksen arvo (* arvio)") or 0
+        c["rows"] += 1
+        c["eur"] += v
+        if (r.get("Suunniteltu korvaava ratkaisu") or "") in ("Kilpailutus", "Konkurrensutsättning"):
+            c["rows_planned_tender"] += 1
+            c["eur_planned_tender"] += v
+            if (r.get("Korvaavan ratkaisun tavoiteaikataulu") or "9999") <= "2027-12-31":
+                c["rows_planned_tender_by_2027"] += 1
+                c["eur_planned_tender_by_2027"] += v
+    return dict(sorted(out.items(), key=lambda kv: -kv[1]["rows"]))
+
+
+def load_hilma() -> list[dict]:
+    """Hilma (national) calls and PINs in Viran's notices.parquet, in the TED snapshot's shape."""
+    import duckdb
+    rows = duckdb.connect().execute(
+        f"SELECT notice_ref, published_at::DATE, notice_type, buyer_name, buyer_id, cpv_codes FROM '{NOTICES}' "
+        f"WHERE source = 'hilma' AND notice_type IN ('competition', 'prior_info') AND published_at IS NOT NULL"
+    ).fetchall()
+    return [{"pub": ref, "date": d.isoformat(), "type": f"hilma-{nt}", "buyers": [bn or ""], "buyer_id": bid,
+             "cpv": list(cpv or []), "src": "hilma"} for ref, d, nt, bn, bid, cpv in rows]
+
+
+def main() -> None:
+    reg = json.loads((EV / "register_raw.json").read_text(encoding="utf-8"))
+    ted_only = json.loads((EV / "ted_fi_calls_2023_2026.json").read_text(encoding="utf-8"))["notices"]
+    hilma = load_hilma()
+    r_ted = run(reg, [dict(n) for n in ted_only])
+    r_all = run(reg, [dict(n) for n in ted_only] + hilma)
+    # forward list and pair index use TED + Hilma; the old "results" block stays TED-only for comparability
+    pairs, pair_hits, allp, res = r_all["pairs"], r_all["pair_hits"], r_all["allp"], r_ted["res"]
+    nonreg_res, matched_buyers = r_ted["non_register"], r_ted["matched_buyers"]
+    contract_ted = contract_row(reg, r_ted, "TED")
+    contract_all = contract_row(reg, r_all, "TED or Hilma")
+    # headline: the lower of the two seasonal lifts (Viran's Hilma sample grows ~10x 2023->2026, see hilma_note)
+    contract_bt = min((contract_ted, contract_all), key=lambda c: c["lift"])
+
+    # forward list: every register row, with any TED or Hilma call for that pair since the reform
     def since_reform(k):
         return sorted({f"{n['pub']} ({n['date']}, {n['type']})" for n in pair_hits.get(k, []) if n["d"] >= REFORM})
 
@@ -241,13 +292,26 @@ def main() -> None:
         "value_eur_planned_tender_target_by_2027": round(sum(x["value_eur"] or 0 for x in fwd)),
         "pairs_cpv_mappable": len(allp), "buyers_matched_to_any_ted_notice": matched_buyers,
         "buyers_in_pairs": len({b for b, _ in allp}),
+        "rows_by_class": class_counts(rows),
     }
     out = {"run_at": dt.datetime.now().isoformat(timespec="seconds"),
-           "inputs": ["register_raw.json", "ted_fi_calls_2023_2026.json"],
+           "inputs": ["register_raw.json", "ted_fi_calls_2023_2026.json", "data/viran/notices.parquet (source=hilma)"],
            "register_dataset_last_refresh_utc": reg["dataset_last_refresh_utc"],
            "window": [str(WINDOW[0]), str(WINDOW[1])], "control_range": [str(c) for c in CONTROL_RANGE],
            "n_control_windows": N_CONTROL, "seed": SEED, "class_cpv": CLASS_CPV,
-           "summary": summary, "results": res, "non_register": nonreg_res, "contract_backtest": contract_bt}
+           "summary": summary, "results": res, "non_register": nonreg_res,
+           "control_wording": CONTROL_WORDING,
+           "rows_ted_vs_ted_hilma": {
+               "TED": {"contract": contract_ted, "results": r_ted["res"], "non_register": r_ted["non_register"],
+                       "notices": r_ted["notices"]},
+               "TED+Hilma": {"contract": contract_all, "results": r_all["res"], "non_register": r_all["non_register"],
+                             "notices": r_all["notices"], "hilma_notices_added": len(hilma)}},
+           "hilma_note": ("Hilma notices come from Viran's notices.parquet (source='hilma', calls and PINs), a sample "
+                          "that grows steeply over time, so past seasons have far fewer Hilma notices than 2026 "
+                          "(see notices.by_season). The seasonal control is therefore biased toward a higher lift "
+                          "for TED+Hilma; the difference-in-differences row corrects for this through the "
+                          "non-register buyers, who see the same sample growth."),
+           "contract_backtest": contract_bt}
     (EV / "backtest_register.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
     print(json.dumps({"summary": summary, **{k: {kk: vv for kk, vv in v.items() if kk != 'control_hits'}
                                              for k, v in res.items()}}, indent=1, ensure_ascii=False))

@@ -1,4 +1,4 @@
-run_at 2026-11-28T12:57:50
+run_at 2026-11-28T17:34:25
 command .venv/Scripts/python.exe -I scripts/backtest/fitout.py
 
 own CNs (<= 3 buyers) 2021-01..2026-11-27: 31522; fit-out CNs: 3738 buyer-rows; buyers: 1717

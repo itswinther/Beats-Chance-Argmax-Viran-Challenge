@@ -1,0 +1,3643 @@
+{
+ "as_of": "2026-11-28",
+ "rule_id": "cycle-recurring",
+ "tier": "watch",
+ "flags": [
+  {
+   "flag_id": "cycle-recurring:666030-2025",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Metsähallitus Metsätalous Oy",
+   "buyer_id": "2752751-5",
+   "buyer_ids": [
+    "2752751-5"
+   ],
+   "what": "Tienpidon alueurakoinnin hankinta 1.5.2026 alkaviin sopimuksiin",
+   "signal": {
+    "date": "2025-10-10",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/666030-2025",
+    "title": "Call 666030-2025 of 10.10.2025, the latest of 5 calls for this need (every ~360 d)",
+    "quote": "Tienpidon alueurakoinnin hankinta 1.5.2026 alkaviin sopimuksiin",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 15.10.2021, 7.10.2022, 20.10.2023, 11.10.2024, 10.10.2025: intervals 357, 378, 357, 364 d, median 360 d; next call expected 5.10.2026 +- 60 d",
+   "expected_date": "2026-10-05",
+   "window_start": "2026-08-06",
+   "window_end": "2026-12-04",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "523837-2021",
+     "published": "2021-10-15",
+     "title": "Tienpidon alueurakoinnin hankinta 2022 alkaviin sopimuksiin",
+     "url": "https://ted.europa.eu/en/notice/-/detail/523837-2021"
+    },
+    {
+     "notice": "548711-2022",
+     "published": "2022-10-07",
+     "title": "Tienpidon alueurakoinnin hankinta 2023 alkaviin sopimuksiin",
+     "url": "https://ted.europa.eu/en/notice/-/detail/548711-2022"
+    },
+    {
+     "notice": "639762-2023",
+     "published": "2023-10-20",
+     "title": "Tienpidon alueurakoinnin hankinta 2024 alkaviin sopimuksiin",
+     "url": "https://ted.europa.eu/en/notice/-/detail/639762-2023"
+    },
+    {
+     "notice": "613821-2024",
+     "published": "2024-10-11",
+     "title": "Tienpidon alueurakoinnin hankinta 1.5.2025 alkaviin sopimuksiin",
+     "url": "https://ted.europa.eu/en/notice/-/detail/613821-2024"
+    },
+    {
+     "notice": "666030-2025",
+     "published": "2025-10-10",
+     "title": "Tienpidon alueurakoinnin hankinta 1.5.2026 alkaviin sopimuksiin",
+     "url": "https://ted.europa.eu/en/notice/-/detail/666030-2025"
+    }
+   ],
+   "intervals_days": [
+    357,
+    378,
+    357,
+    364
+   ],
+   "median_interval_days": 360.5,
+   "past_case_ids": [
+    "cycle-ted-fi-132516-2025"
+   ]
+  },
+  {
+   "flag_id": "cycle-recurring:445355-2025",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Veikkaus Oy",
+   "buyer_id": "2765220-1",
+   "buyer_ids": [
+    "2765220-1"
+   ],
+   "what": "Live Casino Games",
+   "signal": {
+    "date": "2025-07-09",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/445355-2025",
+    "title": "Call 445355-2025 of 9.7.2025, the latest of 3 calls for this need (every ~462 d)",
+    "quote": "Live Casino Games",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 27.12.2022, 5.7.2024, 9.7.2025: intervals 556, 369 d, median 462 d; next call expected 14.10.2026 +- 69 d",
+   "expected_date": "2026-10-14",
+   "window_start": "2026-08-06",
+   "window_end": "2026-12-22",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "725638-2022",
+     "published": "2022-12-27",
+     "title": "Live Casino Games Framework Agreement",
+     "url": "https://ted.europa.eu/en/notice/-/detail/725638-2022"
+    },
+    {
+     "notice": "403429-2024",
+     "published": "2024-07-05",
+     "title": "Live Casino Games",
+     "url": "https://ted.europa.eu/en/notice/-/detail/403429-2024"
+    },
+    {
+     "notice": "445355-2025",
+     "published": "2025-07-09",
+     "title": "Live Casino Games",
+     "url": "https://ted.europa.eu/en/notice/-/detail/445355-2025"
+    }
+   ],
+   "intervals_days": [
+    556,
+    369
+   ],
+   "median_interval_days": 462.5,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:127633-2024",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Metsähallitus Metsätalous Oy",
+   "buyer_id": "2752751-5",
+   "buyer_ids": [
+    "2752751-5"
+   ],
+   "what": "Raakapuun autokuljetuspalveluiden hankinta Etelä-Suomi 1.7.2024 alkavaan sopimukseen",
+   "signal": {
+    "date": "2024-03-01",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/127633-2024",
+    "title": "Call 127633-2024 of 1.3.2024, the latest of 3 calls for this need (every ~970 d)",
+    "quote": "Raakapuun autokuljetuspalveluiden hankinta Etelä-Suomi 1.7.2024 alkavaan sopimukseen",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 8.11.2018, 14.5.2021, 1.3.2024: intervals 918, 1022 d, median 970 d; next call expected 27.10.2026 +- 146 d",
+   "expected_date": "2026-10-27",
+   "window_start": "2026-06-03",
+   "window_end": "2027-03-22",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "492342-2018",
+     "published": "2018-11-08",
+     "title": "Raakapuun autokuljetuspalveluiden hankinta 1.1.2019 alkavaan Etelä-Suomen sopimukseen",
+     "url": "https://ted.europa.eu/en/notice/-/detail/492342-2018"
+    },
+    {
+     "notice": "243213-2021",
+     "published": "2021-05-14",
+     "title": "Murskauksen hankinta 2021 alkavan sopimukseen Etelä-Suomi",
+     "url": "https://ted.europa.eu/en/notice/-/detail/243213-2021"
+    },
+    {
+     "notice": "127633-2024",
+     "published": "2024-03-01",
+     "title": "Raakapuun autokuljetuspalveluiden hankinta Etelä-Suomi 1.7.2024 alkavaan sopimukseen",
+     "url": "https://ted.europa.eu/en/notice/-/detail/127633-2024"
+    }
+   ],
+   "intervals_days": [
+    918,
+    1022
+   ],
+   "median_interval_days": 970.0,
+   "past_case_ids": [
+    "cycle-ted-fi-132516-2025"
+   ]
+  },
+  {
+   "flag_id": "cycle-recurring:168960-2024",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Espoo Catering Oy, c/o Espoon kaupunki",
+   "buyer_id": "2716134-9",
+   "buyer_ids": [
+    "2716134-9"
+   ],
+   "what": "Pakkausrasiat Kilon keittiölle",
+   "signal": {
+    "date": "2024-03-21",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/168960-2024",
+    "title": "Call 168960-2024 of 21.3.2024, the latest of 3 calls for this need (every ~1007 d)",
+    "quote": "Pakkausrasiat Kilon keittiölle",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 15.9.2018, 19.10.2021, 21.3.2024: intervals 1130, 884 d, median 1007 d; next call expected 23.12.2026 +- 151 d",
+   "expected_date": "2026-12-23",
+   "window_start": "2026-07-25",
+   "window_end": "2027-05-23",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "402873-2018",
+     "published": "2018-09-15",
+     "title": "Tukkusopimus Kilon keittiölle",
+     "url": "https://ted.europa.eu/en/notice/-/detail/402873-2018"
+    },
+    {
+     "notice": "529525-2021",
+     "published": "2021-10-19",
+     "title": "Tukkutuotteiden hankinta Kilon keittiölle",
+     "url": "https://ted.europa.eu/en/notice/-/detail/529525-2021"
+    },
+    {
+     "notice": "168960-2024",
+     "published": "2024-03-21",
+     "title": "Pakkausrasiat Kilon keittiölle",
+     "url": "https://ted.europa.eu/en/notice/-/detail/168960-2024"
+    }
+   ],
+   "intervals_days": [
+    1130,
+    884
+   ],
+   "median_interval_days": 1007.0,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:56241-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Porin kaupunki, Tekninen toimiala, infrayksikkö",
+   "buyer_id": "0137323-9",
+   "buyer_ids": [
+    "0137323-9"
+   ],
+   "what": "Maansiirtokuorma-auton hankinta",
+   "signal": {
+    "date": "2026-01-26",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/56241-2026",
+    "title": "Call 56241-2026 of 26.1.2026, the latest of 3 calls for this need (every ~356 d)",
+    "quote": "Maansiirtokuorma-auton hankinta",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 15.2.2024, 29.1.2025, 26.1.2026: intervals 349, 362 d, median 356 d; next call expected 17.1.2027 +- 60 d",
+   "expected_date": "2027-01-17",
+   "window_start": "2026-11-18",
+   "window_end": "2027-03-18",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "96617-2024",
+     "published": "2024-02-15",
+     "title": "Maansiirtokuorma-auton hankinta",
+     "url": "https://ted.europa.eu/en/notice/-/detail/96617-2024"
+    },
+    {
+     "notice": "62004-2025",
+     "published": "2025-01-29",
+     "title": "Maansiirtokuorma-auton hankinta",
+     "url": "https://ted.europa.eu/en/notice/-/detail/62004-2025"
+    },
+    {
+     "notice": "56241-2026",
+     "published": "2026-01-26",
+     "title": "Maansiirtokuorma-auton hankinta",
+     "url": "https://ted.europa.eu/en/notice/-/detail/56241-2026"
+    }
+   ],
+   "intervals_days": [
+    349,
+    362
+   ],
+   "median_interval_days": 355.5,
+   "past_case_ids": [
+    "cycle-ted-fi-569325-2024"
+   ]
+  },
+  {
+   "flag_id": "cycle-recurring:141101-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "VR-Yhtymä Oyj",
+   "buyer_id": "1003521-5",
+   "buyer_ids": [
+    "1003521-5"
+   ],
+   "what": "VR-Yhtymä Oyj, junia korvaava bussikuljetuspalvelu 22.6. - 26.7.2026",
+   "signal": {
+    "date": "2026-02-27",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/141101-2026",
+    "title": "Call 141101-2026 of 27.2.2026, the latest of 3 calls for this need (every ~344 d)",
+    "quote": "VR-Yhtymä Oyj, junia korvaava bussikuljetuspalvelu 22.6. - 26.7.2026",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 9.4.2024, 2.4.2025, 27.2.2026: intervals 358, 331 d, median 344 d; next call expected 6.2.2027 +- 60 d",
+   "expected_date": "2027-02-06",
+   "window_start": "2026-12-08",
+   "window_end": "2027-04-07",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "207570-2024",
+     "published": "2024-04-09",
+     "title": "VR-Yhtymä Oyj, junia korvaava bussikuljetuspalvelu 24.6. - 28.7.2024",
+     "url": "https://ted.europa.eu/en/notice/-/detail/207570-2024"
+    },
+    {
+     "notice": "213484-2025",
+     "published": "2025-04-02",
+     "title": "VR-Yhtymä Oyj, junia korvaava bussikuljetuspalvelu 23.6. - 27.7.2025",
+     "url": "https://ted.europa.eu/en/notice/-/detail/213484-2025"
+    },
+    {
+     "notice": "141101-2026",
+     "published": "2026-02-27",
+     "title": "VR-Yhtymä Oyj, junia korvaava bussikuljetuspalvelu 22.6. - 26.7.2026",
+     "url": "https://ted.europa.eu/en/notice/-/detail/141101-2026"
+    }
+   ],
+   "intervals_days": [
+    358,
+    331
+   ],
+   "median_interval_days": 344.5,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:692923-2024",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Kiertokapula Oy",
+   "buyer_id": "0919068-0",
+   "buyer_ids": [
+    "0919068-0"
+   ],
+   "what": "Pakkausjätteiden monilokerokeräys Kiertokapulan toimialueella",
+   "signal": {
+    "date": "2024-11-14",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/692923-2024",
+    "title": "Call 692923-2024 of 14.11.2024, the latest of 3 calls for this need (every ~832 d)",
+    "quote": "Pakkausjätteiden monilokerokeräys Kiertokapulan toimialueella",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 24.4.2020, 29.4.2022, 14.11.2024: intervals 735, 930 d, median 832 d; next call expected 24.2.2027 +- 125 d",
+   "expected_date": "2027-02-24",
+   "window_start": "2026-10-22",
+   "window_end": "2027-06-29",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "191384-2020",
+     "published": "2020-04-24",
+     "title": "Pakkausmuovin kuljetukset Kiertokapula Oy:n toimialueella",
+     "url": "https://ted.europa.eu/en/notice/-/detail/191384-2020"
+    },
+    {
+     "notice": "225851-2022",
+     "published": "2022-04-29",
+     "title": "Pakkausmuovin kuljetukset Kiertokapula Oy:n toimialueella",
+     "url": "https://ted.europa.eu/en/notice/-/detail/225851-2022"
+    },
+    {
+     "notice": "692923-2024",
+     "published": "2024-11-14",
+     "title": "Pakkausjätteiden monilokerokeräys Kiertokapulan toimialueella",
+     "url": "https://ted.europa.eu/en/notice/-/detail/692923-2024"
+    }
+   ],
+   "intervals_days": [
+    735,
+    930
+   ],
+   "median_interval_days": 832.5,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:109201-2025",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "CSC - Tieteen tietotekniikan keskus Oy",
+   "buyer_id": "0920632-0",
+   "buyer_ids": [
+    "0920632-0"
+   ],
+   "what": "Red Hat -ohjelmistotuotteiden käyttöoikeudet ja niihin liittyvät asiantuntijapalvelut",
+   "signal": {
+    "date": "2025-02-18",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/109201-2025",
+    "title": "Call 109201-2025 of 18.2.2025, the latest of 3 calls for this need (every ~742 d)",
+    "quote": "Red Hat -ohjelmistotuotteiden käyttöoikeudet ja niihin liittyvät asiantuntijapalvelut",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 25.1.2021, 5.8.2022, 18.2.2025: intervals 557, 928 d, median 742 d; next call expected 2.3.2027 +- 111 d",
+   "expected_date": "2027-03-02",
+   "window_start": "2026-11-11",
+   "window_end": "2027-06-21",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "35646-2021",
+     "published": "2021-01-25",
+     "title": "Red Hat -ohjelmistotuotteiden käyttöoikeudet ja niihin liittyvät asiantuntijapalvelut",
+     "url": "https://ted.europa.eu/en/notice/-/detail/35646-2021"
+    },
+    {
+     "notice": "426374-2022",
+     "published": "2022-08-05",
+     "title": "VMware -ohjelmistotuotteiden käyttöoikeudet ja niihin liittyvät asiantuntijapalvelut",
+     "url": "https://ted.europa.eu/en/notice/-/detail/426374-2022"
+    },
+    {
+     "notice": "109201-2025",
+     "published": "2025-02-18",
+     "title": "Red Hat -ohjelmistotuotteiden käyttöoikeudet ja niihin liittyvät asiantuntijapalvelut",
+     "url": "https://ted.europa.eu/en/notice/-/detail/109201-2025"
+    }
+   ],
+   "intervals_days": [
+    557,
+    928
+   ],
+   "median_interval_days": 742.5,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:187051-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Pirkanmaan Jätehuolto Oy",
+   "buyer_id": "0968008-1",
+   "buyer_ids": [
+    "0968008-1"
+   ],
+   "what": "Yhdyskuntajätteen nouto ja kuljetus 2026",
+   "signal": {
+    "date": "2026-03-18",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/187051-2026",
+    "title": "Call 187051-2026 of 18.3.2026, the latest of 9 calls for this need (every ~364 d)",
+    "quote": "Yhdyskuntajätteen nouto ja kuljetus 2026",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 21.3.2018, 19.3.2019, 17.3.2020, 26.3.2021, 22.3.2022, 21.3.2023, 20.3.2024, 20.3.2025, 18.3.2026: intervals 363, 364, 374, 361, 364, 365, 365, 363 d, median 364 d; next call expected 17.3.2027 +- 60 d",
+   "expected_date": "2027-03-17",
+   "window_start": "2027-01-16",
+   "window_end": "2027-05-16",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "123914-2018",
+     "published": "2018-03-21",
+     "title": "Yhdyskuntajätteen nouto ja kuljetus 2018",
+     "url": "https://ted.europa.eu/en/notice/-/detail/123914-2018"
+    },
+    {
+     "notice": "127236-2019",
+     "published": "2019-03-19",
+     "title": "Yhdyskuntajätteen nouto ja kuljetus 2019",
+     "url": "https://ted.europa.eu/en/notice/-/detail/127236-2019"
+    },
+    {
+     "notice": "128493-2020",
+     "published": "2020-03-17",
+     "title": "Yhdyskuntajätteen nouto ja kuljetus 2020",
+     "url": "https://ted.europa.eu/en/notice/-/detail/128493-2020"
+    },
+    {
+     "notice": "150578-2021",
+     "published": "2021-03-26",
+     "title": "Yhdyskuntajätteen nouto ja kuljetus 2021",
+     "url": "https://ted.europa.eu/en/notice/-/detail/150578-2021"
+    },
+    {
+     "notice": "149582-2022",
+     "published": "2022-03-22",
+     "title": "Yhdyskuntajätteen nouto ja kuljetus 2022",
+     "url": "https://ted.europa.eu/en/notice/-/detail/149582-2022"
+    },
+    {
+     "notice": "169760-2023",
+     "published": "2023-03-21",
+     "title": "Yhdyskuntajätteen nouto ja kuljetus 2023",
+     "url": "https://ted.europa.eu/en/notice/-/detail/169760-2023"
+    },
+    {
+     "notice": "168837-2024",
+     "published": "2024-03-20",
+     "title": "Yhdyskuntajätteen nouto ja kuljetus 2024",
+     "url": "https://ted.europa.eu/en/notice/-/detail/168837-2024"
+    },
+    {
+     "notice": "180632-2025",
+     "published": "2025-03-20",
+     "title": "Yhdyskuntajätteen nouto ja kuljetus 2025",
+     "url": "https://ted.europa.eu/en/notice/-/detail/180632-2025"
+    },
+    {
+     "notice": "187051-2026",
+     "published": "2026-03-18",
+     "title": "Yhdyskuntajätteen nouto ja kuljetus 2026",
+     "url": "https://ted.europa.eu/en/notice/-/detail/187051-2026"
+    }
+   ],
+   "intervals_days": [
+    363,
+    364,
+    374,
+    361,
+    364,
+    365,
+    365,
+    363
+   ],
+   "median_interval_days": 364.0,
+   "past_case_ids": [
+    "cycle-ted-fi-180632-2025"
+   ]
+  },
+  {
+   "flag_id": "cycle-recurring:172562-2025",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "University of Helsinki / INAR",
+   "buyer_id": "0313471-7",
+   "buyer_ids": [
+    "0313471-7"
+   ],
+   "what": "Proton-transfer-reaction mass spectrometer for field measurements of volatile organic compounds",
+   "signal": {
+    "date": "2025-03-18",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/172562-2025",
+    "title": "Call 172562-2025 of 18.3.2025, the latest of 3 calls for this need (every ~814 d)",
+    "quote": "Proton-transfer-reaction mass spectrometer for field measurements of volatile organic compounds",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 2.10.2020, 2.6.2023, 18.3.2025: intervals 973, 655 d, median 814 d; next call expected 10.6.2027 +- 122 d",
+   "expected_date": "2027-06-10",
+   "window_start": "2027-02-08",
+   "window_end": "2027-10-10",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "461117-2020",
+     "published": "2020-10-02",
+     "title": "Proton-transfer-reaction Mass Spectrometer for Laboratory and Field Measurements",
+     "url": "https://ted.europa.eu/en/notice/-/detail/461117-2020"
+    },
+    {
+     "notice": "329522-2023",
+     "published": "2023-06-02",
+     "title": "Proton-transfer-reaction mass spectrometer for field measurements",
+     "url": "https://ted.europa.eu/en/notice/-/detail/329522-2023"
+    },
+    {
+     "notice": "172562-2025",
+     "published": "2025-03-18",
+     "title": "Proton-transfer-reaction mass spectrometer for field measurements of volatile organic compounds",
+     "url": "https://ted.europa.eu/en/notice/-/detail/172562-2025"
+    }
+   ],
+   "intervals_days": [
+    973,
+    655
+   ],
+   "median_interval_days": 814.0,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:718796-2024",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Ålands landskapsregering",
+   "buyer_id": "0145076-7",
+   "buyer_ids": [
+    "0145076-7"
+   ],
+   "what": "Färjtrafik Långnäs-Överö-Snäckö 2025 option 2026",
+   "signal": {
+    "date": "2024-11-25",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/718796-2024",
+    "title": "Call 718796-2024 of 25.11.2024, the latest of 3 calls for this need (every ~930 d)",
+    "quote": "Färjtrafik Långnäs-Överö-Snäckö 2025 option 2026",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 24.10.2019, 23.12.2022, 25.11.2024: intervals 1156, 703 d, median 930 d; next call expected 13.6.2027 +- 139 d",
+   "expected_date": "2027-06-13",
+   "window_start": "2027-01-25",
+   "window_end": "2027-10-30",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "502429-2019",
+     "published": "2019-10-24",
+     "title": "Färjetrafik Långnäs-Överö-Snäckö 2020-2022",
+     "url": "https://ted.europa.eu/en/notice/-/detail/502429-2019"
+    },
+    {
+     "notice": "721438-2022",
+     "published": "2022-12-23",
+     "title": "Färjetrafik Långnäs-Överö-Snäckö 2023-2027+ option 2028 och 2029",
+     "url": "https://ted.europa.eu/en/notice/-/detail/721438-2022"
+    },
+    {
+     "notice": "718796-2024",
+     "published": "2024-11-25",
+     "title": "Färjtrafik Långnäs-Överö-Snäckö 2025 option 2026",
+     "url": "https://ted.europa.eu/en/notice/-/detail/718796-2024"
+    }
+   ],
+   "intervals_days": [
+    1156,
+    703
+   ],
+   "median_interval_days": 929.5,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:746268-2024",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Kempeleen kunta",
+   "buyer_id": "0186002-9",
+   "buyer_ids": [
+    "0186002-9"
+   ],
+   "what": "Tienrakennus- ja kunnossapitomateriaalien puitesopimus vuosille 2025- 2026, Kempele",
+   "signal": {
+    "date": "2024-12-06",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/746268-2024",
+    "title": "Call 746268-2024 of 6.12.2024, the latest of 3 calls for this need (every ~922 d)",
+    "quote": "Tienrakennus- ja kunnossapitomateriaalien puitesopimus vuosille 2025- 2026, Kempele",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 19.11.2019, 23.11.2022, 6.12.2024: intervals 1100, 744 d, median 922 d; next call expected 16.6.2027 +- 138 d",
+   "expected_date": "2027-06-16",
+   "window_start": "2027-01-29",
+   "window_end": "2027-11-01",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "546346-2019",
+     "published": "2019-11-19",
+     "title": "Tienrakennus- ja kunnossapitomateriaalien toimittamiset vuosille 2020–2022, Kempele",
+     "url": "https://ted.europa.eu/en/notice/-/detail/546346-2019"
+    },
+    {
+     "notice": "651783-2022",
+     "published": "2022-11-23",
+     "title": "Tienrakennus- ja kunnossapitomateriaalien puitesopimus vuosille 2023-2024, Kempele",
+     "url": "https://ted.europa.eu/en/notice/-/detail/651783-2022"
+    },
+    {
+     "notice": "746268-2024",
+     "published": "2024-12-06",
+     "title": "Tienrakennus- ja kunnossapitomateriaalien puitesopimus vuosille 2025- 2026, Kempele",
+     "url": "https://ted.europa.eu/en/notice/-/detail/746268-2024"
+    }
+   ],
+   "intervals_days": [
+    1100,
+    744
+   ],
+   "median_interval_days": 922.0,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:194722-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Iisalmen kaupunki",
+   "buyer_id": "9086071-6",
+   "buyer_ids": [
+    "9086071-6"
+   ],
+   "what": "Iisalmen Kulttuurikeskuksen peruskorjaus- ja uudistamishanke, Rakennusurakka",
+   "signal": {
+    "date": "2026-03-20",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/194722-2026",
+    "title": "Call 194722-2026 of 20.3.2026, the latest of 3 calls for this need (every ~460 d)",
+    "quote": "Iisalmen Kulttuurikeskuksen peruskorjaus- ja uudistamishanke, Rakennusurakka",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 13.9.2023, 26.3.2025, 20.3.2026: intervals 560, 359 d, median 460 d; next call expected 23.6.2027 +- 69 d",
+   "expected_date": "2027-06-23",
+   "window_start": "2027-04-15",
+   "window_end": "2027-08-31",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "553397-2023",
+     "published": "2023-09-13",
+     "title": "Iisalmen kulttuurikeskuksen peruskorjaus- ja uudistamishanke, Suunnittelutehtävät",
+     "url": "https://ted.europa.eu/en/notice/-/detail/553397-2023"
+    },
+    {
+     "notice": "193221-2025",
+     "published": "2025-03-26",
+     "title": "Iisalmen Kulttuurikeskuksen peruskorjaus- ja uudistamishanke, Rakennusurakka",
+     "url": "https://ted.europa.eu/en/notice/-/detail/193221-2025"
+    },
+    {
+     "notice": "194722-2026",
+     "published": "2026-03-20",
+     "title": "Iisalmen Kulttuurikeskuksen peruskorjaus- ja uudistamishanke, Rakennusurakka",
+     "url": "https://ted.europa.eu/en/notice/-/detail/194722-2026"
+    }
+   ],
+   "intervals_days": [
+    560,
+    359
+   ],
+   "median_interval_days": 459.5,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:630404-2024",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Lahti Energia Sähköverkko Oy",
+   "buyer_id": "2075131-1",
+   "buyer_ids": [
+    "2075131-1"
+   ],
+   "what": "Lahti Energia Sähköverkko Oy:n Sähköasemien päämuuntajat",
+   "signal": {
+    "date": "2024-10-17",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/630404-2024",
+    "title": "Call 630404-2024 of 17.10.2024, the latest of 3 calls for this need (every ~980 d)",
+    "quote": "Lahti Energia Sähköverkko Oy:n Sähköasemien päämuuntajat",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 7.6.2019, 28.6.2022, 17.10.2024: intervals 1117, 842 d, median 980 d; next call expected 24.6.2027 +- 147 d",
+   "expected_date": "2027-06-24",
+   "window_start": "2027-01-28",
+   "window_end": "2027-11-18",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "266825-2019",
+     "published": "2019-06-07",
+     "title": "Osallistumispyyntö: Mustankallion sähköaseman päämuuntaja",
+     "url": "https://ted.europa.eu/en/notice/-/detail/266825-2019"
+    },
+    {
+     "notice": "348185-2022",
+     "published": "2022-06-28",
+     "title": "Kujalan sähköaseman päämuuntajien hankinta (osallistumispyyntö)",
+     "url": "https://ted.europa.eu/en/notice/-/detail/348185-2022"
+    },
+    {
+     "notice": "630404-2024",
+     "published": "2024-10-17",
+     "title": "Lahti Energia Sähköverkko Oy:n Sähköasemien päämuuntajat",
+     "url": "https://ted.europa.eu/en/notice/-/detail/630404-2024"
+    }
+   ],
+   "intervals_days": [
+    1117,
+    842
+   ],
+   "median_interval_days": 979.5,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:816201-2025",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Ministry of Social Affairs and Health",
+   "buyer_id": "0244685-8",
+   "buyer_ids": [
+    "0244685-8"
+   ],
+   "what": "Seasonal Influenza vaccine 2026-2027 (2027-2028)",
+   "signal": {
+    "date": "2025-12-09",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/816201-2025",
+    "title": "Call 816201-2025 of 9.12.2025, the latest of 3 calls for this need (every ~568 d)",
+    "quote": "Seasonal Influenza vaccine 2026-2027 (2027-2028)",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 31.10.2022, 9.2.2024, 9.12.2025: intervals 466, 669 d, median 568 d; next call expected 30.6.2027 +- 85 d",
+   "expected_date": "2027-06-30",
+   "window_start": "2027-04-06",
+   "window_end": "2027-09-23",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "600778-2022",
+     "published": "2022-10-31",
+     "title": "Quadrivalent seasonal influenza vaccine 2023-2024 and options (2024-2025, 2025-2026, 2026-2027)",
+     "url": "https://ted.europa.eu/en/notice/-/detail/600778-2022"
+    },
+    {
+     "notice": "84496-2024",
+     "published": "2024-02-09",
+     "title": "Enhanced Seasonal Influenza Vaccine 2024-2025 (2025-2026, 2026-2027)",
+     "url": "https://ted.europa.eu/en/notice/-/detail/84496-2024"
+    },
+    {
+     "notice": "816201-2025",
+     "published": "2025-12-09",
+     "title": "Seasonal Influenza vaccine 2026-2027 (2027-2028)",
+     "url": "https://ted.europa.eu/en/notice/-/detail/816201-2025"
+    }
+   ],
+   "intervals_days": [
+    466,
+    669
+   ],
+   "median_interval_days": 567.5,
+   "past_case_ids": [
+    "cycle-ted-fi-261983-2026"
+   ]
+  },
+  {
+   "flag_id": "cycle-recurring:284081-2025",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Ministry of Social Affairs and Health",
+   "buyer_id": "0244685-8",
+   "buyer_ids": [
+    "0244685-8"
+   ],
+   "what": "Meningococcal group A, C, W-135 and Y conjugate vaccine (Men ACWY) 2026-2027 (2028, 2029)",
+   "signal": {
+    "date": "2025-05-02",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/284081-2025",
+    "title": "Call 284081-2025 of 2.5.2025, the latest of 3 calls for this need (every ~795 d)",
+    "quote": "Meningococcal group A, C, W-135 and Y conjugate vaccine (Men ACWY) 2026-2027 (2028, 2029)",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 24.12.2020, 4.4.2023, 2.5.2025: intervals 831, 759 d, median 795 d; next call expected 6.7.2027 +- 119 d",
+   "expected_date": "2027-07-06",
+   "window_start": "2027-03-09",
+   "window_end": "2027-11-02",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "628504-2020",
+     "published": "2020-12-24",
+     "title": "Meningococcal ACWY Conjugate Vaccine (MenACWY) 2021-2023 (2023-2024, 2024-2025)",
+     "url": "https://ted.europa.eu/en/notice/-/detail/628504-2020"
+    },
+    {
+     "notice": "200354-2023",
+     "published": "2023-04-04",
+     "title": "Meningococcal Group B Vaccine 2024-2025 (2026, 2027)",
+     "url": "https://ted.europa.eu/en/notice/-/detail/200354-2023"
+    },
+    {
+     "notice": "284081-2025",
+     "published": "2025-05-02",
+     "title": "Meningococcal group A, C, W-135 and Y conjugate vaccine (Men ACWY) 2026-2027 (2028, 2029)",
+     "url": "https://ted.europa.eu/en/notice/-/detail/284081-2025"
+    }
+   ],
+   "intervals_days": [
+    831,
+    759
+   ],
+   "median_interval_days": 795.0,
+   "past_case_ids": [
+    "cycle-ted-fi-261983-2026"
+   ]
+  },
+  {
+   "flag_id": "cycle-recurring:786332-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Suomen Erillisverkot Oy",
+   "buyer_id": "1552436-8",
+   "buyer_ids": [
+    "1552436-8"
+   ],
+   "what": "Osallistumishakemus valokaapeliverkon viankorjaus Pohjois-Suomi",
+   "signal": {
+    "date": "2026-11-12",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/786332-2026",
+    "title": "Call 786332-2026 of 12.11.2026, the latest of 3 calls for this need (every ~244 d)",
+    "quote": "Osallistumishakemus valokaapeliverkon viankorjaus Pohjois-Suomi",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 11.7.2025, 22.1.2026, 12.11.2026: intervals 195, 294 d, median 244 d; next call expected 14.7.2027 +- 60 d",
+   "expected_date": "2027-07-14",
+   "window_start": "2027-05-15",
+   "window_end": "2027-09-12",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "455278-2025",
+     "published": "2025-07-11",
+     "title": "Osallistumishakemus valokaapeliverkon viankorjaus",
+     "url": "https://ted.europa.eu/en/notice/-/detail/455278-2025"
+    },
+    {
+     "notice": "47441-2026",
+     "published": "2026-01-22",
+     "title": "Osallistumishakemus valokaapeliverkon viankorjaus",
+     "url": "https://ted.europa.eu/en/notice/-/detail/47441-2026"
+    },
+    {
+     "notice": "786332-2026",
+     "published": "2026-11-12",
+     "title": "Osallistumishakemus valokaapeliverkon viankorjaus Pohjois-Suomi",
+     "url": "https://ted.europa.eu/en/notice/-/detail/786332-2026"
+    }
+   ],
+   "intervals_days": [
+    195,
+    294
+   ],
+   "median_interval_days": 244.5,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:505705-2024",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Lohjan kaupunki",
+   "buyer_id": "1068322-0",
+   "buyer_ids": [
+    "1068322-0"
+   ],
+   "what": "Kivi- ja maa-aineshankinnat vuosille 2025 - 2027",
+   "signal": {
+    "date": "2024-08-22",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/505705-2024",
+    "title": "Call 505705-2024 of 22.8.2024, the latest of 3 calls for this need (every ~1072 d)",
+    "quote": "Kivi- ja maa-aineshankinnat vuosille 2025 - 2027",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 10.10.2018, 9.11.2021, 22.8.2024: intervals 1126, 1017 d, median 1072 d; next call expected 30.7.2027 +- 161 d",
+   "expected_date": "2027-07-30",
+   "window_start": "2027-02-19",
+   "window_end": "2028-01-07",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "440954-2018",
+     "published": "2018-10-10",
+     "title": "Kivi- ja maa-aineshankinnat vuosille 2019-2021",
+     "url": "https://ted.europa.eu/en/notice/-/detail/440954-2018"
+    },
+    {
+     "notice": "570493-2021",
+     "published": "2021-11-09",
+     "title": "Kivi- ja maa-aineshankinnat vuosille 2022 - 2024",
+     "url": "https://ted.europa.eu/en/notice/-/detail/570493-2021"
+    },
+    {
+     "notice": "505705-2024",
+     "published": "2024-08-22",
+     "title": "Kivi- ja maa-aineshankinnat vuosille 2025 - 2027",
+     "url": "https://ted.europa.eu/en/notice/-/detail/505705-2024"
+    }
+   ],
+   "intervals_days": [
+    1126,
+    1017
+   ],
+   "median_interval_days": 1071.5,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:792608-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Finnpilot Pilotage Oy",
+   "buyer_id": "2375854-3",
+   "buyer_ids": [
+    "2375854-3"
+   ],
+   "what": "Navigointi- ja radiolaitteet",
+   "signal": {
+    "date": "2026-11-13",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/792608-2026",
+    "title": "Call 792608-2026 of 13.11.2026, the latest of 3 calls for this need (every ~268 d)",
+    "quote": "Navigointi- ja radiolaitteet",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 27.5.2025, 8.1.2026, 13.11.2026: intervals 226, 309 d, median 268 d; next call expected 8.8.2027 +- 60 d",
+   "expected_date": "2027-08-08",
+   "window_start": "2027-06-09",
+   "window_end": "2027-10-07",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "339642-2025",
+     "published": "2025-05-27",
+     "title": "Navigointi- ja radiolaitteet",
+     "url": "https://ted.europa.eu/en/notice/-/detail/339642-2025"
+    },
+    {
+     "notice": "9100-2026",
+     "published": "2026-01-08",
+     "title": "Navigointi- ja radiolaitteet",
+     "url": "https://ted.europa.eu/en/notice/-/detail/9100-2026"
+    },
+    {
+     "notice": "792608-2026",
+     "published": "2026-11-13",
+     "title": "Navigointi- ja radiolaitteet",
+     "url": "https://ted.europa.eu/en/notice/-/detail/792608-2026"
+    }
+   ],
+   "intervals_days": [
+    226,
+    309
+   ],
+   "median_interval_days": 267.5,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:154704-2025",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Terveyden ja hyvinvoinnin laitos",
+   "buyer_id": "2229500-6",
+   "buyer_ids": [
+    "2229500-6"
+   ],
+   "what": "Lääkkeiden varastointi- ja jakelupalvelut",
+   "signal": {
+    "date": "2025-03-10",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/154704-2025",
+    "title": "Call 154704-2025 of 10.3.2025, the latest of 3 calls for this need (every ~888 d)",
+    "quote": "Lääkkeiden varastointi- ja jakelupalvelut",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 29.4.2020, 21.10.2022, 10.3.2025: intervals 905, 871 d, median 888 d; next call expected 15.8.2027 +- 133 d",
+   "expected_date": "2027-08-15",
+   "window_start": "2027-04-04",
+   "window_end": "2027-12-26",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "199024-2020",
+     "published": "2020-04-29",
+     "title": "Influenssarokotteiden varastointi- ja jakelupalvelu 2020–2022 (2022–2024, 2024–2025)",
+     "url": "https://ted.europa.eu/en/notice/-/detail/199024-2020"
+    },
+    {
+     "notice": "580148-2022",
+     "published": "2022-10-21",
+     "title": "Lääkkeiden varastointi- ja jakelupalvelut",
+     "url": "https://ted.europa.eu/en/notice/-/detail/580148-2022"
+    },
+    {
+     "notice": "154704-2025",
+     "published": "2025-03-10",
+     "title": "Lääkkeiden varastointi- ja jakelupalvelut",
+     "url": "https://ted.europa.eu/en/notice/-/detail/154704-2025"
+    }
+   ],
+   "intervals_days": [
+    905,
+    871
+   ],
+   "median_interval_days": 888.0,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:669989-2025",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Kokkolan kaupunki",
+   "buyer_id": "0179377-8",
+   "buyer_ids": [
+    "0179377-8"
+   ],
+   "what": "Maanrakennuskoneet vuosille 2026-2027",
+   "signal": {
+    "date": "2025-10-13",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/669989-2025",
+    "title": "Call 669989-2025 of 13.10.2025, the latest of 3 calls for this need (every ~716 d)",
+    "quote": "Maanrakennuskoneet vuosille 2026-2027",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 10.11.2021, 13.10.2023, 13.10.2025: intervals 702, 731 d, median 716 d; next call expected 29.9.2027 +- 107 d",
+   "expected_date": "2027-09-29",
+   "window_start": "2027-06-14",
+   "window_end": "2028-01-14",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "574193-2021",
+     "published": "2021-11-10",
+     "title": "Maanrakennuskoneet vuosille 2022-2023",
+     "url": "https://ted.europa.eu/en/notice/-/detail/574193-2021"
+    },
+    {
+     "notice": "622781-2023",
+     "published": "2023-10-13",
+     "title": "Maanrakennuskoneet vuosille 2024-2025",
+     "url": "https://ted.europa.eu/en/notice/-/detail/622781-2023"
+    },
+    {
+     "notice": "669989-2025",
+     "published": "2025-10-13",
+     "title": "Maanrakennuskoneet vuosille 2026-2027",
+     "url": "https://ted.europa.eu/en/notice/-/detail/669989-2025"
+    }
+   ],
+   "intervals_days": [
+    702,
+    731
+   ],
+   "median_interval_days": 716.5,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:710921-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Metsähallitus Metsätalous Oy",
+   "buyer_id": "2752751-5",
+   "buyer_ids": [
+    "2752751-5"
+   ],
+   "what": "Kaivinkonemuokkaus- ja soiden ennallistamispalveluiden hankinta 1.2.2027 alkaviin sopimuksiin",
+   "signal": {
+    "date": "2026-10-14",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/710921-2026",
+    "title": "Call 710921-2026 of 14.10.2026, the latest of 6 calls for this need (every ~364 d)",
+    "quote": "Kaivinkonemuokkaus- ja soiden ennallistamispalveluiden hankinta 1.2.2027 alkaviin sopimuksiin",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 15.12.2021, 13.12.2022, 12.12.2023, 16.12.2024, 15.12.2025, 14.10.2026: intervals 363, 364, 370, 364, 303 d, median 364 d; next call expected 13.10.2027 +- 60 d",
+   "expected_date": "2027-10-13",
+   "window_start": "2027-08-14",
+   "window_end": "2027-12-12",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "640826-2021",
+     "published": "2021-12-15",
+     "title": "Maanmuokkaus-, kunnostusojitus- ja soiden ennallistamispalveluiden hankinta 1.2.2022 alkaviin sopimuksiin",
+     "url": "https://ted.europa.eu/en/notice/-/detail/640826-2021"
+    },
+    {
+     "notice": "692521-2022",
+     "published": "2022-12-13",
+     "title": "Maanmuokkaus-, kunnostusojitus- ja soiden ennallistamispalveluiden hankinta 1.2.2023 alkaviin sopimuksiin",
+     "url": "https://ted.europa.eu/en/notice/-/detail/692521-2022"
+    },
+    {
+     "notice": "753224-2023",
+     "published": "2023-12-12",
+     "title": "Maanmuokkaus-, kunnostusojitus- ja soiden ennallistamispalveluiden hankinta 1.2.2024 alkaviin sopimuksiin",
+     "url": "https://ted.europa.eu/en/notice/-/detail/753224-2023"
+    },
+    {
+     "notice": "767844-2024",
+     "published": "2024-12-16",
+     "title": "Maanmuokkaus-, kunnostusojitus- ja soiden ennallistamispalveluiden hankinta 1.3.2025 alkaviin sopimuksiin",
+     "url": "https://ted.europa.eu/en/notice/-/detail/767844-2024"
+    },
+    {
+     "notice": "831427-2025",
+     "published": "2025-12-15",
+     "title": "Maanmuokkaus-, kunnostusojitus- ja soiden ennallistamispalveluiden hankinta 1.3.2026 alkaviin sopimuksiin",
+     "url": "https://ted.europa.eu/en/notice/-/detail/831427-2025"
+    },
+    {
+     "notice": "710921-2026",
+     "published": "2026-10-14",
+     "title": "Kaivinkonemuokkaus- ja soiden ennallistamispalveluiden hankinta 1.2.2027 alkaviin sopimuksiin",
+     "url": "https://ted.europa.eu/en/notice/-/detail/710921-2026"
+    }
+   ],
+   "intervals_days": [
+    363,
+    364,
+    370,
+    364,
+    303
+   ],
+   "median_interval_days": 364,
+   "past_case_ids": [
+    "cycle-ted-fi-132516-2025"
+   ]
+  },
+  {
+   "flag_id": "cycle-recurring:721785-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Satakunnan hyvinvointialue",
+   "buyer_id": "3221304-3",
+   "buyer_ids": [
+    "3221304-3"
+   ],
+   "what": "Radiofarmasiahankinnat vuodelle 2027",
+   "signal": {
+    "date": "2026-10-19",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/721785-2026",
+    "title": "Call 721785-2026 of 19.10.2026, the latest of 5 calls for this need (every ~368 d)",
+    "quote": "Radiofarmasiahankinnat vuodelle 2027",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 10.10.2022, 9.11.2023, 14.10.2024, 31.10.2025, 19.10.2026: intervals 395, 340, 382, 353 d, median 368 d; next call expected 22.10.2027 +- 60 d",
+   "expected_date": "2027-10-22",
+   "window_start": "2027-08-23",
+   "window_end": "2027-12-21",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "552028-2022",
+     "published": "2022-10-10",
+     "title": "Radiofarmasiahankinnat vuodelle 2023",
+     "url": "https://ted.europa.eu/en/notice/-/detail/552028-2022"
+    },
+    {
+     "notice": "679734-2023",
+     "published": "2023-11-09",
+     "title": "Radiofarmasiahankinnat vuodelle 2024",
+     "url": "https://ted.europa.eu/en/notice/-/detail/679734-2023"
+    },
+    {
+     "notice": "617427-2024",
+     "published": "2024-10-14",
+     "title": "Radiofarmasiahankinnat vuodelle 2025",
+     "url": "https://ted.europa.eu/en/notice/-/detail/617427-2024"
+    },
+    {
+     "notice": "722404-2025",
+     "published": "2025-10-31",
+     "title": "Radiofarmasiahankinnat vuodelle 2026",
+     "url": "https://ted.europa.eu/en/notice/-/detail/722404-2025"
+    },
+    {
+     "notice": "721785-2026",
+     "published": "2026-10-19",
+     "title": "Radiofarmasiahankinnat vuodelle 2027",
+     "url": "https://ted.europa.eu/en/notice/-/detail/721785-2026"
+    }
+   ],
+   "intervals_days": [
+    395,
+    340,
+    382,
+    353
+   ],
+   "median_interval_days": 367.5,
+   "past_case_ids": [
+    "cycle-ted-fi-722404-2025"
+   ]
+  },
+  {
+   "flag_id": "cycle-recurring:631720-2024",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Rauman kaupunki / Aluepalvelut",
+   "buyer_id": "0138780-9",
+   "buyer_ids": [
+    "0138780-9"
+   ],
+   "what": "Kiviainekset vuosille 2025-2027 (2028)",
+   "signal": {
+    "date": "2024-10-18",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/631720-2024",
+    "title": "Call 631720-2024 of 18.10.2024, the latest of 3 calls for this need (every ~1104 d)",
+    "quote": "Kiviainekset vuosille 2025-2027 (2028)",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 2.10.2018, 22.9.2021, 18.10.2024: intervals 1086, 1122 d, median 1104 d; next call expected 27.10.2027 +- 166 d",
+   "expected_date": "2027-10-27",
+   "window_start": "2027-05-14",
+   "window_end": "2028-04-10",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "426368-2018",
+     "published": "2018-10-02",
+     "title": "Kiviainekset vuosille 2019-2021",
+     "url": "https://ted.europa.eu/en/notice/-/detail/426368-2018"
+    },
+    {
+     "notice": "477991-2021",
+     "published": "2021-09-22",
+     "title": "Kiviainekset vuosille 2022 - 2024",
+     "url": "https://ted.europa.eu/en/notice/-/detail/477991-2021"
+    },
+    {
+     "notice": "631720-2024",
+     "published": "2024-10-18",
+     "title": "Kiviainekset vuosille 2025-2027 (2028)",
+     "url": "https://ted.europa.eu/en/notice/-/detail/631720-2024"
+    }
+   ],
+   "intervals_days": [
+    1086,
+    1122
+   ],
+   "median_interval_days": 1104.0,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:786997-2025",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Kouvolan kaupunki",
+   "buyer_id": "0161075-9",
+   "buyer_ids": [
+    "0161075-9"
+   ],
+   "what": "Talonrakentamisen suunnittelun puitesopimuskonsultit v. 2026 + 1 mahdollinen optiovuosi",
+   "signal": {
+    "date": "2025-11-27",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/786997-2025",
+    "title": "Call 786997-2025 of 27.11.2025, the latest of 3 calls for this need (every ~701 d)",
+    "quote": "Talonrakentamisen suunnittelun puitesopimuskonsultit v. 2026 + 1 mahdollinen optiovuosi",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 25.1.2022, 10.11.2023, 27.11.2025: intervals 654, 748 d, median 701 d; next call expected 29.10.2027 +- 105 d",
+   "expected_date": "2027-10-29",
+   "window_start": "2027-07-16",
+   "window_end": "2028-02-11",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "40989-2022",
+     "published": "2022-01-25",
+     "title": "Talonrakentamisen suunnittelun puitesopimuskonsulttien hankinta v.2022-2023",
+     "url": "https://ted.europa.eu/en/notice/-/detail/40989-2022"
+    },
+    {
+     "notice": "685378-2023",
+     "published": "2023-11-10",
+     "title": "Talonrakentamisen suunnittelun puitesopimuskonsultit v. 2024 + 1 mahdollinen optiovuosi",
+     "url": "https://ted.europa.eu/en/notice/-/detail/685378-2023"
+    },
+    {
+     "notice": "786997-2025",
+     "published": "2025-11-27",
+     "title": "Talonrakentamisen suunnittelun puitesopimuskonsultit v. 2026 + 1 mahdollinen optiovuosi",
+     "url": "https://ted.europa.eu/en/notice/-/detail/786997-2025"
+    }
+   ],
+   "intervals_days": [
+    654,
+    748
+   ],
+   "median_interval_days": 701.0,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:750016-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Fincopower Oy",
+   "buyer_id": "0871329-1",
+   "buyer_ids": [
+    "0871329-1"
+   ],
+   "what": "Sähkönjakeluverkon rakentamismateriaalit",
+   "signal": {
+    "date": "2026-10-29",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/750016-2026",
+    "title": "Call 750016-2026 of 29.10.2026, the latest of 3 calls for this need (every ~368 d)",
+    "quote": "Sähkönjakeluverkon rakentamismateriaalit",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 23.10.2024, 30.10.2025, 29.10.2026: intervals 372, 364 d, median 368 d; next call expected 1.11.2027 +- 60 d",
+   "expected_date": "2027-11-01",
+   "window_start": "2027-09-02",
+   "window_end": "2027-12-31",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "642269-2024",
+     "published": "2024-10-23",
+     "title": "Sähkönjakeluverkon rakentamismateriaalit",
+     "url": "https://ted.europa.eu/en/notice/-/detail/642269-2024"
+    },
+    {
+     "notice": "717110-2025",
+     "published": "2025-10-30",
+     "title": "Sähkönjakeluverkon rakentamismateriaalit",
+     "url": "https://ted.europa.eu/en/notice/-/detail/717110-2025"
+    },
+    {
+     "notice": "750016-2026",
+     "published": "2026-10-29",
+     "title": "Sähkönjakeluverkon rakentamismateriaalit",
+     "url": "https://ted.europa.eu/en/notice/-/detail/750016-2026"
+    }
+   ],
+   "intervals_days": [
+    372,
+    364
+   ],
+   "median_interval_days": 368.0,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:664732-2024",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Tampereen Energia Sähköverkko Oy",
+   "buyer_id": "1950681-0",
+   "buyer_ids": [
+    "1950681-0"
+   ],
+   "what": "Tampereen Energia Sähköverkko Oy:n häviö- ja omakäyttösähkön hankinta",
+   "signal": {
+    "date": "2024-10-31",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/664732-2024",
+    "title": "Call 664732-2024 of 31.10.2024, the latest of 3 calls for this need (every ~1104 d)",
+    "quote": "Tampereen Energia Sähköverkko Oy:n häviö- ja omakäyttösähkön hankinta",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 16.10.2018, 9.11.2021, 31.10.2024: intervals 1120, 1087 d, median 1104 d; next call expected 9.11.2027 +- 166 d",
+   "expected_date": "2027-11-09",
+   "window_start": "2027-05-27",
+   "window_end": "2028-04-23",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "452815-2018",
+     "published": "2018-10-16",
+     "title": "Tampereen Sähköverkko Oy:n häviö- ja omakäyttösähkön hankinta",
+     "url": "https://ted.europa.eu/en/notice/-/detail/452815-2018"
+    },
+    {
+     "notice": "572474-2021",
+     "published": "2021-11-09",
+     "title": "Tampereen Sähköverkko Oy:n häviö- ja omakäyttösähkön hankinta",
+     "url": "https://ted.europa.eu/en/notice/-/detail/572474-2021"
+    },
+    {
+     "notice": "664732-2024",
+     "published": "2024-10-31",
+     "title": "Tampereen Energia Sähköverkko Oy:n häviö- ja omakäyttösähkön hankinta",
+     "url": "https://ted.europa.eu/en/notice/-/detail/664732-2024"
+    }
+   ],
+   "intervals_days": [
+    1120,
+    1087
+   ],
+   "median_interval_days": 1103.5,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:773226-2025",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Iisalmen kaupunki",
+   "buyer_id": "9086071-6",
+   "buyer_ids": [
+    "9086071-6"
+   ],
+   "what": "Kiviaines- ja hiekoitussepelimateriaalien hankinta kunnallistekniikan rakentamiseen ja kunnossapitoon",
+   "signal": {
+    "date": "2025-11-21",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/773226-2025",
+    "title": "Call 773226-2025 of 21.11.2025, the latest of 3 calls for this need (every ~732 d)",
+    "quote": "Kiviaines- ja hiekoitussepelimateriaalien hankinta kunnallistekniikan rakentamiseen ja kunnossapitoon",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 17.11.2021, 22.11.2023, 21.11.2025: intervals 735, 730 d, median 732 d; next call expected 23.11.2027 +- 110 d",
+   "expected_date": "2027-11-23",
+   "window_start": "2027-08-05",
+   "window_end": "2028-03-12",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "586282-2021",
+     "published": "2021-11-17",
+     "title": "Kiviaines- ja hiekoitussepelimateriaalien hankinta kunnallistekniikan rakentamiseen ja kunnossapitoon",
+     "url": "https://ted.europa.eu/en/notice/-/detail/586282-2021"
+    },
+    {
+     "notice": "709895-2023",
+     "published": "2023-11-22",
+     "title": "Kiviaines- ja hiekoitussepelimateriaalien hankintakunnallistekniikan rakentamiseen ja kunnossapitoon ajalle1.1.2024 – 31.12.2025 (+optio ajalle 1.1.2026 –31.12.2026)",
+     "url": "https://ted.europa.eu/en/notice/-/detail/709895-2023"
+    },
+    {
+     "notice": "773226-2025",
+     "published": "2025-11-21",
+     "title": "Kiviaines- ja hiekoitussepelimateriaalien hankinta kunnallistekniikan rakentamiseen ja kunnossapitoon",
+     "url": "https://ted.europa.eu/en/notice/-/detail/773226-2025"
+    }
+   ],
+   "intervals_days": [
+    735,
+    730
+   ],
+   "median_interval_days": 732.5,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:775326-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Finavia Oyj",
+   "buyer_id": "2302570-2",
+   "buyer_ids": [
+    "2302570-2"
+   ],
+   "what": "FINAVIA OYJ: Helsinki Airport Asfalttiurakka 2027",
+   "signal": {
+    "date": "2026-11-09",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/775326-2026",
+    "title": "Call 775326-2026 of 9.11.2026, the latest of 3 calls for this need (every ~380 d)",
+    "quote": "FINAVIA OYJ: Helsinki Airport Asfalttiurakka 2027",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 9.10.2024, 12.1.2026, 9.11.2026: intervals 460, 301 d, median 380 d; next call expected 24.11.2027 +- 60 d",
+   "expected_date": "2027-11-24",
+   "window_start": "2027-09-25",
+   "window_end": "2028-01-23",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "608569-2024",
+     "published": "2024-10-09",
+     "title": "Finavia A-CDM Solution for Helsinki Airport",
+     "url": "https://ted.europa.eu/en/notice/-/detail/608569-2024"
+    },
+    {
+     "notice": "17798-2026",
+     "published": "2026-01-12",
+     "title": "FINAVIA OYJ: Helsinki Airport Asfalttiurakka 2026",
+     "url": "https://ted.europa.eu/en/notice/-/detail/17798-2026"
+    },
+    {
+     "notice": "775326-2026",
+     "published": "2026-11-09",
+     "title": "FINAVIA OYJ: Helsinki Airport Asfalttiurakka 2027",
+     "url": "https://ted.europa.eu/en/notice/-/detail/775326-2026"
+    }
+   ],
+   "intervals_days": [
+    460,
+    301
+   ],
+   "median_interval_days": 380.5,
+   "past_case_ids": [
+    "cycle-ted-fi-384536-2024"
+   ]
+  },
+  {
+   "flag_id": "cycle-recurring:565624-2024",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Veikkaus Oy",
+   "buyer_id": "2765220-1",
+   "buyer_ids": [
+    "2765220-1"
+   ],
+   "what": "Ohjelmistokehitys ja tekninen konsultointi -puitejärjestely",
+   "signal": {
+    "date": "2024-09-20",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/565624-2024",
+    "title": "Call 565624-2024 of 20.9.2024, the latest of 3 calls for this need (every ~1162 d)",
+    "quote": "Ohjelmistokehitys ja tekninen konsultointi -puitejärjestely",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 12.5.2018, 4.12.2020, 20.9.2024: intervals 937, 1386 d, median 1162 d; next call expected 26.11.2027 +- 174 d",
+   "expected_date": "2027-11-26",
+   "window_start": "2027-06-05",
+   "window_end": "2028-05-18",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "203607-2018",
+     "published": "2018-05-12",
+     "title": "Ohjelmistokehitys ja tekninen konsultointi",
+     "url": "https://ted.europa.eu/en/notice/-/detail/203607-2018"
+    },
+    {
+     "notice": "584293-2020",
+     "published": "2020-12-04",
+     "title": "ICT Ohjelmistokehitys ja tekninen konsultointi — puitejärjestely",
+     "url": "https://ted.europa.eu/en/notice/-/detail/584293-2020"
+    },
+    {
+     "notice": "565624-2024",
+     "published": "2024-09-20",
+     "title": "Ohjelmistokehitys ja tekninen konsultointi -puitejärjestely",
+     "url": "https://ted.europa.eu/en/notice/-/detail/565624-2024"
+    }
+   ],
+   "intervals_days": [
+    937,
+    1386
+   ],
+   "median_interval_days": 1161.5,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:169178-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Raision kaupunki",
+   "buyer_id": "0204428-5",
+   "buyer_ids": [
+    "0204428-5"
+   ],
+   "what": "Raisionlahden koulu, uudisrakennus",
+   "signal": {
+    "date": "2026-03-11",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/169178-2026",
+    "title": "Call 169178-2026 of 11.3.2026, the latest of 3 calls for this need (every ~634 d)",
+    "quote": "Raisionlahden koulu, uudisrakennus",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 19.9.2022, 12.8.2024, 11.3.2026: intervals 693, 576 d, median 634 d; next call expected 5.12.2027 +- 95 d",
+   "expected_date": "2027-12-05",
+   "window_start": "2027-09-01",
+   "window_end": "2028-03-09",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "508263-2022",
+     "published": "2022-09-19",
+     "title": "Tiedonpuiston koulu, uudisrakennus",
+     "url": "https://ted.europa.eu/en/notice/-/detail/508263-2022"
+    },
+    {
+     "notice": "484484-2024",
+     "published": "2024-08-12",
+     "title": "Myllypellon koulu, uudisrakennus",
+     "url": "https://ted.europa.eu/en/notice/-/detail/484484-2024"
+    },
+    {
+     "notice": "169178-2026",
+     "published": "2026-03-11",
+     "title": "Raisionlahden koulu, uudisrakennus",
+     "url": "https://ted.europa.eu/en/notice/-/detail/169178-2026"
+    }
+   ],
+   "intervals_days": [
+    693,
+    576
+   ],
+   "median_interval_days": 634.5,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:353916-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Finavia Oyj",
+   "buyer_id": "2302570-2",
+   "buyer_ids": [
+    "2302570-2"
+   ],
+   "what": "Finavia Oyj: Taksiliikennepalvelut Helsinki-Vantaan lentoasemalla 2027",
+   "signal": {
+    "date": "2026-05-26",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/353916-2026",
+    "title": "Call 353916-2026 of 26.5.2026, the latest of 6 calls for this need (every ~562 d)",
+    "quote": "Finavia Oyj: Taksiliikennepalvelut Helsinki-Vantaan lentoasemalla 2027",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 14.4.2018, 28.10.2019, 5.5.2021, 7.10.2022, 28.6.2024, 26.5.2026: intervals 562, 555, 520, 630, 697 d, median 562 d; next call expected 9.12.2027 +- 84 d",
+   "expected_date": "2027-12-09",
+   "window_start": "2027-09-16",
+   "window_end": "2028-03-02",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "163001-2018",
+     "published": "2018-04-14",
+     "title": "Helsinki-Vantaan lentoaseman taksiliikennepalvelut",
+     "url": "https://ted.europa.eu/en/notice/-/detail/163001-2018"
+    },
+    {
+     "notice": "508786-2019",
+     "published": "2019-10-28",
+     "title": "Viemärihuoltotyöt Helsinki-Vantaan lentoasemalla",
+     "url": "https://ted.europa.eu/en/notice/-/detail/508786-2019"
+    },
+    {
+     "notice": "226600-2021",
+     "published": "2021-05-05",
+     "title": "Finavia Oyj: Taksiliikennepalvelut Helsinki-Vantaan lentoasemalla",
+     "url": "https://ted.europa.eu/en/notice/-/detail/226600-2021"
+    },
+    {
+     "notice": "550791-2022",
+     "published": "2022-10-07",
+     "title": "FINAVIA OYJ: Helsinki-Vantaan lentoaseman rakennusteknisten töiden puitejärjestely",
+     "url": "https://ted.europa.eu/en/notice/-/detail/550791-2022"
+    },
+    {
+     "notice": "384536-2024",
+     "published": "2024-06-28",
+     "title": "Finavia Oyj:n kilpailutus ARFF Pelastusajoneuvo Helsinki-Vantaan lentoasemalle.",
+     "url": "https://ted.europa.eu/en/notice/-/detail/384536-2024"
+    },
+    {
+     "notice": "353916-2026",
+     "published": "2026-05-26",
+     "title": "Finavia Oyj: Taksiliikennepalvelut Helsinki-Vantaan lentoasemalla 2027",
+     "url": "https://ted.europa.eu/en/notice/-/detail/353916-2026"
+    }
+   ],
+   "intervals_days": [
+    562,
+    555,
+    520,
+    630,
+    697
+   ],
+   "median_interval_days": 562,
+   "past_case_ids": [
+    "cycle-ted-fi-384536-2024"
+   ]
+  },
+  {
+   "flag_id": "cycle-recurring:225306-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Etelä-Karjalan Jätehuolto Oy",
+   "buyer_id": "1056645-4",
+   "buyer_ids": [
+    "1056645-4"
+   ],
+   "what": "Biokaasun kuljetuskonttien vuokraus ja leasing palvelu",
+   "signal": {
+    "date": "2026-04-01",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/225306-2026",
+    "title": "Call 225306-2026 of 1.4.2026, the latest of 4 calls for this need (every ~655 d)",
+    "quote": "Biokaasun kuljetuskonttien vuokraus ja leasing palvelu",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 25.6.2020, 11.4.2022, 28.6.2024, 1.4.2026: intervals 655, 809, 642 d, median 655 d; next call expected 16.1.2028 +- 98 d",
+   "expected_date": "2028-01-16",
+   "window_start": "2027-10-10",
+   "window_end": "2028-04-23",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "296489-2020",
+     "published": "2020-06-25",
+     "title": "Biokaasun kuljetuskonttien vuokraus, leasing-palvelu",
+     "url": "https://ted.europa.eu/en/notice/-/detail/296489-2020"
+    },
+    {
+     "notice": "189626-2022",
+     "published": "2022-04-11",
+     "title": "Biokaasun kuljetuskonttien vuokraus leasing palvelu 2022-2032",
+     "url": "https://ted.europa.eu/en/notice/-/detail/189626-2022"
+    },
+    {
+     "notice": "385855-2024",
+     "published": "2024-06-28",
+     "title": "Biokaasun kuljetuskonttien vuokraus ja leasing palvelu",
+     "url": "https://ted.europa.eu/en/notice/-/detail/385855-2024"
+    },
+    {
+     "notice": "225306-2026",
+     "published": "2026-04-01",
+     "title": "Biokaasun kuljetuskonttien vuokraus ja leasing palvelu",
+     "url": "https://ted.europa.eu/en/notice/-/detail/225306-2026"
+    }
+   ],
+   "intervals_days": [
+    655,
+    809,
+    642
+   ],
+   "median_interval_days": 655,
+   "past_case_ids": [
+    "cycle-ted-fi-225306-2026"
+   ]
+  },
+  {
+   "flag_id": "cycle-recurring:12107-2025",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Lahden kaupunki",
+   "buyer_id": "0149669-3",
+   "buyer_ids": [
+    "0149669-3"
+   ],
+   "what": "Lahden kaupungin katutilan päällystys- ja kivityöt vuosille 2025–2028",
+   "signal": {
+    "date": "2025-01-09",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/12107-2025",
+    "title": "Call 12107-2025 of 9.1.2025, the latest of 3 calls for this need (every ~1107 d)",
+    "quote": "Lahden kaupungin katutilan päällystys- ja kivityöt vuosille 2025–2028",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 18.12.2018, 21.1.2022, 9.1.2025: intervals 1130, 1084 d, median 1107 d; next call expected 21.1.2028 +- 166 d",
+   "expected_date": "2028-01-21",
+   "window_start": "2027-08-08",
+   "window_end": "2028-07-05",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "554064-2018",
+     "published": "2018-12-18",
+     "title": "Lahden kaupungin katutilan päällystys- ja kivityöt vuosille 2019-2021",
+     "url": "https://ted.europa.eu/en/notice/-/detail/554064-2018"
+    },
+    {
+     "notice": "31158-2022",
+     "published": "2022-01-21",
+     "title": "Lahden kaupungin katutilan päällystys- ja kivityöt vuosille 2022 - 2024",
+     "url": "https://ted.europa.eu/en/notice/-/detail/31158-2022"
+    },
+    {
+     "notice": "12107-2025",
+     "published": "2025-01-09",
+     "title": "Lahden kaupungin katutilan päällystys- ja kivityöt vuosille 2025–2028",
+     "url": "https://ted.europa.eu/en/notice/-/detail/12107-2025"
+    }
+   ],
+   "intervals_days": [
+    1130,
+    1084
+   ],
+   "median_interval_days": 1107.0,
+   "past_case_ids": [
+    "cycle-ted-fi-623078-2022"
+   ]
+  },
+  {
+   "flag_id": "cycle-recurring:309274-2025",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Ålands landskapsregering",
+   "buyer_id": "0145076-7",
+   "buyer_ids": [
+    "0145076-7"
+   ],
+   "what": "Färjetrafik Åva-Jurmo 2025 - 2030 (2031)",
+   "signal": {
+    "date": "2025-05-14",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/309274-2025",
+    "title": "Call 309274-2025 of 14.5.2025, the latest of 3 calls for this need (every ~1032 d)",
+    "quote": "Färjetrafik Åva-Jurmo 2025 - 2030 (2031)",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 19.9.2019, 7.10.2022, 14.5.2025: intervals 1114, 950 d, median 1032 d; next call expected 11.3.2028 +- 155 d",
+   "expected_date": "2028-03-11",
+   "window_start": "2027-10-08",
+   "window_end": "2028-08-13",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "441081-2019",
+     "published": "2019-09-19",
+     "title": "Färjetrafik Åva-Osnäs 2020-2022",
+     "url": "https://ted.europa.eu/en/notice/-/detail/441081-2019"
+    },
+    {
+     "notice": "549196-2022",
+     "published": "2022-10-07",
+     "title": "Färjetrafik Åva-Osnäs 2023-2025+option 2026 och 2027",
+     "url": "https://ted.europa.eu/en/notice/-/detail/549196-2022"
+    },
+    {
+     "notice": "309274-2025",
+     "published": "2025-05-14",
+     "title": "Färjetrafik Åva-Jurmo 2025 - 2030 (2031)",
+     "url": "https://ted.europa.eu/en/notice/-/detail/309274-2025"
+    }
+   ],
+   "intervals_days": [
+    1114,
+    950
+   ],
+   "median_interval_days": 1032.0,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:146523-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Kuntien Hankintapalvelut KuHa Oy",
+   "buyer_id": "0205717-4",
+   "buyer_ids": [
+    "0205717-4",
+    "2397232-0"
+   ],
+   "what": "Nokian kaupungin kone- ja kuljetuspalvelut",
+   "signal": {
+    "date": "2026-03-03",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/146523-2026",
+    "title": "Call 146523-2026 of 3.3.2026, the latest of 3 calls for this need (every ~744 d)",
+    "quote": "Nokian kaupungin kone- ja kuljetuspalvelut",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 4.2.2022, 2.8.2024, 3.3.2026: intervals 910, 578 d, median 744 d; next call expected 16.3.2028 +- 112 d",
+   "expected_date": "2028-03-16",
+   "window_start": "2027-11-25",
+   "window_end": "2028-07-06",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "62676-2022",
+     "published": "2022-02-04",
+     "title": "Kone- ja kuljetuspalvelut",
+     "url": "https://ted.europa.eu/en/notice/-/detail/62676-2022"
+    },
+    {
+     "notice": "466494-2024",
+     "published": "2024-08-02",
+     "title": "Kone- ja kuljetuspalvelut",
+     "url": "https://ted.europa.eu/en/notice/-/detail/466494-2024"
+    },
+    {
+     "notice": "146523-2026",
+     "published": "2026-03-03",
+     "title": "Nokian kaupungin kone- ja kuljetuspalvelut",
+     "url": "https://ted.europa.eu/en/notice/-/detail/146523-2026"
+    }
+   ],
+   "intervals_days": [
+    910,
+    578
+   ],
+   "median_interval_days": 744.0,
+   "past_case_ids": [
+    "cycle-ted-fi-71260-2026"
+   ]
+  },
+  {
+   "flag_id": "cycle-recurring:170650-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Raision kaupunki",
+   "buyer_id": "0204428-5",
+   "buyer_ids": [
+    "0204428-5"
+   ],
+   "what": "Raisionlahden koulu, rakennuttamis- ja valvontatehtävät",
+   "signal": {
+    "date": "2026-03-11",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/170650-2026",
+    "title": "Call 170650-2026 of 11.3.2026, the latest of 3 calls for this need (every ~752 d)",
+    "quote": "Raisionlahden koulu, rakennuttamis- ja valvontatehtävät",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 28.1.2022, 12.8.2024, 11.3.2026: intervals 927, 576 d, median 752 d; next call expected 1.4.2028 +- 113 d",
+   "expected_date": "2028-04-01",
+   "window_start": "2027-12-10",
+   "window_end": "2028-07-23",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "48230-2022",
+     "published": "2022-01-28",
+     "title": "Tiedonpuiston koulu, Rakennuttamis- ja valvontatehtävät",
+     "url": "https://ted.europa.eu/en/notice/-/detail/48230-2022"
+    },
+    {
+     "notice": "485021-2024",
+     "published": "2024-08-12",
+     "title": "Myllypellon koulu, rakennuttamis- ja valvontatehtävät",
+     "url": "https://ted.europa.eu/en/notice/-/detail/485021-2024"
+    },
+    {
+     "notice": "170650-2026",
+     "published": "2026-03-11",
+     "title": "Raisionlahden koulu, rakennuttamis- ja valvontatehtävät",
+     "url": "https://ted.europa.eu/en/notice/-/detail/170650-2026"
+    }
+   ],
+   "intervals_days": [
+    927,
+    576
+   ],
+   "median_interval_days": 751.5,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:230315-2025",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Muuramen kunta",
+   "buyer_id": "0176699-9",
+   "buyer_ids": [
+    "0176699-9"
+   ],
+   "what": "Muuramen perusopetuksen oppilaskuljetukset lukuvuodelle 2025/2026 ja optiot 2026/2027 ja 2027/2028",
+   "signal": {
+    "date": "2025-04-09",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/230315-2025",
+    "title": "Call 230315-2025 of 9.4.2025, the latest of 3 calls for this need (every ~1092 d)",
+    "quote": "Muuramen perusopetuksen oppilaskuljetukset lukuvuodelle 2025/2026 ja optiot 2026/2027 ja 2027/2028",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 16.4.2019, 11.5.2022, 9.4.2025: intervals 1121, 1064 d, median 1092 d; next call expected 5.4.2028 +- 164 d",
+   "expected_date": "2028-04-05",
+   "window_start": "2027-10-24",
+   "window_end": "2028-09-16",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "178663-2019",
+     "published": "2019-04-16",
+     "title": "Muuramen perusopetuksen oppilaskuljetukset lukukaudelle 2019/2020 ja optiot 2020/2021 ja optiot 2021/2022",
+     "url": "https://ted.europa.eu/en/notice/-/detail/178663-2019"
+    },
+    {
+     "notice": "250752-2022",
+     "published": "2022-05-11",
+     "title": "Muuramen perusopetuksen oppilaskuljetukset lukukaudelle 2022/2023 ja optiot 2023/2024 ja optiot 2024/2025",
+     "url": "https://ted.europa.eu/en/notice/-/detail/250752-2022"
+    },
+    {
+     "notice": "230315-2025",
+     "published": "2025-04-09",
+     "title": "Muuramen perusopetuksen oppilaskuljetukset lukuvuodelle 2025/2026 ja optiot 2026/2027 ja 2027/2028",
+     "url": "https://ted.europa.eu/en/notice/-/detail/230315-2025"
+    }
+   ],
+   "intervals_days": [
+    1121,
+    1064
+   ],
+   "median_interval_days": 1092.5,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:288416-2025",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Raision kaupunki",
+   "buyer_id": "0204428-5",
+   "buyer_ids": [
+    "0204428-5"
+   ],
+   "what": "Talvihoidon alueurakka 2025-2028 + optio",
+   "signal": {
+    "date": "2025-05-06",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/288416-2025",
+    "title": "Call 288416-2025 of 6.5.2025, the latest of 3 calls for this need (every ~1087 d)",
+    "quote": "Talvihoidon alueurakka 2025-2028 + optio",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 24.5.2019, 21.6.2022, 6.5.2025: intervals 1124, 1050 d, median 1087 d; next call expected 27.4.2028 +- 163 d",
+   "expected_date": "2028-04-27",
+   "window_start": "2027-11-16",
+   "window_end": "2028-10-07",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "242530-2019",
+     "published": "2019-05-24",
+     "title": "Talvihoidon alueurakka 2019–2022 + optio 2 vuotta",
+     "url": "https://ted.europa.eu/en/notice/-/detail/242530-2019"
+    },
+    {
+     "notice": "333113-2022",
+     "published": "2022-06-21",
+     "title": "Talvihoidon alueurakka 2022 - 2025 + optio",
+     "url": "https://ted.europa.eu/en/notice/-/detail/333113-2022"
+    },
+    {
+     "notice": "288416-2025",
+     "published": "2025-05-06",
+     "title": "Talvihoidon alueurakka 2025-2028 + optio",
+     "url": "https://ted.europa.eu/en/notice/-/detail/288416-2025"
+    }
+   ],
+   "intervals_days": [
+    1124,
+    1050
+   ],
+   "median_interval_days": 1087.0,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:250987-2025",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Kiinteistö Oy Kummatti",
+   "buyer_id": "0682381-7",
+   "buyer_ids": [
+    "0682381-7"
+   ],
+   "what": "Siivouspalvelut ajalle 1.6.2025 - 31.5.2028",
+   "signal": {
+    "date": "2025-04-17",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/250987-2025",
+    "title": "Call 250987-2025 of 17.4.2025, the latest of 3 calls for this need (every ~1120 d)",
+    "quote": "Siivouspalvelut ajalle 1.6.2025 - 31.5.2028",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 28.2.2019, 14.3.2022, 17.4.2025: intervals 1110, 1130 d, median 1120 d; next call expected 11.5.2028 +- 168 d",
+   "expected_date": "2028-05-11",
+   "window_start": "2027-11-25",
+   "window_end": "2028-10-26",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "95619-2019",
+     "published": "2019-02-28",
+     "title": "Siivouspalvelut ajalle 1.6.2019–31.5.2022",
+     "url": "https://ted.europa.eu/en/notice/-/detail/95619-2019"
+    },
+    {
+     "notice": "132965-2022",
+     "published": "2022-03-14",
+     "title": "Siivouspalvelut ajalle 1.6.2022 - 31.5.2025",
+     "url": "https://ted.europa.eu/en/notice/-/detail/132965-2022"
+    },
+    {
+     "notice": "250987-2025",
+     "published": "2025-04-17",
+     "title": "Siivouspalvelut ajalle 1.6.2025 - 31.5.2028",
+     "url": "https://ted.europa.eu/en/notice/-/detail/250987-2025"
+    }
+   ],
+   "intervals_days": [
+    1110,
+    1130
+   ],
+   "median_interval_days": 1120.0,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:71260-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Kuntien Hankintapalvelut KuHa Oy",
+   "buyer_id": "2397232-0",
+   "buyer_ids": [
+    "2397232-0"
+   ],
+   "what": "Huolto- ja korjauspalvelu",
+   "signal": {
+    "date": "2026-01-30",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/71260-2026",
+    "title": "Call 71260-2026 of 30.1.2026, the latest of 4 calls for this need (every ~841 d)",
+    "quote": "Huolto- ja korjauspalvelu",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 27.9.2018, 15.1.2021, 9.11.2023, 30.1.2026: intervals 841, 1028, 813 d, median 841 d; next call expected 20.5.2028 +- 126 d",
+   "expected_date": "2028-05-20",
+   "window_start": "2028-01-15",
+   "window_end": "2028-09-23",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "420252-2018",
+     "published": "2018-09-27",
+     "title": "Ammattikeittiölaitteiden korjaus- ja huoltopalvelut",
+     "url": "https://ted.europa.eu/en/notice/-/detail/420252-2018"
+    },
+    {
+     "notice": "18264-2021",
+     "published": "2021-01-15",
+     "title": "Huolto- ja korjauspalvelut",
+     "url": "https://ted.europa.eu/en/notice/-/detail/18264-2021"
+    },
+    {
+     "notice": "679931-2023",
+     "published": "2023-11-09",
+     "title": "Ammattikeittiölaitteiden huolto- ja korjauspalvelu",
+     "url": "https://ted.europa.eu/en/notice/-/detail/679931-2023"
+    },
+    {
+     "notice": "71260-2026",
+     "published": "2026-01-30",
+     "title": "Huolto- ja korjauspalvelu",
+     "url": "https://ted.europa.eu/en/notice/-/detail/71260-2026"
+    }
+   ],
+   "intervals_days": [
+    841,
+    1028,
+    813
+   ],
+   "median_interval_days": 841,
+   "past_case_ids": [
+    "cycle-ted-fi-71260-2026"
+   ]
+  },
+  {
+   "flag_id": "cycle-recurring:33879-2025",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Kuusamon kaupunki",
+   "buyer_id": "0186418-5",
+   "buyer_ids": [
+    "0186418-5"
+   ],
+   "what": "Jätteen kuormaaminen ja kuljettaminen Kuusamon jäteasemilta Oulun vastaanottopisteisiin",
+   "signal": {
+    "date": "2025-01-17",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/33879-2025",
+    "title": "Call 33879-2025 of 17.1.2025, the latest of 3 calls for this need (every ~1236 d)",
+    "quote": "Jätteen kuormaaminen ja kuljettaminen Kuusamon jäteasemilta Oulun vastaanottopisteisiin",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 13.4.2018, 25.2.2022, 17.1.2025: intervals 1414, 1057 d, median 1236 d; next call expected 6.6.2028 +- 185 d",
+   "expected_date": "2028-06-06",
+   "window_start": "2027-12-04",
+   "window_end": "2028-12-08",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "159914-2018",
+     "published": "2018-04-13",
+     "title": "Polttokelpoisen jätteen kuormaaminen ja kuljettaminen Kuusamon jäteasemalta Oulun Energian ekovoimalaitokselle",
+     "url": "https://ted.europa.eu/en/notice/-/detail/159914-2018"
+    },
+    {
+     "notice": "102634-2022",
+     "published": "2022-02-25",
+     "title": "Jätteen kuormaaminen ja kuljettaminen Kuusamon jäteasemalta Oulun vastaanottopisteisiin",
+     "url": "https://ted.europa.eu/en/notice/-/detail/102634-2022"
+    },
+    {
+     "notice": "33879-2025",
+     "published": "2025-01-17",
+     "title": "Jätteen kuormaaminen ja kuljettaminen Kuusamon jäteasemilta Oulun vastaanottopisteisiin",
+     "url": "https://ted.europa.eu/en/notice/-/detail/33879-2025"
+    }
+   ],
+   "intervals_days": [
+    1414,
+    1057
+   ],
+   "median_interval_days": 1235.5,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:591119-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Suomenlinnan Liikenne Oy",
+   "buyer_id": "0114482-3",
+   "buyer_ids": [
+    "0114482-3"
+   ],
+   "what": "Kruunuvuorenrannan alusliikenteen operointi talvikaudelle 1.11.2026 - 31.3.2027",
+   "signal": {
+    "date": "2026-08-27",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/591119-2026",
+    "title": "Call 591119-2026 of 27.8.2026, the latest of 3 calls for this need (every ~662 d)",
+    "quote": "Kruunuvuorenrannan alusliikenteen operointi talvikaudelle 1.11.2026 - 31.3.2027",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 10.1.2023, 8.7.2024, 27.8.2026: intervals 545, 780 d, median 662 d; next call expected 19.6.2028 +- 99 d",
+   "expected_date": "2028-06-19",
+   "window_start": "2028-03-12",
+   "window_end": "2028-09-26",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "14883-2023",
+     "published": "2023-01-10",
+     "title": "Suomenlinnan lauttaliikenteen ja Kruunuvuorenrannan alusliikenteen operointi",
+     "url": "https://ted.europa.eu/en/notice/-/detail/14883-2023"
+    },
+    {
+     "notice": "404647-2024",
+     "published": "2024-07-08",
+     "title": "Kruunuvuorenrannan alusliikenteen operointi",
+     "url": "https://ted.europa.eu/en/notice/-/detail/404647-2024"
+    },
+    {
+     "notice": "591119-2026",
+     "published": "2026-08-27",
+     "title": "Kruunuvuorenrannan alusliikenteen operointi talvikaudelle 1.11.2026 - 31.3.2027",
+     "url": "https://ted.europa.eu/en/notice/-/detail/591119-2026"
+    }
+   ],
+   "intervals_days": [
+    545,
+    780
+   ],
+   "median_interval_days": 662.5,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:261983-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Ministry of Social Affairs and Health",
+   "buyer_id": "0244685-8",
+   "buyer_ids": [
+    "0244685-8"
+   ],
+   "what": "Measles, mumps and rubella (MMR) vaccine 2027-2028 (2029, 2030)",
+   "signal": {
+    "date": "2026-04-16",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/261983-2026",
+    "title": "Call 261983-2026 of 16.4.2026, the latest of 4 calls for this need (every ~797 d)",
+    "quote": "Measles, mumps and rubella (MMR) vaccine 2027-2028 (2029, 2030)",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 12.11.2019, 10.11.2021, 9.2.2024, 16.4.2026: intervals 729, 821, 797 d, median 797 d; next call expected 21.6.2028 +- 120 d",
+   "expected_date": "2028-06-21",
+   "window_start": "2028-02-22",
+   "window_end": "2028-10-19",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "534380-2019",
+     "published": "2019-11-12",
+     "title": "Measles, Mumps, Rubella and Varicella (MMRV) combination Vaccine 2020-2021",
+     "url": "https://ted.europa.eu/en/notice/-/detail/534380-2019"
+    },
+    {
+     "notice": "573357-2021",
+     "published": "2021-11-10",
+     "title": "Measles, Mumps, Rubella (MMR) Vaccine 2023-2025 (2025-2026, 2026-2027)",
+     "url": "https://ted.europa.eu/en/notice/-/detail/573357-2021"
+    },
+    {
+     "notice": "86392-2024",
+     "published": "2024-02-09",
+     "title": "Measles, Mumps, Rubella and Varicella (MMRV) combination Vaccine 2024-2026 and (2026-2027, 2027-2028)",
+     "url": "https://ted.europa.eu/en/notice/-/detail/86392-2024"
+    },
+    {
+     "notice": "261983-2026",
+     "published": "2026-04-16",
+     "title": "Measles, mumps and rubella (MMR) vaccine 2027-2028 (2029, 2030)",
+     "url": "https://ted.europa.eu/en/notice/-/detail/261983-2026"
+    }
+   ],
+   "intervals_days": [
+    729,
+    821,
+    797
+   ],
+   "median_interval_days": 797,
+   "past_case_ids": [
+    "cycle-ted-fi-261983-2026"
+   ]
+  },
+  {
+   "flag_id": "cycle-recurring:102490-2025",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Siikalatvan kunta",
+   "buyer_id": "0189019-9",
+   "buyer_ids": [
+    "0189019-9"
+   ],
+   "what": "Siikalatvan kunnan kiinteistöjen ulkoalueiden hoito",
+   "signal": {
+    "date": "2025-02-14",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/102490-2025",
+    "title": "Call 102490-2025 of 14.2.2025, the latest of 3 calls for this need (every ~1275 d)",
+    "quote": "Siikalatvan kunnan kiinteistöjen ulkoalueiden hoito",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 21.2.2018, 15.2.2021, 14.2.2025: intervals 1090, 1460 d, median 1275 d; next call expected 12.8.2028 +- 191 d",
+   "expected_date": "2028-08-12",
+   "window_start": "2028-02-03",
+   "window_end": "2029-02-19",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "78558-2018",
+     "published": "2018-02-21",
+     "title": "Kunnan kiinteistöjen ulkoalueiden hoito",
+     "url": "https://ted.europa.eu/en/notice/-/detail/78558-2018"
+    },
+    {
+     "notice": "77325-2021",
+     "published": "2021-02-15",
+     "title": "Kunnan kiinteistöjen ulkoalueiden hoito",
+     "url": "https://ted.europa.eu/en/notice/-/detail/77325-2021"
+    },
+    {
+     "notice": "102490-2025",
+     "published": "2025-02-14",
+     "title": "Siikalatvan kunnan kiinteistöjen ulkoalueiden hoito",
+     "url": "https://ted.europa.eu/en/notice/-/detail/102490-2025"
+    }
+   ],
+   "intervals_days": [
+    1090,
+    1460
+   ],
+   "median_interval_days": 1275.0,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:640852-2025",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Virtain kaupunki",
+   "buyer_id": "0206333-9",
+   "buyer_ids": [
+    "0206333-9"
+   ],
+   "what": "Kone- ja kuljetuspalveluiden hankinta Virrat",
+   "signal": {
+    "date": "2025-10-01",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/640852-2025",
+    "title": "Call 640852-2025 of 1.10.2025, the latest of 3 calls for this need (every ~1078 d)",
+    "quote": "Kone- ja kuljetuspalveluiden hankinta Virrat",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 6.11.2019, 31.10.2022, 1.10.2025: intervals 1090, 1066 d, median 1078 d; next call expected 13.9.2028 +- 162 d",
+   "expected_date": "2028-09-13",
+   "window_start": "2028-04-04",
+   "window_end": "2029-02-22",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "525669-2019",
+     "published": "2019-11-06",
+     "title": "Kone- ja kuljetuspalveluiden hankinta",
+     "url": "https://ted.europa.eu/en/notice/-/detail/525669-2019"
+    },
+    {
+     "notice": "602720-2022",
+     "published": "2022-10-31",
+     "title": "Kone- ja kuljetuspalveluiden hankinta - Virrat",
+     "url": "https://ted.europa.eu/en/notice/-/detail/602720-2022"
+    },
+    {
+     "notice": "640852-2025",
+     "published": "2025-10-01",
+     "title": "Kone- ja kuljetuspalveluiden hankinta Virrat",
+     "url": "https://ted.europa.eu/en/notice/-/detail/640852-2025"
+    }
+   ],
+   "intervals_days": [
+    1090,
+    1066
+   ],
+   "median_interval_days": 1078.0,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:653388-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Porin kaupunki / tekninen toimiala",
+   "buyer_id": "0137323-9",
+   "buyer_ids": [
+    "0137323-9"
+   ],
+   "what": "Kuorma-autovuokraus kuljettajineen vuosina 2027-2028",
+   "signal": {
+    "date": "2026-09-22",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/653388-2026",
+    "title": "Call 653388-2026 of 22.9.2026, the latest of 5 calls for this need (every ~732 d)",
+    "quote": "Kuorma-autovuokraus kuljettajineen vuosina 2027-2028",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 27.9.2018, 2.10.2020, 20.9.2022, 23.9.2024, 22.9.2026: intervals 736, 718, 734, 729 d, median 732 d; next call expected 23.9.2028 +- 110 d",
+   "expected_date": "2028-09-23",
+   "window_start": "2028-06-05",
+   "window_end": "2029-01-11",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "420391-2018",
+     "published": "2018-09-27",
+     "title": "Autovuokraus vuosina 2019-2020",
+     "url": "https://ted.europa.eu/en/notice/-/detail/420391-2018"
+    },
+    {
+     "notice": "462587-2020",
+     "published": "2020-10-02",
+     "title": "Kuorma-autovuokraus kuljettajineen vuosina 2021–2022",
+     "url": "https://ted.europa.eu/en/notice/-/detail/462587-2020"
+    },
+    {
+     "notice": "512333-2022",
+     "published": "2022-09-20",
+     "title": "Kuorma-autovuokraus kuljettajineen vuosina 2023-2024",
+     "url": "https://ted.europa.eu/en/notice/-/detail/512333-2022"
+    },
+    {
+     "notice": "569325-2024",
+     "published": "2024-09-23",
+     "title": "Kuorma-autovuokraus kuljettajineen vuosina 2025-2026",
+     "url": "https://ted.europa.eu/en/notice/-/detail/569325-2024"
+    },
+    {
+     "notice": "653388-2026",
+     "published": "2026-09-22",
+     "title": "Kuorma-autovuokraus kuljettajineen vuosina 2027-2028",
+     "url": "https://ted.europa.eu/en/notice/-/detail/653388-2026"
+    }
+   ],
+   "intervals_days": [
+    736,
+    718,
+    734,
+    729
+   ],
+   "median_interval_days": 731.5,
+   "past_case_ids": [
+    "cycle-ted-fi-569325-2024"
+   ]
+  },
+  {
+   "flag_id": "cycle-recurring:712552-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Riihimäen Vesi",
+   "buyer_id": "0152563-4",
+   "buyer_ids": [
+    "0152563-4"
+   ],
+   "what": "Riihimäen Veden puhdistamolietteen jatkokäsittely-, loppusijoitus- ja kuljetuspalvelu",
+   "signal": {
+    "date": "2026-10-15",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/712552-2026",
+    "title": "Call 712552-2026 of 15.10.2026, the latest of 3 calls for this need (every ~720 d)",
+    "quote": "Riihimäen Veden puhdistamolietteen jatkokäsittely-, loppusijoitus- ja kuljetuspalvelu",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 4.11.2022, 29.10.2024, 15.10.2026: intervals 725, 716 d, median 720 d; next call expected 4.10.2028 +- 108 d",
+   "expected_date": "2028-10-04",
+   "window_start": "2028-06-18",
+   "window_end": "2029-01-20",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "612641-2022",
+     "published": "2022-11-04",
+     "title": "Puhdistamolietteen jatkokäsittely-, loppusijoitus- ja kuljetuspalvelu",
+     "url": "https://ted.europa.eu/en/notice/-/detail/612641-2022"
+    },
+    {
+     "notice": "658651-2024",
+     "published": "2024-10-29",
+     "title": "Riihimäen Veden puhdistamolietteen jatkokäsittely-, loppusijoitus- ja kuljetuspalvelu",
+     "url": "https://ted.europa.eu/en/notice/-/detail/658651-2024"
+    },
+    {
+     "notice": "712552-2026",
+     "published": "2026-10-15",
+     "title": "Riihimäen Veden puhdistamolietteen jatkokäsittely-, loppusijoitus- ja kuljetuspalvelu",
+     "url": "https://ted.europa.eu/en/notice/-/detail/712552-2026"
+    }
+   ],
+   "intervals_days": [
+    725,
+    716
+   ],
+   "median_interval_days": 720.5,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:291578-2025",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Veikkaus Oy",
+   "buyer_id": "2765220-1",
+   "buyer_ids": [
+    "2765220-1"
+   ],
+   "what": "Markkinoinnin konseptit ja strategiset suunnittelukokonaisuudet",
+   "signal": {
+    "date": "2025-05-07",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/291578-2025",
+    "title": "Call 291578-2025 of 7.5.2025, the latest of 3 calls for this need (every ~1288 d)",
+    "quote": "Markkinoinnin konseptit ja strategiset suunnittelukokonaisuudet",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 19.4.2018, 5.4.2022, 7.5.2025: intervals 1447, 1128 d, median 1288 d; next call expected 15.11.2028 +- 193 d",
+   "expected_date": "2028-11-15",
+   "window_start": "2028-05-06",
+   "window_end": "2029-05-27",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "169543-2018",
+     "published": "2018-04-19",
+     "title": "Markkinoinnin konseptit ja strategiset suunnittelukokonaisuudet",
+     "url": "https://ted.europa.eu/en/notice/-/detail/169543-2018"
+    },
+    {
+     "notice": "177554-2022",
+     "published": "2022-04-05",
+     "title": "Markkinoinnin konseptit ja strategiset suunnittelukokonaisuudet",
+     "url": "https://ted.europa.eu/en/notice/-/detail/177554-2022"
+    },
+    {
+     "notice": "291578-2025",
+     "published": "2025-05-07",
+     "title": "Markkinoinnin konseptit ja strategiset suunnittelukokonaisuudet",
+     "url": "https://ted.europa.eu/en/notice/-/detail/291578-2025"
+    }
+   ],
+   "intervals_days": [
+    1447,
+    1128
+   ],
+   "median_interval_days": 1287.5,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:507634-2025",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Kansaneläkelaitos",
+   "buyer_id": "0246246-0",
+   "buyer_ids": [
+    "0246246-0"
+   ],
+   "what": "Kelan perustoimeentulotukena korvattavat varastointipalvelut",
+   "signal": {
+    "date": "2025-08-04",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/507634-2025",
+    "title": "Call 507634-2025 of 4.8.2025, the latest of 3 calls for this need (every ~1224 d)",
+    "quote": "Kelan perustoimeentulotukena korvattavat varastointipalvelut",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 20.11.2018, 15.10.2021, 4.8.2025: intervals 1060, 1389 d, median 1224 d; next call expected 10.12.2028 +- 184 d",
+   "expected_date": "2028-12-10",
+   "window_start": "2028-06-09",
+   "window_end": "2029-06-12",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "510580-2018",
+     "published": "2018-11-20",
+     "title": "Perustoimeentulotukena korvattavat varastointipalvelut pääkaupunkiseudulla",
+     "url": "https://ted.europa.eu/en/notice/-/detail/510580-2018"
+    },
+    {
+     "notice": "524131-2021",
+     "published": "2021-10-15",
+     "title": "Perustoimeentulotukena korvattavat muutto- ja varastointipalvelut",
+     "url": "https://ted.europa.eu/en/notice/-/detail/524131-2021"
+    },
+    {
+     "notice": "507634-2025",
+     "published": "2025-08-04",
+     "title": "Kelan perustoimeentulotukena korvattavat varastointipalvelut",
+     "url": "https://ted.europa.eu/en/notice/-/detail/507634-2025"
+    }
+   ],
+   "intervals_days": [
+    1060,
+    1389
+   ],
+   "median_interval_days": 1224.5,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:412011-2025",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Tervolan kunta",
+   "buyer_id": "0193249-1",
+   "buyer_ids": [
+    "0193249-1"
+   ],
+   "what": "Kaava- ja yksityisteiden sekä kiinteistöjen talvihoitotyöt",
+   "signal": {
+    "date": "2025-06-26",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/412011-2025",
+    "title": "Call 412011-2025 of 26.6.2025, the latest of 3 calls for this need (every ~1281 d)",
+    "quote": "Kaava- ja yksityisteiden sekä kiinteistöjen talvihoitotyöt",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 21.6.2018, 20.5.2022, 26.6.2025: intervals 1429, 1133 d, median 1281 d; next call expected 28.12.2028 +- 192 d",
+   "expected_date": "2028-12-28",
+   "window_start": "2028-06-19",
+   "window_end": "2029-07-08",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "266086-2018",
+     "published": "2018-06-21",
+     "title": "Tervolan kunnan kaava- ja yksityisteiden sekä kunnan omistamien kiinteistöjen talvihoitotyöt v. 2018–2021",
+     "url": "https://ted.europa.eu/en/notice/-/detail/266086-2018"
+    },
+    {
+     "notice": "270011-2022",
+     "published": "2022-05-20",
+     "title": "Kaava- ja yksityisten teiden sekä kiinteistöjen talvihoitotyöt",
+     "url": "https://ted.europa.eu/en/notice/-/detail/270011-2022"
+    },
+    {
+     "notice": "412011-2025",
+     "published": "2025-06-26",
+     "title": "Kaava- ja yksityisteiden sekä kiinteistöjen talvihoitotyöt",
+     "url": "https://ted.europa.eu/en/notice/-/detail/412011-2025"
+    }
+   ],
+   "intervals_days": [
+    1429,
+    1133
+   ],
+   "median_interval_days": 1281.0,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:572206-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Keravan Energia Oy",
+   "buyer_id": "0891026-0",
+   "buyer_ids": [
+    "0891026-0",
+    "1030712-9"
+   ],
+   "what": "Keravan Energia Oy:n ja Sipoon Energia Oy:n verkonhaltijan häviösähkön toimitus 2027-2029",
+   "signal": {
+    "date": "2026-08-18",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/572206-2026",
+    "title": "Call 572206-2026 of 18.8.2026, the latest of 3 calls for this need (every ~884 d)",
+    "quote": "Keravan Energia Oy:n ja Sipoon Energia Oy:n verkonhaltijan häviösähkön toimitus 2027-2029",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 15.10.2021, 19.6.2024, 18.8.2026: intervals 978, 790 d, median 884 d; next call expected 18.1.2029 +- 133 d",
+   "expected_date": "2029-01-18",
+   "window_start": "2028-09-07",
+   "window_end": "2029-05-31",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "525710-2021",
+     "published": "2021-10-15",
+     "title": "Keravan Energia Oy:n ja Sipoon Energia Oy:n verkonhaltijan häviösähkön toimitus 2022-2024",
+     "url": "https://ted.europa.eu/en/notice/-/detail/525710-2021"
+    },
+    {
+     "notice": "361417-2024",
+     "published": "2024-06-19",
+     "title": "Keravan Energia Oy:n ja Sipoon Energia Oy:n verkonhaltijan häviösähkön toimitus 2025-2026",
+     "url": "https://ted.europa.eu/en/notice/-/detail/361417-2024"
+    },
+    {
+     "notice": "572206-2026",
+     "published": "2026-08-18",
+     "title": "Keravan Energia Oy:n ja Sipoon Energia Oy:n verkonhaltijan häviösähkön toimitus 2027-2029",
+     "url": "https://ted.europa.eu/en/notice/-/detail/572206-2026"
+    }
+   ],
+   "intervals_days": [
+    978,
+    790
+   ],
+   "median_interval_days": 884.0,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:175854-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Ruokatieto Yhdistys ry",
+   "buyer_id": "0111164-2",
+   "buyer_ids": [
+    "0111164-2",
+    "556032-9269"
+   ],
+   "what": "Service Providers for the EU Funded Promotion Campaign in Germany, France and the Netherlands",
+   "signal": {
+    "date": "2026-03-13",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/175854-2026",
+    "title": "Call 175854-2026 of 13.3.2026, the latest of 3 calls for this need (every ~1111 d)",
+    "quote": "Service Providers for the EU Funded Promotion Campaign in Germany, France and the Netherlands",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 11.2.2020, 22.3.2023, 13.3.2026: intervals 1135, 1087 d, median 1111 d; next call expected 28.3.2029 +- 167 d",
+   "expected_date": "2029-03-28",
+   "window_start": "2028-10-12",
+   "window_end": "2029-09-11",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "67553-2020",
+     "published": "2020-02-11",
+     "title": "Service Provider for the EU Funded Promotion Campaign in China",
+     "url": "https://ted.europa.eu/en/notice/-/detail/67553-2020"
+    },
+    {
+     "notice": "172323-2023",
+     "published": "2023-03-22",
+     "title": "Service Provider for the EU Funded Promotion Campaign in China",
+     "url": "https://ted.europa.eu/en/notice/-/detail/172323-2023"
+    },
+    {
+     "notice": "175854-2026",
+     "published": "2026-03-13",
+     "title": "Service Providers for the EU Funded Promotion Campaign in Germany, France and the Netherlands",
+     "url": "https://ted.europa.eu/en/notice/-/detail/175854-2026"
+    }
+   ],
+   "intervals_days": [
+    1135,
+    1087
+   ],
+   "median_interval_days": 1111.0,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:205009-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Ruokavirasto",
+   "buyer_id": "2911686-7",
+   "buyer_ids": [
+    "2911686-7"
+   ],
+   "what": "Koulujakeluohjelman liitännäistoimenpiteet",
+   "signal": {
+    "date": "2026-03-25",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/205009-2026",
+    "title": "Call 205009-2026 of 25.3.2026, the latest of 3 calls for this need (every ~1128 d)",
+    "quote": "Koulujakeluohjelman liitännäistoimenpiteet",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 20.1.2020, 31.3.2023, 25.3.2026: intervals 1166, 1090 d, median 1128 d; next call expected 26.4.2029 +- 169 d",
+   "expected_date": "2029-04-26",
+   "window_start": "2028-11-08",
+   "window_end": "2029-10-12",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "26242-2020",
+     "published": "2020-01-20",
+     "title": "Koulujakeluohjelman liitännäistoimenpiteiden hankinta",
+     "url": "https://ted.europa.eu/en/notice/-/detail/26242-2020"
+    },
+    {
+     "notice": "192433-2023",
+     "published": "2023-03-31",
+     "title": "Koulujakeluohjelman liitännäisten hankinta",
+     "url": "https://ted.europa.eu/en/notice/-/detail/192433-2023"
+    },
+    {
+     "notice": "205009-2026",
+     "published": "2026-03-25",
+     "title": "Koulujakeluohjelman liitännäistoimenpiteet",
+     "url": "https://ted.europa.eu/en/notice/-/detail/205009-2026"
+    }
+   ],
+   "intervals_days": [
+    1166,
+    1090
+   ],
+   "median_interval_days": 1128.0,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:826595-2025",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Caruna Oy",
+   "buyer_id": "1618314-7",
+   "buyer_ids": [
+    "1618314-7"
+   ],
+   "what": "Distribution transformers and Shunt reactors with Petersen coil functionality",
+   "signal": {
+    "date": "2025-12-12",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/826595-2025",
+    "title": "Call 826595-2025 of 12.12.2025, the latest of 3 calls for this need (every ~1250 d)",
+    "quote": "Distribution transformers and Shunt reactors with Petersen coil functionality",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 7.2.2019, 23.11.2022, 12.12.2025: intervals 1385, 1115 d, median 1250 d; next call expected 15.5.2029 +- 188 d",
+   "expected_date": "2029-05-15",
+   "window_start": "2028-11-08",
+   "window_end": "2029-11-19",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "60983-2019",
+     "published": "2019-02-07",
+     "title": "Distribution Transformers and Shunt Reactors with Petersen Coil Functionality",
+     "url": "https://ted.europa.eu/en/notice/-/detail/60983-2019"
+    },
+    {
+     "notice": "649552-2022",
+     "published": "2022-11-23",
+     "title": "Distribution transformers and Shunt reactors with Petersen coil functionality",
+     "url": "https://ted.europa.eu/en/notice/-/detail/649552-2022"
+    },
+    {
+     "notice": "826595-2025",
+     "published": "2025-12-12",
+     "title": "Distribution transformers and Shunt reactors with Petersen coil functionality",
+     "url": "https://ted.europa.eu/en/notice/-/detail/826595-2025"
+    }
+   ],
+   "intervals_days": [
+    1385,
+    1115
+   ],
+   "median_interval_days": 1250.0,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:827505-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Iisalmen kaupunki",
+   "buyer_id": "3586345-5",
+   "buyer_ids": [
+    "3586345-5",
+    "9086071-6"
+   ],
+   "what": "Kunnallistekniikan rakentamisessa ja kunnossapidossa tarvittavien kone- ja kuljetusvälinepalveluiden hankinta",
+   "signal": {
+    "date": "2026-11-27",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/827505-2026",
+    "title": "Call 827505-2026 of 27.11.2026, the latest of 3 calls for this need (every ~915 d)",
+    "quote": "Kunnallistekniikan rakentamisessa ja kunnossapidossa tarvittavien kone- ja kuljetusvälinepalveluiden hankinta",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 23.11.2021, 22.11.2023, 27.11.2026: intervals 729, 1101 d, median 915 d; next call expected 30.5.2029 +- 137 d",
+   "expected_date": "2029-05-30",
+   "window_start": "2029-01-13",
+   "window_end": "2029-10-14",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "596373-2021",
+     "published": "2021-11-23",
+     "title": "Kunnallistekniikan rakentamisessa ja kunnossapidossa tarvittavien työkone- ja kuljetusvälinepalvelujen hankinta",
+     "url": "https://ted.europa.eu/en/notice/-/detail/596373-2021"
+    },
+    {
+     "notice": "710809-2023",
+     "published": "2023-11-22",
+     "title": "Kunnallistekniikan rakentamisessa ja kunnossapidossa tarvittavien työkone- ja kuljetusvälinepalvelujen hankinta ajalle 1.1.2024 – 31.12.2025 ( + optio 1.1.2026 -31.12.2026)",
+     "url": "https://ted.europa.eu/en/notice/-/detail/710809-2023"
+    },
+    {
+     "notice": "827505-2026",
+     "published": "2026-11-27",
+     "title": "Kunnallistekniikan rakentamisessa ja kunnossapidossa tarvittavien kone- ja kuljetusvälinepalveluiden hankinta",
+     "url": "https://ted.europa.eu/en/notice/-/detail/827505-2026"
+    }
+   ],
+   "intervals_days": [
+    729,
+    1101
+   ],
+   "median_interval_days": 915.0,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:517627-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Lapin Jätehuolto kuntayhtymä",
+   "buyer_id": "2008197-9",
+   "buyer_ids": [
+    "2008197-9"
+   ],
+   "what": "Lajittelemattoman jätteen kuormaus-, siirtokuljetus ja käsittelypalvelu Lapin Jätehuoltokuntayhtymän jäteasemilta",
+   "signal": {
+    "date": "2026-07-27",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/517627-2026",
+    "title": "Call 517627-2026 of 27.7.2026, the latest of 3 calls for this need (every ~1127 d)",
+    "quote": "Lajittelemattoman jätteen kuormaus-, siirtokuljetus ja käsittelypalvelu Lapin Jätehuoltokuntayhtymän jäteasemilta",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 25.5.2020, 24.2.2023, 27.7.2026: intervals 1005, 1249 d, median 1127 d; next call expected 27.8.2029 +- 169 d",
+   "expected_date": "2029-08-27",
+   "window_start": "2029-03-11",
+   "window_end": "2030-02-12",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "240933-2020",
+     "published": "2020-05-25",
+     "title": "Jätteen kuormaus- ja siirtokuljetuspalvelu",
+     "url": "https://ted.europa.eu/en/notice/-/detail/240933-2020"
+    },
+    {
+     "notice": "117801-2023",
+     "published": "2023-02-24",
+     "title": "Jätteen kuormaus- ja siirtokuljetuspalvelu",
+     "url": "https://ted.europa.eu/en/notice/-/detail/117801-2023"
+    },
+    {
+     "notice": "517627-2026",
+     "published": "2026-07-27",
+     "title": "Lajittelemattoman jätteen kuormaus-, siirtokuljetus ja käsittelypalvelu Lapin Jätehuoltokuntayhtymän jäteasemilta",
+     "url": "https://ted.europa.eu/en/notice/-/detail/517627-2026"
+    }
+   ],
+   "intervals_days": [
+    1005,
+    1249
+   ],
+   "median_interval_days": 1127.0,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:177127-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Porin kaupunki / Sivistystoimiala",
+   "buyer_id": "0137323-9",
+   "buyer_ids": [
+    "0137323-9"
+   ],
+   "what": "Sivistystoimialan koulukuljetukset sekä esiopetuksen ja muut varhaiskasvatuksen erilliskuljetukset",
+   "signal": {
+    "date": "2026-03-13",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/177127-2026",
+    "title": "Call 177127-2026 of 13.3.2026, the latest of 3 calls for this need (every ~1288 d)",
+    "quote": "Sivistystoimialan koulukuljetukset sekä esiopetuksen ja muut varhaiskasvatuksen erilliskuljetukset",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 22.2.2019, 28.2.2022, 13.3.2026: intervals 1102, 1474 d, median 1288 d; next call expected 21.9.2029 +- 193 d",
+   "expected_date": "2029-09-21",
+   "window_start": "2029-03-12",
+   "window_end": "2030-04-02",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "85998-2019",
+     "published": "2019-02-22",
+     "title": "Sivistystoimialan koulukuljetukset sekä esiopetuksen ja päivähoidon erilliskuljetukset",
+     "url": "https://ted.europa.eu/en/notice/-/detail/85998-2019"
+    },
+    {
+     "notice": "106527-2022",
+     "published": "2022-02-28",
+     "title": "Sivistystoimialan koulukuljetukset sekä esiopetuksen ja varhaiskasvatuksen erilliskuljetukset",
+     "url": "https://ted.europa.eu/en/notice/-/detail/106527-2022"
+    },
+    {
+     "notice": "177127-2026",
+     "published": "2026-03-13",
+     "title": "Sivistystoimialan koulukuljetukset sekä esiopetuksen ja muut varhaiskasvatuksen erilliskuljetukset",
+     "url": "https://ted.europa.eu/en/notice/-/detail/177127-2026"
+    }
+   ],
+   "intervals_days": [
+    1102,
+    1474
+   ],
+   "median_interval_days": 1288.0,
+   "past_case_ids": [
+    "cycle-ted-fi-569325-2024"
+   ]
+  },
+  {
+   "flag_id": "cycle-recurring:691630-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Jämsän kaupunki",
+   "buyer_id": "0175622-1",
+   "buyer_ids": [
+    "0175622-1"
+   ],
+   "what": "Maa- ja kiviainesten hankinta 2027 - 2029",
+   "signal": {
+    "date": "2026-10-07",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/691630-2026",
+    "title": "Call 691630-2026 of 7.10.2026, the latest of 3 calls for this need (every ~1108 d)",
+    "quote": "Maa- ja kiviainesten hankinta 2027 - 2029",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 11.9.2020, 12.9.2023, 7.10.2026: intervals 1096, 1121 d, median 1108 d; next call expected 19.10.2029 +- 166 d",
+   "expected_date": "2029-10-19",
+   "window_start": "2029-05-06",
+   "window_end": "2030-04-03",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "425025-2020",
+     "published": "2020-09-11",
+     "title": "Maa- ja kiviainesten hankinta",
+     "url": "https://ted.europa.eu/en/notice/-/detail/425025-2020"
+    },
+    {
+     "notice": "548524-2023",
+     "published": "2023-09-12",
+     "title": "Maa- ja kiviainesten hankinta 2024 - 2026",
+     "url": "https://ted.europa.eu/en/notice/-/detail/548524-2023"
+    },
+    {
+     "notice": "691630-2026",
+     "published": "2026-10-07",
+     "title": "Maa- ja kiviainesten hankinta 2027 - 2029",
+     "url": "https://ted.europa.eu/en/notice/-/detail/691630-2026"
+    }
+   ],
+   "intervals_days": [
+    1096,
+    1121
+   ],
+   "median_interval_days": 1108.5,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:98436-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Salon kaupunki",
+   "buyer_id": "0139533-1",
+   "buyer_ids": [
+    "0139533-1"
+   ],
+   "what": "Työkonepalvelujen ja katujen kunnossapitotöiden hankinta",
+   "signal": {
+    "date": "2026-02-11",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/98436-2026",
+    "title": "Call 98436-2026 of 11.2.2026, the latest of 3 calls for this need (every ~1462 d)",
+    "quote": "Työkonepalvelujen ja katujen kunnossapitotöiden hankinta",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 8.2.2018, 17.3.2021, 11.2.2026: intervals 1133, 1792 d, median 1462 d; next call expected 12.2.2030 +- 219 d",
+   "expected_date": "2030-02-12",
+   "window_start": "2029-07-08",
+   "window_end": "2030-09-19",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "58472-2018",
+     "published": "2018-02-08",
+     "title": "Työkonepalvelujen ja katujen kunnossapitotöiden hankinta",
+     "url": "https://ted.europa.eu/en/notice/-/detail/58472-2018"
+    },
+    {
+     "notice": "133561-2021",
+     "published": "2021-03-17",
+     "title": "Työkonepalvelujen ja katujen kunnossapitotöiden hankinta",
+     "url": "https://ted.europa.eu/en/notice/-/detail/133561-2021"
+    },
+    {
+     "notice": "98436-2026",
+     "published": "2026-02-11",
+     "title": "Työkonepalvelujen ja katujen kunnossapitotöiden hankinta",
+     "url": "https://ted.europa.eu/en/notice/-/detail/98436-2026"
+    }
+   ],
+   "intervals_days": [
+    1133,
+    1792
+   ],
+   "median_interval_days": 1462.5,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:378436-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Opetus- ja kulttuuriministeriö",
+   "buyer_id": "0245872-8",
+   "buyer_ids": [
+    "0245872-8"
+   ],
+   "what": "OECD:n Pisa 2029 tutkimushankkeen Suomen osuuden toteutuksen hankinta",
+   "signal": {
+    "date": "2026-06-03",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/378436-2026",
+    "title": "Call 378436-2026 of 3.6.2026, the latest of 3 calls for this need (every ~1466 d)",
+    "quote": "OECD:n Pisa 2029 tutkimushankkeen Suomen osuuden toteutuksen hankinta",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 23.5.2018, 7.11.2022, 3.6.2026: intervals 1629, 1304 d, median 1466 d; next call expected 8.6.2030 +- 220 d",
+   "expected_date": "2030-06-08",
+   "window_start": "2029-10-31",
+   "window_end": "2031-01-14",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "219280-2018",
+     "published": "2018-05-23",
+     "title": "OECD:n Pisa 2021 -tutkimushankkeen Suomen osuuden toteutus",
+     "url": "https://ted.europa.eu/en/notice/-/detail/219280-2018"
+    },
+    {
+     "notice": "614635-2022",
+     "published": "2022-11-07",
+     "title": "OECD:n Pisa 2025 tutkimushankkeen Suomen osuuden toteutuksen hankinta",
+     "url": "https://ted.europa.eu/en/notice/-/detail/614635-2022"
+    },
+    {
+     "notice": "378436-2026",
+     "published": "2026-06-03",
+     "title": "OECD:n Pisa 2029 tutkimushankkeen Suomen osuuden toteutuksen hankinta",
+     "url": "https://ted.europa.eu/en/notice/-/detail/378436-2026"
+    }
+   ],
+   "intervals_days": [
+    1629,
+    1304
+   ],
+   "median_interval_days": 1466.5,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:411950-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Oulun yliopisto",
+   "buyer_id": "0245895-5",
+   "buyer_ids": [
+    "0245895-5"
+   ],
+   "what": "Oulun yliopisto, Drupal-julkaisujärjestelmän tukipalvelu-, ylläpito- ja jatkokehitystyö",
+   "signal": {
+    "date": "2026-06-16",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/411950-2026",
+    "title": "Call 411950-2026 of 16.6.2026, the latest of 3 calls for this need (every ~1524 d)",
+    "quote": "Oulun yliopisto, Drupal-julkaisujärjestelmän tukipalvelu-, ylläpito- ja jatkokehitystyö",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 9.2.2018, 24.11.2021, 16.6.2026: intervals 1384, 1665 d, median 1524 d; next call expected 18.8.2030 +- 229 d",
+   "expected_date": "2030-08-18",
+   "window_start": "2030-01-01",
+   "window_end": "2031-04-04",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "61147-2018",
+     "published": "2018-02-09",
+     "title": "Drupal-julkaisujärjestelmän tukipalvelu-, ylläpito- ja jatkokehitystyö",
+     "url": "https://ted.europa.eu/en/notice/-/detail/61147-2018"
+    },
+    {
+     "notice": "600458-2021",
+     "published": "2021-11-24",
+     "title": "Drupal-julkaisujärjestelmän tukipalvelu-, ylläpito- ja jatkokehitystyö",
+     "url": "https://ted.europa.eu/en/notice/-/detail/600458-2021"
+    },
+    {
+     "notice": "411950-2026",
+     "published": "2026-06-16",
+     "title": "Oulun yliopisto, Drupal-julkaisujärjestelmän tukipalvelu-, ylläpito- ja jatkokehitystyö",
+     "url": "https://ted.europa.eu/en/notice/-/detail/411950-2026"
+    }
+   ],
+   "intervals_days": [
+    1384,
+    1665
+   ],
+   "median_interval_days": 1524.5,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:624927-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Kaarinan kaupunki",
+   "buyer_id": "0133226-9",
+   "buyer_ids": [
+    "0133226-9"
+   ],
+   "what": "Littoisten monitoimitalon siivous- ja ruokapalvelu",
+   "signal": {
+    "date": "2026-09-10",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/624927-2026",
+    "title": "Call 624927-2026 of 10.9.2026, the latest of 3 calls for this need (every ~1438 d)",
+    "quote": "Littoisten monitoimitalon siivous- ja ruokapalvelu",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 25.10.2018, 14.10.2022, 10.9.2026: intervals 1450, 1427 d, median 1438 d; next call expected 18.8.2030 +- 216 d",
+   "expected_date": "2030-08-18",
+   "window_start": "2030-01-14",
+   "window_end": "2031-03-22",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "470583-2018",
+     "published": "2018-10-25",
+     "title": "Siivous- ja ruokapalvelut",
+     "url": "https://ted.europa.eu/en/notice/-/detail/470583-2018"
+    },
+    {
+     "notice": "564833-2022",
+     "published": "2022-10-14",
+     "title": "Littoisten Monitoimitalo / Liikuntatilojen ja varahoidon siivouspalvelut sekä päiväkodin siivous- ja ruokapalvelut",
+     "url": "https://ted.europa.eu/en/notice/-/detail/564833-2022"
+    },
+    {
+     "notice": "624927-2026",
+     "published": "2026-09-10",
+     "title": "Littoisten monitoimitalon siivous- ja ruokapalvelu",
+     "url": "https://ted.europa.eu/en/notice/-/detail/624927-2026"
+    }
+   ],
+   "intervals_days": [
+    1450,
+    1427
+   ],
+   "median_interval_days": 1438.5,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:774475-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "KSS Verkko Oy",
+   "buyer_id": "1950357-2",
+   "buyer_ids": [
+    "1950357-2",
+    "2058585-1"
+   ],
+   "what": "Jakeluverkon tarkastuspalvelut",
+   "signal": {
+    "date": "2026-11-06",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/774475-2026",
+    "title": "Call 774475-2026 of 6.11.2026, the latest of 3 calls for this need (every ~1421 d)",
+    "quote": "Jakeluverkon tarkastuspalvelut",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 25.1.2019, 30.11.2022, 6.11.2026: intervals 1405, 1437 d, median 1421 d; next call expected 27.9.2030 +- 213 d",
+   "expected_date": "2030-09-27",
+   "window_start": "2030-02-26",
+   "window_end": "2031-04-28",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "39661-2019",
+     "published": "2019-01-25",
+     "title": "Jakeluverkon tarkastuspalvelut",
+     "url": "https://ted.europa.eu/en/notice/-/detail/39661-2019"
+    },
+    {
+     "notice": "665108-2022",
+     "published": "2022-11-30",
+     "title": "Jakeluverkon tarkastuspalvelut",
+     "url": "https://ted.europa.eu/en/notice/-/detail/665108-2022"
+    },
+    {
+     "notice": "774475-2026",
+     "published": "2026-11-06",
+     "title": "Jakeluverkon tarkastuspalvelut",
+     "url": "https://ted.europa.eu/en/notice/-/detail/774475-2026"
+    }
+   ],
+   "intervals_days": [
+    1405,
+    1437
+   ],
+   "median_interval_days": 1421.0,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:799657-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "The Finnish Food Authority",
+   "buyer_id": "2911686-7",
+   "buyer_ids": [
+    "2911686-7"
+   ],
+   "what": "Oral rabies vaccines",
+   "signal": {
+    "date": "2026-11-17",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/799657-2026",
+    "title": "Call 799657-2026 of 17.11.2026, the latest of 3 calls for this need (every ~1413 d)",
+    "quote": "Oral rabies vaccines",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 21.2.2019, 7.3.2022, 17.11.2026: intervals 1110, 1716 d, median 1413 d; next call expected 30.9.2030 +- 212 d",
+   "expected_date": "2030-09-30",
+   "window_start": "2030-03-02",
+   "window_end": "2031-04-30",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "82833-2019",
+     "published": "2019-02-21",
+     "title": "Oral Rabies Vaccines",
+     "url": "https://ted.europa.eu/en/notice/-/detail/82833-2019"
+    },
+    {
+     "notice": "118767-2022",
+     "published": "2022-03-07",
+     "title": "Oral rabies vaccines",
+     "url": "https://ted.europa.eu/en/notice/-/detail/118767-2022"
+    },
+    {
+     "notice": "799657-2026",
+     "published": "2026-11-17",
+     "title": "Oral rabies vaccines",
+     "url": "https://ted.europa.eu/en/notice/-/detail/799657-2026"
+    }
+   ],
+   "intervals_days": [
+    1110,
+    1716
+   ],
+   "median_interval_days": 1413.0,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:811857-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "KSS Verkko Oy",
+   "buyer_id": "1950357-2",
+   "buyer_ids": [
+    "1950357-2"
+   ],
+   "what": "Johtokatujen raivaus- ja puunkaatoapupalvelut",
+   "signal": {
+    "date": "2026-11-23",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/811857-2026",
+    "title": "Call 811857-2026 of 23.11.2026, the latest of 3 calls for this need (every ~1430 d)",
+    "quote": "Johtokatujen raivaus- ja puunkaatoapupalvelut",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 24.1.2019, 30.11.2022, 23.11.2026: intervals 1406, 1454 d, median 1430 d; next call expected 23.10.2030 +- 214 d",
+   "expected_date": "2030-10-23",
+   "window_start": "2030-03-23",
+   "window_end": "2031-05-25",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "37189-2019",
+     "published": "2019-01-24",
+     "title": "Johtokatujen raivaus- ja puunkaatoapupalvelut",
+     "url": "https://ted.europa.eu/en/notice/-/detail/37189-2019"
+    },
+    {
+     "notice": "667290-2022",
+     "published": "2022-11-30",
+     "title": "Johtokatujen raivaus- ja puunkaatoapupalvelut",
+     "url": "https://ted.europa.eu/en/notice/-/detail/667290-2022"
+    },
+    {
+     "notice": "811857-2026",
+     "published": "2026-11-23",
+     "title": "Johtokatujen raivaus- ja puunkaatoapupalvelut",
+     "url": "https://ted.europa.eu/en/notice/-/detail/811857-2026"
+    }
+   ],
+   "intervals_days": [
+    1406,
+    1454
+   ],
+   "median_interval_days": 1430.0,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:777922-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Veikkaus Oy",
+   "buyer_id": "2765220-1",
+   "buyer_ids": [
+    "2765220-1"
+   ],
+   "what": "Testauksen ja laadunvarmistuksen palvelut",
+   "signal": {
+    "date": "2026-11-09",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/777922-2026",
+    "title": "Call 777922-2026 of 9.11.2026, the latest of 3 calls for this need (every ~1464 d)",
+    "quote": "Testauksen ja laadunvarmistuksen palvelut",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 3.11.2018, 16.12.2022, 9.11.2026: intervals 1504, 1424 d, median 1464 d; next call expected 12.11.2030 +- 220 d",
+   "expected_date": "2030-11-12",
+   "window_start": "2030-04-06",
+   "window_end": "2031-06-20",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "485913-2018",
+     "published": "2018-11-03",
+     "title": "Testaus- ja laadunvarmistuspalvelut",
+     "url": "https://ted.europa.eu/en/notice/-/detail/485913-2018"
+    },
+    {
+     "notice": "699760-2022",
+     "published": "2022-12-16",
+     "title": "Testaus- ja laadunvarmistuksen palvelut",
+     "url": "https://ted.europa.eu/en/notice/-/detail/699760-2022"
+    },
+    {
+     "notice": "777922-2026",
+     "published": "2026-11-09",
+     "title": "Testauksen ja laadunvarmistuksen palvelut",
+     "url": "https://ted.europa.eu/en/notice/-/detail/777922-2026"
+    }
+   ],
+   "intervals_days": [
+    1504,
+    1424
+   ],
+   "median_interval_days": 1464.0,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:760739-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Espoon Asunnot Oy",
+   "buyer_id": "1565281-0",
+   "buyer_ids": [
+    "1565281-0"
+   ],
+   "what": "Espoon Asunnot Oy / Kodinkoneiden toimitus, -asennus ja -huolto puitesopimus 2027",
+   "signal": {
+    "date": "2026-11-03",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/760739-2026",
+    "title": "Call 760739-2026 of 3.11.2026, the latest of 3 calls for this need (every ~1496 d)",
+    "quote": "Espoon Asunnot Oy / Kodinkoneiden toimitus, -asennus ja -huolto puitesopimus 2027",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 25.8.2018, 20.1.2023, 3.11.2026: intervals 1609, 1383 d, median 1496 d; next call expected 8.12.2030 +- 224 d",
+   "expected_date": "2030-12-08",
+   "window_start": "2030-04-28",
+   "window_end": "2031-07-20",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "372072-2018",
+     "published": "2018-08-25",
+     "title": "Espoon Asunnot Oy:n kiinteistöjen kodinkoneiden toimitus ja huolto",
+     "url": "https://ted.europa.eu/en/notice/-/detail/372072-2018"
+    },
+    {
+     "notice": "38158-2023",
+     "published": "2023-01-20",
+     "title": "ESPOON ASUNNOT OY:N KIINTEISTÖJEN KODINKONEIDEN TOIMITUS JA HUOLTO 2023",
+     "url": "https://ted.europa.eu/en/notice/-/detail/38158-2023"
+    },
+    {
+     "notice": "760739-2026",
+     "published": "2026-11-03",
+     "title": "Espoon Asunnot Oy / Kodinkoneiden toimitus, -asennus ja -huolto puitesopimus 2027",
+     "url": "https://ted.europa.eu/en/notice/-/detail/760739-2026"
+    }
+   ],
+   "intervals_days": [
+    1609,
+    1383
+   ],
+   "median_interval_days": 1496.0,
+   "past_case_ids": []
+  },
+  {
+   "flag_id": "cycle-recurring:738117-2026",
+   "rule_id": "cycle-recurring",
+   "tier": "watch",
+   "buyer": "Ålands Hälso- och Sjukvård",
+   "buyer_id": "1907542-4",
+   "buyer_ids": [
+    "1907542-4"
+   ],
+   "what": "Upphandling av Torra Livsmedel",
+   "signal": {
+    "date": "2026-10-26",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/738117-2026",
+    "title": "Call 738117-2026 of 26.10.2026, the latest of 3 calls for this need (every ~1570 d)",
+    "quote": "Upphandling av Torra Livsmedel",
+    "quote_verified": true
+   },
+   "basis": "Calls for this need on 22.3.2018, 30.3.2022, 26.10.2026: intervals 1469, 1671 d, median 1570 d; next call expected 12.2.2031 +- 236 d",
+   "expected_date": "2031-02-12",
+   "window_start": "2030-06-21",
+   "window_end": "2031-10-06",
+   "expected_basis": "last call + median interval of this buyer's past calls for the need",
+   "history": [
+    {
+     "notice": "125649-2018",
+     "published": "2018-03-22",
+     "title": "Upphandling av torra livsmedel mm",
+     "url": "https://ted.europa.eu/en/notice/-/detail/125649-2018"
+    },
+    {
+     "notice": "165115-2022",
+     "published": "2022-03-30",
+     "title": "Upphandling av torra livsmedel",
+     "url": "https://ted.europa.eu/en/notice/-/detail/165115-2022"
+    },
+    {
+     "notice": "738117-2026",
+     "published": "2026-10-26",
+     "title": "Upphandling av Torra Livsmedel",
+     "url": "https://ted.europa.eu/en/notice/-/detail/738117-2026"
+    }
+   ],
+   "intervals_days": [
+    1469,
+    1671
+   ],
+   "median_interval_days": 1570.0,
+   "past_case_ids": []
+  }
+ ]
+}

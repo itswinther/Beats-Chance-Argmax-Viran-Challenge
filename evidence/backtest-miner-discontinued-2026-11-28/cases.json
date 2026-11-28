@@ -502,7 +502,7 @@
    "quote": null,
    "quote_verified": false
   },
-  "title_similarity": 0.75,
+  "title_similarity": 1.0,
   "signal_lead_days": 86
  },
  {
@@ -663,7 +663,7 @@
    "quote": null,
    "quote_verified": false
   },
-  "title_similarity": 0.6,
+  "title_similarity": 1.0,
   "signal_lead_days": 27
  },
  {
@@ -755,7 +755,7 @@
    "quote": null,
    "quote_verified": false
   },
-  "title_similarity": 0.57,
+  "title_similarity": 0.5,
   "signal_lead_days": 135
  },
  {
@@ -1123,7 +1123,7 @@
    "quote": "3D-skannerin hankinta ohjelmistoineen / Pohjois-Karjalan koulutuskuntayhtymä, Riveria (uudelleenkilpailutus)",
    "quote_verified": true
   },
-  "title_similarity": 0.56,
+  "title_similarity": 0.62,
   "signal_lead_days": 1
  },
  {
@@ -1171,29 +1171,6 @@
   },
   "title_similarity": 1.0,
   "signal_lead_days": 33
- },
- {
-  "buyer_id": [
-   "0988084-1"
-  ],
-  "kind": "mined tender",
-  "signal": {
-   "notice": "593498-2024",
-   "published": "2024-10-02",
-   "title": "Toimitilakalusteet 2021–2025 (DPS)",
-   "url": "https://ted.europa.eu/en/notice/-/detail/593498-2024",
-   "notice_type": "competition (TED)"
-  },
-  "tender": {
-   "notice": "ted:FI:619515-2026",
-   "published": "2026-09-09",
-   "title": "Suomi – Puhdistus- ja puhtaanapitopalvelut – Toimitilojen käyttäjäpalvelut 2021–2025 (DPS)",
-   "url": "https://ted.europa.eu/en/notice/-/detail/619515-2026",
-   "quote": "Dynaaminen hankintajärjestelmä on päätetty keskeyttää siten, että sen voimassaolo päättyy 11.9.2026.",
-   "quote_verified": true
-  },
-  "title_similarity": 0.5,
-  "signal_lead_days": 707
  },
  {
   "buyer_id": [

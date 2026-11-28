@@ -2,7 +2,7 @@
 
 The angle: Finland's 2026 procurement reform (in force 18.6.2026) means a buyer must own at least 10 % of an in-house company to keep buying from it without a tender. Existing contracts must end by 30.6.2027 (exceptions run to 30.6.2030). Court rulings (MAO, KHO) and the sale of Sarastia's municipal business to Administer Oyj end in-house purchases too. Each of these events is a public, dated signal that a named buyer will tender a named service.
 
-Lane output: `data/derived/lanes/inhouse.json` (3 rules, 9 cases). `bash verify.sh` PASS, `pipeline/check_cases.py` ok (run 2026-11-28).
+Lane output: `data/derived/lanes/inhouse.json` (3 rules, 7 cases; 2 held, see below). `bash verify.sh` PASS, `pipeline/check_cases.py` ok (run 2026-11-28).
 
 ## What was run, in order
 
@@ -17,6 +17,7 @@ Lane output: `data/derived/lanes/inhouse.json` (3 rules, 9 cases). `bash verify.
 | `redact.py` | (in place) | Replaces emails and phone numbers with [email]/[phone] in the stored texts |
 | `backtest_register.py` | `backtest_register.json`, `forward_list_2027.csv`, `forward_list_all.csv` | Register backtest and the forward list |
 | `forward_veat.py` | `forward_veat_flags.csv` | 7 TED transition notices: the old in-house deal has ended and the call is still to come |
+| `fetch_dated_sources.py` | `sources_dated/*.txt`, `sources_dated/index.json` | Dated copies of the register page (JSON-LD dates) and the Yrittäjät news of 8.10.2026; names, emails and phones redacted |
 | `build_cases.py` | `cases_verification.json`, `ted_case_notices.json`, `../../data/derived/lanes/inhouse.json` | Cases and rules. Every quote is checked here. |
 
 Run with `.venv/Scripts/python.exe -I -X utf8 scripts/inhouse/<script>.py`. Run `fetch_sources.py` from Git Bash, because it needs `pdftotext`.
@@ -30,7 +31,7 @@ Run with `.venv/Scripts/python.exe -I -X utf8 scripts/inhouse/<script>.py`. Run 
   - Dataset last refreshed **2026-11-23T11:30 UTC** (`register_layout.json` → models[0].LastRefreshTime).
   - Filing deadline was 30.9.2026. Rows are "received" 2026-06 to 2026-09, and 3,295 of the 3,311 were received in September.
   - Corrections are dated 2026-09-29 to 2026-11-02.
-  - The date each row was first *published* on the page is not available.
+  - The date each row was first *published* on the page is not available. **Register public date used: 2.10.2026** [read]: the page's JSON-LD has datePublished 2026-06-16 and dateModified 2026-10-02, and that version says "Ilmoittamisaika päättyi 30.9.2026" above the report of filed contracts (`sources_dated/register_page.txt`). Yrittäjät reported the totals (484 buyers, >3,300 contracts, EUR 2.1bn) on 8.10.2026 06:47 [read] (`sources_dated/yrittajat_2026-10-08.txt`). The filing guide said publication would start in August 2026 [search only: the PDF now returns BlobNotFound], so rows may have been visible earlier; no dated source shows it, so a row's signal date is max(filing date, 2.10.2026).
 - Columns:
   - buyer, in-house company, ownership share and contract name;
   - value, service class, start date and the date the contract is continued until;
@@ -51,19 +52,25 @@ Run with `.venv/Scripts/python.exe -I -X utf8 scripts/inhouse/<script>.py`. Run 
 
 "First notice" = the earliest call, PIN or market consultation of the same buyer id with title-stem Jaccard >= 0.5 (and at least 2 shared stems) in Viran's notices.parquet or on TED, up to the tender. It is what Viran could have seen first; every candidate is listed in `cases_verification.json`.
 
+Owner check (28.11): the 5 law cases all used the government proposal of 5.2.2026, which names no buyer. They now use the first **buyer-specific** public fact; the law is context in link_reason. 45 min search for owner lists (Tiera, Monetra, Meita) or council decisions naming these buyers with a share before their tenders found nothing usable [search]; see `fetch_dated_sources.py`.
+
 | case | X (signal) | Y (tender) | lead | first notice (lead vs Viran) |
 |---|---|---|---|---|
 | vantaa-kerava-payroll | KKV proposal, 2023-05-23 | TED 779282-2024 call, 2024-12-19 | 576 | the call (576) |
 | isonkyro-school-transport | KKV proposal, 2022-07-01 | TED 515267-2022 call, 2022-09-21 | 82 | PIN 450235-2022, 2022-08-17 (47) |
 | luhva-payroll | own market consultation 595914-2025, 2025-09-12 | TED 633631-2025 call, 2025-09-29 | 17 | the consultation (0) |
 | kauniainen-payroll | Administer, 2025-06-23 | TED 385220-2026 call, 2026-06-04 | 346 | PIN 215109-2026, 2026-03-30 (280) |
-| siun-tyoterveys-finance-hr | Government proposal, 2026-02-05 | TED 248174-2026 call, 2026-04-13 | 67 | the call (67) |
-| polkka-finance-hr | Government proposal, 2026-02-05 | TED 367882-2026 call, 2026-05-29 | 113 | consultation 200932-2026, 2026-03-24 (47) |
-| taivassalo-ict | Government proposal, 2026-02-05 | TED 757560-2026 call, 2026-11-02 | 270 | the call (270) |
-| sastamala-ict | Government proposal, 2026-02-05 | TED 688870-2026 call, 2026-10-06 | 243 | PIN 343340-2026, 2026-05-20 (104) |
-| provincia-ict | Government proposal, 2026-02-05 | TED 697831-2026 PIN, 2026-10-09 | 246 | the PIN (246) |
+| polkka-finance-hr | own market consultation 200932-2026 naming Meita, 2026-03-24 | TED 367882-2026 call, 2026-05-29 | 66 | the consultation (0) |
+| taivassalo-ict | register row (Tiera Oy, 0.0533 %, planned: tender, target 7.1.2027), filed 30.9, public 2026-10-02 | TED 757560-2026 call, 2026-11-02 | 31 | the call (31) |
+| sastamala-ict | register row (Tiera Oy, 0.077 %, planned: tender), filed 23.9, public 2026-10-02 | TED 688870-2026 call, 2026-10-06 | 4 | RFI 343340-2026, 2026-05-20 (**-135**: Viran saw the RFI first; the RFI does not name Tiera) |
 
-The law cases moved from the 16.6.2026 law to the 5.2.2026 government proposal: Sastamala's first notice (20.5.2026) came before the law was confirmed. Tender.quote holds the buyer's sentence naming the in-house provider. It is null for Vantaa-Kerava, whose notice does not name Sarastia. For LUHVA and Polkka the quote is from their own market consultation for the same call, and for Siun it is from the re-tender documents (unchanged from the first call). `link_reason` says which.
+**Held (not in the lane until the owner decides; `HOLD` in build_cases.py, `held` in cases_verification.json):**
+- siun-tyoterveys-finance-hr: no buyer-specific public fact before the first call 13.4.2026. Its TED text does not name Meita, and its register row was filed 10.9.2026, after both calls.
+- provincia-ict: Provincia Oy has no register row; its earlier PIN 444044-2026 (29.6.2026) does not name Meita. The PIN that names Meita (9.10.2026) is the tender itself.
+
+Register ownership shares are fractions in the data (Hyvil Oy, owned by 24 counties, shows 0.0417), shown as percent. Every case's link_reason lists the buyer's register rows (its timeline); Polkka's rows (filed 18.9.2026) and Siun's come after their tenders.
+
+For LUHVA and Polkka the tender quote is from their own market consultation for the same call. For Vantaa-Kerava it is null, because that notice does not name Sarastia. `link_reason` says which.
 
 ## Counts with denominators
 
@@ -73,8 +80,16 @@ The law cases moved from the 16.6.2026 law to the 5.2.2026 government proposal: 
 - **TED full text:** 4,061 FI notices since 2022. The cases and flags come from reading the cue-filtered ones; the filtered list was a working file and is not saved here.
 - **Register backtest** (`backtest_register.json`):
   - Window: **2026-10-01..2026-11-28**, after the register's filing deadline (30.9.2026).
-  - Hit: a TED call, PIN or market consultation by the buyer with the class's CPV.
-  - Pairs planning a tender (n 290): **53 hits**.
+  - Hit: a call, PIN or market consultation by the buyer with the class's CPV, on TED, or on TED plus Hilma (Viran's notices.parquet, source='hilma', 1,383 calls and PINs).
+  - Control (exact wording, also in the rule's Backtest.population and base_rate): same buyers' same service in the same calendar window of 3 past seasons (1.10-28.11 of 2023, 2024 and 2025); difference-in-differences vs non-register buyers. Not random-date draws.
+  - Pairs planning a tender (n 290):
+
+| hit set | hits | past seasons | seasonal lift | non-register buyers vs season | DiD lift |
+|---|---|---|---|---|---|
+| TED (**headline**, the lower lift) | 53 | 37, 30, 38 | 1.51 | 0.93 | 1.63 |
+| TED + Hilma | 55 | 37, 30, 38 | 1.57 | 0.97 | 1.63 |
+
+  Viran's Hilma sample grows steeply toward 2026, which favours the seasonal row for TED+Hilma; DiD corrects through the non-register buyers. The older random-window table below is kept for reference only.
 
 | control | expected | lift |
 |---|---|---|
@@ -84,6 +99,7 @@ The law cases moved from the 16.6.2026 law to the 5.2.2026 government proposal: 
 | difference-in-differences, random windows (non-register buyers 1.03) | | 1.88 |
 
   The rule `inhouse-law-transition` carries the seasonal one: beats_chance = true (53 > control max 38, lift >= 1.5). Pairs with a target date in 2027 or earlier: 15 of 29 vs a seasonal mean of 5.7, lift 2.65. The advisory's 1.36-1.61x used a window from 1.9; this one starts at 1.10, after the register closed.
+- **Planned tenders by register class** (`backtest_register.json` → summary.rows_by_class): 818 of 3,311 rows plan a tender (Kilpailutus/Konkurrensutsättning). ICT (CPV 48, 72): 2,434 rows (EUR 1,070M), of which **584 plan a tender (EUR 256.5M)**, +1 Swedish-label ICT row (EUR 60k). "Muu": 350 rows, 69 plan a tender (EUR 53.4M). Finance 99 (EUR 52.5M), HR 25 (EUR 54.2M), laundry 24 (EUR 29.8M), others 16. Target date 2027 or earlier: 59 rows (ICT 46, EUR 27.0M). The register has 2,438 ICT rows in all, not 2,719.
 - **Forward coverage:**
   - 59 register rows (28 buyers, EUR 30.5M) plan a tender with a target date of 2027 or earlier (`forward_list_2027.csv`).
   - 16 of the 28 buyers already have a TED call or PIN in the matching CPV since 18.6.2026.

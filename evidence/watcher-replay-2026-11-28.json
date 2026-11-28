@@ -1,6 +1,6 @@
 {
- "source": "maritime chat argmax-tender-watch-v2 \"replay json\"",
- "agent_id": "7f3f6a88-6c6c-48b3-b3bd-4dc7f0dd041e",
+ "source": "local replay 2026-11-28 20:46 FLEST with the fixed title matcher (codes/IDs ignored, >= 2 shared content stems): watcher.app.run_replay('2026-09-01', '2026-11-27') with DATA_DIR in a temp folder, code watcher/app.py, rules watcher/rules_bundle.json; only api.ted.europa.eu contacted. Replaces the Maritime run of 2026-11-28 16:24 (old matcher: rerun-failed matured 26/80, 623279 -> 777182 counted as a hit). Not yet redeployed to Maritime.",
+ "agent_id": null,
  "summary": {
   "from": "2026-09-01",
   "to": "2026-11-27",
@@ -26,40 +26,40 @@
     "window": null,
     "overlap": "overlaps backtest (backtest signals 2026-10-01..2026-11-28)"
    },
-   "search-pin-in-it-and-software-same-field": {
-    "name": "PIN in IT and software: same-field call later",
-    "flags": 12,
+   "search-pin-in-consulting-and-social": {
+    "name": "PIN in consulting and social services: same-field call",
+    "flags": 5,
     "hits": 0,
     "missed": 0,
-    "open": 12,
+    "open": 5,
     "register_calls": 0,
     "hit_share_of_closed": null,
     "matured": 0,
     "matured_hits": 0,
     "hit_share_of_matured": null,
     "median_lead_days_of_hits": null,
-    "backtest_hit_share": 0.3651,
-    "backtest_chance_share": 0.1712,
+    "backtest_hit_share": 0.2785,
+    "backtest_chance_share": 0.1328,
     "window": [
      60,
      365
     ],
     "overlap": "outside backtest (backtest signals 2025-01-01..2025-11-27)"
    },
-   "search-pin-in-consulting-and-social": {
-    "name": "PIN in consulting and social services: same-field call",
-    "flags": 4,
+   "search-pin-in-it-and-software-same-field": {
+    "name": "PIN in IT and software: same-field call later",
+    "flags": 11,
     "hits": 0,
     "missed": 0,
-    "open": 4,
+    "open": 11,
     "register_calls": 0,
     "hit_share_of_closed": null,
     "matured": 0,
     "matured_hits": 0,
     "hit_share_of_matured": null,
     "median_lead_days_of_hits": null,
-    "backtest_hit_share": 0.3418,
-    "backtest_chance_share": 0.1623,
+    "backtest_hit_share": 0.3386,
+    "backtest_chance_share": 0.1631,
     "window": [
      60,
      365
@@ -70,16 +70,16 @@
     "name": "Discontinued procedure -> re-run within weeks",
     "flags": 273,
     "hits": 79,
-    "missed": 54,
-    "open": 140,
+    "missed": 55,
+    "open": 139,
     "register_calls": 0,
-    "hit_share_of_closed": 0.594,
+    "hit_share_of_closed": 0.5896,
     "matured": 80,
-    "matured_hits": 26,
-    "hit_share_of_matured": 0.325,
+    "matured_hits": 25,
+    "hit_share_of_matured": 0.3125,
     "median_lead_days_of_hits": 9,
-    "backtest_hit_share": 0.3609,
-    "backtest_chance_share": 0.0641,
+    "backtest_hit_share": 0.3507,
+    "backtest_chance_share": 0.0628,
     "window": [
      1,
      60
@@ -99,7 +99,7 @@
     "hit_share_of_matured": null,
     "median_lead_days_of_hits": 16,
     "backtest_hit_share": 0.8611,
-    "backtest_chance_share": 0.3075,
+    "backtest_chance_share": 0.2875,
     "window": [
      1,
      183
@@ -109,17 +109,17 @@
    "pin-to-cn": {
     "name": "Prior information notice -> call (Viran's yardstick)",
     "flags": 261,
-    "hits": 32,
+    "hits": 31,
     "missed": 0,
-    "open": 229,
+    "open": 230,
     "register_calls": 0,
     "hit_share_of_closed": 1.0,
     "matured": 0,
     "matured_hits": 0,
     "hit_share_of_matured": null,
-    "median_lead_days_of_hits": 40.5,
-    "backtest_hit_share": 0.4411,
-    "backtest_chance_share": 0.2141,
+    "median_lead_days_of_hits": 39,
+    "backtest_hit_share": 0.4289,
+    "backtest_chance_share": 0.2073,
     "window": [
      1,
      365
@@ -141,25 +141,14 @@
    },
    {
     "rule_id": "pin-to-cn",
-    "buyer": "Varsinais-Suomen hyvinvointialue",
-    "what": "Tietopyyntö: Hoivasängyt",
-    "signal": "https://ted.europa.eu/en/notice/-/detail/652659-2026",
-    "signal_date": "2026-09-22",
-    "call": "https://ted.europa.eu/en/notice/-/detail/819373-2026",
-    "call_date": "2026-11-25",
-    "call_title": "TP44/26EU Hoivasängyt",
-    "lead_days": 64
-   },
-   {
-    "rule_id": "rerun-failed",
-    "buyer": "RV Kalusto ja Varikko Oy",
-    "what": "KESKEYTYSILMOITUS: MLNRV3 (Artic X34) raitiovaunujen pysäkkinäytöt",
-    "signal": "https://ted.europa.eu/en/notice/-/detail/623279-2026",
-    "signal_date": "2026-09-10",
-    "call": "https://ted.europa.eu/en/notice/-/detail/777182-2026",
-    "call_date": "2026-11-09",
-    "call_title": "MLNRV3 (ARTIC X34) -raitiovaunun vaunuvälikaapelit",
-    "lead_days": 60
+    "buyer": "Pohjois-Pohjanmaan hyvinvointialue",
+    "what": "TIETOPYYNTÖ Pelastuslaitoksen palopuvut",
+    "signal": "https://ted.europa.eu/en/notice/-/detail/611866-2026",
+    "signal_date": "2026-09-04",
+    "call": "https://ted.europa.eu/en/notice/-/detail/768405-2026",
+    "call_date": "2026-11-05",
+    "call_title": "Pelastustoimen palopuvut",
+    "lead_days": 62
    },
    {
     "rule_id": "rerun-failed",
@@ -171,6 +160,17 @@
     "call_date": "2026-11-12",
     "call_title": "Puutavaran puitejärjestely",
     "lead_days": 51
+   },
+   {
+    "rule_id": "rerun-failed",
+    "buyer": "Puolustusvoimien logistiikkalaitos",
+    "what": "Nestekaasun säiliötoimitukset",
+    "signal": "https://ted.europa.eu/en/notice/-/detail/620727-2026",
+    "signal_date": "2026-09-09",
+    "call": "https://ted.europa.eu/en/notice/-/detail/744339-2026",
+    "call_date": "2026-10-27",
+    "call_title": "Nestekaasun säiliötoimitukset",
+    "lead_days": 48
    },
    {
     "rule_id": "inhouse-law-transition",

@@ -2,7 +2,7 @@
  "rules": [
   {
    "rule_id": "inhouse-law-transition",
-   "name": "In-house contract must end by 30.6.2027",
+   "name": "Register lists in-house contract to go to tender",
    "trigger_type": "inhouse",
    "upstream_source": "State Treasury register of in-house contracts continued by exception (tutkihallintoa.fi, Power BI, 3,311 contracts); buyers' own documents naming an in-house provider; procurement law amendment (confirmed 16.6.2026, in force 18.6.2026)",
    "logic": "IF a buyer buys service S from an in-house company it owns less than 10 % of (it names the company as current provider in any notice or document, or it is on the State Treasury register) THEN expect a market consultation or call for tenders for S from that buyer before the contract must end: 30.6.2027, or the register's 'target date' (up to 30.6.2030) when the contract is on the exception register.",
@@ -19,15 +19,13 @@
    "found_by": "Hand-built from the 2026 procurement law amendment (in force 18.6.2026) and the State Treasury register; cases found by a one-pass text scan of Viran's documents and a TED full-text search for in-house provider names",
    "beats_chance": true,
    "case_ids": [
-    "inhouse-siun-tyoterveys-finance-hr",
     "inhouse-polkka-finance-hr",
     "inhouse-taivassalo-ict",
-    "inhouse-sastamala-ict",
-    "inhouse-provincia-ict"
+    "inhouse-sastamala-ict"
    ],
    "status": "backtested",
    "backtest": {
-    "population": "State Treasury in-house register, (buyer, service) pairs planning a tender (register snapshot 2026-11-23)",
+    "population": "State Treasury in-house register, (buyer, service) pairs planning a tender (register snapshot 2026-11-23); hit = TED call/PIN by the buyer with the service's CPV in 2026-10-01..2026-11-28; control = same buyers' same service in the same calendar window of 3 past seasons (1.10-28.11 of 2023, 2024 and 2025); difference-in-differences vs non-register buyers",
     "n": 290,
     "hits": 53,
     "control_mean": 35,
@@ -35,7 +33,7 @@
     "window": "TED call/PIN by the buyer with the service's CPV, 2026-10-01..2026-11-28 (after the register closed 30.9.2026) vs the same calendar window in 2023, 2024, 2025",
     "median_lead_days": null,
     "control_max": 38.0,
-    "base_rate": "seasonal control [37, 30, 38]; buyers not on the register, same classes: 0.931 vs season, 1.027 vs random windows; difference-in-differences 1.627 (seasonal) to 1.879 (random windows); plain random-window lift 1.93",
+    "base_rate": "Control: same buyers' same service in the same calendar window of 3 past seasons (1.10-28.11 of 2023, 2024 and 2025); difference-in-differences vs non-register buyers. Same buyers' same service in past seasons [37, 30, 38] (mean 35); non-register buyers moved 0.931x against their own seasons, so difference-in-differences expects 32.585 hits: lift 1.627. Not random-date draws.",
     "evidence_path": "evidence/inhouse-2026-11-28/backtest_register.json"
    }
   },
@@ -178,43 +176,14 @@
    "evidence_path": "evidence/inhouse-2026-11-28/cases_verification.json"
   },
   {
-   "case_id": "inhouse-siun-tyoterveys-finance-hr",
-   "rule_id": "inhouse-law-transition",
-   "signal": {
-    "date": "2026-02-05",
-    "source_type": "law_or_regulation",
-    "source_url": "https://valtioneuvosto.fi/-/1410877/hallitus-esittaa-lisaa-kilpailua-julkisiin-hankintoihin",
-    "title": "Government proposal (press release 5.2.2026): a buyer must own at least 10 % of an in-house company to keep buying from it without tendering",
-    "quote": "Hallitus esittää, että hankintayksikön tulisi jatkossa omistaa vähintään 10 prosenttia yhtiömuotoisesta sidosyksiköstä, jotta hankintayksikkö voisi hyödyntää sidosyksiköitä tarvitsemiensa palvelujen ostamisessa.",
-    "quote_verified": true
-   },
-   "tender": {
-    "date": "2026-04-13",
-    "notice_ref": "ted:FI:248174-2026",
-    "url": "https://ted.europa.eu/en/notice/-/detail/248174-2026",
-    "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – Talous- ja henkilöstöhallinnon palvelut, Siun työterveys Oy",
-    "buyer": "Pohjois-Karjalan hankintatoimi Siun työterveys Oy",
-    "buyer_id": "0242746-2",
-    "value_eur": 100000.0,
-    "kind": "call",
-    "quote": "Raindance Nykyinen palveluntarjoaja, Meita Oy",
-    "quote_verified": true
-   },
-   "lead_days": 67,
-   "viran_earliest_date": "2026-04-13",
-   "lead_vs_viran_days": 67,
-   "link_reason": "Siun työterveys Oy buys finance and HR from in-house company Meita (Meidän IT ja talous Oy); its own tender documents name Meita as the current provider. First call 13.4.2026 (TED 248174-2026), cancelled and re-tendered 4.6.2026 (TED 384183-2026, the one in Viran's set). Buyer's words (Viran documents of the re-tender TED 384183-2026, whose notice says its documents are unchanged from the first call): \"Raindance Nykyinen palveluntarjoaja, Meita Oy\" First notice Viran could see: call ted:FI:248174-2026 on 2026-04-13 (TED).",
-   "evidence_path": "evidence/inhouse-2026-11-28/cases_verification.json"
-  },
-  {
    "case_id": "inhouse-polkka-finance-hr",
    "rule_id": "inhouse-law-transition",
    "signal": {
-    "date": "2026-02-05",
-    "source_type": "law_or_regulation",
-    "source_url": "https://valtioneuvosto.fi/-/1410877/hallitus-esittaa-lisaa-kilpailua-julkisiin-hankintoihin",
-    "title": "Government proposal (press release 5.2.2026): a buyer must own at least 10 % of an in-house company to keep buying from it without tendering",
-    "quote": "Hallitus esittää, että hankintayksikön tulisi jatkossa omistaa vähintään 10 prosenttia yhtiömuotoisesta sidosyksiköstä, jotta hankintayksikkö voisi hyödyntää sidosyksiköitä tarvitsemiensa palvelujen ostamisessa.",
+    "date": "2026-03-24",
+    "source_type": "ted_prior_information",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/200932-2026",
+    "title": "Polkka's own market consultation (TED 200932-2026): finance and HR services, currently outsourced to in-house company Meita (Meidän IT ja Talous Oy)",
+    "quote": "Polkan talous- ja henkilöstöhallinnon palvelut on ulkoistettu tällä hetkellä Meidän IT ja Talous Oy:lle.",
     "quote_verified": true
    },
    "tender": {
@@ -229,21 +198,21 @@
     "quote": "Polkan talous- ja henkilöstöhallinnon palvelut on ulkoistettu tällä hetkellä Meidän IT ja Talous Oy:lle.",
     "quote_verified": true
    },
-   "lead_days": 113,
+   "lead_days": 66,
    "viran_earliest_date": "2026-03-24",
-   "lead_vs_viran_days": 47,
-   "link_reason": "Polkka's market consultation (TED 200932-2026, 24.3.2026) says finance and HR are currently outsourced to in-house company Meita; the call followed on 29.5.2026. Buyer's words (TED 200932-2026, the buyer's market consultation for this call): \"Polkan talous- ja henkilöstöhallinnon palvelut on ulkoistettu tällä hetkellä Meidän IT ja Talous Oy:lle.\" First notice Viran could see: market consultation ted:FI:200932-2026 on 2026-03-24 (TED).",
+   "lead_vs_viran_days": 0,
+   "link_reason": "Polkka's own market consultation (TED 200932-2026, 24.3.2026) is the first buyer-specific public fact: it says finance and HR are currently outsourced to in-house company Meita; the call followed on 29.5.2026. It is also the first notice Viran could see, so the lead over Viran is 0. Buyer's words (TED 200932-2026, the buyer's market consultation for this call): \"Polkan talous- ja henkilöstöhallinnon palvelut on ulkoistettu tällä hetkellä Meidän IT ja Talous Oy:lle.\" First notice Viran could see: market consultation ted:FI:200932-2026 on 2026-03-24 (TED). Register timeline (State Treasury, 3 rows for this buyer, public by 2.10.2026): Polkka - Pohjois-Karjalan tukipalvelut oy: 'Palvelusopimus Henkilöstöhallinnon palvelut Puitesopimus - Liite 3.3' from Meidän IT ja talous Oy (HR services, ownership 0.1 %, EUR 1,088,000, planned: other, target 30.6.2030, filed 18.9.2026); Polkka - Pohjois-Karjalan tukipalvelut oy: 'Palvelusopimus IT- ja järjestelmäpalvelut Puitesopimus - Liite 3.1' from Meidän IT ja talous Oy (ICT services, ownership 0.1 %, EUR 2,744,000, planned: other, target 30.6.2030, filed 18.9.2026); Polkka - Pohjois-Karjalan tukipalvelut oy: 'Palvelusopimus Taloushallinnon palvelut Puitesopimus - Liite 3.2' from Meidän IT ja talous Oy (finance services, ownership 0.1 %, EUR 808,000, planned: other, target 30.6.2030, filed 18.9.2026). Context, not the signal: the government proposal of 5.2.2026 (a buyer must own >= 10 % of an in-house company) and the law in force 18.6.2026 (contracts end by 30.6.2027, by exception 2030) name no buyer.",
    "evidence_path": "evidence/inhouse-2026-11-28/cases_verification.json"
   },
   {
    "case_id": "inhouse-taivassalo-ict",
    "rule_id": "inhouse-law-transition",
    "signal": {
-    "date": "2026-02-05",
-    "source_type": "law_or_regulation",
-    "source_url": "https://valtioneuvosto.fi/-/1410877/hallitus-esittaa-lisaa-kilpailua-julkisiin-hankintoihin",
-    "title": "Government proposal (press release 5.2.2026): a buyer must own at least 10 % of an in-house company to keep buying from it without tendering",
-    "quote": "Hallitus esittää, että hankintayksikön tulisi jatkossa omistaa vähintään 10 prosenttia yhtiömuotoisesta sidosyksiköstä, jotta hankintayksikkö voisi hyödyntää sidosyksiköitä tarvitsemiensa palvelujen ostamisessa.",
+    "date": "2026-10-02",
+    "source_type": "inhouse_register",
+    "source_url": "https://www.tutkihallintoa.fi/julkiset-hankinnat/poikkeuksellisesti-jatkettavat-sidosyksikkosopimukset/",
+    "title": "State Treasury register: Taivassalo, ICT services from Tiera Oy, ownership 0.0533 %, planned: tender (target 7.1.2027); 2 contracts, EUR 380,000; filed 30.9.2026, register public by 2.10.2026",
+    "quote": "Ulkoistuspalvelut Palvelusopimus Taivassalon kunta / 3778/2022",
     "quote_verified": true
    },
    "tender": {
@@ -258,21 +227,21 @@
     "quote": "Tilaaja on jo vuosia hankkinut hankinnan kohteena olevia palveluita mm. Tiera Oy:ltä, mutta hankintalainsäädännön muuttuessa, Taivassalon on haettava itselleen uusi palveluntuottaja. Nykyinen palvelusopimus Tieran kanssa on irtisanottu, ja sopimus päättyy 30.6.2027.",
     "quote_verified": true
    },
-   "lead_days": 270,
+   "lead_days": 31,
    "viran_earliest_date": "2026-11-02",
-   "lead_vs_viran_days": 270,
-   "link_reason": "The buyer says it in its own call: it bought these ICT services from in-house company Tiera, the law change forces a new supplier, and the Tiera contract ends 30.6.2027 (the law's deadline). Buyer's words (TED 757560-2026 notice text): \"Tilaaja on jo vuosia hankkinut hankinnan kohteena olevia palveluita mm. Tiera Oy:ltä, mutta hankintalainsäädännön muuttuessa, Taivassalon on haettava itselleen uusi palveluntuottaja. Nykyinen palvelusopimus Tieran kanssa on irtisanottu, ja sopimus päättyy 30.6.2027.\" First notice Viran could see: call ted:FI:757560-2026 on 2026-11-02 (TED).",
+   "lead_vs_viran_days": 31,
+   "link_reason": "The first buyer-specific public fact is Taivassalo's own register row: filed 30.9.2026 and public on the State Treasury register page by 2.10.2026. The call (2.11.2026) then says it: it bought these ICT services from in-house company Tiera, the law change forces a new supplier, and the Tiera contract ends 30.6.2027. Buyer's words (TED 757560-2026 notice text): \"Tilaaja on jo vuosia hankkinut hankinnan kohteena olevia palveluita mm. Tiera Oy:ltä, mutta hankintalainsäädännön muuttuessa, Taivassalon on haettava itselleen uusi palveluntuottaja. Nykyinen palvelusopimus Tieran kanssa on irtisanottu, ja sopimus päättyy 30.6.2027.\" First notice Viran could see: call ted:FI:757560-2026 on 2026-11-02 (TED). Register timeline (State Treasury, 3 rows for this buyer, public by 2.10.2026): Taivassalo: 'Tieran ICT-palvelut Puitesopimus Taivassalon kunta / 3763/2022' from Tiera Oy (ICT services, ownership 0.0533 %, EUR 0, planned: tender, target 7.1.2027, filed 30.9.2026); Taivassalo: 'Ulkoistuspalvelut Palvelusopimus Taivassalon kunta / 3778/2022' from Tiera Oy (ICT services, ownership 0.0533 %, EUR 380,000, planned: tender, target 7.1.2027, filed 30.9.2026). Context, not the signal: the government proposal of 5.2.2026 (a buyer must own >= 10 % of an in-house company) and the law in force 18.6.2026 (contracts end by 30.6.2027, by exception 2030) name no buyer.",
    "evidence_path": "evidence/inhouse-2026-11-28/cases_verification.json"
   },
   {
    "case_id": "inhouse-sastamala-ict",
    "rule_id": "inhouse-law-transition",
    "signal": {
-    "date": "2026-02-05",
-    "source_type": "law_or_regulation",
-    "source_url": "https://valtioneuvosto.fi/-/1410877/hallitus-esittaa-lisaa-kilpailua-julkisiin-hankintoihin",
-    "title": "Government proposal (press release 5.2.2026): a buyer must own at least 10 % of an in-house company to keep buying from it without tendering",
-    "quote": "Hallitus esittää, että hankintayksikön tulisi jatkossa omistaa vähintään 10 prosenttia yhtiömuotoisesta sidosyksiköstä, jotta hankintayksikkö voisi hyödyntää sidosyksiköitä tarvitsemiensa palvelujen ostamisessa.",
+    "date": "2026-10-02",
+    "source_type": "inhouse_register",
+    "source_url": "https://www.tutkihallintoa.fi/julkiset-hankinnat/poikkeuksellisesti-jatkettavat-sidosyksikkosopimukset/",
+    "title": "State Treasury register: Sastamala, ICT services from Tiera Oy, ownership 0.077 %, planned: tender (target 30.6.2030); 2 contracts, EUR 2,500,000; filed 23.9.2026, register public by 2.10.2026",
+    "quote": "Tiera Infrapalvelut",
     "quote_verified": true
    },
    "tender": {
@@ -287,39 +256,10 @@
     "quote": "Hankintarenkaalla on tällä hetkellä käytössä Tiera Oy:n (entinen Kuntien Tiera) tarjoamat käyttäjätukipalvelut",
     "quote_verified": true
    },
-   "lead_days": 243,
+   "lead_days": 4,
    "viran_earliest_date": "2026-05-20",
-   "lead_vs_viran_days": 104,
-   "link_reason": "Sastamala-Punkalaidun buying ring currently gets service desk, server and M365 services from in-house company Tiera. Its first notice, a request for information (TED 343340-2026, 20.5.2026), came before the law was confirmed on 16.6.2026, so the signal is the government proposal (5.2.2026). Buyer's words (TED 688870-2026 notice text): \"Hankintarenkaalla on tällä hetkellä käytössä Tiera Oy:n (entinen Kuntien Tiera) tarjoamat käyttäjätukipalvelut\" First notice Viran could see: PIN ted:FI:343340-2026 on 2026-05-20 (TED).",
-   "evidence_path": "evidence/inhouse-2026-11-28/cases_verification.json"
-  },
-  {
-   "case_id": "inhouse-provincia-ict",
-   "rule_id": "inhouse-law-transition",
-   "signal": {
-    "date": "2026-02-05",
-    "source_type": "law_or_regulation",
-    "source_url": "https://valtioneuvosto.fi/-/1410877/hallitus-esittaa-lisaa-kilpailua-julkisiin-hankintoihin",
-    "title": "Government proposal (press release 5.2.2026): a buyer must own at least 10 % of an in-house company to keep buying from it without tendering",
-    "quote": "Hallitus esittää, että hankintayksikön tulisi jatkossa omistaa vähintään 10 prosenttia yhtiömuotoisesta sidosyksiköstä, jotta hankintayksikkö voisi hyödyntää sidosyksiköitä tarvitsemiensa palvelujen ostamisessa.",
-    "quote_verified": true
-   },
-   "tender": {
-    "date": "2026-10-09",
-    "notice_ref": "ted:FI:697831-2026",
-    "url": "https://ted.europa.eu/en/notice/-/detail/697831-2026",
-    "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – TIETOPYYNTÖ: Provincian ICT-, asiantuntija- ja kehityspalvelut",
-    "buyer": "Provincia Oy",
-    "buyer_id": "2516653-3",
-    "value_eur": null,
-    "kind": "PIN",
-    "quote": "Yhteistyö nykyisen palveluntarjoajamme Meidän IT ja Talous Oy:n (Meita) kanssa päättyy kesällä 2027.",
-    "quote_verified": true
-   },
-   "lead_days": 246,
-   "viran_earliest_date": "2026-10-09",
-   "lead_vs_viran_days": 246,
-   "link_reason": "Market consultation (PIN), not yet the call: Provincia's ICT comes from in-house company Meita and that cooperation ends in summer 2027, the law's 30.6.2027 deadline. EUR 1.6M estimated. Buyer's words (TED 697831-2026 notice text): \"Yhteistyö nykyisen palveluntarjoajamme Meidän IT ja Talous Oy:n (Meita) kanssa päättyy kesällä 2027.\" First notice Viran could see: PIN ted:FI:697831-2026 on 2026-10-09 (Viran).",
+   "lead_vs_viran_days": -135,
+   "link_reason": "Sastamala-Punkalaidun buying ring currently gets service desk, server and M365 services from in-house company Tiera. Its own request for information (TED 343340-2026, 20.5.2026) came first but does not name Tiera; the first public fact naming Sastamala as a Tiera customer is its register row (filed 23.9.2026, public by 2.10.2026), 4 days before the call. Viran saw the RFI 135 days before that, so this case shows no lead over Viran. Buyer's words (TED 688870-2026 notice text): \"Hankintarenkaalla on tällä hetkellä käytössä Tiera Oy:n (entinen Kuntien Tiera) tarjoamat käyttäjätukipalvelut\" First notice Viran could see: PIN ted:FI:343340-2026 on 2026-05-20 (TED). Register timeline (State Treasury, 17 rows for this buyer, public by 2.10.2026): Punkalaidun: 'ICT-palveluiden Puitesopimus Punkalaitumen kunta 4725/2020' from Tiera Oy (ICT services, ownership 0.00948 %, EUR 0, planned: other, target 30.6.2030, filed 22.9.2026); Punkalaidun: 'Tiera Vesseli Palvelusopimus / Punkalaitumen kunta' from Tiera Oy (ICT services, ownership 0.00948 %, EUR 88,000, planned: tender, target 30.6.2030, filed 22.9.2026); Punkalaidun: 'Tiera_Infrapalvelut_Palvelusopimus_Punkalaitumen 4726/2020' from Tiera Oy (ICT services, ownership 0.00948 %, EUR 512,000, planned: other, target 30.6.2030, filed 22.9.2026); Sastamalan Ruoka- ja Puhtauspalvelut Oy: 'Kuntien Tiera Oy Ulkoistuspalvelut  Puitesopimus Sastamalan Ruoka- ja Puhtauspalvelut Oy  4808/2020' from Tiera Oy (ICT services, ownership 0.077 %, EUR 0, planned: tender, target 30.6.2030, filed 22.9.2026). Context, not the signal: the government proposal of 5.2.2026 (a buyer must own >= 10 % of an in-house company) and the law in force 18.6.2026 (contracts end by 30.6.2027, by exception 2030) name no buyer.",
    "evidence_path": "evidence/inhouse-2026-11-28/cases_verification.json"
   },
   {

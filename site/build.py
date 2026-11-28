@@ -60,18 +60,20 @@ def headline(s: dict) -> str:
     if not s.get("n_rules"):
         return ("No rules built yet. Run <code>python -I pipeline/merge_lanes.py</code>, "
                 "then <code>python -I site/build.py</code>.")
+    # Findings-2 #8: the loud number is the strong one: rules that beat chance, then how many were tested.
+    nb, nr, nt = s.get("n_beats", 0), s["n_rules"], s.get("n_tested")
+    tested = (f"of {num(nr)} explicit rules, {num(nt)} backtested against random dates" if nt is not None and nt != nr
+              else f"of {num(nr)} tested")
     parts = [
-        f'{link_num(s["n_rules"], "n_rules", ev)} explicit {plural(s["n_rules"], "rule", "rules")}, '
-        f'{link_num(s["n_cases"], "n_cases", ev)} dated {plural(s["n_cases"], "case", "cases")}'
+        f'{link_num(nb, "n_beats", ev)} {plural(nb, "rule beats", "rules beat")} chance ({tested}). '
+        f'{"Its" if nb == 1 else "Their"} {link_num(s["n_cases"], "n_cases", ev)} dated {plural(s["n_cases"], "case", "cases")}'
     ]
     if s.get("median_lead") is not None:
         parts[0] += (f': the signal was public a median {link_num(s["median_lead"], "median_lead", ev)} '
                      "days before the tender.")
     else:
         parts[0] += "."
-    if s.get("n_vs"):
-        parts.append(f'On {link_num(s["n_vs"], "n_vs", ev)} of them that was a median '
-                     f'{link_num(s["median_vs"], "median_vs", ev)} days before the first notice Viran\'s data shows.')
+    # The Viran count (MAIN) sits first on the figures line so the headline keeps to 2 lines.
     # The "expected / need a step" clause moved to the figures line so the headline keeps to
     # 2 lines at 1536 px (brief 6.0; MAIN's request).
     return " ".join(parts)
@@ -81,8 +83,14 @@ def figures(s: dict) -> str:
     ev = s.get("evidence") or {}
     sep = '<span class="sep"> · </span>'
     items = [
+        # MAIN: a count, shown whatever it is: proven rules' cases public before any notice of that procedure
+        # in Viran's data (lead_vs_viran_days > 0), computed in render() from cases.json.
+        *([f'{link_num(s["vs_before_n"], "n_vs", ev)} of {link_num(s["vs_before_m"], "n_cases", ev)} '
+           "were public before any notice of that procedure in Viran's data"] if s.get("vs_before_m") else []),
         # Finding 14: the headline already gives the rule and case counts; say only what it doesn't.
-        f'{link_num(s.get("n_beats", 0), "n_beats", ev)} of {num(s.get("n_rules", 0))} rules beat chance',
+        # The headline now leads with the rules that beat chance; say here what all rules found.
+        (f'{num(s["n_cases_all_rules"])} dated cases across all {num(s.get("n_rules", 0))} rules'
+         if s.get("n_cases_all_rules") is not None else f'{num(s.get("n_rules", 0))} explicit rules'),
         f'covers {link_num(s.get("k_covered", 0), "k_covered", ev)} of '
         f'{link_num(s.get("n_viran_fi", 0), "n_viran_fi", ev)} Finnish tenders in Viran\'s set',
         f'{link_num(s.get("n_flags_90", 0), "n_flags_90", ev)} expected within 90 days, '
@@ -154,7 +162,14 @@ def page_json(d: dict) -> str:
 
 def render(d: dict) -> str:
     tpl = (SITE / "template.html").read_text(encoding="utf-8")
-    s = d["summary"]
+    s = dict(d["summary"])
+    proven = set(s.get("proven_rules") or s.get("beats_chance_rules") or
+                 [r["rule_id"] for r in d.get("rules") or [] if r.get("beats_chance") is True])
+    pc = [c for c in d.get("cases") or [] if c.get("rule_id") in proven]
+    s["vs_before_m"] = len(pc)
+    s["vs_before_n"] = sum(1 for c in pc if (c.get("lead_vs_viran_days") or 0) > 0)
+    if s.get("n_tested") is None and d.get("rules") is not None:
+        s["n_tested"] = sum(1 for r in d["rules"] if r.get("backtest"))
     out = tpl
     for key, val in (("{{STYLE}}", (SITE / "style.css").read_text(encoding="utf-8")),
                      ("{{HEADLINE}}", headline(s)),

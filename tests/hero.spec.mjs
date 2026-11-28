@@ -86,13 +86,14 @@ try {
   ok(`timeline: call ${fmt(chk.tender_date)}`, tl.includes(fmt(chk.tender_date)));
   ok("timeline: signal before call", tl.indexOf(fmt(sig.date)) < tl.lastIndexOf(fmt(chk.tender_date)));
 
-  // 2:15 summary.hero_vs_viran (Sastamala on real data): the lead sentence also says how much earlier than the
+  // 2:15 summary.hero_vs_viran (Velora on real data: cancellation 17.12.2025, restart call 4.4.2026, the first notice
+  // of this procedure Viran could see; owner decision Sat 20:40): the lead sentence also says how much earlier than the
   // first notice in Viran's data; the number comes from that tender's checks.json entry.
   const vsRef = D.summary.hero_vs_viran;
   if (vsRef) {
     const vk = D.checks.find((k) => k.ref === vsRef || (k.aliases || []).includes(vsRef));
-    ok(`hero_vs_viran ${vsRef} has a Viran notice before the call`, !!(vk && vk.viran_first
-      && vk.viran_first.date < vk.tender_date && vk.lead_vs_viran_days != null));
+    ok(`hero_vs_viran ${vsRef} has a Viran notice no later than the call`, !!(vk && vk.viran_first
+      && vk.viran_first.date <= vk.tender_date && vk.lead_vs_viran_days > 0));
     await page.goto(`${BASE}/site/index.html#proof`);
     await page.fill("#check-input", vsRef);
     await page.press("#check-input", "Enter");

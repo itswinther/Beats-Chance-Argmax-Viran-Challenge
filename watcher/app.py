@@ -102,13 +102,46 @@ def core_title(t):
     return t.split(" – ", 2)[-1]
 
 
+CODE_PAREN = re.compile(r"\([^()]*\d[^()]*\)")  # parenthesised model / project codes, e.g. "(Artic X34)"
+MIN_SHARED = 2  # content stems two titles must share
+
+
+class Stems(frozenset):
+    """A title's 6-letter stems plus the whole words they came from (for the one-stem case of jacc)."""
+    def __new__(cls, st, words=()):
+        o = super().__new__(cls, st)
+        o.words = frozenset(words)
+        return o
+
+    def __reduce__(self):
+        return (Stems, (frozenset(self), self.words))
+
+
 def stems(t):
-    words = re.findall(r"[^\W\d_]+", t.lower())
-    return {w[:6] for w in words if len(w) >= 3 and w[:6] not in STOP}
+    """Codes and IDs are not content: parenthesised groups holding a digit, tokens holding a digit, and
+    all-caps tokens in a title that also has lower case are dropped before stemming."""
+    t = CODE_PAREN.sub(" ", t or "")
+    mixed = any(ch.islower() for ch in t)
+    words = []
+    for tok in re.split(r"[\s,;:/]+", t):
+        if any(ch.isdigit() for ch in tok):
+            continue
+        letters = re.sub(r"[^\w]|_", "", tok)
+        if mixed and len(letters) >= 2 and letters.isupper():
+            continue
+        words += re.findall(r"[^\W\d_]+", tok.lower())
+    words = [w for w in words if len(w) >= 3 and w[:6] not in STOP]
+    return Stems({w[:6] for w in words}, words)
 
 
 def jacc(a, b):
-    return len(a & b) / len(a | b) if a and b else 0.0
+    """0 unless the titles share at least MIN_SHARED content stems (or have the very same stem set)."""
+    if not a or not b:
+        return 0.0
+    k = len(a & b)
+    if k < MIN_SHARED and not (a == b and getattr(a, "words", None) is not None and a.words == getattr(b, "words", None)):
+        return 0.0  # fewer than 2 shared stems: only the very same words match (rakenne- vs rakennus- both stem 'rakenn')
+    return k / len(a | b)
 
 # ---------------------------------------------------------------- in-house register (bundled)
 # Same name matching as scripts/inhouse/backtest_register.py (name_keys, ted_matches); a Y-tunnus match comes first.
@@ -378,6 +411,7 @@ def base_flag(rule, n, t, sig_title, source_type, basis, e, lo, hi, exp, kind, a
         # watcher extras
         "rule_in_words": rule["logic"], "track_record": track_record(rule), "also_fires": also,
         "signal_cpvs": n["cpvs"][:8], "signal_proc_id": n["proc_id"], "signal_stems": sorted(stems(n["title"] or "")),
+        "signal_words": sorted(stems(n["title"] or "").words),
         "status": "open", "found_at": stamp(), "outcome": None, **(extra or {}),
     }
 
@@ -463,13 +497,13 @@ def closes(f: dict, n: dict) -> bool:
             tuple(c[:3] for c in f["signal_cpvs"])
         if not pref or not any(c.startswith(pref) for c in n["cpvs"]):
             return False
-        return jacc(set(f["signal_stems"]), stems(n["title"] or "")) >= 0.5  # the PIN's own purchase (pin-to-cn match)
+        return jacc(Stems(f["signal_stems"], f.get("signal_words", ())), stems(n["title"] or "")) >= 0.5  # the PIN's own purchase (pin-to-cn match)
     if tgt.get("other_procedure") and f.get("signal_proc_id") and n["proc_id"] == f["signal_proc_id"]:
         return False
     sd = tgt.get("same_cpv_digits")
     if sd and (not n["main"] or not f["signal_cpvs"] or n["main"][:sd] != f["signal_cpvs"][0][:sd]):
         return False
-    return jacc(set(f["signal_stems"]), stems(n["title"] or "")) >= tgt.get("title_sim_min", 0.5)
+    return jacc(Stems(f["signal_stems"], f.get("signal_words", ())), stems(n["title"] or "")) >= tgt.get("title_sim_min", 0.5)
 
 # ---------------------------------------------------------------- state under DATA_DIR
 

@@ -8,6 +8,7 @@ data/ted/probe/legacy_durations.json
 data/ted/probe/legacy_hits.json
 data/ted/probe/legacy_hits_ranked.json
 data/ted/probe/pin_2023_2026.json
+evidence/backtest-cycle-2026-11-28/input_cn_2018_2023.json
 evidence/backtest-rerun-2026-11-28/cases.json
 evidence/backtest-rerun-2026-11-28/input_can_results.json
 evidence/backtest-retender-variants-2026-11-28/input_can_modif.json

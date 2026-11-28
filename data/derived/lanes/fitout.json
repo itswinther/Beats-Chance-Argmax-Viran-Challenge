@@ -133,7 +133,8 @@
     "title": "Yleisurheilu- ja sisäpelihallin sekä jalkapallohallin varusteiden hankinta",
     "buyer": "Kerava-Sipoo Liikuntahallit Oy",
     "buyer_id": "3307983-5",
-    "value_eur": null
+    "value_eur": null,
+    "kind": "call"
    },
    "lead_days": 358,
    "viran_earliest_date": "2025-04-02",
@@ -159,7 +160,8 @@
     "title": "Köksutrustning till Pjelax skola och daghem",
     "buyer": "Närpes stad - Närpiön kaupunki",
     "buyer_id": "0181367-9",
-    "value_eur": null
+    "value_eur": null,
+    "kind": "call"
    },
    "lead_days": 379,
    "viran_earliest_date": "2025-03-07",
@@ -185,7 +187,8 @@
     "title": "Inventarier till Kyrkby högstadieskola",
     "buyer": "Södra Ålands Utbildningsdistrikt",
     "buyer_id": "0205024-7",
-    "value_eur": null
+    "value_eur": null,
+    "kind": "call"
    },
    "lead_days": 630,
    "viran_earliest_date": "2025-02-28",
@@ -211,7 +214,8 @@
     "title": "Nokian kaupungin palloiluhallin AV- ja esitystekniikka",
     "buyer": "Nokian kaupunki",
     "buyer_id": "0205717-4",
-    "value_eur": null
+    "value_eur": null,
+    "kind": "call"
    },
    "lead_days": 616,
    "viran_earliest_date": "2023-10-06",
@@ -237,7 +241,8 @@
     "title": "Finland-Kauhava: Industrial kitchen equipment",
     "buyer": "Kauhavan kaupunki",
     "buyer_id": "0208852-8",
-    "value_eur": null
+    "value_eur": null,
+    "kind": "call"
    },
    "lead_days": 274,
    "viran_earliest_date": "2022-09-07",
@@ -263,7 +268,8 @@
     "title": "Yleisurheilu- ja sisäpelihallin sekä jalkapallohallin varusteiden hankinta",
     "buyer": "Kerava-Sipoo Liikuntahallit Oy",
     "buyer_id": "3307983-5",
-    "value_eur": null
+    "value_eur": null,
+    "kind": "call"
    },
    "lead_days": 593,
    "viran_earliest_date": "2025-04-02",
@@ -289,7 +295,8 @@
     "title": "Inventarier till Kyrkby högstadieskola",
     "buyer": "Kommunalförbundet Södra Ålands utbildningsdistrikt",
     "buyer_id": "0205024-7",
-    "value_eur": null
+    "value_eur": null,
+    "kind": "call"
    },
    "lead_days": 444,
    "viran_earliest_date": "2025-02-28",

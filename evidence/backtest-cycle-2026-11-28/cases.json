@@ -1,0 +1,1159 @@
+[
+ {
+  "split": "cycle-regular-test",
+  "buyer": "Kuntien Hankintapalvelut KuHa Oy",
+  "buyer_id": [
+   "2397232-0"
+  ],
+  "history": [
+   {
+    "notice": "420252-2018",
+    "published": "2018-09-27",
+    "title": "Ammattikeittiölaitteiden korjaus- ja huoltopalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/420252-2018",
+    "era": "legacy"
+   },
+   {
+    "notice": "18264-2021",
+    "published": "2021-01-15",
+    "title": "Huolto- ja korjauspalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/18264-2021",
+    "era": "legacy"
+   },
+   {
+    "notice": "679931-2023",
+    "published": "2023-11-09",
+    "title": "Ammattikeittiölaitteiden huolto- ja korjauspalvelu",
+    "url": "https://ted.europa.eu/en/notice/-/detail/679931-2023",
+    "era": "eForms"
+   }
+  ],
+  "intervals_days": [
+   841,
+   1028
+  ],
+  "median_interval_days": 934.5,
+  "predicted": "2026-05-31",
+  "window": [
+   "2026-01-11",
+   "2026-10-18"
+  ],
+  "tender": {
+   "notice": "71260-2026",
+   "published": "2026-01-30",
+   "title": "Huolto- ja korjauspalvelu",
+   "url": "https://ted.europa.eu/en/notice/-/detail/71260-2026"
+  },
+  "title_similarity": 0.67,
+  "offset_vs_predicted_days": -121,
+  "lead_days": 813
+ },
+ {
+  "split": "cycle-regular-test",
+  "buyer": "Ministry of Social Affairs and Health",
+  "buyer_id": [
+   "0244685-8"
+  ],
+  "history": [
+   {
+    "notice": "534380-2019",
+    "published": "2019-11-12",
+    "title": "Measles, Mumps, Rubella and Varicella (MMRV) combination Vaccine 2020-2021",
+    "url": "https://ted.europa.eu/en/notice/-/detail/534380-2019",
+    "era": "legacy"
+   },
+   {
+    "notice": "573357-2021",
+    "published": "2021-11-10",
+    "title": "Measles, Mumps, Rubella (MMR) Vaccine 2023-2025 (2025-2026, 2026-2027)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/573357-2021",
+    "era": "legacy"
+   },
+   {
+    "notice": "86392-2024",
+    "published": "2024-02-09",
+    "title": "Measles, Mumps, Rubella and Varicella (MMRV) combination Vaccine 2024-2026 and (2026-2027, 2027-2028)",
+    "url": "https://ted.europa.eu/en/notice/-/detail/86392-2024",
+    "era": "eForms"
+   }
+  ],
+  "intervals_days": [
+   729,
+   821
+  ],
+  "median_interval_days": 775.0,
+  "predicted": "2026-03-25",
+  "window": [
+   "2025-11-29",
+   "2026-07-19"
+  ],
+  "tender": {
+   "notice": "261983-2026",
+   "published": "2026-04-16",
+   "title": "Measles, mumps and rubella (MMR) vaccine 2027-2028 (2029, 2030)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/261983-2026"
+  },
+  "title_similarity": 0.67,
+  "offset_vs_predicted_days": 22,
+  "lead_days": 797
+ },
+ {
+  "split": "cycle-regular-test",
+  "buyer": "A-Kruunu Oy",
+  "buyer_id": [
+   "1736841-8"
+  ],
+  "history": [
+   {
+    "notice": "375964-2019",
+    "published": "2019-08-09",
+    "title": "Asuinrakennushankkeiden toteuttaminen kokonaisvastuutoimituksena",
+    "url": "https://ted.europa.eu/en/notice/-/detail/375964-2019",
+    "era": "legacy"
+   },
+   {
+    "notice": "94316-2022",
+    "published": "2022-02-22",
+    "title": "Asuinrakennushankkeiden toteuttaminen kokonaisvastuutoimituksena, Projektihankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/94316-2022",
+    "era": "legacy"
+   },
+   {
+    "notice": "599927-2023",
+    "published": "2023-10-05",
+    "title": "Asuinrakennushankkeiden toteuttaminen kokonaisvastuutoimituksena, Projektihankinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/599927-2023",
+    "era": "eForms"
+   }
+  ],
+  "intervals_days": [
+   928,
+   590
+  ],
+  "median_interval_days": 759.0,
+  "predicted": "2025-11-02",
+  "window": [
+   "2025-07-11",
+   "2026-02-24"
+  ],
+  "tender": {
+   "notice": "811392-2025",
+   "published": "2025-12-08",
+   "title": "Asuinrakennushankkeiden toteuttaminen kokonaisvastuutoimituksena, projektihankinta",
+   "url": "https://ted.europa.eu/en/notice/-/detail/811392-2025"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": 36,
+  "lead_days": 795
+ },
+ {
+  "split": "cycle-regular-test",
+  "buyer": "Tornion kaupunki",
+  "buyer_id": [
+   "0193524-6"
+  ],
+  "history": [
+   {
+    "notice": "252878-2019",
+    "published": "2019-05-31",
+    "title": "Kiinteistöjen ulkoalueiden hoito 2019-2021",
+    "url": "https://ted.europa.eu/en/notice/-/detail/252878-2019",
+    "era": "legacy"
+   },
+   {
+    "notice": "431193-2021",
+    "published": "2021-08-25",
+    "title": "Kiinteistöjen ulkoalueiden hoito",
+    "url": "https://ted.europa.eu/en/notice/-/detail/431193-2021",
+    "era": "legacy"
+   },
+   {
+    "notice": "152717-2023",
+    "published": "2023-03-14",
+    "title": "Kiinteistöjen ulkoalueiden hoito",
+    "url": "https://ted.europa.eu/en/notice/-/detail/152717-2023",
+    "era": "legacy"
+   }
+  ],
+  "intervals_days": [
+   817,
+   566
+  ],
+  "median_interval_days": 691.5,
+  "predicted": "2025-02-03",
+  "window": [
+   "2024-10-22",
+   "2025-05-18"
+  ],
+  "tender": {
+   "notice": "254610-2025",
+   "published": "2025-04-18",
+   "title": "Kiinteistöjen ulkoalueiden hoito 2025 - 2027 (2028)",
+   "url": "https://ted.europa.eu/en/notice/-/detail/254610-2025"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": 74,
+  "lead_days": 766
+ },
+ {
+  "split": "cycle-regular-test",
+  "buyer": "Kotkan kaupunki",
+  "buyer_id": [
+   "0160225-7"
+  ],
+  "history": [
+   {
+    "notice": "310862-2019",
+    "published": "2019-07-04",
+    "title": "Talvikunnossapitotyöt: työkonepalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/310862-2019",
+    "era": "legacy"
+   },
+   {
+    "notice": "401356-2021",
+    "published": "2021-08-06",
+    "title": "Talvikunnossapitotyöt: työkonepalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/401356-2021",
+    "era": "legacy"
+   },
+   {
+    "notice": "375687-2023",
+    "published": "2023-06-22",
+    "title": "Talvikunnossapitotyöt: työkonepalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/375687-2023",
+    "era": "legacy"
+   }
+  ],
+  "intervals_days": [
+   764,
+   685
+  ],
+  "median_interval_days": 724.5,
+  "predicted": "2025-06-15",
+  "window": [
+   "2025-02-26",
+   "2025-10-02"
+  ],
+  "tender": {
+   "notice": "420019-2025",
+   "published": "2025-06-30",
+   "title": "Infran ylläpidon talvikunnossapitotyöt: työkonepalvelut",
+   "url": "https://ted.europa.eu/en/notice/-/detail/420019-2025"
+  },
+  "title_similarity": 0.5,
+  "offset_vs_predicted_days": 15,
+  "lead_days": 739
+ },
+ {
+  "split": "cycle-regular-test",
+  "buyer": "Etelä-Karjalan Jätehuolto Oy",
+  "buyer_id": [
+   "1056645-4"
+  ],
+  "history": [
+   {
+    "notice": "296489-2020",
+    "published": "2020-06-25",
+    "title": "Biokaasun kuljetuskonttien vuokraus, leasing-palvelu",
+    "url": "https://ted.europa.eu/en/notice/-/detail/296489-2020",
+    "era": "legacy"
+   },
+   {
+    "notice": "189626-2022",
+    "published": "2022-04-11",
+    "title": "Biokaasun kuljetuskonttien vuokraus leasing palvelu 2022-2032",
+    "url": "https://ted.europa.eu/en/notice/-/detail/189626-2022",
+    "era": "legacy"
+   },
+   {
+    "notice": "385855-2024",
+    "published": "2024-06-28",
+    "title": "Biokaasun kuljetuskonttien vuokraus ja leasing palvelu",
+    "url": "https://ted.europa.eu/en/notice/-/detail/385855-2024",
+    "era": "eForms"
+   }
+  ],
+  "intervals_days": [
+   655,
+   809
+  ],
+  "median_interval_days": 732.0,
+  "predicted": "2026-06-30",
+  "window": [
+   "2026-03-12",
+   "2026-10-18"
+  ],
+  "tender": {
+   "notice": "225306-2026",
+   "published": "2026-04-01",
+   "title": "Biokaasun kuljetuskonttien vuokraus ja leasing palvelu",
+   "url": "https://ted.europa.eu/en/notice/-/detail/225306-2026"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -90,
+  "lead_days": 642
+ },
+ {
+  "split": "cycle-regular-test",
+  "buyer": "Helsingin kaupungin asunnot Oy",
+  "buyer_id": [
+   "2379058-6"
+  ],
+  "history": [
+   {
+    "notice": "607599-2021",
+    "published": "2021-11-29",
+    "title": "Erityisasuntokohteiden yleisten tilojen ja huoneistojen korjaustyöt",
+    "url": "https://ted.europa.eu/en/notice/-/detail/607599-2021",
+    "era": "legacy"
+   },
+   {
+    "notice": "305176-2023",
+    "published": "2023-05-22",
+    "title": "Huoneistojen ja yleisten tilojen korjaustyöt",
+    "url": "https://ted.europa.eu/en/notice/-/detail/305176-2023",
+    "era": "legacy"
+   },
+   {
+    "notice": "39718-2025",
+    "published": "2025-01-20",
+    "title": "Huoneistojen ja yleisten tilojen korjaustyöt etelän ja idän huoltoalueella",
+    "url": "https://ted.europa.eu/en/notice/-/detail/39718-2025",
+    "era": "eForms"
+   }
+  ],
+  "intervals_days": [
+   539,
+   609
+  ],
+  "median_interval_days": 574.0,
+  "predicted": "2026-08-17",
+  "window": [
+   "2026-05-23",
+   "2026-11-11"
+  ],
+  "tender": {
+   "notice": "466043-2026",
+   "published": "2026-07-07",
+   "title": "Huoneistojen ja yleisten tilojen korjaustyöt lännen huoltoalueella",
+   "url": "https://ted.europa.eu/en/notice/-/detail/466043-2026"
+  },
+  "title_similarity": 0.62,
+  "offset_vs_predicted_days": -41,
+  "lead_days": 533
+ },
+ {
+  "split": "cycle-regular-test",
+  "buyer": "Etelä-Savon Koulutus Oy",
+  "buyer_id": [
+   "2249317-6"
+  ],
+  "history": [
+   {
+    "notice": "41043-2023",
+    "published": "2023-01-20",
+    "title": "Uusi opetuskäyttöön soveltuva kuormatraktori",
+    "url": "https://ted.europa.eu/en/notice/-/detail/41043-2023",
+    "era": "legacy"
+   },
+   {
+    "notice": "120424-2024",
+    "published": "2024-02-27",
+    "title": "Uusi opetuskäyttöön soveltuva kuormatraktori",
+    "url": "https://ted.europa.eu/en/notice/-/detail/120424-2024",
+    "era": "eForms"
+   },
+   {
+    "notice": "222439-2025",
+    "published": "2025-04-07",
+    "title": "Uusi opetuskäyttöön soveltuva kaasukäyttöinen kuorma-auto",
+    "url": "https://ted.europa.eu/en/notice/-/detail/222439-2025",
+    "era": "eForms"
+   }
+  ],
+  "intervals_days": [
+   403,
+   405
+  ],
+  "median_interval_days": 404.0,
+  "predicted": "2026-05-16",
+  "window": [
+   "2026-03-16",
+   "2026-07-16"
+  ],
+  "tender": {
+   "notice": "368846-2026",
+   "published": "2026-05-29",
+   "title": "Uusi opetuskäyttöön soveltuva kuormatraktori Mikkelin toimipisteeseen",
+   "url": "https://ted.europa.eu/en/notice/-/detail/368846-2026"
+  },
+  "title_similarity": 0.5,
+  "offset_vs_predicted_days": 13,
+  "lead_days": 417
+ },
+ {
+  "split": "cycle-regular-test",
+  "buyer": "Satakunnan hyvinvointialue",
+  "buyer_id": [
+   "3221304-3"
+  ],
+  "history": [
+   {
+    "notice": "552028-2022",
+    "published": "2022-10-10",
+    "title": "Radiofarmasiahankinnat vuodelle 2023",
+    "url": "https://ted.europa.eu/en/notice/-/detail/552028-2022",
+    "era": "legacy"
+   },
+   {
+    "notice": "679734-2023",
+    "published": "2023-11-09",
+    "title": "Radiofarmasiahankinnat vuodelle 2024",
+    "url": "https://ted.europa.eu/en/notice/-/detail/679734-2023",
+    "era": "eForms"
+   },
+   {
+    "notice": "617427-2024",
+    "published": "2024-10-14",
+    "title": "Radiofarmasiahankinnat vuodelle 2025",
+    "url": "https://ted.europa.eu/en/notice/-/detail/617427-2024",
+    "era": "eForms"
+   }
+  ],
+  "intervals_days": [
+   395,
+   340
+  ],
+  "median_interval_days": 367.5,
+  "predicted": "2025-10-17",
+  "window": [
+   "2025-08-18",
+   "2025-12-16"
+  ],
+  "tender": {
+   "notice": "722404-2025",
+   "published": "2025-10-31",
+   "title": "Radiofarmasiahankinnat vuodelle 2026",
+   "url": "https://ted.europa.eu/en/notice/-/detail/722404-2025"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": 14,
+  "lead_days": 382
+ },
+ {
+  "split": "cycle-regular-test",
+  "buyer": "Metsähallitus Metsätalous Oy",
+  "buyer_id": [
+   "2752751-5"
+  ],
+  "history": [
+   {
+    "notice": "576201-2019",
+    "published": "2019-12-05",
+    "title": "Maanmuokkaus- ja kunnostusojituspalveluiden hankinta vuonna 2020 alkaviin sopimuksiin",
+    "url": "https://ted.europa.eu/en/notice/-/detail/576201-2019",
+    "era": "legacy"
+   },
+   {
+    "notice": "73355-2021",
+    "published": "2021-02-12",
+    "title": "Maanmuokkauspalveluiden hankinta 1.5.2021 alkaviin sopimuksiin",
+    "url": "https://ted.europa.eu/en/notice/-/detail/73355-2021",
+    "era": "legacy"
+   },
+   {
+    "notice": "115844-2022",
+    "published": "2022-03-04",
+    "title": "Maanmuokkauspalveluiden hankinta 1.5.2022 alkaviin sopimuksiin Etelä-Suomi",
+    "url": "https://ted.europa.eu/en/notice/-/detail/115844-2022",
+    "era": "legacy"
+   },
+   {
+    "notice": "122742-2023",
+    "published": "2023-02-28",
+    "title": "Maanmuokkauspalveluiden hankinta 1.5.2023 alkaviin sopimuksiin",
+    "url": "https://ted.europa.eu/en/notice/-/detail/122742-2023",
+    "era": "legacy"
+   },
+   {
+    "notice": "87823-2024",
+    "published": "2024-02-12",
+    "title": "Maanmuokkauksen hankinta 1.5.2024 alkaviin sopimuksiin",
+    "url": "https://ted.europa.eu/en/notice/-/detail/87823-2024",
+    "era": "eForms"
+   }
+  ],
+  "intervals_days": [
+   435,
+   385,
+   361,
+   349
+  ],
+  "median_interval_days": 373.0,
+  "predicted": "2025-02-19",
+  "window": [
+   "2024-12-21",
+   "2025-04-20"
+  ],
+  "tender": {
+   "notice": "132516-2025",
+   "published": "2025-02-27",
+   "title": "Maanmuokkaus- ja kunnostusojituspalveluiden hankinta 1.5.2025 alkaviin sopimuksiin",
+   "url": "https://ted.europa.eu/en/notice/-/detail/132516-2025"
+  },
+  "title_similarity": 0.67,
+  "offset_vs_predicted_days": 8,
+  "lead_days": 381
+ },
+ {
+  "split": "cycle-regular-test",
+  "buyer": "Pirkanmaan Jätehuolto Oy",
+  "buyer_id": [
+   "0968008-1"
+  ],
+  "history": [
+   {
+    "notice": "123914-2018",
+    "published": "2018-03-21",
+    "title": "Yhdyskuntajätteen nouto ja kuljetus 2018",
+    "url": "https://ted.europa.eu/en/notice/-/detail/123914-2018",
+    "era": "legacy"
+   },
+   {
+    "notice": "127236-2019",
+    "published": "2019-03-19",
+    "title": "Yhdyskuntajätteen nouto ja kuljetus 2019",
+    "url": "https://ted.europa.eu/en/notice/-/detail/127236-2019",
+    "era": "legacy"
+   },
+   {
+    "notice": "128493-2020",
+    "published": "2020-03-17",
+    "title": "Yhdyskuntajätteen nouto ja kuljetus 2020",
+    "url": "https://ted.europa.eu/en/notice/-/detail/128493-2020",
+    "era": "legacy"
+   },
+   {
+    "notice": "150578-2021",
+    "published": "2021-03-26",
+    "title": "Yhdyskuntajätteen nouto ja kuljetus 2021",
+    "url": "https://ted.europa.eu/en/notice/-/detail/150578-2021",
+    "era": "legacy"
+   },
+   {
+    "notice": "149582-2022",
+    "published": "2022-03-22",
+    "title": "Yhdyskuntajätteen nouto ja kuljetus 2022",
+    "url": "https://ted.europa.eu/en/notice/-/detail/149582-2022",
+    "era": "legacy"
+   },
+   {
+    "notice": "169760-2023",
+    "published": "2023-03-21",
+    "title": "Yhdyskuntajätteen nouto ja kuljetus 2023",
+    "url": "https://ted.europa.eu/en/notice/-/detail/169760-2023",
+    "era": "legacy"
+   },
+   {
+    "notice": "168837-2024",
+    "published": "2024-03-20",
+    "title": "Yhdyskuntajätteen nouto ja kuljetus 2024",
+    "url": "https://ted.europa.eu/en/notice/-/detail/168837-2024",
+    "era": "eForms"
+   }
+  ],
+  "intervals_days": [
+   363,
+   364,
+   374,
+   361,
+   364,
+   365
+  ],
+  "median_interval_days": 364.0,
+  "predicted": "2025-03-19",
+  "window": [
+   "2025-01-18",
+   "2025-05-18"
+  ],
+  "tender": {
+   "notice": "180632-2025",
+   "published": "2025-03-20",
+   "title": "Yhdyskuntajätteen nouto ja kuljetus 2025",
+   "url": "https://ted.europa.eu/en/notice/-/detail/180632-2025"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": 1,
+  "lead_days": 365
+ },
+ {
+  "split": "cycle-regular-test",
+  "buyer": "Helsinki Business College Oy",
+  "buyer_id": [
+   "2162576-3"
+  ],
+  "history": [
+   {
+    "notice": "169807-2019",
+    "published": "2019-04-11",
+    "title": "Kannettavat tietokoneet",
+    "url": "https://ted.europa.eu/en/notice/-/detail/169807-2019",
+    "era": "legacy"
+   },
+   {
+    "notice": "147693-2020",
+    "published": "2020-03-27",
+    "title": "Kannettavat tietokoneet",
+    "url": "https://ted.europa.eu/en/notice/-/detail/147693-2020",
+    "era": "legacy"
+   },
+   {
+    "notice": "134981-2021",
+    "published": "2021-03-18",
+    "title": "Kannettavat tietokoneet",
+    "url": "https://ted.europa.eu/en/notice/-/detail/134981-2021",
+    "era": "legacy"
+   },
+   {
+    "notice": "127004-2022",
+    "published": "2022-03-11",
+    "title": "Kannettavat tietokoneet",
+    "url": "https://ted.europa.eu/en/notice/-/detail/127004-2022",
+    "era": "legacy"
+   },
+   {
+    "notice": "155498-2023",
+    "published": "2023-03-15",
+    "title": "Kannettavat tietokoneet",
+    "url": "https://ted.europa.eu/en/notice/-/detail/155498-2023",
+    "era": "legacy"
+   },
+   {
+    "notice": "172825-2024",
+    "published": "2024-03-22",
+    "title": "Kannettavat tietokoneet 2024",
+    "url": "https://ted.europa.eu/en/notice/-/detail/172825-2024",
+    "era": "eForms"
+   }
+  ],
+  "intervals_days": [
+   351,
+   356,
+   358,
+   369,
+   373
+  ],
+  "median_interval_days": 358,
+  "predicted": "2025-03-15",
+  "window": [
+   "2025-01-14",
+   "2025-05-14"
+  ],
+  "tender": {
+   "notice": "157546-2025",
+   "published": "2025-03-11",
+   "title": "Kannettavat tietokoneet 2025",
+   "url": "https://ted.europa.eu/en/notice/-/detail/157546-2025"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -4,
+  "lead_days": 354
+ },
+ {
+  "split": "cycle-regular-test",
+  "buyer": "Luonnonvarakeskus",
+  "buyer_id": [
+   "0244629-2"
+  ],
+  "history": [
+   {
+    "notice": "112800-2019",
+    "published": "2019-03-11",
+    "title": "Valtakunnan metsien inventointi (VMI) -koealojen maastomittauksen yhteistyökumppanin valinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/112800-2019",
+    "era": "legacy"
+   },
+   {
+    "notice": "62047-2020",
+    "published": "2020-02-07",
+    "title": "Valtakunnan metsien inventointi (VMI) koealojen maastomittauksen yhteistyökumppanin valinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/62047-2020",
+    "era": "legacy"
+   },
+   {
+    "notice": "41670-2021",
+    "published": "2021-01-27",
+    "title": "Valtakunnan metsien inventointi (VMI) koealojen maastomittauksen yhteistyökumppanin valinta",
+    "url": "https://ted.europa.eu/en/notice/-/detail/41670-2021",
+    "era": "legacy"
+   },
+   {
+    "notice": "62327-2022",
+    "published": "2022-02-04",
+    "title": "Valtakunnan metsien inventointi (VMI) - koealojen maastomittaukset",
+    "url": "https://ted.europa.eu/en/notice/-/detail/62327-2022",
+    "era": "legacy"
+   },
+   {
+    "notice": "15307-2023",
+    "published": "2023-01-10",
+    "title": "Valtakunnan metsien inventointi (VMI) - koealojen maastomittaukset",
+    "url": "https://ted.europa.eu/en/notice/-/detail/15307-2023",
+    "era": "legacy"
+   },
+   {
+    "notice": "50653-2024",
+    "published": "2024-01-25",
+    "title": "Valtakunnan metsien inventointi (VMI) - koealojen maastomittaukset",
+    "url": "https://ted.europa.eu/en/notice/-/detail/50653-2024",
+    "era": "eForms"
+   }
+  ],
+  "intervals_days": [
+   333,
+   355,
+   373,
+   340,
+   380
+  ],
+  "median_interval_days": 355,
+  "predicted": "2025-01-14",
+  "window": [
+   "2024-11-15",
+   "2025-03-15"
+  ],
+  "tender": {
+   "notice": "8017-2025",
+   "published": "2025-01-08",
+   "title": "Valtakunnan metsien inventointi (VMI) - koealojen maastomittaukset",
+   "url": "https://ted.europa.eu/en/notice/-/detail/8017-2025"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -6,
+  "lead_days": 349
+ },
+ {
+  "split": "cycle-regular-test",
+  "buyer": "Fingrid Oyj",
+  "buyer_id": [
+   "1072894-3"
+  ],
+  "history": [
+   {
+    "notice": "113735-2023",
+    "published": "2023-02-24",
+    "title": "Metsämaan 110kV sähköaseman maanrakennustyöt, 1. vaihe",
+    "url": "https://ted.europa.eu/en/notice/-/detail/113735-2023",
+    "era": "legacy"
+   },
+   {
+    "notice": "566920-2023",
+    "published": "2023-09-20",
+    "title": "Bölen 110kV sähköaseman maanrakennustyöt, 1. vaihe",
+    "url": "https://ted.europa.eu/en/notice/-/detail/566920-2023",
+    "era": "legacy"
+   },
+   {
+    "notice": "353474-2024",
+    "published": "2024-06-14",
+    "title": "KL01 Kukonkylän 400/110kV sähköaseman maanrakennus- ja rakennustyöt, 1. vaihe",
+    "url": "https://ted.europa.eu/en/notice/-/detail/353474-2024",
+    "era": "eForms"
+   }
+  ],
+  "intervals_days": [
+   208,
+   268
+  ],
+  "median_interval_days": 238.0,
+  "predicted": "2025-02-07",
+  "window": [
+   "2024-12-09",
+   "2025-04-08"
+  ],
+  "tender": {
+   "notice": "89661-2025",
+   "published": "2025-02-10",
+   "title": "Hervan sähköasema, maanrakennustyöt / rakennustyöt, 1. vaihe",
+   "url": "https://ted.europa.eu/en/notice/-/detail/89661-2025"
+  },
+  "title_similarity": 0.67,
+  "offset_vs_predicted_days": 3,
+  "lead_days": 241
+ },
+ {
+  "split": "cycle-regular-train",
+  "buyer": "Porin kaupunki / tekninen toimiala",
+  "buyer_id": [
+   "0137323-9"
+  ],
+  "history": [
+   {
+    "notice": "420391-2018",
+    "published": "2018-09-27",
+    "title": "Autovuokraus vuosina 2019-2020",
+    "url": "https://ted.europa.eu/en/notice/-/detail/420391-2018",
+    "era": "legacy"
+   },
+   {
+    "notice": "462587-2020",
+    "published": "2020-10-02",
+    "title": "Kuorma-autovuokraus kuljettajineen vuosina 2021–2022",
+    "url": "https://ted.europa.eu/en/notice/-/detail/462587-2020",
+    "era": "legacy"
+   },
+   {
+    "notice": "512333-2022",
+    "published": "2022-09-20",
+    "title": "Kuorma-autovuokraus kuljettajineen vuosina 2023-2024",
+    "url": "https://ted.europa.eu/en/notice/-/detail/512333-2022",
+    "era": "legacy"
+   }
+  ],
+  "intervals_days": [
+   736,
+   718
+  ],
+  "median_interval_days": 727.0,
+  "predicted": "2024-09-16",
+  "window": [
+   "2024-05-30",
+   "2025-01-03"
+  ],
+  "tender": {
+   "notice": "569325-2024",
+   "published": "2024-09-23",
+   "title": "Kuorma-autovuokraus kuljettajineen vuosina 2025-2026",
+   "url": "https://ted.europa.eu/en/notice/-/detail/569325-2024"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": 7,
+  "lead_days": 734
+ },
+ {
+  "split": "cycle-regular-train",
+  "buyer": "Finavia Oyj",
+  "buyer_id": [
+   "2302570-2"
+  ],
+  "history": [
+   {
+    "notice": "163001-2018",
+    "published": "2018-04-14",
+    "title": "Helsinki-Vantaan lentoaseman taksiliikennepalvelut",
+    "url": "https://ted.europa.eu/en/notice/-/detail/163001-2018",
+    "era": "legacy"
+   },
+   {
+    "notice": "508786-2019",
+    "published": "2019-10-28",
+    "title": "Viemärihuoltotyöt Helsinki-Vantaan lentoasemalla",
+    "url": "https://ted.europa.eu/en/notice/-/detail/508786-2019",
+    "era": "legacy"
+   },
+   {
+    "notice": "226600-2021",
+    "published": "2021-05-05",
+    "title": "Finavia Oyj: Taksiliikennepalvelut Helsinki-Vantaan lentoasemalla",
+    "url": "https://ted.europa.eu/en/notice/-/detail/226600-2021",
+    "era": "legacy"
+   },
+   {
+    "notice": "550791-2022",
+    "published": "2022-10-07",
+    "title": "FINAVIA OYJ: Helsinki-Vantaan lentoaseman rakennusteknisten töiden puitejärjestely",
+    "url": "https://ted.europa.eu/en/notice/-/detail/550791-2022",
+    "era": "legacy"
+   }
+  ],
+  "intervals_days": [
+   562,
+   555,
+   520
+  ],
+  "median_interval_days": 555,
+  "predicted": "2024-04-14",
+  "window": [
+   "2024-01-22",
+   "2024-07-06"
+  ],
+  "tender": {
+   "notice": "384536-2024",
+   "published": "2024-06-28",
+   "title": "Finavia Oyj:n kilpailutus ARFF Pelastusajoneuvo Helsinki-Vantaan lentoasemalle.",
+   "url": "https://ted.europa.eu/en/notice/-/detail/384536-2024"
+  },
+  "title_similarity": 0.5,
+  "offset_vs_predicted_days": 75,
+  "lead_days": 630
+ },
+ {
+  "split": "cycle-regular-train",
+  "buyer": "TVT Asunnot Oy",
+  "buyer_id": [
+   "0872109-9"
+  ],
+  "history": [
+   {
+    "notice": "293573-2018",
+    "published": "2018-07-07",
+    "title": "Lukitusjärjestelmän uusiminen",
+    "url": "https://ted.europa.eu/en/notice/-/detail/293573-2018",
+    "era": "legacy"
+   },
+   {
+    "notice": "174832-2019",
+    "published": "2019-04-15",
+    "title": "Lukitusjärjestelmän uusiminen",
+    "url": "https://ted.europa.eu/en/notice/-/detail/174832-2019",
+    "era": "legacy"
+   },
+   {
+    "notice": "168434-2020",
+    "published": "2020-04-09",
+    "title": "Lukitusjärjestelmän uusiminen",
+    "url": "https://ted.europa.eu/en/notice/-/detail/168434-2020",
+    "era": "legacy"
+   },
+   {
+    "notice": "196409-2021",
+    "published": "2021-04-21",
+    "title": "Lukitusjärjestelmän uusiminen",
+    "url": "https://ted.europa.eu/en/notice/-/detail/196409-2021",
+    "era": "legacy"
+   }
+  ],
+  "intervals_days": [
+   282,
+   360,
+   377
+  ],
+  "median_interval_days": 360,
+  "predicted": "2022-04-16",
+  "window": [
+   "2022-02-15",
+   "2022-06-15"
+  ],
+  "tender": {
+   "notice": "310441-2022",
+   "published": "2022-06-10",
+   "title": "Lukitusjärjestelmän uusiminen 2022",
+   "url": "https://ted.europa.eu/en/notice/-/detail/310441-2022"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": 55,
+  "lead_days": 415
+ },
+ {
+  "split": "cycle-regular-train",
+  "buyer": "Keravan kaupunki",
+  "buyer_id": [
+   "0127485-5"
+  ],
+  "history": [
+   {
+    "notice": "78191-2018",
+    "published": "2018-02-21",
+    "title": "Maarakennuksen/Kunnossapidon kiviainekset",
+    "url": "https://ted.europa.eu/en/notice/-/detail/78191-2018",
+    "era": "legacy"
+   },
+   {
+    "notice": "167370-2019",
+    "published": "2019-04-10",
+    "title": "Maarakennuksen / Kunnossapidon kiviainekset 2019",
+    "url": "https://ted.europa.eu/en/notice/-/detail/167370-2019",
+    "era": "legacy"
+   },
+   {
+    "notice": "147510-2020",
+    "published": "2020-03-27",
+    "title": "Maarakennuksen/Kunnossapidon kiviainekset 2020",
+    "url": "https://ted.europa.eu/en/notice/-/detail/147510-2020",
+    "era": "legacy"
+   },
+   {
+    "notice": "94298-2021",
+    "published": "2021-02-24",
+    "title": "Maarakennuksen / Kunnossapidon kiviainekset 2021",
+    "url": "https://ted.europa.eu/en/notice/-/detail/94298-2021",
+    "era": "legacy"
+   },
+   {
+    "notice": "70814-2022",
+    "published": "2022-02-09",
+    "title": "Maarakennuksen ja kunnossapidon kiviainekset 2022 + 1",
+    "url": "https://ted.europa.eu/en/notice/-/detail/70814-2022",
+    "era": "legacy"
+   }
+  ],
+  "intervals_days": [
+   413,
+   352,
+   334,
+   350
+  ],
+  "median_interval_days": 351.0,
+  "predicted": "2023-01-26",
+  "window": [
+   "2022-11-27",
+   "2023-03-27"
+  ],
+  "tender": {
+   "notice": "146467-2023",
+   "published": "2023-03-10",
+   "title": "Maarakennuksen ja kunnossapidon kiviainekset 2023 + 1",
+   "url": "https://ted.europa.eu/en/notice/-/detail/146467-2023"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": 43,
+  "lead_days": 394
+ },
+ {
+  "split": "cycle-regular-train",
+  "buyer": "Metsähallitus",
+  "buyer_id": [
+   "0116726-7"
+  ],
+  "history": [
+   {
+    "notice": "440018-2021",
+    "published": "2021-08-31",
+    "title": "Metsähallituksen retkeilykohteiden polttopuu-, jäte- ja ylläpitohuolto",
+    "url": "https://ted.europa.eu/en/notice/-/detail/440018-2021",
+    "era": "legacy"
+   },
+   {
+    "notice": "482031-2022",
+    "published": "2022-09-05",
+    "title": "Polttopuu-, jäte- ja ylläpitohuoltojen hankinta Metsähallituksen retkikohteille",
+    "url": "https://ted.europa.eu/en/notice/-/detail/482031-2022",
+    "era": "legacy"
+   },
+   {
+    "notice": "520523-2023",
+    "published": "2023-08-29",
+    "title": "Polttopuu-, jäte- ja ylläpitohuoltojen hankinta Metsähallituksen retkikohteille",
+    "url": "https://ted.europa.eu/en/notice/-/detail/520523-2023",
+    "era": "legacy"
+   }
+  ],
+  "intervals_days": [
+   370,
+   358
+  ],
+  "median_interval_days": 364.0,
+  "predicted": "2024-08-27",
+  "window": [
+   "2024-06-28",
+   "2024-10-26"
+  ],
+  "tender": {
+   "notice": "575611-2024",
+   "published": "2024-09-25",
+   "title": "Polttopuu-, jäte- ja ylläpitohuoltojen hankinta Metsähallituksen retkikohteille, osa 2",
+   "url": "https://ted.europa.eu/en/notice/-/detail/575611-2024"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": 29,
+  "lead_days": 393
+ },
+ {
+  "split": "cycle-regular-train",
+  "buyer": "Satakunnan sairaanhoitopiirin kuntayhtymä",
+  "buyer_id": [
+   "0825915-6"
+  ],
+  "history": [
+   {
+    "notice": "454124-2018",
+    "published": "2018-10-17",
+    "title": "Radiofarmasiahankinnat vuodelle 2019",
+    "url": "https://ted.europa.eu/en/notice/-/detail/454124-2018",
+    "era": "legacy"
+   },
+   {
+    "notice": "506737-2019",
+    "published": "2019-10-28",
+    "title": "Radiofarmasiahankinnat vuodelle 2020",
+    "url": "https://ted.europa.eu/en/notice/-/detail/506737-2019",
+    "era": "legacy"
+   },
+   {
+    "notice": "506991-2020",
+    "published": "2020-10-26",
+    "title": "Radiofarmasiahankinnat vuodelle 2021",
+    "url": "https://ted.europa.eu/en/notice/-/detail/506991-2020",
+    "era": "legacy"
+   }
+  ],
+  "intervals_days": [
+   376,
+   364
+  ],
+  "median_interval_days": 370.0,
+  "predicted": "2021-10-31",
+  "window": [
+   "2021-09-01",
+   "2021-12-30"
+  ],
+  "tender": {
+   "notice": "550564-2021",
+   "published": "2021-10-29",
+   "title": "Radiofarmasiahankinnat vuodelle 2022",
+   "url": "https://ted.europa.eu/en/notice/-/detail/550564-2021"
+  },
+  "title_similarity": 1.0,
+  "offset_vs_predicted_days": -2,
+  "lead_days": 368
+ },
+ {
+  "split": "cycle-regular-train",
+  "buyer": "Lahden kaupunki, Kaupunkiympäristön palvelualue, Kaupunkitekniikka",
+  "buyer_id": [
+   "0149669-3"
+  ],
+  "history": [
+   {
+    "notice": "579254-2019",
+    "published": "2019-12-06",
+    "title": "Lahti – keskusta, hoidonjohtourakka 1.10.2020–30.9.2025",
+    "url": "https://ted.europa.eu/en/notice/-/detail/579254-2019",
+    "era": "legacy"
+   },
+   {
+    "notice": "499266-2020",
+    "published": "2020-10-21",
+    "title": "Lahti, itä hoidonjohtourakka 1.10.2021—30.9.2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/499266-2020",
+    "era": "legacy"
+   },
+   {
+    "notice": "587118-2021",
+    "published": "2021-11-17",
+    "title": "Lahti, Etelä Hoidonjohtourakka 1.10.2022-30.9.2027",
+    "url": "https://ted.europa.eu/en/notice/-/detail/587118-2021",
+    "era": "legacy"
+   }
+  ],
+  "intervals_days": [
+   320,
+   392
+  ],
+  "median_interval_days": 356.0,
+  "predicted": "2022-11-08",
+  "window": [
+   "2022-09-09",
+   "2023-01-07"
+  ],
+  "tender": {
+   "notice": "623078-2022",
+   "published": "2022-11-11",
+   "title": "Lahti, Pohjoinen Hoidonjohtourakka 1.10.2023 - 30.9.2028",
+   "url": "https://ted.europa.eu/en/notice/-/detail/623078-2022"
+  },
+  "title_similarity": 0.5,
+  "offset_vs_predicted_days": 3,
+  "lead_days": 359
+ }
+]

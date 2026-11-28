@@ -1,0 +1,10 @@
+URL: https://www.yrittajat.fi/uutiset/lahes-500-yksikkoa-teki-poikkeusilmoituksia-inhouse-hankintojen-jatkamisesta-arvo-yli-kaksi-miljardia-kkv-mahdollista-etta-kaikki-eivat-tayta-lain-edellytyksia/
+datePublished: 2026-10-08T03:47:00+00:00
+dateModified: 2026-10-08T06:26:01+00:00
+article:published_time: 2026-10-08T03:47:00+00:00
+article:modified_time: 2026-10-08T06:26:01+00:00
+
+[excerpt: only the sentences cited in README.md; full article at the URL]
+Poikkeusilmoitukset koskevat kaikkiaan yli 3 300 sopimusta.
+Valtiokonttoriin saapuikin syyskuun loppuun mennessä poikkeusilmoitus pidennetystä siirtymäajasta peräti 484 hankintayksiköltä.
+Poikkeusilmoitukset koskevat kaikkiaan yli 3 300 sopimusta, joiden kokonaisarvo on 2,1 miljardia.

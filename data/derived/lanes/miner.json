@@ -227,10 +227,6 @@
     "Bid / no-bid when the call is published"
    ],
    "case_ids": [
-    "miner-rerun-ted-fi-280919-2026",
-    "miner-rerun-ted-fi-363595-2026",
-    "miner-rerun-ted-fi-16784-2026",
-    "miner-rerun-hilma-fi-46091-20260409",
     "miner-rerun-hilma-fi-49598-20260522-430718-2026",
     "miner-rerun-hilma-fi-48119-20260505-310248-2026",
     "miner-rerun-hilma-fi-35975-20251217-hilma-fi-45455-20260404",
@@ -243,34 +239,34 @@
     "population": "Finnish cancellation / discontinuation notices in Viran's notices.parquet (Hilma and TED), one per procedure, published 2023-10-01..2026-05-28 so the whole window is observable; targets: Viran's Finnish calls of other procedures and the TED call snapshot. Definition fixed before the run (scripts/backtest/miner_discontinued.py).",
     "n": 36,
     "hits": 31,
-    "control_mean": 11.07,
-    "lift": 2.8004,
+    "control_mean": 10.35,
+    "lift": 2.9952,
     "window": "+1..+183 days after the cancellation notice",
     "median_lead_days": 28,
     "evidence_path": "evidence/backtest-miner-discontinued-2026-11-28/results.json",
-    "base_rate": "86.1 % vs 30.8 % at a random date (draws >= hits 0/1000); TED calls only: 26/36 vs 10.01; within 60 d: 26/44 vs 4.66",
-    "control_max": 20,
+    "base_rate": "86.1 % vs 28.7 % at a random date (draws >= hits 0/1000); TED calls only: 26/36 vs 9.31; within 60 d: 26/44 vs 4.39",
+    "control_max": 19,
     "control_draws": [
      6,
      9,
-     6,
-     16,
-     12,
-     6,
-     13,
+     5,
      15,
-     9,
+     10,
+     6,
      12,
+     14,
+     8,
+     11,
      11,
      12,
      8,
      10,
-     13,
-     14,
      12,
-     6,
+     14,
+     10,
+     5,
      13,
-     10
+     9
     ]
    },
    "beats_chance": true
@@ -331,6 +327,7 @@
     "title": "Kaunisnurmen päiväkodin irtokalustehankinta",
     "buyer": "Kouvolan kaupunki",
     "buyer_id": "0161075-9",
+    "kind": "call",
     "quote": "Kaunisnurmen päiväkoti on 210 lapsen uudisrakennushanke, joka valmistuu 18.12.2026.",
     "quote_verified": true
    },
@@ -358,6 +355,7 @@
     "title": "Valkean ruusun koulun lisärakennuksen kalusteet",
     "buyer": "Ikaalisten kaupunki",
     "buyer_id": "0203797-4",
+    "kind": "call",
     "quote": "Valkean ruusun koulun yhteyteen rakennetaan lisärakennus, jossa aloittaa opiskelunsa syksyllä 2026, Ikaalisten kaupungin perusopetuksen luokat 7-9.",
     "quote_verified": true
    },
@@ -385,6 +383,7 @@
     "title": "LIPA Harjun stadionin liikuntavälineet",
     "buyer": "Jyväskylän kaupunki",
     "buyer_id": "0174666-4",
+    "kind": "call",
     "quote": "Harjun stadionin peruskorjaus- ja laajennushanke valmistuu kevään 2026 aikana.",
     "quote_verified": true
    },
@@ -412,6 +411,7 @@
     "title": "Liuhtarin koulun lähiliikuntapaikan leikkivälineet  ja hiekkatekonurmet",
     "buyer": "Lapuan kaupunki",
     "buyer_id": "0209113-7",
+    "kind": "call",
     "quote": "Lapualle rakennetun Liuhtarin alakoulun pihalle hankittavista",
     "quote_verified": true
    },
@@ -419,114 +419,6 @@
    "viran_earliest_date": "2021-02-02",
    "lead_vs_viran_days": 582,
    "link_reason": "Same buyer (Y-tunnus 0209113-7). The notice 'Liuhtarin koulu,  uudisrakennus / KVR-urakka' was public on 1.7.2019; the tender 'Liuhtarin koulun lähiliikuntapaikan leikkivälineet  ja hiekkatekonurmet' followed on 2.2.2021, 582 days later. The tender's own documents say: \"Lapualle rakennetun Liuhtarin alakoulun pihalle hankittavista\"",
-   "evidence_path": "evidence/reasons-clusters.json"
-  },
-  {
-   "case_id": "miner-rerun-ted-fi-280919-2026",
-   "rule_id": "miner-rerun",
-   "signal": {
-    "date": "2026-02-27",
-    "source_type": "other_public",
-    "source_url": "https://ted.europa.eu/en/notice/-/detail/138477-2026",
-    "title": "competition notice ted:FI:138477-2026: Suomi – Kaivinkoneet, kauhakuormaajat ja kaivoskoneet – Pyöräkuormaajakaivurin ja traktorien (2 kpl) hankinta",
-    "quote": "Suomi – Kaivinkoneet, kauhakuormaajat ja kaivoskoneet – Pyöräkuormaajakaivurin ja traktorien (2 kpl) hankinta",
-    "quote_verified": true
-   },
-   "tender": {
-    "date": "2026-04-24",
-    "notice_ref": "ted:FI:280919-2026",
-    "url": "https://ted.europa.eu/en/notice/-/detail/280919-2026",
-    "title": "Suomi – Kaivinkoneet, kauhakuormaajat ja kaivoskoneet – Pyöräkuormaajakaivurin hankinta",
-    "buyer": "Vantaan kaupunki",
-    "buyer_id": "0124610-9",
-    "quote": "tarjouspyyntö on jouduttu keskeyttämään ja julkaisemaan uudelleen tarjouspyynnössä havaittujen virheiden korjaamiseksi.",
-    "quote_verified": true
-   },
-   "lead_days": 56,
-   "viran_earliest_date": "2026-04-24",
-   "lead_vs_viran_days": 56,
-   "link_reason": "Same buyer (Y-tunnus 0124610-9). The public notice 'Pyöräkuormaajakaivurin ja traktorien (2 kpl) hankinta' was public on 27.2.2026; the tender 'Pyöräkuormaajakaivurin hankinta' followed on 24.4.2026, 56 days later. The tender's own documents say: \"tarjouspyyntö on jouduttu keskeyttämään ja julkaisemaan uudelleen tarjouspyynnössä havaittujen virheiden korjaamiseksi.\"",
-   "evidence_path": "evidence/reasons-clusters.json"
-  },
-  {
-   "case_id": "miner-rerun-ted-fi-363595-2026",
-   "rule_id": "miner-rerun",
-   "signal": {
-    "date": "2026-04-02",
-    "source_type": "other_public",
-    "source_url": "https://ted.europa.eu/en/notice/-/detail/228535-2026",
-    "title": "competition notice ted:FI:228535-2026: Suomi – Korjaus- ja huoltopalvelut – Kelan suurtehoskannereiden huoltopalvelun hankinta",
-    "quote": "Suomi – Korjaus- ja huoltopalvelut – Kelan suurtehoskannereiden huoltopalvelun hankinta",
-    "quote_verified": true
-   },
-   "tender": {
-    "date": "2026-05-28",
-    "notice_ref": "ted:FI:363595-2026",
-    "url": "https://ted.europa.eu/en/notice/-/detail/363595-2026",
-    "title": "Suomi – Korjaus- ja huoltopalvelut – Kelan suurtehoskannereiden huoltopalvelun hankinta",
-    "buyer": "Kansaneläkelaitos",
-    "buyer_id": "0246246-0",
-    "quote": "keskeytettyyn hankintamenettelyyn (KELA/8014/2025) sisältyneeseen demotilaisuuteen",
-    "quote_verified": true
-   },
-   "lead_days": 56,
-   "viran_earliest_date": "2026-05-28",
-   "lead_vs_viran_days": 56,
-   "link_reason": "Same buyer (Y-tunnus 0246246-0). The public notice 'Kelan suurtehoskannereiden huoltopalvelun hankinta' was public on 2.4.2026; the tender 'Kelan suurtehoskannereiden huoltopalvelun hankinta' followed on 28.5.2026, 56 days later. The tender's own documents say: \"keskeytettyyn hankintamenettelyyn (KELA/8014/2025) sisältyneeseen demotilaisuuteen\"",
-   "evidence_path": "evidence/reasons-clusters.json"
-  },
-  {
-   "case_id": "miner-rerun-ted-fi-16784-2026",
-   "rule_id": "miner-rerun",
-   "signal": {
-    "date": "2025-06-20",
-    "source_type": "national_notice",
-    "source_url": "https://www.hankintailmoitukset.fi/fi/public/procedure/17747/enotice/26466/",
-    "title": "competition notice hilma:FI:26466_20250620: Työterveyslaitoksen laboratoriotarvikkeiden ja -kemikaalien puitejärjestelyn kilpailutus",
-    "quote": "Työterveyslaitoksen laboratoriotarvikkeiden ja -kemikaalien puitejärjestelyn kilpailutus",
-    "quote_verified": true
-   },
-   "tender": {
-    "date": "2026-01-12",
-    "notice_ref": "ted:FI:16784-2026",
-    "url": "https://ted.europa.eu/en/notice/-/detail/16784-2026",
-    "title": "Suomi – Laboratoriolaitteet, optiset ja tarkkuuslaitteet (lukuun ottamatta silmälaseja) – Laboratoriotarvikkeet ja -kemikaalit suorahankinta osa-alueissa 1 ja 6",
-    "buyer": "Työterveyslaitos",
-    "buyer_id": "0220266-9",
-    "quote": "Työterveyslaitos joutui harmillisesti keskeyttämään hankintamenettelyn 14.1.2025.",
-    "quote_verified": true
-   },
-   "lead_days": 206,
-   "viran_earliest_date": "2026-01-11",
-   "lead_vs_viran_days": 205,
-   "link_reason": "Same buyer (Y-tunnus 0220266-9). The notice 'Työterveyslaitoksen laboratoriotarvikkeiden ja -kemikaalien puitejärjestelyn kilpailutus' was public on 20.6.2025; the tender 'Laboratoriotarvikkeet ja -kemikaalit suorahankinta osa-alueissa 1 ja 6' followed on 12.1.2026, 206 days later. The tender's own documents say: \"Työterveyslaitos joutui harmillisesti keskeyttämään hankintamenettelyn 14.1.2025.\" Viran's first sighting: a PIN on 11.1.2026.",
-   "evidence_path": "evidence/reasons-clusters.json"
-  },
-  {
-   "case_id": "miner-rerun-hilma-fi-46091-20260409",
-   "rule_id": "miner-rerun",
-   "signal": {
-    "date": "2026-03-19",
-    "source_type": "national_notice",
-    "source_url": "https://www.hankintailmoitukset.fi/fi/public/procedure/29520/enotice/44270/",
-    "title": "competition notice hilma:FI:44270_20260319: Ultraäänilaitteen hankinta teholle Assi-sairaalaan",
-    "quote": "Ultraäänilaitteen hankinta teholle Assi-sairaalaan",
-    "quote_verified": true
-   },
-   "tender": {
-    "date": "2026-04-09",
-    "notice_ref": "hilma:FI:46091_20260409",
-    "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/30736/enotice/46091/",
-    "title": "Ultraäänilaitteen hankinta teholle Assi-sairaalaan",
-    "buyer": "Kanta-Hämeen hyvinvointialue",
-    "buyer_id": "3221307-8",
-    "quote": "ja keskeytetyn (9.4.2026) tarjouspyynnön",
-    "quote_verified": true
-   },
-   "lead_days": 21,
-   "viran_earliest_date": "2026-04-09",
-   "lead_vs_viran_days": 21,
-   "link_reason": "Same buyer (Y-tunnus 3221307-8). The notice 'Ultraäänilaitteen hankinta teholle Assi-sairaalaan' was public on 19.3.2026; the tender 'Ultraäänilaitteen hankinta teholle Assi-sairaalaan' followed on 9.4.2026, 21 days later. The tender's own documents say: \"ja keskeytetyn (9.4.2026) tarjouspyynnön\"",
    "evidence_path": "evidence/reasons-clusters.json"
   },
   {
@@ -547,13 +439,14 @@
     "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – Talousohjauksen tietojärjestelmäratkaisut ja niihin liittyvät palvelut",
     "buyer": "Helsingin kaupunki",
     "buyer_id": "0201256-6",
+    "kind": "call",
     "quote": "Tämän sopimuksen tarkoituksena on sopia hankintapäätöksessä HEL2025-014649 tarkoitetun palvelun hankinnasta",
     "quote_verified": true
    },
    "lead_days": 336,
-   "viran_earliest_date": "2025-10-13",
-   "lead_vs_viran_days": 208,
-   "link_reason": "Same buyer (Y-tunnus 0201256-6). The notice 'TIETOPYYNTÖ: Helsingin kaupungin talousohjauksen tietojärjestelmäratkaisut ja niihin liittyvät palvelut' was public on 19.3.2025; the tender 'Talousohjauksen tietojärjestelmäratkaisut ja niihin liittyvät palvelut' followed on 18.2.2026, 336 days later. The tender's own documents say: \"Tämän sopimuksen tarkoituksena on sopia hankintapäätöksessä HEL2025-014649 tarkoitetun palvelun hankinnasta\" Viran's first sighting: a call on 13.10.2025.",
+   "viran_earliest_date": "2025-03-19",
+   "lead_vs_viran_days": 0,
+   "link_reason": "Same buyer (Y-tunnus 0201256-6). The notice 'TIETOPYYNTÖ: Helsingin kaupungin talousohjauksen tietojärjestelmäratkaisut ja niihin liittyvät palvelut' was public on 19.3.2025; the tender 'Talousohjauksen tietojärjestelmäratkaisut ja niihin liittyvät palvelut' followed on 18.2.2026, 336 days later. The tender's own documents say: \"Tämän sopimuksen tarkoituksena on sopia hankintapäätöksessä HEL2025-014649 tarkoitetun palvelun hankinnasta\" The signal is itself a notice in Viran's set, so this case shows no lead over Viran.",
    "evidence_path": "evidence/reasons-clusters.json"
   },
   {
@@ -574,6 +467,7 @@
     "title": "Suomi – Asiakirjojen luonti-, piirustus-, kuvantamis-, aikataulutus- ja tuottavuusohjelmatuotteet – Adoben käyttöoikeuksien jakelu- ja hallintapalvelu",
     "buyer": "Meidän IT ja talous Oy",
     "buyer_id": "2945110-4",
+    "kind": "call",
     "quote": "GOV-puolella on ollut käytössä kolmivuotinen (uusittu 17.2.2026) sopimusmalli, jolla on saatu hintasuoja kyseiselle ajalle.",
     "quote_verified": true
    },
@@ -601,6 +495,7 @@
     "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – Mediaseuranta",
     "buyer": "Valtioneuvoston kanslia",
     "buyer_id": "0245975-5",
+    "kind": "call",
     "quote": "Valtioneuvostoon perustetaan 1.7.2026 lukien uusi valtioneuvoston viestintäosasto, joka huolehtii",
     "quote_verified": true
    },
@@ -628,6 +523,7 @@
     "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – Sosiaalisen median hallintatyökalu",
     "buyer": "Valtioneuvoston kanslia",
     "buyer_id": "0245975-5",
+    "kind": "call",
     "quote": "Valtioneuvostoon perustetaan 1.7.2026 lukien uusi valtioneuvoston viestintäosasto, joka huolehtii valtioneuvoston ja sen ministeriöiden viestinnän tehtävistä",
     "quote_verified": true
    },

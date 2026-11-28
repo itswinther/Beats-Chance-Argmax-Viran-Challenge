@@ -264,6 +264,21 @@ def plain_reason(rule_id, c, x, y, ids, end):
     return f"{who}, {titles}.{tail} The new call came on {fi(y)}, {lead} after the award notice."
 
 
+_KIND = {}
+
+
+def tender_kind(ref):
+    """Tender.kind from Viran's notice of the tender: direct award -> VEAT, prior_info -> PIN, else a call
+    (the TED cn-standard snapshot holds calls only). Non-calls are not shown as cases (no lead claim)."""
+    if not _KIND:
+        import duckdb
+        for r, nt, pt in duckdb.connect().execute(
+                "select notice_ref, notice_type, procedure_type from read_parquet(?) where country = ?",
+                [(ROOT / "data/viran/notices.parquet").as_posix(), "FI"]).fetchall():
+            _KIND[r] = "VEAT" if pt == "direct_award" else {"competition": "call", "prior_info": "PIN"}.get(nt, nt)
+    return _KIND.get(ref if ":" in ref else f"ted:FI:{ref}") or "call"
+
+
 def to_case(rule_id, c, evidence_path):
     s, t = c["signal"], c["tender"]
     x, y = dt.date.fromisoformat(s["published"]), dt.date.fromisoformat(t["published"])
@@ -296,7 +311,8 @@ def to_case(rule_id, c, evidence_path):
         "signal": {"date": str(x), "source_type": src, "source_url": s["url"], "title": sig_title,
                    "quote": None, "quote_verified": None},
         "tender": {"date": str(y), "notice_ref": t["notice"] if ":" in t["notice"] else f"ted:{t['notice']}", "url": t["url"], "title": t["title"],
-                   "buyer": buyer, "buyer_id": ids[0] if ids else None, "value_eur": None},
+                   "buyer": buyer, "buyer_id": ids[0] if ids else None, "value_eur": None,
+                   "kind": tender_kind(t["notice"])},
         "lead_days": (y - x).days,
         "viran_earliest_date": viran,
         "lead_vs_viran_days": (dt.date.fromisoformat(viran) - x).days if viran else None,
@@ -347,6 +363,9 @@ def main():
         for c in extra + pick(all_cases, spec):
             case = to_case(spec["rule_id"], c, f"{spec['evidence']}/cases.json")
             if case["case_id"] in used:  # same pair proven by two rules: show it once
+                continue
+            if case["tender"]["kind"] != "call":
+                print(f"  drop {case['case_id']}: tender is a {case['tender']['kind']}, not a call")
                 continue
             used.add(case["case_id"])
             rc.append(case)

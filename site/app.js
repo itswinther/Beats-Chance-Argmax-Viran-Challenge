@@ -23,6 +23,18 @@
     if (!casesByRule.has(c.rule_id)) casesByRule.set(c.rule_id, []);
     casesByRule.get(c.rule_id).push(c);
   }
+  // Typical-hit cases the logic lane may send only inside summary.case_samples (full Case objects).
+  for (const [rid, v] of Object.entries((D.summary || {}).case_samples || {})) {
+    const xs = Array.isArray(v) ? v : [...((v && (v.median || v.typical)) || [])];
+    for (const c of xs) {
+      if (!c || typeof c !== "object" || !c.case_id || caseById.has(c.case_id) || !c.signal || !c.tender) continue;
+      const cc = { rule_id: rid, ...c, sample: c.sample || "median" };
+      CASES.push(cc);
+      caseById.set(cc.case_id, cc);
+      if (!casesByRule.has(cc.rule_id)) casesByRule.set(cc.rule_id, []);
+      casesByRule.get(cc.rule_id).push(cc);
+    }
+  }
   const checkIndex = new Map(); // lowercased ref or alias -> TenderCheck
   CHECKS.forEach((k) => {
     for (const a of [k.ref, ...(k.aliases || [])]) if (a) checkIndex.set(String(a).toLowerCase(), k);
@@ -98,6 +110,27 @@
     if (b.lift < 1) return `<span class="small muted">below chance</span>`;
     return `<span class="small muted">weak</span>`;
   }
+  // Findings-2 #2: the rule's strength next to every lead sentence. tier: beats | watch | candidate.
+  function ruleStrength(r, flagTier) {
+    const b = r && r.backtest;
+    if (!b) return { tier: "candidate", text: "candidate rule, untested" };
+    if (r.beats_chance === true && flagTier !== "watch") return { tier: "beats", text: `rule beats chance: ${b.lift.toFixed(1)}×` };
+    return { tier: "watch", text: `watch list: no proven timing · ${b.lift.toFixed(2)}× vs chance` };
+  }
+  const strengthTag = (r, flagTier) => {
+    const s = ruleStrength(r, flagTier);
+    return `<span class="strength ${s.tier === "beats" ? "beats" : "muted"}">${esc(s.text)}</span>`;
+  };
+  // Findings-2 #10: re-tender (an existing contract comes back) vs new demand. summary.rule_demand wins;
+  // PARALLAX-QUESTION: the prefix fallback for miner-* rules not named by MAIN (stated-expiry = re-tender,
+  // reorg / pin / new-building = new demand) is my reading of the rule names.
+  function demandOf(id) {
+    const m = S.rule_demand || {};
+    if (m[id]) return m[id];
+    if (/^(rerun|retender|miner-rerun|cycle|miner-stated-expiry)/.test(id)) return "re-tender";
+    if (/^(inhouse|pin|search-pin|fitout|miner-reorg|miner-pin|miner-new-building)/.test(id)) return "new demand";
+    return "";
+  }
   function hitsCell(r) {
     const b = r.backtest;
     // PARALLAX-QUESTION: the brief says status "candidate" shows "not backtested", but some candidates
@@ -159,7 +192,8 @@
     tab: "proof",
     rule: SORTED_RULES.length ? SORTED_RULES[0].rule_id : null,
     caseSort: { key: "lead", dir: -1 },
-    flagSort: { key: "next", dir: 1 }, // finding 4: soonest actionable step first
+    flagSort: { key: "expected", dir: 1 }, // findings-2 #7: soonest expected tender first
+    flagLimit: 50, // phone: cards shown before "Show more"
     tier: "proven", // finding 3: default "Proven rules" (the headline's flags)
     seg: "", // supplier lens: "" = all suppliers
     window: 365,
@@ -198,7 +232,7 @@
       const b = r.backtest;
       const n = (casesByRule.get(r.rule_id) || []).length;
       return `<tr data-rule="${esc(r.rule_id)}" class="${r.rule_id === state.rule ? "selected" : ""}">
-        <td class="flex col-name"><div class="rule-name">${esc(r.name)}</div>
+        <td class="flex col-name"><div class="rule-name">${esc(r.name)}${demandOf(r.rule_id) ? ` <span class="small demand nowrap">${esc(demandOf(r.rule_id))}</span>` : ""}</div>
           ${r.found_by ? `<div class="small foundby-inline clamp2" title="${esc(r.found_by)}">${esc(foundByText(r))}</div>` : ""}
           <div class="small muted clamp2" title="${esc(r.logic)}">${esc(r.logic)}</div></td>
         <td class="flex col-upstream"><div class="small source-label" title="${esc(r.upstream_source)}">${esc(sourceLabel(r.upstream_source))}</div></td>
@@ -259,30 +293,57 @@
     const showVs = known / list.length >= 0.2;
     const { key, dir } = state.caseSort;
     const val = (c) => (key === "signal" ? c.signal.date : key === "tender" ? c.tender.date : c.lead_days);
-    list.sort((a, b) => (val(a) < val(b) ? -dir : val(a) > val(b) ? dir : a.case_id < b.case_id ? -1 : 1));
-    $("cases-heading").innerHTML = `${list.length} dated ${list.length === 1 ? "case" : "cases"} · ${esc(r.name)}` +
-      (showVs ? "" : ` <span class="muted"> · first notice before the call known for ${known} of ${list.length} cases</span>`) + segNote + ruleLogicLine(r);
+    const order = (xs) => xs.sort((a, b) => (val(a) < val(b) ? -dir : val(a) > val(b) ? dir : a.case_id < b.case_id ? -1 : 1));
+    // Findings-2 #1: say which cases these are. Typical hits (near the rule's median) come from the logic
+    // lane: case.sample = "median"|"typical", or summary.case_samples[rule_id] (ids, or {median: ids}).
+    const typSet = typicalIds(r.rule_id);
+    const typical = order(list.filter((c) => typSet.has(c.case_id) || c.sample === "median" || c.sample === "typical"));
+    const main = order(list.filter((c) => !typical.includes(c)));
+    const b = r.backtest;
+    const med = b && b.median_lead_days != null ? b.median_lead_days : null;
+    let what;
+    if (!b) what = `${main.length} dated ${main.length === 1 ? "case" : "cases"}`;
+    else if (main.length >= b.hits) what = `all ${int(b.hits)} ${b.hits === 1 ? "hit" : "hits"}`;
+    else {
+      // "longest-lead" only when it is true of every row shown: each lead above the rule's median.
+      const longest = med != null && main.every((c) => c.lead_days > med);
+      what = `${main.length} ${longest ? "longest-lead" : "dated"} of ${int(b.hits)} hits`;
+    }
+    const st = ruleStrength(r);
+    const weak = st.tier === "beats" ? "" : `<span class="muted"> · </span><span class="weak-label nowrap">${st.tier === "candidate" ? "rule: untested" : "rule: no better than chance"}</span>`;
+    $("cases-heading").innerHTML = `${what} · ${esc(r.name)}${weak}` +
+      (med != null ? ` <span class="muted nowrap"> · rule median ${int(med)} d</span>` : "") +
+      (showVs ? "" : ` <span class="muted nowrap"> · first notice before the call known for ${known} of ${list.length} cases</span>`) + segNote + ruleLogicLine(r);
     const arrow = (k) => (key === k ? (dir > 0 ? " ↑" : " ↓") : "");
+    const cols = showVs ? 4 : 3;
     t.innerHTML = `<thead><tr>
         <th class="sortable col-signal" data-sort="signal">Signal (X)${arrow("signal")}</th>
         <th class="sortable col-tender" data-sort="tender">Tender (Y)${arrow("tender")}</th>
         <th class="sortable fit" data-sort="lead">Lead${arrow("lead")}</th>
         ${showVs ? '<th class="fit">vs Viran</th>' : ""}
-      </tr></thead><tbody>${list.map((c) => caseRow(c, showVs)).join("")}</tbody>`;
+      </tr></thead><tbody>${main.map((c) => caseRow(c, showVs)).join("")}</tbody>` +
+      (typical.length ? `<tbody class="typical"><tr class="sub-head"><th colspan="${cols}">Typical hits: ${typical.length} near the median${med != null ? ` of ${int(med)} d` : ""}</th></tr>
+        ${typical.map((c) => caseRow(c, showVs)).join("")}</tbody>` : "");
+  }
+  function typicalIds(ruleId) {
+    const cs = (S.case_samples || {})[ruleId];
+    if (!cs) return new Set();
+    if (Array.isArray(cs)) return new Set(cs.map((x) => (typeof x === "string" ? x : x && x.case_id)));
+    return new Set([...(cs.median || cs.typical || [])].map((x) => (typeof x === "string" ? x : x && x.case_id)));
   }
 
   // ------------------------------------------------------------------ 6.2 Upcoming
   const crmOf = (f) => state.crmLocal.get(f.flag_id) || f.crm || { status: "none" };
-  const nextStep = (f) => [...(f.playbook || [])].sort((a, b) => (a.due < b.due ? -1 : 1)).find((s) => s.due >= TODAY) || null;
+  // Findings-2 #7: a step is ahead only when it is due after today; steps due today or earlier count as passed
+  // (their dates were computed back from the expected tender, so "due in 0 d" said nothing).
+  const isAhead = (s) => s.due > TODAY;
+  const nextStep = (f) => [...(f.playbook || [])].sort((a, b) => (a.due < b.due ? -1 : 1)).find(isAhead) || null;
+  const passedCount = (f) => (f.playbook || []).filter((s) => !isAhead(s)).length;
   // Flag.tier from the data; until the logic lane writes it, a flag is proven when its rule counts in the
   // headline (summary.headline_rules), else when the rule beats chance.
   const tierOf = (f) => f.tier || "proven"; // Flag.tier (contract default "proven")
   const showWindowOnly = (f) => tierOf(f) === "watch" || (ruleById.get(f.rule_id) || {}).status === "candidate";
-  function strengthText(f) {
-    if (tierOf(f) === "watch") return "Watch list: lead time only";
-    const b = (ruleById.get(f.rule_id) || {}).backtest;
-    return b ? `${b.lift.toFixed(2)}× vs chance` : "not backtested";
-  }
+  const strengthText = (f) => ruleStrength(ruleById.get(f.rule_id), tierOf(f)).text;
   const TIER_NAME = { proven: "Proven rules", watch: "Watch list", all: "All" };
 
   // ---- Supplier lens (owner's request via MAIN): summary.segments from the logic lane.
@@ -323,10 +384,20 @@
     const ev = g.evidence_path;
     const n = (v, path = ev) => evLink(path, int(v), "n");
     const parts = [`${n(proven)} proven ${proven === 1 ? "flag" : "flags"} in 12 months`];
-    if (g.inhouse_contracts) {
-      parts.push(`${n(g.inhouse_contracts, g.inhouse_evidence || ev)} in-house contracts` +
-        (g.inhouse_value_eur ? ` worth ${evLink(g.inhouse_evidence || ev, esc(eurText(g.inhouse_value_eur)), "n")}` : "") +
-        ` must end by <span class="mono">${fmtDate(g.inhouse_deadline || "2027-06-30")}</span>`);
+    // Findings-2 #4: the register's nearest target date is a buyer's plan, not the legal deadline.
+    const reg = g.inhouse_register || {};
+    const regEv = g.inhouse_evidence || reg.source || ev;
+    const planned = g.inhouse_planned_tender != null ? g.inhouse_planned_tender : reg.planned_tender;
+    const nearest = g.inhouse_nearest_target || reg.nearest_target_date || reg.nearest_deadline || g.inhouse_deadline;
+    const contracts = g.inhouse_contracts != null ? g.inhouse_contracts : reg.contracts;
+    if (planned != null || contracts) {
+      const value = g.inhouse_value_eur || reg.value_eur;
+      const rows = planned != null
+        ? `${n(planned, regEv)} register rows plan a tender${contracts ? ` <span class="muted nowrap">(of ${int(contracts)}${value ? `, ${esc(eurText(value))} in all` : ""})</span>` : ""}`
+        : `${n(contracts, regEv)} in-house contracts in the register`;
+      parts.push(rows +
+        (nearest ? `<span class="sep"> · </span>nearest target date <span class="mono">${fmtDate(nearest)}</span>` : "") +
+        `<span class="sep"> · </span>law: by <span class="mono">30.6.2027</span> (exceptions <span class="mono">30.6.2030</span>)`);
     }
     parts.push(`${n(nCases)} dated ${nCases === 1 ? "case" : "cases"}`);
     $("seg-line").innerHTML = `${esc(g.name || g.id)}: ` + parts.join('<span class="sep"> · </span>');
@@ -491,13 +562,17 @@
     const R = raw.summary || raw;
     const ev = raw.evidence_path || R.evidence_path || "evidence/watcher-replay-2026-11-28.json";
     const n = (v, cls = "n") => evLink(ev, int(v || 0), cls);
-    const pct = (x) => `${(x * 100).toFixed(1)}\u00a0%`;
-    const rules = Object.entries(R.rules || {}).sort((a, b) => (b[1].flags || 0) - (a[1].flags || 0));
-    const best = (R.best_hits || []).slice(0, 3);
+    const pct = (x) => (x == null ? "\u2014" : `${(x * 100).toFixed(1)}\u00a0%`);
+    // Findings-2 #5: dates live under period (or summary.period); rules is a list with rule_id (or a map).
+    const P = R.period || raw.period || R;
+    const from = P.from || R.from, to = P.to || R.to;
+    const rules = (Array.isArray(R.rules) ? R.rules.map((r) => [r.rule_id, r]) : Object.entries(R.rules || {}))
+      .sort((a, b) => (b[1].flags || 0) - (a[1].flags || 0));
+    const best = (R.best_hits || raw.best_hits || []).slice(0, 3);
     const notice = (u) => String(u || "").split("/").pop();
-    return `<h3 class="psec-title">Track record: replay of every morning since ${fmtDate(R.from)}</h3>
-      <p>A replay runs the agent once for each publication day from <span class="mono">${fmtDate(R.from)}</span> to
-        <span class="mono">${fmtDate(R.to)}</span>; each day it saw only the notices public that day, then calls that came later
+    return `<h3 class="psec-title">Track record: replay of every morning since ${fmtDate(from)}</h3>
+      <p>A replay runs the agent once for each publication day from <span class="mono">${fmtDate(from)}</span> to
+        <span class="mono">${fmtDate(to)}</span>; each day it saw only the notices public that day, then calls that came later
         grade its flags. ${n(R.publication_days)} publication days, ${n(R.notices)} notices, ${n(R.flags)} flags.</p>
       ${rules.length ? `<table class="tbl live-tbl replay-tbl"><thead><tr><th class="w-rrule">Rule</th><th class="fit">Flags</th><th class="fit">Came true</th>
         <th class="fit">Missed</th><th class="fit">Still open</th><th class="fit">Median lead</th><th class="w-rmat">Matured flags vs the backtest</th></tr></thead><tbody>
@@ -555,6 +630,7 @@
     const t = $("flags");
     if (!all.length) {
       t.innerHTML = "";
+      $("flags-more").hidden = true;
       empty.hidden = false;
       const inWin = FLAGS.filter((f) => inWindow(f, state.window)).length;
       // PARALLAX-QUESTION: the brief has no text for "search or rule filter matches nothing"; this one says so plainly.
@@ -566,9 +642,14 @@
     }
     empty.hidden = true;
     const arrow = (k) => (key === k ? (dir > 0 ? " ↑" : " ↓") : "");
-    const rows = all.map((f) => {
+    // Findings-2 #12: the phone shows cards 50 at a time.
+    const phone = matchMedia("(max-width: 640px)").matches;
+    const shown = phone ? all.slice(0, state.flagLimit) : all;
+    const rows = shown.map((f) => {
       const s = nextStep(f);
       const act = s && daysFrom(TODAY, s.due) <= state.actNowDays;
+      const np = passedCount(f);
+      const passedNote = np ? `<div class="small muted">${np} earlier ${np === 1 ? "step" : "steps"} passed</div>` : "";
       // Finding 7: proven rules show the expected date and how it was derived; watch-list and candidate
       // rules show the window only (no point date for a rule without proven timing).
       const exp = showWindowOnly(f)
@@ -582,7 +663,7 @@
           <div class="small muted ell rule-inline${ruleConstant ? " always" : ""}" title="${esc(ruleName(f.rule_id))}">${ruleConstant ? "" : `${esc(ruleName(f.rule_id))} · `}${esc(strengthText(f))}</div></td>
         ${ruleConstant ? "" : `<td class="flex col-rule w-rule"><div class="ell" title="${esc(ruleName(f.rule_id))}">${esc(ruleName(f.rule_id))}</div><div class="small muted">${esc(strengthText(f))}</div></td>`}
         <td class="fit"><span class="mono">${fmtDate(f.signal.date)}</span> ${ext(f.signal.source_url, "notice", "small")}</td>
-        <td class="flex w-next">${s ? `<div class="ell" title="${esc(s.step)}">${esc(s.step)}</div><div class="due">${dueText(s.due)}</div>` : '<span class="muted">—</span>'}</td>
+        <td class="flex w-next${act ? " act-now-cell" : ""}">${s ? `<div class="ell" title="${esc(s.step)}">${esc(s.step)}</div><div class="due">${dueText(s.due)}</div>` : '<span class="muted">No step ahead</span>'}${passedNote}</td>
         <td class="fit cell-crm" data-crmcell="${esc(f.flag_id)}">${crmCell(f)}</td>
       </tr>`;
     }).join("");
@@ -596,6 +677,10 @@
         <th class="sortable w-next" data-fsort="next">Next step${arrow("next")}</th>
         <th class="fit">CRM</th>
       </tr></thead><tbody>${rows}</tbody>`;
+    const more = $("flags-more");
+    const left = all.length - shown.length;
+    more.hidden = left <= 0;
+    more.textContent = left > 0 ? `Show ${Math.min(50, left)} more (${int(left)} not shown)` : "";
   }
 
   // ------------------------------------------------------------------ CRM
@@ -714,7 +799,7 @@
       <dt>Buyer</dt><dd>${esc(t.buyer)}${t.buyer_id ? ` <span class="mono">${esc(t.buyer_id)}</span>` : ""}</dd>
       <dt>Title</dt><dd>${tx(t.title)}</dd>
       <dt>Published</dt><dd class="mono">${fmtDate(t.date)}</dd>
-      ${t.in_viran_set == null ? "" : `<dt>In Viran's set</dt><dd>${t.in_viran_set ? "yes" : "no"}</dd>`}
+      ${t.in_viran_set == null ? "" : `<dt>In Viran's Hugging Face set</dt><dd>${t.in_viran_set ? "yes" : "no (found on TED)"}</dd>`}
     </dl>`;
   }
 
@@ -775,6 +860,15 @@
   }
   window.addEventListener("resize", () => fitTracks(document));
 
+  // Findings-2 #3: where Viran's first notice comes from. hilma: refs are Viran's own set; ted: refs are TED.
+  const viranSource = (vf) => {
+    const ref = String((vf && vf.notice_ref) || "");
+    return /^hilma:/i.test(ref) ? "Viran's set" : /^ted:|^\d{1,8}-\d{4}$/i.test(ref) ? "TED" : "";
+  };
+  const viranFirstLabel = (vf) => {
+    const bits = [vf && vf.kind && vf.kind !== "call" ? esc(vf.kind) : "", viranSource(vf)].filter(Boolean);
+    return `First notice Viran could see${bits.length ? ` (${bits.join(", ")})` : ""}`;
+  };
   function traceSections(t, signals, viranFirst, leadVsViran) {
     const ev = signals.map((s) => ({
       date: s.date, order: 0, notice: false,
@@ -783,11 +877,11 @@
     const viranIsCall = viranFirst && viranFirst.date === t.date && (viranFirst.kind === "call" || !viranFirst.kind);
     if (viranFirst && !viranIsCall) {
       ev.push({ date: viranFirst.date, order: 1, notice: true,
-        label: `First notice in Viran's data${viranFirst.kind ? ` (${esc(viranFirst.kind === "PIN" ? "PIN" : viranFirst.kind)})` : ""}`,
+        label: viranFirstLabel(viranFirst),
         link: viranFirst.notice_ref ? ext(tedUrl(viranFirst.notice_ref), esc(viranFirst.notice_ref), "mono") : "" });
     }
     ev.push({ date: t.date, order: 2, notice: true,
-      label: `Call for tenders${viranIsCall ? " (first notice in Viran's data)" : ""}`, link: ext(t.url, esc(t.ref), "mono") });
+      label: `Call for tenders${viranIsCall ? ` (the first notice Viran could see${viranSource(viranFirst) ? `, ${viranSource(viranFirst)}` : ""})` : ""}`, link: ext(t.url, esc(t.ref), "mono") });
     let lead = "", track = "";
     if (signals.length) {
       const first = signals.reduce((a, b) => (a.date <= b.date ? a : b));
@@ -797,7 +891,7 @@
       const marks = [
         ...signals.filter((s) => s !== first).map((s) => ({ date: s.date, kind: "signal", title: "Signal" })),
         { date: first.date, kind: "signal", name: "Signal public", row: "bottom", align: "start", prio: 3 },
-        ...(vDate ? [{ date: vDate, kind: "notice", name: `Viran's first notice${viranFirst && viranFirst.kind && viranFirst.kind !== "call" ? ` (${esc(viranFirst.kind)})` : ""}`, row: "top", align: "center", prio: 2 }] : []),
+        ...(vDate ? [{ date: vDate, kind: "notice", name: `First notice Viran could see${viranFirst && viranFirst.kind && viranFirst.kind !== "call" ? ` (${esc(viranFirst.kind)})` : ""}`, row: "top", align: "center", prio: 2 }] : []),
         { date: t.date, kind: "call", name: "Call for tenders", row: "bottom", align: "end", prio: 3 },
       ];
       const gaps = vDate
@@ -805,11 +899,25 @@
         : [{ from: first.date, to: t.date, text: `${int(first.lead_days)} d` }];
       track = headStart(marks, gaps, null,
         `Signal public ${fmtDate(first.date)}, ${vDate ? `Viran's first notice ${fmtDate(vDate)}, ` : ""}call for tenders ${fmtDate(t.date)}: ${first.lead_days} days`);
+      // PARALLAX-QUESTION: tests/hero.spec.mjs pins the words "days before the first notice in Viran's data"
+      // in this sentence, so they stay here (with the source named after them); everywhere else the label is
+      // "first notice Viran could see". Change both together once MAIN updates the test.
+      // MAIN 20:40: also when Viran's first notice IS the call (Velora: 108 d before the restart call Viran saw).
+      const vs = viranFirst && viranFirst.date <= t.date && leadVsViran > 0;
+      const src = vs ? [viranFirst.kind ? (viranFirst.kind === "call" ? "the call itself" : esc(viranFirst.kind)) : "", viranSource(viranFirst) ? `on ${viranSource(viranFirst)}` : ""].filter(Boolean).join(" ") : "";
       lead = `<p class="lead-sentence">Public <span class="num-strong">${int(first.lead_days)}</span> days before the tender` +
-        (viranFirst && viranFirst.date < t.date && leadVsViran > 0 && leadVsViran !== first.lead_days ? `, <span class="num-strong">${int(leadVsViran)}</span> days before the first notice in Viran's data` : "") + "</p>";
+        (vs ? `, <span class="num-strong">${int(leadVsViran)}</span> days before the first notice in Viran's data${src ? ` <span class="src">(${src})</span>` : ""}` : "") +
+        `<span class="sep"> · </span>${strengthTag(ruleById.get(first.rule_id))}</p>`;
     }
-    return { timeline: track + timeline(ev), lead };
+    return { timeline: timeline(ev), track, lead };
   }
+  // The buyer's own words, verified: the tender's quote first, else the signal's. Shown once, at the top.
+  function topQuote(signals, t) {
+    if (t.quote && t.quote_verified === true) return { text: t.quote, src: ext(t.url, esc(t.ref), "mono"), who: "The buyer's own words in the tender:" };
+    const s = signals.find((x) => x.quote && x.quote_verified === true);
+    return s ? { text: s.quote, src: ext(s.source_url, "source"), who: "The buyer's own words in the signal:" } : null;
+  }
+  const quoteBlock = (q) => (q ? `<p>${q.who}</p><blockquote class="quote">${esc(q.text)}</blockquote><p class="small">Quote checked against the source · ${q.src}</p>` : "");
 
   // Finding 11: the rule's key parameter. No contract field carries it yet, so it is read from the signal's
   // own one-line title (e.g. "contract ends 2026-04-30").
@@ -820,12 +928,12 @@
     const label = /end/i.test(m[1]) ? "Stated contract end" : /deadline/i.test(m[1]) ? "Deadline" : /register/i.test(m[1]) ? "Register date" : "Procedure failed";
     return `<p>${label}: <span class="num-strong">${esc(dmy(m[2]))}</span></p>`;
   }
-  function whySection(signals, t) {
+  function whySection(signals, t, shown = "") {
     return signals.map((s) => {
       const r = ruleById.get(s.rule_id) || {};
-      const q = s.quote && s.quote_verified === true
+      const q = s.quote && s.quote_verified === true && s.quote !== shown
         ? `<blockquote class="quote">${esc(s.quote)}</blockquote><p class="small">Quote checked against the source · ${ext(s.source_url, "source")}</p>` : "";
-      const tq = t.quote && t.quote_verified === true && t.quote !== s.quote
+      const tq = t.quote && t.quote_verified === true && t.quote !== s.quote && t.quote !== shown
         ? `<p>The buyer's own words in the tender:</p><blockquote class="quote">${esc(t.quote)}</blockquote><p class="small">Quote checked against the source · ${ext(t.url, esc(t.ref), "mono")}</p>` : "";
       return `<div><p class="heading">${esc(r.name || s.rule_id)}</p>
         <p>${tx(r.logic || "")}</p>
@@ -865,12 +973,17 @@
       quote: kc ? kc.tender.quote : null, quote_verified: kc ? true : null };
     const signals = k.covered ? k.signals : [];
     const tr = traceSections(t, signals, k.viran_first, k.lead_vs_viran_days);
-    let body = sec(1, "Tender", tenderSection(t));
+    let body;
     if (signals.length) {
-      body += sec(2, "Timeline", tr.timeline + tr.lead);
-      body += sec(3, "Why", whySection(signals, t));
-      body += sec(4, "Same rule, live today", liveTodaySection(signals.map((s) => s.rule_id)));
+      // Findings-2 #3: the answer first (lead sentence, head-start track, the buyer's words), details after.
+      const q = topQuote(signals, t);
+      body = sec(1, "Head start", tr.lead + tr.track + quoteBlock(q));
+      body += sec(2, "Tender", tenderSection(t));
+      body += sec(3, "Timeline", tr.timeline);
+      body += sec(4, "Why", whySection(signals, t, q ? q.text : ""));
+      body += sec(5, "Same rule, live today", liveTodaySection(signals.map((s) => s.rule_id)));
     } else {
+      body = sec(1, "Tender", tenderSection(t));
       body += sec(2, "Timeline", tr.timeline + `<p class="lead-sentence">No rule gave a signal before this tender.</p>
         ${k.reason_if_not ? `<p>${esc(k.reason_if_not)}</p>` : ""}<p>${coverageLine()}</p>`);
     }
@@ -886,11 +999,13 @@
       quote: c.signal.quote, quote_verified: c.signal.quote_verified, lead_days: c.lead_days };
     const vf = c.viran_earliest_date ? { date: c.viran_earliest_date, notice_ref: null, kind: null } : null;
     const tr = traceSections(t, [sig], vf, c.lead_vs_viran_days);
-    const body = sec(1, "Tender", tenderSection(t)) +
-      sec(2, "Timeline", tr.timeline + tr.lead) +
-      sec(3, "Why", whySection([sig], t)) +
-      sec(4, "Link", `<p>${tx(c.link_reason || "—")}</p>`) +
-      sec(5, "Evidence", `<p>${evLink(c.evidence_path, esc(c.evidence_path), "mono")}</p>`);
+    const q = topQuote([sig], t);
+    const body = sec(1, "Head start", tr.lead + tr.track + quoteBlock(q)) +
+      sec(2, "Tender", tenderSection(t)) +
+      sec(3, "Timeline", tr.timeline) +
+      sec(4, "Why", whySection([sig], t, q ? q.text : "")) +
+      sec(5, "Link", `<p>${tx(c.link_reason || "—")}</p>`) +
+      sec(6, "Evidence", `<p>${evLink(c.evidence_path, esc(c.evidence_path), "mono")}</p>`);
     return { kind: "Case", title: `${esc(c.tender.notice_ref)} · ${esc(c.tender.buyer)}`, body };
   }
 
@@ -910,11 +1025,11 @@
     const fGaps = goal > TODAY ? [{ from: TODAY, to: goal, text: `${int(daysFrom(TODAY, goal))} d ${proven ? "head start" : "to window end"}` }] : [];
     const fTrack = headStart(fMarks, fGaps, { from: f.window_start, to: f.window_end },
       `Signal public ${fmtDate(f.signal.date)}; window ${fmtDate(f.window_start)} to ${fmtDate(f.window_end)}${proven ? `; expected ${fmtDate(f.expected_date)}` : ""}; today ${fmtDate(TODAY)}`);
-    let body = sec(1, "Why flagged", `<p class="why-flagged">${strongNums(f.basis)}</p>${fTrack}
+    let body = sec(1, "Why flagged", `<p class="why-flagged">${strongNums(f.basis)}<span class="sep"> · </span>${strengthTag(r, tierOf(f))}</p>${fTrack}
       <p>Rule: ${tx(r.logic || f.rule_id)}</p>
       ${showWindowOnly(f) ? "" : `<p>Expected tender ≈ <span class="num-strong">${fmtDate(f.expected_date)}</span>${f.expected_basis ? `: ${tx(f.expected_basis)}` : ""}</p>`}
       <p>${showWindowOnly(f) ? "Expected window" : "Window"} ${mono(`${fmtDate(f.window_start)} – ${fmtDate(f.window_end)}`)}</p>
-      <p class="small muted">${esc(r.name || "")} · ${esc(strengthText(f))}</p>`);
+      <p class="small muted">${esc(r.name || "")}</p>`);
     const q = f.signal.quote && f.signal.quote_verified === true;
     let n = 2;
     if (q) body += sec(n++, "Quote", `<blockquote class="quote">${esc(f.signal.quote)}</blockquote>
@@ -929,14 +1044,14 @@
     const steps = [...(f.playbook || [])].sort((a, c) => (a.due < c.due ? -1 : 1));
     const nx = nextStep(f);
     const stepLi = (s) => {
-      const st = s.due < TODAY ? "window passed" : s === nx ? "next" : "later";
+      const st = !isAhead(s) ? "window passed" : s === nx ? "next" : "later";
       const act = s === nx && daysFrom(TODAY, s.due) <= state.actNowDays;
       return `<li><span class="${st === "next" ? "step-next" : st === "window passed" ? "muted" : ""}">${esc(s.step)}</span>
         <span class="nowrap">${act ? `<span class="num-strong act-now">${fmtDate(s.due)}</span> <span class="act-now">due in ${daysFrom(TODAY, s.due)} d</span>` : `<span class="${st === "next" ? "num-strong" : "mono"}">${fmtDate(s.due)}</span>`} · <span class="${st === "next" ? "heading" : "muted small"}">${st}</span></span>
         ${s.legal_basis ? `<span class="small muted basis">${esc(s.legal_basis)}</span>` : ""}</li>`;
     };
     // Finding 12: the next step first; passed steps collapsed under it.
-    const ahead = steps.filter((s) => s.due >= TODAY), passed = steps.filter((s) => s.due < TODAY);
+    const ahead = steps.filter(isAhead), passed = steps.filter((s) => !isAhead(s));
     body += sec(n++, "Playbook", `${ahead.length ? `<ol class="playbook">${ahead.map(stepLi).join("")}</ol>` : `<p class="muted">No step ahead: the window for every step has passed.</p>`}
       ${passed.length ? `<details class="passed"><summary class="small">${passed.length} earlier ${passed.length === 1 ? "step" : "steps"}, window passed</summary><ol class="playbook">${passed.map(stepLi).join("")}</ol></details>` : ""}`);
     const fields = dealFields(f);
@@ -994,6 +1109,8 @@
     if (res.error) {
       err.hidden = false;
       input.setAttribute("aria-invalid", "true");
+      // Findings-2 #12: an unreadable number closes the previous result, so the old panel never looks like its answer.
+      if (state.panel) closePanel();
       return;
     }
     err.hidden = true;
@@ -1029,7 +1146,10 @@
       if (document.activeElement !== inp) inp.value = tail;
     } else {
       state.tab = "proof";
-      if (rest[0] === "rule" && rest[1] && ruleById.has(rest.slice(1).join("/"))) state.rule = rest.slice(1).join("/");
+      if (rest[0] === "rule" && rest[1] && ruleById.has(rest.slice(1).join("/"))) {
+        state.rule = rest.slice(1).join("/");
+        state.scrollRule = true; // findings-2 #9: an opened #proof/rule/<id> brings its row into view
+      }
     }
   }
   function baseHash() {
@@ -1048,7 +1168,19 @@
     }
     $(`tab-${state.tab}`).setAttribute("aria-current", "page");
     renderSegment();
-    if (state.tab === "proof") { renderFunnel(); renderRules(); renderCases(); }
+    if (state.tab === "proof") {
+      renderFunnel(); renderRules(); renderCases();
+      if (state.scrollRule) {
+        state.scrollRule = false;
+        const tr = $("rules").querySelector("tr.selected");
+        const box = $("rules-scroll");
+        if (tr && !matchMedia("(max-width: 640px)").matches) {
+          const head = $("rules").tHead ? $("rules").tHead.offsetHeight : 0;
+          const top = tr.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
+          if (top < box.scrollTop + head || top + tr.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = Math.max(0, top - head - 8);
+        }
+      }
+    }
     else if (state.tab === "live") renderLive();
     else renderUpcoming();
     renderPanel();
@@ -1095,7 +1227,7 @@
     if (tr) go(`#case/${encodeURIComponent(tr.dataset.case)}`);
   });
 
-  $("search").addEventListener("input", (e) => { state.search = e.target.value; renderUpcoming(); });
+  $("search").addEventListener("input", (e) => { state.search = e.target.value; state.flagLimit = 50; renderUpcoming(); });
   $("segment").addEventListener("change", (e) => {
     state.seg = e.target.value;
     const [path] = location.hash.split("?");
@@ -1103,10 +1235,11 @@
   });
   $("rule-filter").addEventListener("change", (e) => { state.ruleFilter = e.target.value; go(baseHash()); });
   $("view-upcoming").addEventListener("click", (e) => {
+    if (e.target.closest("#flags-more")) { state.flagLimit += 50; renderUpcoming(); return; }
     const chip = e.target.closest("[data-window]");
-    if (chip) { state.window = +chip.dataset.window; renderUpcoming(); return; }
+    if (chip) { state.window = +chip.dataset.window; state.flagLimit = 50; renderUpcoming(); return; }
     const tierBtn = e.target.closest("[data-tier]");
-    if (tierBtn) { state.tier = tierBtn.dataset.tier; renderUpcoming(); return; }
+    if (tierBtn) { state.tier = tierBtn.dataset.tier; state.flagLimit = 50; renderUpcoming(); return; }
     const th = e.target.closest("th[data-fsort]");
     if (th) {
       const k = th.dataset.fsort;

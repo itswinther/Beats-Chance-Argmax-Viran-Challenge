@@ -98,7 +98,100 @@ SIGNALS = {
               "below the 10 % ownership rule may run only until 30.6.2027 (exceptions to 2030)",
         quote="Olemassa olevia sidosyksiköitä voidaan hyödyntää omistusosuudesta riippumatta 30.6.2027 saakka.",
         date_check="16.6.2026", file="sources/law_press_2026-06-16.txt"),
+    # Buyer-specific signals (owner check 28.11: the law names no buyer, so it is context, not the signal).
+    # A register row is public from max(filing date, REGISTER_PUBLIC); see register_signal().
+    "register_taivassalo": dict(kind="register", buyer="Taivassalo", provider="Tiera Oy"),
+    "register_sastamala": dict(kind="register", buyer="Sastamala", provider="Tiera Oy"),
+    "polkka_pmc_2026_03_24": dict(
+        date="2026-03-24", source_type="ted_prior_information",
+        source_url="https://ted.europa.eu/en/notice/-/detail/200932-2026",
+        title="Polkka's own market consultation (TED 200932-2026): finance and HR services, currently outsourced "
+              "to in-house company Meita (Meidän IT ja Talous Oy)",
+        quote="Polkan talous- ja henkilöstöhallinnon palvelut on ulkoistettu tällä hetkellä Meidän IT ja "
+              "Talous Oy:lle.",
+        date_check="Meidän IT", ted="200932-2026"),
 }
+
+# When the register's filed rows were public. The filing date is not a publication date. The register page
+# (tutkihallintoa.fi) has JSON-LD datePublished 2026-06-16 and dateModified 2026-10-02, and from that version
+# on says "Ilmoittamisaika päättyi 30.9.2026" above the embedded report of filed contracts. Rows may have been
+# visible earlier (rolling publication), but no dated source shows it, so we use 2.10.2026, the earliest date
+# a saved, dated source shows the filed register. Yrittäjät reported the totals on 8.10.2026 (sources_dated/).
+REGISTER_PUBLIC = "2026-10-02"
+REGISTER_PAGE = "https://www.tutkihallintoa.fi/julkiset-hankinnat/poikkeuksellisesti-jatkettavat-sidosyksikkosopimukset/"
+REGISTER_DATE_SRC = dict(file="sources_dated/register_page.txt", check="dateModified: 2026-10-02T",
+                         check2="Ilmoittamisaika päättyi 30.9.2026")
+# register buyer names per case (for the register row in each case's timeline)
+REGISTER_BUYERS = {
+    "inhouse-taivassalo-ict": ["Taivassalo"],
+    "inhouse-sastamala-ict": ["Sastamala", "Punkalaidun", "Sastamalan Ruoka- ja Puhtauspalvelut Oy"],
+    "inhouse-polkka-finance-hr": ["Polkka - Pohjois-Karjalan tukipalvelut oy"],
+    "inhouse-siun-tyoterveys-finance-hr": ["Siun työterveys Oy"],
+    "inhouse-provincia-ict": [],
+}
+LAW_CONTEXT = ("Context, not the signal: the government proposal of 5.2.2026 (a buyer must own >= 10 % of an "
+               "in-house company) and the law in force 18.6.2026 (contracts end by 30.6.2027, by exception 2030) "
+               "name no buyer.")
+# Law cases with no buyer-specific public fact before their tender. Held out of the lane (not deleted) until
+# the owner decides; set HOLD = {} to restore them with the 5.2.2026 law signal.
+HOLD = {
+    "inhouse-siun-tyoterveys-finance-hr":
+        "no buyer-specific public fact before the first call (13.4.2026): the call's TED text does not name Meita, "
+        "and the register row was filed 10.9.2026, after both calls",
+    "inhouse-provincia-ict":
+        "no buyer-specific public fact naming Meita before the PIN (9.10.2026): Provincia Oy has no register row, "
+        "and its earlier PIN 444044-2026 (29.6.2026, basic ICT) does not name Meita",
+}
+CLASS_EN = {"ICT-palvelut (CPV 48, 72)": "ICT services", "Taloushallinto (CPV 66, 79)": "finance services",
+            "Henkilöstöhallinto (CPV 79)": "HR services", "Muu": "other services"}
+PLAN_EN = {"Kilpailutus": "tender", "Muu": "other", "Omistusjärjestelyn muutos": "change of ownership",
+           "Oma tuotanto": "own production"}
+
+
+def fi_date(iso: str | None) -> str:
+    if not iso:
+        return "none"
+    d = dt.date.fromisoformat(iso[:10])
+    return f"{d.day}.{d.month}.{d.year}"
+
+
+def pct(v) -> str:
+    """Register ownership is a fraction (Hyvil Oy, owned by 24 counties, shows 0.0417)."""
+    return f"{float(v) * 100:.3g} %"
+
+
+def register_rows(buyers: list[str]) -> list[dict]:
+    reg = json.loads((EV / "register_raw.json").read_text(encoding="utf-8"))
+    return [r for r in reg["rows"] if r.get("Hankintayksikkö") in buyers]
+
+
+def register_line(r: dict) -> str:
+    return (f"{r['Hankintayksikkö']}: {r['Sopimuksen nimi'].strip()!r} from {r['Sidosyksikkö']} "
+            f"({CLASS_EN.get(r['Palvelu- tai hankintaluokka'], r['Palvelu- tai hankintaluokka'])}, ownership "
+            f"{pct(r['Omistusosuus, (%)'])}, EUR {r.get('Sopimuksen arvo (* arvio)') or 0:,.0f}, planned: "
+            f"{PLAN_EN.get(r.get('Suunniteltu korvaava ratkaisu'), r.get('Suunniteltu korvaava ratkaisu'))}, "
+            f"target {fi_date(r.get('Korvaavan ratkaisun tavoiteaikataulu'))}, filed "
+            f"{fi_date(r.get('Ilmoitus saapunut'))})")
+
+
+def register_signal(s: dict) -> tuple[dict, str]:
+    """A signal from the buyer's own register rows with this provider: date = max(filing, REGISTER_PUBLIC)."""
+    rows = [r for r in register_rows([s["buyer"]]) if r["Sidosyksikkö"] == s["provider"]]
+    tend = [r for r in rows if r.get("Suunniteltu korvaava ratkaisu") == "Kilpailutus"] or rows
+    filed = max(r["Ilmoitus saapunut"] for r in tend)
+    top = max(tend, key=lambda r: r.get("Sopimuksen arvo (* arvio)") or 0)
+    cls = CLASS_EN.get(top["Palvelu- tai hankintaluokka"], top["Palvelu- tai hankintaluokka"])
+    eur = sum(r.get("Sopimuksen arvo (* arvio)") or 0 for r in tend)
+    targets = sorted({r.get("Korvaavan ratkaisun tavoiteaikataulu") or "" for r in tend})
+    title = (f"State Treasury register: {s['buyer']}, {cls} from {s['provider']}, ownership "
+             f"{pct(top['Omistusosuus, (%)'])}, planned: tender (target {', '.join(fi_date(t) for t in targets)}); "
+             f"{len(tend)} contracts, EUR {eur:,.0f}; filed {fi_date(filed)}, register public by "
+             f"{fi_date(REGISTER_PUBLIC)}")
+    sig = dict(date=max(filed, REGISTER_PUBLIC), source_type="inhouse_register", source_url=REGISTER_PAGE,
+               title=title, quote=norm(top["Sopimuksen nimi"]), filed=filed,
+               date_check=REGISTER_DATE_SRC["check"], file=REGISTER_DATE_SRC["file"])
+    hay = norm(" | ".join(" ".join(str(v) for v in r.values() if v is not None) for r in rows))
+    return sig, hay
 
 # --- cases: hand-reviewed from scan_hits.jsonl (Viran) and ted_fulltext.json (TED) -----------
 # link: where the buyer names the in-house provider as its current supplier (verified verbatim).
@@ -142,15 +235,16 @@ CASES = [
          why="Siun työterveys Oy buys finance and HR from in-house company Meita (Meidän IT ja talous Oy); its own "
              "tender documents name Meita as the current provider. First call 13.4.2026 (TED 248174-2026), "
              "cancelled and re-tendered 4.6.2026 (TED 384183-2026, the one in Viran's set)."),
-    dict(case_id="inhouse-polkka-finance-hr", rule_id="inhouse-law-transition", signal="he_2026_02_05",
+    dict(case_id="inhouse-polkka-finance-hr", rule_id="inhouse-law-transition", signal="polkka_pmc_2026_03_24",
          ted="367882-2026", quote_in="TED 200932-2026, the buyer's market consultation for this call",
          link=dict(kind="ted", pub="200932-2026",
                    quote="Polkan talous- ja henkilöstöhallinnon palvelut on ulkoistettu tällä hetkellä Meidän IT ja "
                          "Talous Oy:lle."),
          tender_check="Talous- ja henkilöstöhallinnon kokonaispalveluiden hankinta",
-         why="Polkka's market consultation (TED 200932-2026, 24.3.2026) says finance and HR are currently "
-             "outsourced to in-house company Meita; the call followed on 29.5.2026."),
-    dict(case_id="inhouse-taivassalo-ict", rule_id="inhouse-law-transition", signal="he_2026_02_05",
+         why="Polkka's own market consultation (TED 200932-2026, 24.3.2026) is the first buyer-specific public "
+             "fact: it says finance and HR are currently outsourced to in-house company Meita; the call followed on "
+             "29.5.2026. It is also the first notice Viran could see, so the lead over Viran is 0."),
+    dict(case_id="inhouse-taivassalo-ict", rule_id="inhouse-law-transition", signal="register_taivassalo",
          ted="757560-2026", buyer_id="0139991-4",
          link=dict(kind="ted", pub="757560-2026",
                    quote="Tilaaja on jo vuosia hankkinut hankinnan kohteena olevia palveluita mm. Tiera Oy:ltä, "
@@ -158,17 +252,21 @@ CASES = [
                          "palveluntuottaja. Nykyinen palvelusopimus Tieran kanssa on irtisanottu, ja sopimus "
                          "päättyy 30.6.2027."),
          tender_check="ICT-peruspalveluiden hankinta",
-         why="The buyer says it in its own call: it bought these ICT services from in-house company Tiera, the "
-             "law change forces a new supplier, and the Tiera contract ends 30.6.2027 (the law's deadline)."),
-    dict(case_id="inhouse-sastamala-ict", rule_id="inhouse-law-transition", signal="he_2026_02_05",
+         why="The first buyer-specific public fact is Taivassalo's own register row: filed 30.9.2026 and public "
+             "on the State Treasury register page by 2.10.2026. The call (2.11.2026) then says it: it bought these "
+             "ICT services from in-house company Tiera, the law change forces a new supplier, and the Tiera "
+             "contract ends 30.6.2027."),
+    dict(case_id="inhouse-sastamala-ict", rule_id="inhouse-law-transition", signal="register_sastamala",
          ted="688870-2026", buyer_id="0144411-3",
          link=dict(kind="ted", pub="688870-2026",
                    quote="Hankintarenkaalla on tällä hetkellä käytössä Tiera Oy:n (entinen Kuntien Tiera) "
                          "tarjoamat käyttäjätukipalvelut"),
          tender_check="perustietotekniikkapalvelut",
          why="Sastamala-Punkalaidun buying ring currently gets service desk, server and M365 services from "
-             "in-house company Tiera. Its first notice, a request for information (TED 343340-2026, 20.5.2026), came "
-             "before the law was confirmed on 16.6.2026, so the signal is the government proposal (5.2.2026)."),
+             "in-house company Tiera. Its own request for information (TED 343340-2026, 20.5.2026) came first but does "
+             "not name Tiera; the first public fact naming Sastamala as a Tiera customer is its register row (filed "
+             "23.9.2026, public by 2.10.2026), 4 days before the call. Viran saw the RFI 135 days before that, so "
+             "this case shows no lead over Viran."),
     dict(case_id="inhouse-provincia-ict", rule_id="inhouse-law-transition", signal="he_2026_02_05",
          ted="697831-2026", viran_ref="ted:FI:697831-2026",
          link=dict(kind="ted", pub="697831-2026",
@@ -194,7 +292,7 @@ CASES.append(
              "confirms it ended the old contract and tendered the school transport during the court case."))
 
 RULES = [
-    dict(rule_id="inhouse-law-transition", name="In-house contract must end by 30.6.2027",
+    dict(rule_id="inhouse-law-transition", name="Register lists in-house contract to go to tender",
          trigger_type="inhouse",
          upstream_source="State Treasury register of in-house contracts continued by exception "
                          "(tutkihallintoa.fi, Power BI, 3,311 contracts); buyers' own documents naming an in-house "
@@ -385,8 +483,18 @@ def main() -> int:
     ted = ted_fetch(pubs)
     cache_p = EV / "ted_case_notices.json"
     cache = json.loads(cache_p.read_text(encoding="utf-8"))
-    src_text = {k: (ted_text(ted[s["ted"]]) if s.get("ted") else norm((EV / s["file"]).read_text(encoding="utf-8")))
-                for k, s in SIGNALS.items()}
+    src_text, date_text = {}, {}
+    for k, s in list(SIGNALS.items()):
+        if s.get("kind") == "register":
+            sig, hay = register_signal(s)
+            SIGNALS[k] = {**s, **sig}
+            src_text[k] = hay  # quote (the contract name) is checked against the buyer's register rows
+            date_text[k] = norm((EV / sig["file"]).read_text(encoding="utf-8"))
+            continue
+        src_text[k] = ted_text(ted[s["ted"]]) if s.get("ted") else norm((EV / s["file"]).read_text(encoding="utf-8"))
+        date_text[k] = src_text[k]
+    reg_page = norm((EV / REGISTER_DATE_SRC["file"]).read_text(encoding="utf-8"))
+    reg_page_ok = REGISTER_DATE_SRC["check"] in reg_page and REGISTER_DATE_SRC["check2"] in reg_page
 
     verification, cases, dropped = [], [], []
     for c in CASES:
@@ -395,7 +503,7 @@ def main() -> int:
         y = n["publication-date"][:10]
         x = s["date"]
         sig_ok = norm(s["quote"]) in src_text[c["signal"]]
-        date_ok = s["date_check"] in src_text[c["signal"]]
+        date_ok = s["date_check"] in date_text[c["signal"]]
         lk = c["link"]
         if lk["kind"] == "ted":
             hay = ted_text(ted[lk["pub"]])
@@ -427,7 +535,20 @@ def main() -> int:
              "first_notice": first, "first_notice_candidates": cands,
              "first_notice_method": "same buyer id, call/PIN/market consultation, title-stem Jaccard >= 0.5 and >= 2 shared stems, "
                                     "Viran notices.parquet or TED (2 years up to the tender)"}
+        reg_rows = register_rows(REGISTER_BUYERS.get(c["case_id"], []))
+        v["signal"] = {"key": c["signal"], "date": x, "title": s["title"], "source_type": s["source_type"]}
+        if s.get("kind") == "register":
+            v["signal"].update({"filed": s["filed"], "register_public": REGISTER_PUBLIC,
+                                "register_public_source": f"{EV_REL}/{REGISTER_DATE_SRC['file']}",
+                                "register_public_found": reg_page_ok, "rule": "date = max(filing date, register public)"})
+            date_ok = date_ok and reg_page_ok
+        v["timeline_register_rows"] = [register_line(r) for r in reg_rows]
+        if c["rule_id"] == "inhouse-law-transition" and not REGISTER_BUYERS.get(c["case_id"]) and c["case_id"] in REGISTER_BUYERS:
+            v["timeline_register_rows"] = ["no row for this buyer in the register snapshot"]
         verification.append(v)
+        if c["case_id"] in HOLD:
+            v["held"] = HOLD[c["case_id"]]
+            continue
         if not (link_ok and tender_ok and date_ok and ctx_ok is not False):
             dropped.append(c["case_id"])
             continue
@@ -444,6 +565,16 @@ def main() -> int:
             reason += f" Context ({ctx['file']}): \"{ctx['quote']}\""
         reason += (f" First notice Viran could see: {first['kind']} {first['ref']} on {first['date']}"
                    f" ({first['source']}).")
+        if c["case_id"] in REGISTER_BUYERS:
+            shown = [r for r in reg_rows if r["Sidosyksikkö"] in ("Tiera Oy", "Meidän IT ja talous Oy")] or reg_rows
+            if shown:
+                reason += (f" Register timeline (State Treasury, {len(reg_rows)} rows for this buyer, public by "
+                           f"{fi_date(max(max(r['Ilmoitus saapunut'] for r in shown), REGISTER_PUBLIC))}): "
+                           + "; ".join(register_line(r) for r in shown[:4]) + ".")
+            else:
+                reason += " Register timeline: no row for this buyer in the State Treasury register."
+        if c["rule_id"] == "inhouse-law-transition":
+            reason += " " + LAW_CONTEXT
         cases.append({
             "case_id": c["case_id"], "rule_id": c["rule_id"],
             "signal": {"date": x, "source_type": s["source_type"], "source_url": s["source_url"],
@@ -483,14 +614,19 @@ def main() -> int:
     (EV / "cases_verification.json").write_text(json.dumps(
         {"run_at": dt.datetime.now().isoformat(timespec="seconds"),
          "method": "quotes compared after collapsing whitespace; case-sensitive substring match",
-         "cases": verification, "dropped": dropped}, indent=1, ensure_ascii=False), encoding="utf-8")
+         "register_public": {"date": REGISTER_PUBLIC, "source": f"{EV_REL}/{REGISTER_DATE_SRC['file']}",
+                             "found": reg_page_ok, "news": f"{EV_REL}/sources_dated/yrittajat_2026-10-08.txt"},
+         "cases": verification, "dropped": dropped, "held": HOLD}, indent=1, ensure_ascii=False), encoding="utf-8")
     LANE.parent.mkdir(parents=True, exist_ok=True)
     LANE.write_text(json.dumps({"rules": rules, "cases": cases}, indent=1, ensure_ascii=False), encoding="utf-8")
     for v in verification:
         print(v["case_id"], "sig", v["signal_quote_found"], "date", v["signal_date_found_in_source"],
               "link", v["link_quote_found"], "subject", v["tender_subject_found"], "ctx", v["context_quote_found"],
               v["tender_notice_type"], "first", v["first_notice"]["date"], v["first_notice"]["ref"])
-    print(f"{len(cases)} cases, {len(rules)} rules; dropped {dropped}")
+    print(f"{len(cases)} cases, {len(rules)} rules; dropped {dropped}; held {sorted(HOLD)}")
+    for k in cases:
+        print(" ", k["case_id"], k["signal"]["date"], "->", k["tender"]["date"], "lead", k["lead_days"],
+              "vs Viran", k["lead_vs_viran_days"])
     return 0 if cases else 1
 
 

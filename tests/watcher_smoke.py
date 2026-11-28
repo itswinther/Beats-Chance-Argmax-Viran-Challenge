@@ -105,9 +105,17 @@ def main() -> int:
     spec.loader.exec_module(app)
     import title_retender as tr
     check(app.STOP == tr.STOP, "title stop words differ from scripts/backtest/title_retender.py")
-    for t in ("Finland – Software – Potilastietojärjestelmän hankinta 2027, osa 2", "Suomi – x – Siivouspalvelut Oy:lle"):
+    for t in ("Finland – Software – Potilastietojärjestelmän hankinta 2027, osa 2", "Suomi – x – Siivouspalvelut Oy:lle",
+              "Suomi – x – KESKEYTYSILMOITUS: MLNRV3 (Artic X34) raitiovaunujen pysäkkinäytöt"):
         check(app.core_title(t) == tr.core_title(t) and app.stems(app.core_title(t)) == tr.stems(tr.core_title(t)),
               f"title matcher differs on {t!r}")
+    t1, t2 = "KESKEYTYSILMOITUS: MLNRV3 (Artic X34) raitiovaunujen pysäkkinäytöt", "MLNRV3 (ARTIC X34) -raitiovaunun vaunuvälikaapelit"
+    check(app.jacc(app.stems(t1), app.stems(t2)) == tr.jacc(tr.stems(t1), tr.stems(t2)) == 0.0,
+          "a shared project code must not make two titles match (623279 -> 777182)")
+    for t1, t2, sim in (("Rakenneteräkset", "Rakennushankkeiden rakennesuunnittelu", 0.0), ("Rakenneteräkset", "Rakennustyöt", 0.0),
+                        ("KESKEYTYSILMOITUS: Ambulanssit", "Ambulanssit", 1.0)):
+        check(app.jacc(app.stems(t1), app.stems(t2)) == tr.jacc(tr.stems(t1), tr.stems(t2)) == sim,
+              f"one-stem titles {t1!r} / {t2!r} should score {sim}")
     serve = ast.parse((ROOT / "site/serve.py").read_text(encoding="utf-8"))
     custom = next(ast.literal_eval(n.value) for n in serve.body if isinstance(n, ast.Assign)
                   and getattr(n.targets[0], "id", "") == "CUSTOM")

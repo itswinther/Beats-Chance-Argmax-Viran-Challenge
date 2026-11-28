@@ -1,0 +1,13 @@
+command .venv/Scripts/python.exe -I scripts/test_signal.py system-replacement
+signal idea: system-replacement  (Multi-year software contract ends: replacement call)
+question: From the reason miner's top cluster 'replacement_end_of_life' (83 of 861 mined tenders, evidence/reasons-clusters.txt): when a multi-year software contract (CPV 48/72, at least 3 years) ends, does the buyer tender the replacement system 2-12 months before the end?
+rule: IF a TED award notice of a Finnish buyer B has CPV starting 48/72; winner chosen in every lot; contract duration 36..any months; stated contract end 9..36 months after the notice THEN expect a call for tenders from B (same Y-tunnus) with the same 3-digit CPV and a similar title (title-stem Jaccard >= 0.3) WITHIN 365 days before .. 60 days before the stated contract end
+notices that fire the IF part (all years, before eligibility): 45
+  train 2023-24          n=    3  hits    0 (0.0 %)  chance mean 0 (max 0 in 1000 draws)  lift -  draws >= hits 1000/1000  median lead None d
+  held-out 2025-26       n=0 (no signal of this kind is eligible: its whole window must lie in 2023-10 .. 2026-11)
+median lead (signal notice -> call, all hits): - d over 0 hits
+dated example hits (signal public on X -> call published on Y):
+  none
+note: First version (duration >= 48 months) had 1 train and 0 held-out eligible signals: such contracts end after the TED observation (2026-11). Changed once to duration >= 36 months with a stated end 9..36 months after the award, looking only at the eligible count (not at any hit numbers).
+VERDICT: too few cases (n < 30): 0 held-out signals, nothing can be claimed either way
+(control: same signals, random date in the eligible range, 1000 seeded draws; title matcher finds about 2 of 3 true re-tenders, for rule and control alike; ran in 26 s)

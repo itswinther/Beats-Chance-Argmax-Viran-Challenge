@@ -388,6 +388,20 @@ def dumps(checks: list[dict]) -> str:
     return json.dumps({"checks": checks}, ensure_ascii=False, separators=(",", ":"))
 
 
+COVERAGE_FROM = "2024-01-01"
+MIN_COVER_LEAD = 30
+
+
+def headline_coverage(checks: list[dict], proven: set) -> dict:
+    """THE coverage number (finding 12: one value everywhere; site/data.py and the pitch read this definition)."""
+    v24 = [k for k in checks if k.get("in_viran_set") and k["tender_date"] >= COVERAGE_FROM]
+    cov = [k for k in v24 if any(x["rule_id"] in proven and x["lead_days"] > MIN_COVER_LEAD for x in k["signals"])]
+    return {"k": len(cov), "n": len(v24), "share": round(len(cov) / len(v24), 4) if v24 else None,
+            "definition": (f"Viran-set Finnish tenders with a call from {COVERAGE_FROM} on, with a signal of a proven "
+                           f"rule (beats_chance true) more than {MIN_COVER_LEAD} days before the call"),
+            "covered_refs": sorted(k["ref"] for k in cov)}
+
+
 def coverage(checks: list[dict], rules: dict) -> dict:
     def share(xs):
         k = sum(1 for c in xs if c["covered"])
@@ -403,7 +417,9 @@ def coverage(checks: list[dict], rules: dict) -> dict:
     leads = sorted(c["signals"][0]["lead_days"] for c in viran if c["covered"])
     vs = sorted(c["lead_vs_viran_days"] for c in vf)
     med = lambda xs: (xs[len(xs) // 2] if len(xs) % 2 else (xs[len(xs) // 2 - 1] + xs[len(xs) // 2]) / 2) if xs else None  # noqa: E731
+    proven = {k for k, r in rules.items() if r.get("beats_chance") is True}
     return {
+        "headline": headline_coverage(checks, proven),
         "viran_fi": share(viran),
         "viran_fi_with_a_call": share(viran_call),
         "viran_fi_covered_by_backtested_rules": bt_only,

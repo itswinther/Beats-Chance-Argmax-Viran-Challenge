@@ -11,6 +11,12 @@ Changes made here:
     the backtest's correctly dated versions.
   * playbooks use only contract.PLAYBOOK_STEPS; link_reason is plain language; the tender's verified
     quote moves to Tender.quote; "Viran's first sighting" is recomputed with engine.viran_first.
+  * judge review (Sat evening): a miner-rerun case's signal must be a cancellation notice (the rule's own
+    event). A call as signal is re-dated to the procedure's cancellation notice in Viran's notices, if one was
+    public before the re-tender, else the case is dropped. Tender.kind comes from Viran's notice
+    (competition -> call, prior_info -> PIN, direct award -> VEAT); a VEAT or other non-call tender is dropped
+    from the lane (no lead claim on a direct award). A signal that is itself a Viran PIN / call of the
+    need is Viran's own first sighting: viran_earliest_date = the signal date, lead_vs_viran_days = 0.
 Run: .venv/Scripts/python.exe -I scripts/backtest/miner_lane.py
 """
 import datetime as dt
@@ -77,9 +83,81 @@ def reason_text(c, sig_title, quote=None):
     return s
 
 
+CANCEL_TITLE = re.compile(r"^\s*(keskeytysilmoitus|keskeytetty|keskeytys)", re.I)
+_V = {}
+
+
+def viran():
+    """Viran's FI notices by notice_ref and by tender_id (no personal names read)."""
+    if not _V:
+        import duckdb
+        rows = duckdb.connect().execute(
+            "select notice_ref, tender_id, notice_type, procedure_type, published_at::date, title, url "
+            "from read_parquet(?) where country = ? and notice_ref is not null",
+            [(ROOT / "data/viran/notices.parquet").as_posix(), "FI"]).fetchall()
+        _V["ref"] = {r[0]: r for r in rows}
+        _V["tid"] = {}
+        for r in rows:
+            _V["tid"].setdefault(r[1], []).append(r)
+    return _V
+
+
+def is_cancel(n):
+    return bool(n) and (n[2] == "cancellation" or bool(CANCEL_TITLE.match(n[5] or "")))
+
+
+def signal_ref(c):
+    m = re.search(r"notice ((?:ted|hilma):FI:[^:\s]+):", c["signal"]["title"])
+    return m.group(1) if m else None
+
+
+def tender_kind(c):
+    n = viran()["ref"].get(c["tender"]["notice_ref"])
+    if not n:
+        return "call"  # TED cn-standard snapshot: calls only
+    if n[3] == "direct_award":
+        return "VEAT"
+    return {"competition": "call", "prior_info": "PIN"}.get(n[2], n[2] or "call")
+
+
+def redate_rerun(c, log):
+    """The signal of a miner-rerun case must be a cancellation notice public before the re-tender."""
+    v = viran()
+    ref = signal_ref(c)
+    n = v["ref"].get(ref)
+    if is_cancel(n):
+        return c
+    y = dt.date.fromisoformat(c["tender"]["date"])
+    canc = [m for m in v["tid"].get(n[1], []) if is_cancel(m) and m[4] and m[4] < y] if n else []
+    if not canc:
+        same_day = [m[0] for m in v["tid"].get(n[1], []) if is_cancel(m)] if n else []
+        log.append(f"drop {c['case_id']}: signal {ref} is a {n[2] if n else 'notice'}, not a cancellation; "
+                   + (f"the cancellation {same_day[0]} is not before the re-tender" if same_day
+                      else "no cancellation notice of that procedure in Viran's notices or TED"))
+        return None
+    m = max(canc, key=lambda m: m[4])
+    log.append(f"re-date {c['case_id']}: signal {ref} ({n[2]}) -> cancellation {m[0]} of {m[4]}")
+    c["signal"].update({"date": str(m[4]), "source_type": "ted_call_or_cancellation", "source_url": m[6],
+                        "title": f"cancellation notice {m[0]}: {m[5]}", "quote": None, "quote_verified": None})
+    c["lead_days"] = (y - m[4]).days
+    return c
+
+
+def own_sighting(c):
+    """Is the signal itself a notice Viran sees of this need (PIN, market consultation, call)?"""
+    if c["rule_id"] == "miner-pin-to-call" or c["signal"]["source_type"] == "ted_prior_information":
+        return True
+    n = viran()["ref"].get(signal_ref(c) or "")
+    return bool(n) and n[2] == "prior_info"
+
+
 def with_viran(c):
     t = c["tender"]
     x, y = dt.date.fromisoformat(c["signal"]["date"]), dt.date.fromisoformat(t["date"])
+    if own_sighting(c):
+        c["viran_earliest_date"], c["lead_vs_viran_days"] = str(x), 0
+        c["link_reason"] += " The signal is itself a notice in Viran's set, so this case shows no lead over Viran."
+        return c
     vf = viran_first(frozenset([t["buyer_id"]]) if t.get("buyer_id") else frozenset(), stems(plain_title(t["title"])), x, y)
     c["viran_earliest_date"] = str(vf["date"]) if vf else str(y)
     c["lead_vs_viran_days"] = ((vf["date"] if vf else y) - x).days
@@ -99,11 +177,17 @@ def main():
     alt = {r["id"]: r for r in res["rows"]}
     ev_cases = json.loads((ROOT / EV / "cases.json").read_text(encoding="utf-8"))
 
-    cases = []
+    cases, log = [], []
     for c in src["cases"]:
         if c["case_id"] in DROP:
             continue
         c = json.loads(json.dumps(c))
+        if c["rule_id"] == "miner-rerun" and not (c := redate_rerun(c, log)):
+            continue
+        c["tender"]["kind"] = tender_kind(c)
+        if c["tender"]["kind"] != "call":
+            log.append(f"drop {c['case_id']}: tender {c['tender']['notice_ref']} is a {c['tender']['kind']}, not a call")
+            continue
         q = old_quote(c["link_reason"])
         if q and not c["tender"].get("quote"):
             c["tender"]["quote"], c["tender"]["quote_verified"] = q, True
@@ -144,6 +228,10 @@ def main():
                                days(c["lead_days"])))
         if c["tender"]["quote"]:
             c["link_reason"] += f' The new call\'s documents say: "{c["tender"]["quote"][:220]}"'
+        c["tender"]["kind"] = tender_kind(c)
+        if c["tender"]["kind"] != "call":
+            log.append(f"drop {cid}: tender {ref} is a {c['tender']['kind']}, not a call")
+            continue
         cases.append(with_viran(c))
         new_ids.append(cid)
     # buyer (organisation) names for the new cases from Viran's notices; no persons
@@ -198,6 +286,8 @@ def main():
     lane.update({"rules": rules, "cases": cases})
     LANE.write_text(json.dumps(lane, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"wrote {LANE.relative_to(ROOT)}: {len(rules)} rules, {len(cases)} cases")
+    for x in log:
+        print("  " + x)
     for r in rules:
         b = r.get("backtest") or {}
         print(f"  {r['rule_id']:<28} {r['status']:<10} {b.get('hits')}/{b.get('n')} vs {b.get('control_mean')} "

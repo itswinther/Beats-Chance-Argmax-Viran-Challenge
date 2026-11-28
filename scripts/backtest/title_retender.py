@@ -59,13 +59,49 @@ def core_title(t):
     return t.split(" – ", 2)[-1]
 
 
+CODE_PAREN = re.compile(r"\([^()]*\d[^()]*\)")  # parenthesised model / project codes, e.g. "(Artic X34)"
+MIN_SHARED = 2  # content stems two titles must share (advisory: 623279 -> 777182 shared only a project code)
+
+
+class Stems(frozenset):
+    """A title's 6-letter stems plus the whole words they came from (for the one-stem case of jacc)."""
+    def __new__(cls, st, words=()):
+        o = super().__new__(cls, st)
+        o.words = frozenset(words)
+        return o
+
+    def __reduce__(self):
+        return (Stems, (frozenset(self), self.words))
+
+
 def stems(t):
-    words = re.findall(r"[^\W\d_]+", t.lower())
-    return {w[:6] for w in words if len(w) >= 3 and w[:6] not in STOP}
+    """Content stems of a title. Codes and IDs are not content (advisory, Sat evening: 'MLNRV3 (Artic X34)'
+    tram stop displays matched inter-car cables): parenthesised groups holding a digit, tokens holding a
+    digit, and all-caps tokens in a title that also has lower case (codes, acronyms, 'KESKEYTYSILMOITUS')
+    are dropped before stemming."""
+    t = CODE_PAREN.sub(" ", t or "")
+    mixed = any(ch.islower() for ch in t)
+    words = []
+    for tok in re.split(r"[\s,;:/]+", t):
+        if any(ch.isdigit() for ch in tok):
+            continue
+        letters = re.sub(r"[^\w]|_", "", tok)
+        if mixed and len(letters) >= 2 and letters.isupper():
+            continue
+        words += re.findall(r"[^\W\d_]+", tok.lower())
+    words = [w for w in words if len(w) >= 3 and w[:6] not in STOP]
+    return Stems({w[:6] for w in words}, words)
 
 
 def jacc(a, b):
-    return len(a & b) / len(a | b) if a and b else 0.0
+    """Title-stem Jaccard; 0 unless the titles share at least MIN_SHARED content stems (or have the very same
+    stem set, e.g. a one-word title 'Ambulanssit' re-tendered as 'Ambulanssit')."""
+    if not a or not b:
+        return 0.0
+    k = len(a & b)
+    if k < MIN_SHARED and not (a == b and getattr(a, "words", None) is not None and a.words == getattr(b, "words", None)):
+        return 0.0  # fewer than 2 shared stems: only the very same words match (rakenne- vs rakennus- both stem 'rakenn')
+    return k / len(a | b)
 
 
 def add(start, v, u):

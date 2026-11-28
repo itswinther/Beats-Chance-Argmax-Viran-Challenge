@@ -1,0 +1,11 @@
+{
+ "question": "From the reason miner's top cluster 'replacement_end_of_life' (83 of 861 mined tenders, evidence/reasons-clusters.txt): when a multi-year software contract (CPV 48/72, at least 3 years) ends, does the buyer tender the replacement system 2-12 months before the end?",
+ "note": "First version (duration >= 48 months) had 1 train and 0 held-out eligible signals: such contracts end after the TED observation (2026-11). Changed once to duration >= 36 months with a stated end 9..36 months after the award, looking only at the eligible count (not at any hit numbers).",
+ "rule": {
+  "name": "Multi-year software contract ends: replacement call",
+  "signal": {"kind": "award", "cpv_prefix": ["48", "72"], "outcome": "awarded", "duration_months_min": 36, "end_months_min": 9, "end_months_max": 36},
+  "anchor": "contract_end",
+  "window": [-365, -60],
+  "target": {"same_cpv_digits": 3, "title_sim_min": 0.3}
+ }
+}

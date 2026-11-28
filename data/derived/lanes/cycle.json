@@ -1,0 +1,628 @@
+{
+ "lane": "cycle",
+ "generated_by": "scripts/backtest/cycle.py",
+ "rules": [
+  {
+   "rule_id": "cycle-recurring",
+   "name": "Recurring purchase cycle: last call + usual interval",
+   "trigger_type": "recurring_cycle",
+   "upstream_source": "The buyer's own past calls for tenders on TED (2018-2026; titles from the notice XML before eForms)",
+   "logic": "IF buyer B has published calls for the same need (same Y-tunnus, title-stem Jaccard >= 0.5, calls >= 180 d apart) at least 3 times, and every interval is within +-25 % of the median interval I, THEN expect B's next call for that need at last call + I, WITHIN +-max(60 d, 15 % of I)",
+   "status": "candidate",
+   "backtest": {
+    "population": "Finnish own calls for tenders (<= 3 buyers; buyers with <= 300 own calls 2018-26) on TED 2018-2026, held-out split: predictions due 2025-01-01 or later with the whole window observable by 27.11.2026. Definition fixed before the run (scripts/backtest/cycle.py).",
+    "n": 52,
+    "hits": 19,
+    "control_mean": 9.89,
+    "lift": 1.9211,
+    "window": "predicted date +- max(60 d, 15 % of the median interval)",
+    "median_lead_days": 381,
+    "evidence_path": "evidence/backtest-cycle-2026-11-28/results.json",
+    "base_rate": "36.5 % vs 19.0 % at a random date after the last call (draws >= hits 1/1000); median interval 427.75 d",
+    "control_max": 19,
+    "control_draws": [
+     7,
+     9,
+     7,
+     14,
+     8,
+     9,
+     12,
+     14,
+     9,
+     11,
+     10,
+     10,
+     8,
+     12,
+     13,
+     10,
+     8,
+     13,
+     13,
+     8
+    ]
+   },
+   "playbook": [
+    "Set a Hilma alert on this buyer and check its procurement plan",
+    "Request the current contract, award decision and comparison table",
+    "Watch for the market consultation or PIN and register when it opens",
+    "Line up references and partners",
+    "Bid / no-bid when the call is published"
+   ],
+   "case_ids": [
+    "cycle-ted-fi-71260-2026",
+    "cycle-ted-fi-261983-2026",
+    "cycle-ted-fi-811392-2025",
+    "cycle-ted-fi-254610-2025",
+    "cycle-ted-fi-420019-2025",
+    "cycle-ted-fi-225306-2026",
+    "cycle-ted-fi-466043-2026",
+    "cycle-ted-fi-368846-2026",
+    "cycle-ted-fi-722404-2025",
+    "cycle-ted-fi-132516-2025",
+    "cycle-ted-fi-180632-2025",
+    "cycle-ted-fi-157546-2025",
+    "cycle-ted-fi-8017-2025",
+    "cycle-ted-fi-89661-2025",
+    "cycle-ted-fi-569325-2024",
+    "cycle-ted-fi-384536-2024",
+    "cycle-ted-fi-310441-2022",
+    "cycle-ted-fi-146467-2023",
+    "cycle-ted-fi-575611-2024",
+    "cycle-ted-fi-550564-2021",
+    "cycle-ted-fi-623078-2022"
+   ],
+   "found_by": "History lane: hand-built from 8 years of TED history (2018-2026). Candidate: missed the strict held-out test by one hit (19 vs best random draw 19, draws >= hits 1/1000); train 2021-24 beats chance.",
+   "beats_chance": false
+  }
+ ],
+ "cases": [
+  {
+   "case_id": "cycle-ted-fi-71260-2026",
+   "rule_id": "cycle-recurring",
+   "signal": {
+    "date": "2023-11-09",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/679931-2023",
+    "title": "Call 679931-2023 of 9.11.2023, the latest of 3 calls for this need (every ~934 d)",
+    "quote": "Ammattikeittiölaitteiden huolto- ja korjauspalvelu",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2026-01-30",
+    "notice_ref": "ted:FI:71260-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/71260-2026",
+    "title": "Huolto- ja korjauspalvelu",
+    "buyer": "Kuntien Hankintapalvelut KuHa Oy",
+    "buyer_id": "2397232-0",
+    "kind": "call"
+   },
+   "lead_days": 813,
+   "viran_earliest_date": "2026-01-30",
+   "lead_vs_viran_days": 813,
+   "link_reason": "Same buyer (Y-tunnus 2397232-0) and similar titles (stem Jaccard >= 0.5). Calls for this need on 27.9.2018 (420252-2018), 15.1.2021 (18264-2021), 9.11.2023 (679931-2023): intervals 841, 1028 d, median 934 d, so the next call was expected on 31.5.2026 (window 11.1.2026-18.10.2026). It came on 30.1.2026 (-121 d vs predicted): 'Huolto- ja korjauspalvelu'.",
+   "evidence_path": "evidence/backtest-cycle-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "cycle-ted-fi-261983-2026",
+   "rule_id": "cycle-recurring",
+   "signal": {
+    "date": "2024-02-09",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/86392-2024",
+    "title": "Call 86392-2024 of 9.2.2024, the latest of 3 calls for this need (every ~775 d)",
+    "quote": "Measles, Mumps, Rubella and Varicella (MMRV) combination Vaccine 2024-2026 and (2026-2027, 2027-2028)",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2026-04-16",
+    "notice_ref": "ted:FI:261983-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/261983-2026",
+    "title": "Measles, mumps and rubella (MMR) vaccine 2027-2028 (2029, 2030)",
+    "buyer": "Ministry of Social Affairs and Health",
+    "buyer_id": "0244685-8",
+    "kind": "call"
+   },
+   "lead_days": 797,
+   "viran_earliest_date": "2026-04-16",
+   "lead_vs_viran_days": 797,
+   "link_reason": "Same buyer (Y-tunnus 0244685-8) and similar titles (stem Jaccard >= 0.5). Calls for this need on 12.11.2019 (534380-2019), 10.11.2021 (573357-2021), 9.2.2024 (86392-2024): intervals 729, 821 d, median 775 d, so the next call was expected on 25.3.2026 (window 29.11.2025-19.7.2026). It came on 16.4.2026 (+22 d vs predicted): 'Measles, mumps and rubella (MMR) vaccine 2027-2028 (2029, 2030)'.",
+   "evidence_path": "evidence/backtest-cycle-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "cycle-ted-fi-811392-2025",
+   "rule_id": "cycle-recurring",
+   "signal": {
+    "date": "2023-10-05",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/599927-2023",
+    "title": "Call 599927-2023 of 5.10.2023, the latest of 3 calls for this need (every ~759 d)",
+    "quote": "Asuinrakennushankkeiden toteuttaminen kokonaisvastuutoimituksena, Projektihankinta",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2025-12-08",
+    "notice_ref": "ted:FI:811392-2025",
+    "url": "https://ted.europa.eu/en/notice/-/detail/811392-2025",
+    "title": "Asuinrakennushankkeiden toteuttaminen kokonaisvastuutoimituksena, projektihankinta",
+    "buyer": "A-Kruunu Oy",
+    "buyer_id": "1736841-8",
+    "kind": "call"
+   },
+   "lead_days": 795,
+   "viran_earliest_date": "2024-05-16",
+   "lead_vs_viran_days": 224,
+   "link_reason": "Same buyer (Y-tunnus 1736841-8) and similar titles (stem Jaccard >= 0.5). Calls for this need on 9.8.2019 (375964-2019), 22.2.2022 (94316-2022), 5.10.2023 (599927-2023): intervals 928, 590 d, median 759 d, so the next call was expected on 2.11.2025 (window 11.7.2025-24.2.2026). It came on 8.12.2025 (+36 d vs predicted): 'Asuinrakennushankkeiden toteuttaminen kokonaisvastuutoimituksena, projektihankinta'.",
+   "evidence_path": "evidence/backtest-cycle-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "cycle-ted-fi-254610-2025",
+   "rule_id": "cycle-recurring",
+   "signal": {
+    "date": "2023-03-14",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/152717-2023",
+    "title": "Call 152717-2023 of 14.3.2023, the latest of 3 calls for this need (every ~692 d)",
+    "quote": "Kiinteistöjen ulkoalueiden hoito",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2025-04-18",
+    "notice_ref": "ted:FI:254610-2025",
+    "url": "https://ted.europa.eu/en/notice/-/detail/254610-2025",
+    "title": "Kiinteistöjen ulkoalueiden hoito 2025 - 2027 (2028)",
+    "buyer": "Tornion kaupunki",
+    "buyer_id": "0193524-6",
+    "kind": "call"
+   },
+   "lead_days": 766,
+   "viran_earliest_date": "2025-04-18",
+   "lead_vs_viran_days": 766,
+   "link_reason": "Same buyer (Y-tunnus 0193524-6) and similar titles (stem Jaccard >= 0.5). Calls for this need on 31.5.2019 (252878-2019), 25.8.2021 (431193-2021), 14.3.2023 (152717-2023): intervals 817, 566 d, median 692 d, so the next call was expected on 3.2.2025 (window 22.10.2024-18.5.2025). It came on 18.4.2025 (+74 d vs predicted): 'Kiinteistöjen ulkoalueiden hoito 2025 - 2027 (2028)'.",
+   "evidence_path": "evidence/backtest-cycle-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "cycle-ted-fi-420019-2025",
+   "rule_id": "cycle-recurring",
+   "signal": {
+    "date": "2023-06-22",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/375687-2023",
+    "title": "Call 375687-2023 of 22.6.2023, the latest of 3 calls for this need (every ~724 d)",
+    "quote": "Talvikunnossapitotyöt: työkonepalvelut",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2025-06-30",
+    "notice_ref": "ted:FI:420019-2025",
+    "url": "https://ted.europa.eu/en/notice/-/detail/420019-2025",
+    "title": "Infran ylläpidon talvikunnossapitotyöt: työkonepalvelut",
+    "buyer": "Kotkan kaupunki",
+    "buyer_id": "0160225-7",
+    "kind": "call"
+   },
+   "lead_days": 739,
+   "viran_earliest_date": "2025-06-30",
+   "lead_vs_viran_days": 739,
+   "link_reason": "Same buyer (Y-tunnus 0160225-7) and similar titles (stem Jaccard >= 0.5). Calls for this need on 4.7.2019 (310862-2019), 6.8.2021 (401356-2021), 22.6.2023 (375687-2023): intervals 764, 685 d, median 724 d, so the next call was expected on 15.6.2025 (window 26.2.2025-2.10.2025). It came on 30.6.2025 (+15 d vs predicted): 'Infran ylläpidon talvikunnossapitotyöt: työkonepalvelut'.",
+   "evidence_path": "evidence/backtest-cycle-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "cycle-ted-fi-225306-2026",
+   "rule_id": "cycle-recurring",
+   "signal": {
+    "date": "2024-06-28",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/385855-2024",
+    "title": "Call 385855-2024 of 28.6.2024, the latest of 3 calls for this need (every ~732 d)",
+    "quote": "Biokaasun kuljetuskonttien vuokraus ja leasing palvelu",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2026-04-01",
+    "notice_ref": "ted:FI:225306-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/225306-2026",
+    "title": "Biokaasun kuljetuskonttien vuokraus ja leasing palvelu",
+    "buyer": "Etelä-Karjalan Jätehuolto Oy",
+    "buyer_id": "1056645-4",
+    "kind": "call"
+   },
+   "lead_days": 642,
+   "viran_earliest_date": "2026-04-01",
+   "lead_vs_viran_days": 642,
+   "link_reason": "Same buyer (Y-tunnus 1056645-4) and similar titles (stem Jaccard >= 0.5). Calls for this need on 25.6.2020 (296489-2020), 11.4.2022 (189626-2022), 28.6.2024 (385855-2024): intervals 655, 809 d, median 732 d, so the next call was expected on 30.6.2026 (window 12.3.2026-18.10.2026). It came on 1.4.2026 (-90 d vs predicted): 'Biokaasun kuljetuskonttien vuokraus ja leasing palvelu'.",
+   "evidence_path": "evidence/backtest-cycle-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "cycle-ted-fi-466043-2026",
+   "rule_id": "cycle-recurring",
+   "signal": {
+    "date": "2025-01-20",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/39718-2025",
+    "title": "Call 39718-2025 of 20.1.2025, the latest of 3 calls for this need (every ~574 d)",
+    "quote": "Huoneistojen ja yleisten tilojen korjaustyöt etelän ja idän huoltoalueella",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2026-07-07",
+    "notice_ref": "ted:FI:466043-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/466043-2026",
+    "title": "Huoneistojen ja yleisten tilojen korjaustyöt lännen huoltoalueella",
+    "buyer": "Helsingin kaupungin asunnot Oy",
+    "buyer_id": "2379058-6",
+    "kind": "call"
+   },
+   "lead_days": 533,
+   "viran_earliest_date": "2026-07-07",
+   "lead_vs_viran_days": 533,
+   "link_reason": "Same buyer (Y-tunnus 2379058-6) and similar titles (stem Jaccard >= 0.5). Calls for this need on 29.11.2021 (607599-2021), 22.5.2023 (305176-2023), 20.1.2025 (39718-2025): intervals 539, 609 d, median 574 d, so the next call was expected on 17.8.2026 (window 23.5.2026-11.11.2026). It came on 7.7.2026 (-41 d vs predicted): 'Huoneistojen ja yleisten tilojen korjaustyöt lännen huoltoalueella'.",
+   "evidence_path": "evidence/backtest-cycle-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "cycle-ted-fi-368846-2026",
+   "rule_id": "cycle-recurring",
+   "signal": {
+    "date": "2025-04-07",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/222439-2025",
+    "title": "Call 222439-2025 of 7.4.2025, the latest of 3 calls for this need (every ~404 d)",
+    "quote": "Uusi opetuskäyttöön soveltuva kaasukäyttöinen kuorma-auto",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2026-05-29",
+    "notice_ref": "ted:FI:368846-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/368846-2026",
+    "title": "Uusi opetuskäyttöön soveltuva kuormatraktori Mikkelin toimipisteeseen",
+    "buyer": "Etelä-Savon Koulutus Oy",
+    "buyer_id": "2249317-6",
+    "kind": "call"
+   },
+   "lead_days": 417,
+   "viran_earliest_date": "2025-04-17",
+   "lead_vs_viran_days": 10,
+   "link_reason": "Same buyer (Y-tunnus 2249317-6) and similar titles (stem Jaccard >= 0.5). Calls for this need on 20.1.2023 (41043-2023), 27.2.2024 (120424-2024), 7.4.2025 (222439-2025): intervals 403, 405 d, median 404 d, so the next call was expected on 16.5.2026 (window 16.3.2026-16.7.2026). It came on 29.5.2026 (+13 d vs predicted): 'Uusi opetuskäyttöön soveltuva kuormatraktori Mikkelin toimipisteeseen'.",
+   "evidence_path": "evidence/backtest-cycle-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "cycle-ted-fi-722404-2025",
+   "rule_id": "cycle-recurring",
+   "signal": {
+    "date": "2024-10-14",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/617427-2024",
+    "title": "Call 617427-2024 of 14.10.2024, the latest of 3 calls for this need (every ~368 d)",
+    "quote": "Radiofarmasiahankinnat vuodelle 2025",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2025-10-31",
+    "notice_ref": "ted:FI:722404-2025",
+    "url": "https://ted.europa.eu/en/notice/-/detail/722404-2025",
+    "title": "Radiofarmasiahankinnat vuodelle 2026",
+    "buyer": "Satakunnan hyvinvointialue",
+    "buyer_id": "3221304-3",
+    "kind": "call"
+   },
+   "lead_days": 382,
+   "viran_earliest_date": "2025-10-31",
+   "lead_vs_viran_days": 382,
+   "link_reason": "Same buyer (Y-tunnus 3221304-3) and similar titles (stem Jaccard >= 0.5). Calls for this need on 10.10.2022 (552028-2022), 9.11.2023 (679734-2023), 14.10.2024 (617427-2024): intervals 395, 340 d, median 368 d, so the next call was expected on 17.10.2025 (window 18.8.2025-16.12.2025). It came on 31.10.2025 (+14 d vs predicted): 'Radiofarmasiahankinnat vuodelle 2026'.",
+   "evidence_path": "evidence/backtest-cycle-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "cycle-ted-fi-132516-2025",
+   "rule_id": "cycle-recurring",
+   "signal": {
+    "date": "2024-02-12",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/87823-2024",
+    "title": "Call 87823-2024 of 12.2.2024, the latest of 5 calls for this need (every ~373 d)",
+    "quote": "Maanmuokkauksen hankinta 1.5.2024 alkaviin sopimuksiin",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2025-02-27",
+    "notice_ref": "ted:FI:132516-2025",
+    "url": "https://ted.europa.eu/en/notice/-/detail/132516-2025",
+    "title": "Maanmuokkaus- ja kunnostusojituspalveluiden hankinta 1.5.2025 alkaviin sopimuksiin",
+    "buyer": "Metsähallitus Metsätalous Oy",
+    "buyer_id": "2752751-5",
+    "kind": "call"
+   },
+   "lead_days": 381,
+   "viran_earliest_date": "2024-12-16",
+   "lead_vs_viran_days": 308,
+   "link_reason": "Same buyer (Y-tunnus 2752751-5) and similar titles (stem Jaccard >= 0.5). Calls for this need on 5.12.2019 (576201-2019), 12.2.2021 (73355-2021), 4.3.2022 (115844-2022), 28.2.2023 (122742-2023), 12.2.2024 (87823-2024): intervals 435, 385, 361, 349 d, median 373 d, so the next call was expected on 19.2.2025 (window 21.12.2024-20.4.2025). It came on 27.2.2025 (+8 d vs predicted): 'Maanmuokkaus- ja kunnostusojituspalveluiden hankinta 1.5.2025 alkaviin sopimuksiin'.",
+   "evidence_path": "evidence/backtest-cycle-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "cycle-ted-fi-180632-2025",
+   "rule_id": "cycle-recurring",
+   "signal": {
+    "date": "2024-03-20",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/168837-2024",
+    "title": "Call 168837-2024 of 20.3.2024, the latest of 7 calls for this need (every ~364 d)",
+    "quote": "Yhdyskuntajätteen nouto ja kuljetus 2024",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2025-03-20",
+    "notice_ref": "ted:FI:180632-2025",
+    "url": "https://ted.europa.eu/en/notice/-/detail/180632-2025",
+    "title": "Yhdyskuntajätteen nouto ja kuljetus 2025",
+    "buyer": "Pirkanmaan Jätehuolto Oy",
+    "buyer_id": "0968008-1",
+    "kind": "call"
+   },
+   "lead_days": 365,
+   "viran_earliest_date": "2025-03-20",
+   "lead_vs_viran_days": 365,
+   "link_reason": "Same buyer (Y-tunnus 0968008-1) and similar titles (stem Jaccard >= 0.5). Calls for this need on 21.3.2018 (123914-2018), 19.3.2019 (127236-2019), 17.3.2020 (128493-2020), 26.3.2021 (150578-2021), 22.3.2022 (149582-2022), 21.3.2023 (169760-2023), 20.3.2024 (168837-2024): intervals 363, 364, 374, 361, 364, 365 d, median 364 d, so the next call was expected on 19.3.2025 (window 18.1.2025-18.5.2025). It came on 20.3.2025 (+1 d vs predicted): 'Yhdyskuntajätteen nouto ja kuljetus 2025'.",
+   "evidence_path": "evidence/backtest-cycle-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "cycle-ted-fi-157546-2025",
+   "rule_id": "cycle-recurring",
+   "signal": {
+    "date": "2024-03-22",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/172825-2024",
+    "title": "Call 172825-2024 of 22.3.2024, the latest of 6 calls for this need (every ~358 d)",
+    "quote": "Kannettavat tietokoneet 2024",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2025-03-11",
+    "notice_ref": "ted:FI:157546-2025",
+    "url": "https://ted.europa.eu/en/notice/-/detail/157546-2025",
+    "title": "Kannettavat tietokoneet 2025",
+    "buyer": "Helsinki Business College Oy",
+    "buyer_id": "2162576-3",
+    "kind": "call"
+   },
+   "lead_days": 354,
+   "viran_earliest_date": "2025-03-11",
+   "lead_vs_viran_days": 354,
+   "link_reason": "Same buyer (Y-tunnus 2162576-3) and similar titles (stem Jaccard >= 0.5). Calls for this need on 11.4.2019 (169807-2019), 27.3.2020 (147693-2020), 18.3.2021 (134981-2021), 11.3.2022 (127004-2022), 15.3.2023 (155498-2023), 22.3.2024 (172825-2024): intervals 351, 356, 358, 369, 373 d, median 358 d, so the next call was expected on 15.3.2025 (window 14.1.2025-14.5.2025). It came on 11.3.2025 (-4 d vs predicted): 'Kannettavat tietokoneet 2025'.",
+   "evidence_path": "evidence/backtest-cycle-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "cycle-ted-fi-8017-2025",
+   "rule_id": "cycle-recurring",
+   "signal": {
+    "date": "2024-01-25",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/50653-2024",
+    "title": "Call 50653-2024 of 25.1.2024, the latest of 6 calls for this need (every ~355 d)",
+    "quote": "Valtakunnan metsien inventointi (VMI) - koealojen maastomittaukset",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2025-01-08",
+    "notice_ref": "ted:FI:8017-2025",
+    "url": "https://ted.europa.eu/en/notice/-/detail/8017-2025",
+    "title": "Valtakunnan metsien inventointi (VMI) - koealojen maastomittaukset",
+    "buyer": "Luonnonvarakeskus",
+    "buyer_id": "0244629-2",
+    "kind": "call"
+   },
+   "lead_days": 349,
+   "viran_earliest_date": "2024-09-24",
+   "lead_vs_viran_days": 243,
+   "link_reason": "Same buyer (Y-tunnus 0244629-2) and similar titles (stem Jaccard >= 0.5). Calls for this need on 11.3.2019 (112800-2019), 7.2.2020 (62047-2020), 27.1.2021 (41670-2021), 4.2.2022 (62327-2022), 10.1.2023 (15307-2023), 25.1.2024 (50653-2024): intervals 333, 355, 373, 340, 380 d, median 355 d, so the next call was expected on 14.1.2025 (window 15.11.2024-15.3.2025). It came on 8.1.2025 (-6 d vs predicted): 'Valtakunnan metsien inventointi (VMI) - koealojen maastomittaukset'.",
+   "evidence_path": "evidence/backtest-cycle-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "cycle-ted-fi-89661-2025",
+   "rule_id": "cycle-recurring",
+   "signal": {
+    "date": "2024-06-14",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/353474-2024",
+    "title": "Call 353474-2024 of 14.6.2024, the latest of 3 calls for this need (every ~238 d)",
+    "quote": "KL01 Kukonkylän 400/110kV sähköaseman maanrakennus- ja rakennustyöt, 1. vaihe",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2025-02-10",
+    "notice_ref": "ted:FI:89661-2025",
+    "url": "https://ted.europa.eu/en/notice/-/detail/89661-2025",
+    "title": "Hervan sähköasema, maanrakennustyöt / rakennustyöt, 1. vaihe",
+    "buyer": "Fingrid Oyj",
+    "buyer_id": "1072894-3",
+    "kind": "call"
+   },
+   "lead_days": 241,
+   "viran_earliest_date": "2025-01-30",
+   "lead_vs_viran_days": 230,
+   "link_reason": "Same buyer (Y-tunnus 1072894-3) and similar titles (stem Jaccard >= 0.5). Calls for this need on 24.2.2023 (113735-2023), 20.9.2023 (566920-2023), 14.6.2024 (353474-2024): intervals 208, 268 d, median 238 d, so the next call was expected on 7.2.2025 (window 9.12.2024-8.4.2025). It came on 10.2.2025 (+3 d vs predicted): 'Hervan sähköasema, maanrakennustyöt / rakennustyöt, 1. vaihe'.",
+   "evidence_path": "evidence/backtest-cycle-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "cycle-ted-fi-569325-2024",
+   "rule_id": "cycle-recurring",
+   "signal": {
+    "date": "2022-09-20",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/512333-2022",
+    "title": "Call 512333-2022 of 20.9.2022, the latest of 3 calls for this need (every ~727 d)",
+    "quote": "Kuorma-autovuokraus kuljettajineen vuosina 2023-2024",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2024-09-23",
+    "notice_ref": "ted:FI:569325-2024",
+    "url": "https://ted.europa.eu/en/notice/-/detail/569325-2024",
+    "title": "Kuorma-autovuokraus kuljettajineen vuosina 2025-2026",
+    "buyer": "Porin kaupunki / tekninen toimiala",
+    "buyer_id": "0137323-9",
+    "kind": "call"
+   },
+   "lead_days": 734,
+   "viran_earliest_date": "2024-09-23",
+   "lead_vs_viran_days": 734,
+   "link_reason": "Same buyer (Y-tunnus 0137323-9) and similar titles (stem Jaccard >= 0.5). Calls for this need on 27.9.2018 (420391-2018), 2.10.2020 (462587-2020), 20.9.2022 (512333-2022): intervals 736, 718 d, median 727 d, so the next call was expected on 16.9.2024 (window 30.5.2024-3.1.2025). It came on 23.9.2024 (+7 d vs predicted): 'Kuorma-autovuokraus kuljettajineen vuosina 2025-2026'.",
+   "evidence_path": "evidence/backtest-cycle-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "cycle-ted-fi-384536-2024",
+   "rule_id": "cycle-recurring",
+   "signal": {
+    "date": "2022-10-07",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/550791-2022",
+    "title": "Call 550791-2022 of 7.10.2022, the latest of 4 calls for this need (every ~555 d)",
+    "quote": "FINAVIA OYJ: Helsinki-Vantaan lentoaseman rakennusteknisten töiden puitejärjestely",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2024-06-28",
+    "notice_ref": "ted:FI:384536-2024",
+    "url": "https://ted.europa.eu/en/notice/-/detail/384536-2024",
+    "title": "Finavia Oyj:n kilpailutus ARFF Pelastusajoneuvo Helsinki-Vantaan lentoasemalle.",
+    "buyer": "Finavia Oyj",
+    "buyer_id": "2302570-2",
+    "kind": "call"
+   },
+   "lead_days": 630,
+   "viran_earliest_date": "2024-04-12",
+   "lead_vs_viran_days": 553,
+   "link_reason": "Same buyer (Y-tunnus 2302570-2) and similar titles (stem Jaccard >= 0.5). Calls for this need on 14.4.2018 (163001-2018), 28.10.2019 (508786-2019), 5.5.2021 (226600-2021), 7.10.2022 (550791-2022): intervals 562, 555, 520 d, median 555 d, so the next call was expected on 14.4.2024 (window 22.1.2024-6.7.2024). It came on 28.6.2024 (+75 d vs predicted): 'Finavia Oyj:n kilpailutus ARFF Pelastusajoneuvo Helsinki-Vantaan lentoasemalle.'.",
+   "evidence_path": "evidence/backtest-cycle-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "cycle-ted-fi-310441-2022",
+   "rule_id": "cycle-recurring",
+   "signal": {
+    "date": "2021-04-21",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/196409-2021",
+    "title": "Call 196409-2021 of 21.4.2021, the latest of 4 calls for this need (every ~360 d)",
+    "quote": "Lukitusjärjestelmän uusiminen",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2022-06-10",
+    "notice_ref": "ted:FI:310441-2022",
+    "url": "https://ted.europa.eu/en/notice/-/detail/310441-2022",
+    "title": "Lukitusjärjestelmän uusiminen 2022",
+    "buyer": "TVT Asunnot Oy",
+    "buyer_id": "0872109-9",
+    "kind": "call"
+   },
+   "lead_days": 415,
+   "viran_earliest_date": "2022-06-10",
+   "lead_vs_viran_days": 415,
+   "link_reason": "Same buyer (Y-tunnus 0872109-9) and similar titles (stem Jaccard >= 0.5). Calls for this need on 7.7.2018 (293573-2018), 15.4.2019 (174832-2019), 9.4.2020 (168434-2020), 21.4.2021 (196409-2021): intervals 282, 360, 377 d, median 360 d, so the next call was expected on 16.4.2022 (window 15.2.2022-15.6.2022). It came on 10.6.2022 (+55 d vs predicted): 'Lukitusjärjestelmän uusiminen 2022'.",
+   "evidence_path": "evidence/backtest-cycle-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "cycle-ted-fi-146467-2023",
+   "rule_id": "cycle-recurring",
+   "signal": {
+    "date": "2022-02-09",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/70814-2022",
+    "title": "Call 70814-2022 of 9.2.2022, the latest of 5 calls for this need (every ~351 d)",
+    "quote": "Maarakennuksen ja kunnossapidon kiviainekset 2022 + 1",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2023-03-10",
+    "notice_ref": "ted:FI:146467-2023",
+    "url": "https://ted.europa.eu/en/notice/-/detail/146467-2023",
+    "title": "Maarakennuksen ja kunnossapidon kiviainekset 2023 + 1",
+    "buyer": "Keravan kaupunki",
+    "buyer_id": "0127485-5",
+    "kind": "call"
+   },
+   "lead_days": 394,
+   "viran_earliest_date": "2023-03-10",
+   "lead_vs_viran_days": 394,
+   "link_reason": "Same buyer (Y-tunnus 0127485-5) and similar titles (stem Jaccard >= 0.5). Calls for this need on 21.2.2018 (78191-2018), 10.4.2019 (167370-2019), 27.3.2020 (147510-2020), 24.2.2021 (94298-2021), 9.2.2022 (70814-2022): intervals 413, 352, 334, 350 d, median 351 d, so the next call was expected on 26.1.2023 (window 27.11.2022-27.3.2023). It came on 10.3.2023 (+43 d vs predicted): 'Maarakennuksen ja kunnossapidon kiviainekset 2023 + 1'.",
+   "evidence_path": "evidence/backtest-cycle-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "cycle-ted-fi-575611-2024",
+   "rule_id": "cycle-recurring",
+   "signal": {
+    "date": "2023-08-29",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/520523-2023",
+    "title": "Call 520523-2023 of 29.8.2023, the latest of 3 calls for this need (every ~364 d)",
+    "quote": "Polttopuu-, jäte- ja ylläpitohuoltojen hankinta Metsähallituksen retkikohteille",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2024-09-25",
+    "notice_ref": "ted:FI:575611-2024",
+    "url": "https://ted.europa.eu/en/notice/-/detail/575611-2024",
+    "title": "Polttopuu-, jäte- ja ylläpitohuoltojen hankinta Metsähallituksen retkikohteille, osa 2",
+    "buyer": "Metsähallitus",
+    "buyer_id": "0116726-7",
+    "kind": "call"
+   },
+   "lead_days": 393,
+   "viran_earliest_date": "2024-02-07",
+   "lead_vs_viran_days": 162,
+   "link_reason": "Same buyer (Y-tunnus 0116726-7) and similar titles (stem Jaccard >= 0.5). Calls for this need on 31.8.2021 (440018-2021), 5.9.2022 (482031-2022), 29.8.2023 (520523-2023): intervals 370, 358 d, median 364 d, so the next call was expected on 27.8.2024 (window 28.6.2024-26.10.2024). It came on 25.9.2024 (+29 d vs predicted): 'Polttopuu-, jäte- ja ylläpitohuoltojen hankinta Metsähallituksen retkikohteille, osa 2'.",
+   "evidence_path": "evidence/backtest-cycle-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "cycle-ted-fi-550564-2021",
+   "rule_id": "cycle-recurring",
+   "signal": {
+    "date": "2020-10-26",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/506991-2020",
+    "title": "Call 506991-2020 of 26.10.2020, the latest of 3 calls for this need (every ~370 d)",
+    "quote": "Radiofarmasiahankinnat vuodelle 2021",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2021-10-29",
+    "notice_ref": "ted:FI:550564-2021",
+    "url": "https://ted.europa.eu/en/notice/-/detail/550564-2021",
+    "title": "Radiofarmasiahankinnat vuodelle 2022",
+    "buyer": "Satakunnan sairaanhoitopiirin kuntayhtymä",
+    "buyer_id": "0825915-6",
+    "kind": "call"
+   },
+   "lead_days": 368,
+   "viran_earliest_date": "2021-10-29",
+   "lead_vs_viran_days": 368,
+   "link_reason": "Same buyer (Y-tunnus 0825915-6) and similar titles (stem Jaccard >= 0.5). Calls for this need on 17.10.2018 (454124-2018), 28.10.2019 (506737-2019), 26.10.2020 (506991-2020): intervals 376, 364 d, median 370 d, so the next call was expected on 31.10.2021 (window 1.9.2021-30.12.2021). It came on 29.10.2021 (-2 d vs predicted): 'Radiofarmasiahankinnat vuodelle 2022'.",
+   "evidence_path": "evidence/backtest-cycle-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "cycle-ted-fi-623078-2022",
+   "rule_id": "cycle-recurring",
+   "signal": {
+    "date": "2021-11-17",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/587118-2021",
+    "title": "Call 587118-2021 of 17.11.2021, the latest of 3 calls for this need (every ~356 d)",
+    "quote": "Lahti, Etelä Hoidonjohtourakka 1.10.2022-30.9.2027",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2022-11-11",
+    "notice_ref": "ted:FI:623078-2022",
+    "url": "https://ted.europa.eu/en/notice/-/detail/623078-2022",
+    "title": "Lahti, Pohjoinen Hoidonjohtourakka 1.10.2023 - 30.9.2028",
+    "buyer": "Lahden kaupunki, Kaupunkiympäristön palvelualue, Kaupunkitekniikka",
+    "buyer_id": "0149669-3",
+    "kind": "call"
+   },
+   "lead_days": 359,
+   "viran_earliest_date": "2022-11-11",
+   "lead_vs_viran_days": 359,
+   "link_reason": "Same buyer (Y-tunnus 0149669-3) and similar titles (stem Jaccard >= 0.5). Calls for this need on 6.12.2019 (579254-2019), 21.10.2020 (499266-2020), 17.11.2021 (587118-2021): intervals 320, 392 d, median 356 d, so the next call was expected on 8.11.2022 (window 9.9.2022-7.1.2023). It came on 11.11.2022 (+3 d vs predicted): 'Lahti, Pohjoinen Hoidonjohtourakka 1.10.2023 - 30.9.2028'.",
+   "evidence_path": "evidence/backtest-cycle-2026-11-28/cases.json"
+  }
+ ]
+}

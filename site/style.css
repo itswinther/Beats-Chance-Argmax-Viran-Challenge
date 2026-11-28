@@ -386,3 +386,21 @@ details.passed summary { cursor: pointer; color: var(--ink-muted); }
 .live-body code { white-space: nowrap; display: inline-block; }
 .replay-tbl th.w-rrule { width: 40%; }
 .replay-tbl th.w-rmat { width: 40%; }
+
+/* Review round 2 */
+.rule-name .demand { font-weight: 400; color: var(--ink-muted); border: 1px solid var(--border); border-radius: var(--radius); padding: 0 4px; }
+.lead-sentence .sep, .why-flagged .sep { color: var(--ink-muted); font-weight: 400; }
+.lead-sentence .strength, .why-flagged .strength { font-weight: 600; }
+.lead-sentence .src { font-weight: 400; }
+.weak-label { font-weight: 600; color: var(--ink-muted); }
+.cases tbody.typical tr.sub-head { cursor: default; }
+.cases tbody.typical tr.sub-head:hover { background: none; }
+.cases tbody.typical th { position: static; height: 32px; }
+.btn.more { display: block; margin: 12px var(--gutter); }
+/* Findings-2 #11: the rules region is 645 px at 1536; "not measured" wraps so Cases and Evidence fit. */
+.rules td.col-lead { white-space: normal; min-width: 64px; }
+.rules td.col-lead .small { display: inline-block; max-width: 64px; }
+@media (min-width: 1367px) and (max-width: 1599px) { .rules td.col-name { min-width: 160px; } }
+.lead-sentence .src, .lead-sentence .strength, .why-flagged .strength { white-space: nowrap; }
+/* Phone: the cases heading's notes go one per line instead of wrapping mid-phrase. */
+@media (max-width: 640px) { .cases-heading > .nowrap { display: block; white-space: normal; } }

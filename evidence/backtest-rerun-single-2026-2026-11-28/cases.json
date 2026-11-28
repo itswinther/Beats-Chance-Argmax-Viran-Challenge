@@ -48,31 +48,12 @@
    "url": "https://ted.europa.eu/en/notice/-/detail/64490-2026"
   },
   "tender": {
-   "notice": "175430-2026",
-   "published": "2026-03-13",
-   "title": "Rakennesuunnittelupalvelujen puitejärjestely 2026-2028 (2028-2030)",
-   "url": "https://ted.europa.eu/en/notice/-/detail/175430-2026"
+   "notice": "633076-2026",
+   "published": "2026-09-15",
+   "title": "Puutavarat ja rakennuslevyt",
+   "url": "https://ted.europa.eu/en/notice/-/detail/633076-2026"
   },
-  "signal_lead_days": 43,
-  "group": "single/2026"
- },
- {
-  "buyer_id": [
-   "3469557-6"
-  ],
-  "signal": {
-   "notice": "hilma:FI:38920_20260125",
-   "published": "2026-01-25",
-   "title": "931519/ HUSK Yleisäänentoistojärjestelmien uudishankinnat sekä huolto-, korjaus- ja asennustöiden hankinta-",
-   "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/22504/enotice/38920/"
-  },
-  "tender": {
-   "notice": "510802-2026",
-   "published": "2026-07-23",
-   "title": "HUSK Kameravalvontajärjestelmien asennus-, huolto- ja korjaustöiden hankinta",
-   "url": "https://ted.europa.eu/en/notice/-/detail/510802-2026"
-  },
-  "signal_lead_days": 179,
+  "signal_lead_days": 229,
   "group": "single/2026"
  },
  {
@@ -162,10 +143,10 @@
    "url": "https://www.hankintailmoitukset.fi/fi/public/procedure/34008/enotice/55045/"
   },
   "tender": {
-   "notice": "599460-2026",
+   "notice": "598414-2026",
    "published": "2026-08-31",
-   "title": "Pyöräalusteinen kaivinkone / Pohjois-Karjalan koulutuskuntayhtymä, Riveria (uudelleenkilpailutus)",
-   "url": "https://ted.europa.eu/en/notice/-/detail/599460-2026"
+   "title": "Pyöräalusteinen kaivinkone / Pohjois-Karjalan koulutuskuntayhtymä, Riveria",
+   "url": "https://ted.europa.eu/en/notice/-/detail/598414-2026"
   },
   "signal_lead_days": 13,
   "group": "single/2026"

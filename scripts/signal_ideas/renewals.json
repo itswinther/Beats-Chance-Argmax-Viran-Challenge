@@ -1,0 +1,11 @@
+{
+ "question": "Viran (Discord 1): contract end dates are tracked, and the max allowed renewals, 'but I don't know about the extent of how beneficial this could be'. Does a stated contract end predict the re-tender when the contract HAS renewal options, with the window stretched later to allow for renewals?",
+ "note": "TED gives only whether renewals are allowed and their maximum (BT-58), not whether they were used. The rule language anchors on the stated end; a window up to 365 d after the end allows one 1-year renewal. Compare evidence/backtest-retender-variants-2026-11-28 (R3: end + 12 months x max renewals).",
+ "rule": {
+  "name": "Contract with renewal options ends: re-tender",
+  "signal": {"kind": "award", "outcome": "awarded", "has_renewal": true, "end_months_min": 6, "end_months_max": 48},
+  "anchor": "contract_end",
+  "window": [-270, 365],
+  "target": {"title_sim_min": 0.5}
+ }
+}

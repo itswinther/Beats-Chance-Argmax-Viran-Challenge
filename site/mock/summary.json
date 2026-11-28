@@ -37,7 +37,14 @@
  },
  "k_covered": 0,
  "n_viran_fi": 10,
- "coverage_definition": "Viran-set Finnish tenders with a call from 2024-01-01 on, with a signal of a proven rule more than 30 days before the call",
+ "coverage_definition": "Viran-set Finnish tenders with a call from 2024-01-01 on, with a signal of a proven rule (beats_chance true) more than 30 days before the call",
+ "coverage": {
+  "k": 0,
+  "n": 10,
+  "share": 0.0,
+  "definition": "Viran-set Finnish tenders with a call from 2024-01-01 on, with a signal of a proven rule (beats_chance true) more than 30 days before the call",
+  "evidence_path": null
+ },
  "coverage_from": "2024-01-01",
  "k_covered_all_rules": 2,
  "n_viran_fi_all": 12,
@@ -45,8 +52,116 @@
  "viran_as_of": "2026-11-28",
  "flags_computed_at": "2026-11-28",
  "hero_seed": "385220-2026",
+ "hero_vs_viran": null,
  "hero_seed_guaranteed": "267626-2026",
  "hero_crm_flag": "pin-to-cn:830317-2025",
+ "hero_crm_candidates": {
+  "definition": "Finding 6 (owner approved): the CRM demo flag. Among proven in-house-law-transition register flags: an ICT-class row, a known Y-tunnus, no TED / Hilma call or PIN of that buyer with CPV 48 / 72 since the reform, target date still ahead. Ranked: target date 3-12 months ahead first, then the larger contract value, then the earlier target.",
+  "top": [],
+  "n_candidates": 12,
+  "evidence_path": "evidence/flags-2026-11-28.json"
+ },
+ "n_rules_tested": 2,
+ "n_rules_candidate": 2,
+ "headline_basis": {
+  "n_beats": 1,
+  "n_rules": 3,
+  "n_rules_tested": 2,
+  "n_rules_candidate": 2,
+  "n_rules_tested_not_beating": 1,
+  "n_cases_from_beating_rules": 3,
+  "definition": "n_beats: beats_chance true (lift >= 1.5 and hits > control_max); n_rules_tested: rules with a backtest in rules.json; n_rules_candidate: status 'candidate'; n_rules: all rules in rules.json"
+ },
+ "rule_demand": {
+  "pin-to-cn": "new demand",
+  "retender-title": "re-tender",
+  "inhouse-provider-privatised": "new demand"
+ },
+ "case_samples": {
+  "pin-to-cn": {
+   "median_lead_days": 87,
+   "median_from": "backtest median lead (rules.json backtest.median_lead_days)",
+   "case_ids": [
+    "pin-204124-2024-139099-2025",
+    "pin-596201-2023-520453-2024",
+    "pin-1255-2025-819062-2025"
+   ],
+   "leads": [
+    329,
+    332,
+    342
+   ],
+   "n_cases_shown": 3,
+   "n_backtest_hits": 943,
+   "n_backtest_signals": 2138,
+   "shown_lead_range": [
+    329,
+    342
+   ],
+   "selection": "longest-lead",
+   "label": "3 longest-lead of 943 hits",
+   "evidence_path": "evidence/backtest-pin-to-cn-2026-11-28/results.json"
+  },
+  "retender-title": {
+   "median_lead_days": 451.5,
+   "median_from": "backtest median lead (rules.json backtest.median_lead_days)",
+   "case_ids": [
+    "retender-398536-2024-89249-2026",
+    "retender-3961-2024-679236-2024",
+    "retender-533050-2025-267626-2026"
+   ],
+   "leads": [
+    582,
+    309,
+    249
+   ],
+   "n_cases_shown": 8,
+   "n_backtest_hits": 46,
+   "n_backtest_signals": 329,
+   "shown_lead_range": [
+    140,
+    822
+   ],
+   "selection": "spans the median",
+   "label": "8 dated of 46 hits",
+   "evidence_path": "evidence/backtest-retender-variants-2026-11-28/results.json"
+  },
+  "inhouse-provider-privatised": {
+   "median_lead_days": 346,
+   "median_from": "median lead of the shown cases (no backtest median)",
+   "case_ids": [
+    "inhouse-kauniainen-payroll"
+   ],
+   "leads": [
+    346
+   ],
+   "n_cases_shown": 1,
+   "n_backtest_hits": null,
+   "n_backtest_signals": null,
+   "shown_lead_range": [
+    346,
+    346
+   ],
+   "selection": "spans the median",
+   "label": "1 dated cases (no backtest)",
+   "evidence_path": "evidence/inhouse-2026-11-28/cases_verification.json"
+  }
+ },
+ "flag_steps": {
+  "proven": {
+   "flags": 10,
+   "with_passed_steps": 6,
+   "next_step_due_today": 1,
+   "no_step_ahead": 0
+  },
+  "watch": {
+   "flags": 30,
+   "with_passed_steps": 29,
+   "next_step_due_today": 1,
+   "no_step_ahead": 0
+  }
+ },
+ "flags_default_order": "expected_date, then flag_id",
  "beats_chance_rules": [
   "pin-to-cn"
  ],
@@ -54,6 +169,144 @@
   "backtested": 1,
   "live": 0,
   "candidate": 2
+ },
+ "funnel": {
+  "steps": [
+   {
+    "id": "mined",
+    "label": "tenders whose documents the miner read",
+    "n": 861,
+    "fi": 564,
+    "intl": 297,
+    "evidence": [
+     "evidence/reasons-sample-FI_all_v2.json",
+     "evidence/reasons-sample-INTL11x27_v2.json"
+    ]
+   },
+   {
+    "id": "stated_reason",
+    "label": "with a verified stated reason (quote found verbatim)",
+    "n": 305,
+    "share": 0.354,
+    "fi": 208,
+    "fi_share": 0.369,
+    "fi_ci95": [
+     0.329,
+     0.409
+    ],
+    "evidence": [
+     "evidence/reasons-sample-FI_all_v2.json",
+     "evidence/reasons-sample-INTL11x27_v2.json"
+    ]
+   },
+   {
+    "id": "clusters",
+    "label": "reason clusters",
+    "n": 11,
+    "top": [
+     {
+      "cluster": "replacement_end_of_life",
+      "label": "Replace or renew an existing system, asset or licence",
+      "tenders": 83
+     },
+     {
+      "cluster": "new_building",
+      "label": "New building, extension or renovation",
+      "tenders": 73
+     },
+     {
+      "cluster": "strategy_or_programme",
+      "label": "Strategy, digital programme or project plan",
+      "tenders": 59
+     },
+     {
+      "cluster": "rerun",
+      "label": "Earlier procedure cancelled, failed or re-tendered",
+      "tenders": 36
+     },
+     {
+      "cluster": "contract_expiry",
+      "label": "Current contract ends",
+      "tenders": 28
+     }
+    ],
+    "evidence": [
+     "evidence/reasons-clusters.json"
+    ]
+   },
+   {
+    "id": "miner_rules",
+    "label": "candidate rules from the miner",
+    "n": 0,
+    "backtested": [],
+    "evidence": [
+     "data/derived/lanes/miner.json"
+    ]
+   },
+   {
+    "id": "search",
+    "label": "rules proposed by the rule search",
+    "n": 64,
+    "executable": 63,
+    "eligible_on_train": 24,
+    "finalists": 4,
+    "survived_held_out": [
+     "PIN in IT and software: same-field call later",
+     "PIN in consulting and social services: same-field call"
+    ],
+    "survive_if": "test lift > 1.3 and test hits > test control_max (max over 1000 draws)",
+    "evidence": [
+     "evidence/rule-search-2026-11-28/final_test.json"
+    ]
+   },
+   {
+    "id": "backtested",
+    "label": "rules in the catalogue with a backtest",
+    "n": 2,
+    "plus_search_tried": 64,
+    "evidence": [
+     "data/derived/rules.json"
+    ]
+   },
+   {
+    "id": "beat_chance",
+    "label": "rules that beat chance (lift >= 1.5, hits > every draw)",
+    "n": 1,
+    "rules": [
+     {
+      "rule_id": "pin-to-cn",
+      "name": "Prior information notice -> call (Viran's yardstick)",
+      "lift": 2.0601,
+      "evidence": "evidence/backtest-pin-to-cn-2026-11-28/results.json"
+     }
+    ]
+   }
+  ],
+  "notable_failures": [
+   {
+    "rule_id": "retender-1m",
+    "what": "EUR 1M+ contract ends -> re-tender",
+    "lift": 1.0613,
+    "hits": 18,
+    "n": 104,
+    "control_mean": 16.96,
+    "draws_ge_hits": 388,
+    "draws": 1000,
+    "evidence": "evidence/backtest-retender-variants-2026-11-28/results.json"
+   },
+   {
+    "rule_id": "r4-5",
+    "what": "Open-procedure award of 500k+ ends: same-field call",
+    "lift": 1.2516,
+    "hits": 10,
+    "n": 65,
+    "control_mean": 7.99,
+    "draws_ge_hits": 97,
+    "draws": 1000,
+    "held_out": true,
+    "evidence": "evidence/rule-search-2026-11-28/final_test.json"
+   }
+  ]
  },
  "segments": [
   {
@@ -71,14 +324,63 @@
    "value_eur_watch": 2250000,
    "flags_with_value": 2,
    "inhouse_register": {
-    "contracts": 2719,
-    "value_eur": 1390556207,
-    "planned_tender": 709,
-    "nearest_deadline": "2027-01-01",
+    "contracts": 2438,
+    "value_eur": 1070991390,
+    "planned_tender": 585,
+    "nearest_deadline": "2027-01-05",
     "source": "evidence/inhouse-2026-11-28/register_raw.json"
    },
    "cases_proven": [],
-   "cases_all": 1
+   "cases_all": 1,
+   "flag_ids": [
+    "retender-title:404448-2025",
+    "retender-title:471316-2026",
+    "retender-title:588600-2025",
+    "retender-title:36217-2026"
+   ],
+   "case_ids": [
+    "inhouse-kauniainen-payroll"
+   ],
+   "inhouse_contracts": 2438,
+   "inhouse_value_eur": 1070991390,
+   "inhouse_deadline": "2027-01-05",
+   "inhouse_evidence": "evidence/inhouse-2026-11-28/register_raw.json",
+   "evidence_path": null,
+   "planned_tender": {
+    "rows": 585,
+    "value_eur": 256510291,
+    "by_class": {
+     "ICT-palvelut (CPV 48, 72)": {
+      "rows": 584,
+      "value_eur": 256450289,
+      "register_rows": 2434,
+      "rows_planned_tender": 584,
+      "eur_planned_tender": 256450291,
+      "rows_planned_tender_by_2027": 46,
+      "agrees_with_register_raw": true,
+      "source": "evidence/inhouse-2026-11-28/backtest_register.json summary.rows_by_class"
+     },
+     "ICT-tjänster (CPV 48, 72)": {
+      "rows": 1,
+      "value_eur": 60000,
+      "register_rows": 4,
+      "rows_planned_tender": 1,
+      "eur_planned_tender": 60000,
+      "rows_planned_tender_by_2027": 0,
+      "agrees_with_register_raw": true,
+      "source": "evidence/inhouse-2026-11-28/backtest_register.json summary.rows_by_class"
+     }
+    },
+    "rows_target_ahead": 559,
+    "nearest_target_date": "2027-01-05",
+    "rows_target_by_2027": 46,
+    "rows_extended_beyond_law_deadline": 582,
+    "law_deadline": "2027-06-30",
+    "law_deadline_extended": "2030-06-30",
+    "law_basis": "Act 519/2026 § 15: deadline 30.6.2027, or 30.6.2030 with the extended transition",
+    "source": "evidence/inhouse-2026-11-28/register_raw.json",
+    "evidence_path": null
+   }
   },
   {
    "id": "construction",
@@ -103,7 +405,34 @@
    "cases_proven": [
     "pin-596201-2023-520453-2024"
    ],
-   "cases_all": 1
+   "cases_all": 1,
+   "flag_ids": [
+    "retender-title:373295-2025",
+    "pin-to-cn:813304-2026",
+    "retender-title:734860-2025"
+   ],
+   "case_ids": [
+    "pin-596201-2023-520453-2024"
+   ],
+   "inhouse_contracts": 0,
+   "inhouse_value_eur": 0,
+   "inhouse_deadline": null,
+   "inhouse_evidence": "evidence/inhouse-2026-11-28/register_raw.json",
+   "evidence_path": null,
+   "planned_tender": {
+    "rows": 0,
+    "value_eur": 0,
+    "by_class": {},
+    "rows_target_ahead": 0,
+    "nearest_target_date": null,
+    "rows_target_by_2027": 0,
+    "rows_extended_beyond_law_deadline": 0,
+    "law_deadline": "2027-06-30",
+    "law_deadline_extended": "2030-06-30",
+    "law_basis": "Act 519/2026 § 15: deadline 30.6.2027, or 30.6.2030 with the extended transition",
+    "source": "evidence/inhouse-2026-11-28/register_raw.json",
+    "evidence_path": null
+   }
   },
   {
    "id": "health",
@@ -126,7 +455,37 @@
     "source": "evidence/inhouse-2026-11-28/register_raw.json"
    },
    "cases_proven": [],
-   "cases_all": 1
+   "cases_all": 1,
+   "flag_ids": [
+    "pin-to-cn:867531-2025",
+    "pin-to-cn:152349-2026",
+    "pin-to-cn:180584-2026",
+    "retender-title:553346-2025",
+    "retender-title:653131-2026",
+    "retender-title:7345-2024"
+   ],
+   "case_ids": [
+    "retender-87231-2025-564444-2025"
+   ],
+   "inhouse_contracts": 0,
+   "inhouse_value_eur": 0,
+   "inhouse_deadline": null,
+   "inhouse_evidence": "evidence/inhouse-2026-11-28/register_raw.json",
+   "evidence_path": null,
+   "planned_tender": {
+    "rows": 0,
+    "value_eur": 0,
+    "by_class": {},
+    "rows_target_ahead": 0,
+    "nearest_target_date": null,
+    "rows_target_by_2027": 0,
+    "rows_extended_beyond_law_deadline": 0,
+    "law_deadline": "2027-06-30",
+    "law_deadline_extended": "2030-06-30",
+    "law_basis": "Act 519/2026 § 15: deadline 30.6.2027, or 30.6.2030 with the extended transition",
+    "source": "evidence/inhouse-2026-11-28/register_raw.json",
+    "evidence_path": null
+   }
   },
   {
    "id": "consulting",
@@ -149,7 +508,53 @@
     "source": "evidence/inhouse-2026-11-28/register_raw.json"
    },
    "cases_proven": [],
-   "cases_all": 1
+   "cases_all": 1,
+   "flag_ids": [
+    "retender-title:412473-2026"
+   ],
+   "case_ids": [
+    "inhouse-kauniainen-payroll"
+   ],
+   "inhouse_contracts": 281,
+   "inhouse_value_eur": 319564817,
+   "inhouse_deadline": "2027-01-01",
+   "inhouse_evidence": "evidence/inhouse-2026-11-28/register_raw.json",
+   "evidence_path": null,
+   "planned_tender": {
+    "rows": 124,
+    "value_eur": 106703292,
+    "by_class": {
+     "Taloushallinto (CPV 66, 79)": {
+      "rows": 99,
+      "value_eur": 52520957,
+      "register_rows": 201,
+      "rows_planned_tender": 99,
+      "eur_planned_tender": 52520957,
+      "rows_planned_tender_by_2027": 5,
+      "agrees_with_register_raw": true,
+      "source": "evidence/inhouse-2026-11-28/backtest_register.json summary.rows_by_class"
+     },
+     "Henkilöstöhallinto (CPV 79)": {
+      "rows": 25,
+      "value_eur": 54182335,
+      "register_rows": 75,
+      "rows_planned_tender": 25,
+      "eur_planned_tender": 54182335,
+      "rows_planned_tender_by_2027": 1,
+      "agrees_with_register_raw": true,
+      "source": "evidence/inhouse-2026-11-28/backtest_register.json summary.rows_by_class"
+     }
+    },
+    "rows_target_ahead": 111,
+    "nearest_target_date": "2027-09-30",
+    "rows_target_by_2027": 6,
+    "rows_extended_beyond_law_deadline": 124,
+    "law_deadline": "2027-06-30",
+    "law_deadline_extended": "2030-06-30",
+    "law_basis": "Act 519/2026 § 15: deadline 30.6.2027, or 30.6.2030 with the extended transition",
+    "source": "evidence/inhouse-2026-11-28/register_raw.json",
+    "evidence_path": null
+   }
   },
   {
    "id": "transport",
@@ -174,7 +579,44 @@
    "cases_proven": [
     "pin-1255-2025-819062-2025"
    ],
-   "cases_all": 1
+   "cases_all": 1,
+   "flag_ids": [
+    "retender-title:550762-2025",
+    "retender-title:701637-2026"
+   ],
+   "case_ids": [
+    "pin-1255-2025-819062-2025"
+   ],
+   "inhouse_contracts": 11,
+   "inhouse_value_eur": 40926568,
+   "inhouse_deadline": "2027-12-31",
+   "inhouse_evidence": "evidence/inhouse-2026-11-28/register_raw.json",
+   "evidence_path": null,
+   "planned_tender": {
+    "rows": 4,
+    "value_eur": 4780000,
+    "by_class": {
+     "Logistiikka ja kuljetus (CPV 60, 63)": {
+      "rows": 4,
+      "value_eur": 4780000,
+      "register_rows": 11,
+      "rows_planned_tender": 4,
+      "eur_planned_tender": 4780000,
+      "rows_planned_tender_by_2027": 1,
+      "agrees_with_register_raw": true,
+      "source": "evidence/inhouse-2026-11-28/backtest_register.json summary.rows_by_class"
+     }
+    },
+    "rows_target_ahead": 4,
+    "nearest_target_date": "2027-12-31",
+    "rows_target_by_2027": 1,
+    "rows_extended_beyond_law_deadline": 4,
+    "law_deadline": "2027-06-30",
+    "law_deadline_extended": "2030-06-30",
+    "law_basis": "Act 519/2026 § 15: deadline 30.6.2027, or 30.6.2030 with the extended transition",
+    "source": "evidence/inhouse-2026-11-28/register_raw.json",
+    "evidence_path": null
+   }
   },
   {
    "id": "cleaning",
@@ -197,7 +639,49 @@
     "source": "evidence/inhouse-2026-11-28/register_raw.json"
    },
    "cases_proven": [],
-   "cases_all": 0
+   "cases_all": 0,
+   "flag_ids": [],
+   "case_ids": [],
+   "inhouse_contracts": 99,
+   "inhouse_value_eur": 49696126,
+   "inhouse_deadline": "2027-04-30",
+   "inhouse_evidence": "evidence/inhouse-2026-11-28/register_raw.json",
+   "evidence_path": null,
+   "planned_tender": {
+    "rows": 5,
+    "value_eur": 1326584,
+    "by_class": {
+     "Siivous- ja puhtauspalvelut (CPV 90)": {
+      "rows": 4,
+      "value_eur": 1326584,
+      "register_rows": 18,
+      "rows_planned_tender": 4,
+      "eur_planned_tender": 1326584,
+      "rows_planned_tender_by_2027": 1,
+      "agrees_with_register_raw": true,
+      "source": "evidence/inhouse-2026-11-28/backtest_register.json summary.rows_by_class"
+     },
+     "Jätehuolto (CPV 90)": {
+      "rows": 1,
+      "value_eur": 0,
+      "register_rows": 75,
+      "rows_planned_tender": 1,
+      "eur_planned_tender": 0,
+      "rows_planned_tender_by_2027": 0,
+      "agrees_with_register_raw": true,
+      "source": "evidence/inhouse-2026-11-28/backtest_register.json summary.rows_by_class"
+     }
+    },
+    "rows_target_ahead": 4,
+    "nearest_target_date": "2027-04-30",
+    "rows_target_by_2027": 1,
+    "rows_extended_beyond_law_deadline": 5,
+    "law_deadline": "2027-06-30",
+    "law_deadline_extended": "2030-06-30",
+    "law_basis": "Act 519/2026 § 15: deadline 30.6.2027, or 30.6.2030 with the extended transition",
+    "source": "evidence/inhouse-2026-11-28/register_raw.json",
+    "evidence_path": null
+   }
   },
   {
    "id": "energy",
@@ -221,7 +705,30 @@
     "source": "evidence/inhouse-2026-11-28/register_raw.json"
    },
    "cases_proven": [],
-   "cases_all": 0
+   "cases_all": 0,
+   "flag_ids": [
+    "retender-title:784634-2025"
+   ],
+   "case_ids": [],
+   "inhouse_contracts": 0,
+   "inhouse_value_eur": 0,
+   "inhouse_deadline": null,
+   "inhouse_evidence": "evidence/inhouse-2026-11-28/register_raw.json",
+   "evidence_path": null,
+   "planned_tender": {
+    "rows": 0,
+    "value_eur": 0,
+    "by_class": {},
+    "rows_target_ahead": 0,
+    "nearest_target_date": null,
+    "rows_target_by_2027": 0,
+    "rows_extended_beyond_law_deadline": 0,
+    "law_deadline": "2027-06-30",
+    "law_deadline_extended": "2030-06-30",
+    "law_basis": "Act 519/2026 § 15: deadline 30.6.2027, or 30.6.2030 with the extended transition",
+    "source": "evidence/inhouse-2026-11-28/register_raw.json",
+    "evidence_path": null
+   }
   },
   {
    "id": "furniture",
@@ -244,7 +751,32 @@
     "source": "evidence/inhouse-2026-11-28/register_raw.json"
    },
    "cases_proven": [],
-   "cases_all": 0
+   "cases_all": 0,
+   "flag_ids": [
+    "pin-to-cn:695395-2026",
+    "retender-title:570853-2026",
+    "retender-title:759843-2025"
+   ],
+   "case_ids": [],
+   "inhouse_contracts": 0,
+   "inhouse_value_eur": 0,
+   "inhouse_deadline": null,
+   "inhouse_evidence": "evidence/inhouse-2026-11-28/register_raw.json",
+   "evidence_path": null,
+   "planned_tender": {
+    "rows": 0,
+    "value_eur": 0,
+    "by_class": {},
+    "rows_target_ahead": 0,
+    "nearest_target_date": null,
+    "rows_target_by_2027": 0,
+    "rows_extended_beyond_law_deadline": 0,
+    "law_deadline": "2027-06-30",
+    "law_deadline_extended": "2030-06-30",
+    "law_basis": "Act 519/2026 § 15: deadline 30.6.2027, or 30.6.2030 with the extended transition",
+    "source": "evidence/inhouse-2026-11-28/register_raw.json",
+    "evidence_path": null
+   }
   }
  ],
  "flag_segments": {
@@ -309,5 +841,6 @@
    "ict"
   ]
  },
+ "register_unsegmented": null,
  "evidence": {}
 }

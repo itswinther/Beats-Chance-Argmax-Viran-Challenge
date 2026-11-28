@@ -19,12 +19,18 @@ Run:  .venv/Scripts/python.exe -I scripts/search/search.py --rounds 6      (sear
       .venv/Scripts/python.exe -I scripts/search/search.py --check         (recompute every stored number)
       .venv/Scripts/python.exe -I scripts/search/search.py --lane          (rebuild the lane file from final_test.json)
       .venv/Scripts/python.exe -I scripts/search/search.py --rescore       (measurement fix, run once 2026-11-28 ~13:30)
+      .venv/Scripts/python.exe -I scripts/search/search.py --rescore-matcher  (title matcher fix, run once 2026-11-28 evening)
 
 --rescore (advisory 12:19 and 11:55): the engine's control was fixed (contract-end rules: the whole window must
 lie after the award for rule and control; 1000 seeded draws instead of 20) and "viran first" now also looks at
 calls, market consultations and Viran's notices. This recomputes the stored train rows and the SAME finalists'
 held-out test rows with the fixed engine. It is a measurement fix, not tuning: no rule is changed, re-selected
 or added; the numbers before the fix are kept next to the new ones (train_before_fix, test_before_fix).
+
+--rescore-matcher (judge review, Sat evening: 623279 -> 777182 matched on a shared project code only): the title
+matcher (scripts/backtest/title_retender.py stems/jacc) ignores codes and IDs and needs >= 2 shared content stems.
+Same finalists, same rules; the numbers before are kept as train_before_matcher_fix / test_before_matcher_fix.
+Cases: a PIN signal is Viran's own first sighting, so viran_earliest_date = the PIN date and lead_vs_viran_days = 0.
 """
 import argparse
 import collections
@@ -395,7 +401,8 @@ def write_lane(tried, res, cases):
             used.add(cid)
             cids.append(cid)
             x, y = dt.date.fromisoformat(c["signal"]["published"]), dt.date.fromisoformat(c["tender"]["published"])
-            ve = dt.date.fromisoformat(c["viran_earliest"])
+            # a PIN or call signal is itself a notice Viran sees: no lead over Viran (judge review)
+            ve = x if rule["signal"]["kind"] in ("pin", "cn") else dt.date.fromisoformat(c["viran_earliest"])
             names = c["buyer"] or [""]
             out_cases.append({
                 "case_id": cid, "rule_id": rid,
@@ -404,7 +411,8 @@ def write_lane(tried, res, cases):
                            "quote": None, "quote_verified": None},
                 "tender": {"date": str(y), "notice_ref": f"ted:{c['tender']['notice']}", "url": c["tender"]["url"],
                            "title": c["tender"]["title"], "buyer": names[0] if isinstance(names, list) else names,
-                           "buyer_id": c["buyer_id"][0] if c["buyer_id"] else None, "value_eur": None},
+                           "buyer_id": c["buyer_id"][0] if c["buyer_id"] else None, "value_eur": None,
+                           "kind": "call"},
                 "lead_days": (y - x).days, "viran_earliest_date": str(ve), "lead_vs_viran_days": (ve - x).days,
                 "link_reason": plain_link(c, rule, x, y),
                 "evidence_path": "evidence/rule-search-2026-11-28/final_cases.json"})
@@ -501,33 +509,41 @@ def check():
     return 1 if errs else 0
 
 
-def rescore():
+RESCORES = {
+    "fix": ("rescored_at", "measurement fix, not tuning: fair control for contract-end anchors (whole window after "
+                           "the award), 1000 draws, viran_first over calls/PINs/market consultations; same finalists"),
+    "matcher_fix": ("matcher_fixed_at", "title matcher fix, not tuning: codes / IDs are not title content and two "
+                                        "titles must share >= 2 content stems (623279 -> 777182); same finalists"),
+}
+
+
+def rescore(tag="fix"):
     """Measurement fix (see the module docstring): recompute stored rows with the fixed engine, same rules."""
     tried, res = jload(TRIED, []), jload(FINAL, None)
-    if res is None or res.get("rescored_at"):
-        print("nothing to rescore (no final test, or already rescored once)")
+    mark, note = RESCORES[tag]
+    if res is None or res.get(mark):
+        print(f"nothing to rescore (no final test, or {tag} already applied once)")
         return 1
     data = L.Data()
     for r in tried:
         if r.get("train"):
             row, _, _ = L.run_rule(data, r["rule"], "train")
-            r["train_before_fix"] = r["train"]
+            r[f"train_before_{tag}"] = r["train"]
             r["train"] = slim(row)
     jsave(TRIED, tried)
     by_id = {r["id"]: r for r in tried}
     rows, hits_by = [], {}
     for f in res["finalists"]:
         row, hits, _ = L.run_rule(data, f["rule"], "test")
-        f["test_before_fix"] = f["test"]
-        f["survived_before_fix"] = f["survives"]
+        f[f"test_before_{tag}"] = f["test"]
+        f[f"survived_before_{tag}"] = f["survives"]
         f["test"] = slim(row)
         f["train"] = {k: by_id[f["id"]]["train"][k] for k in ("n", "hits", "control_mean", "control_max", "lift",
                                                                "median_lead_days")}
         f["survives"] = bool(row["lift"] and row["lift"] > SURVIVE_LIFT and row["hits"] > row["control_max"])
         hits_by[f["id"]] = hits
-    res["rescored_at"] = now()
-    res["rescore_note"] = ("measurement fix, not tuning: fair control for contract-end anchors (whole window after "
-                           "the award), 1000 draws, viran_first over calls/PINs/market consultations; same finalists")
+    res[mark] = now()
+    res["rescore_note" if tag == "fix" else f"{tag}_note"] = note
     res["survive_if"] = f"test lift > {SURVIVE_LIFT} and test hits > test control_max (max over 1000 draws)"
     cases = {}
     for f in res["finalists"]:
@@ -539,7 +555,7 @@ def rescore():
     write_lane(tried, res, cases)
     write_summary(tried, jload(COST, {}), res)
     for f in res["finalists"]:
-        b, s = f["test_before_fix"], f["test"]
+        b, s = f[f"test_before_{tag}"], f["test"]
         print(f"{f['id']:<6} {f['name'][:46]:<46} before {b['hits']}/{b['n']} vs {b['control_mean']} lift {b['lift']}"
               f" -> after {s['hits']}/{s['n']} vs {s['control_mean']} lift {s['lift']} draws>=hits {s['draws_ge_hits']}/1000"
               f" {'SURVIVES' if f['survives'] else 'fails'}")
@@ -556,9 +572,12 @@ def main():
     ap.add_argument("--summary", action="store_true")
     ap.add_argument("--lane", action="store_true")
     ap.add_argument("--rescore", action="store_true")
+    ap.add_argument("--rescore-matcher", action="store_true")
     a = ap.parse_args()
     if a.rescore:
         return rescore()
+    if a.rescore_matcher:
+        return rescore("matcher_fix")
     if a.check:
         return check()
     if a.final:

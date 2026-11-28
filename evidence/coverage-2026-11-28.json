@@ -1,5 +1,5 @@
 {
- "run_at": "2026-11-28T16:34:54",
+ "run_at": "2026-11-28T21:02:38",
  "command": ".venv/Scripts/python.exe -I pipeline/checks.py",
  "inputs": [
   "data/derived/rules.json",
@@ -20,6 +20,7 @@
   "evidence/inhouse-2026-11-28/forward_veat_flags.csv",
   "evidence/inhouse-2026-11-28/ted_fulltext_slim.json",
   "evidence/backtest-miner-discontinued-2026-11-28/cases.json",
+  "evidence/backtest-cycle-2026-11-28/forward.json",
   "evidence/backtest-pin-to-cn-2026-11-28/cases.json",
   "evidence/backtest-rerun-2026-11-28/cases.json",
   "evidence/backtest-retender-variants-2026-11-28/cases.json"
@@ -35,96 +36,143 @@
   "scripts/backtest/fitout.py",
   "scripts/search/rulelang.py"
  ],
- "inputs_sha256": "6998d1e4bdb29113766d48ff576eec8068d1a50678c50fa4ac1e15bde65169c5",
+ "inputs_sha256": "830a22205cc3f94cf17260292370565ddb883c68ee5b675db6a157dff2a571d5",
  "population": {
   "viran FI tenders": 1615,
   "viran: no call for tenders in the set": 373,
   "TED-only FI calls": 24083,
-  "case tenders applied": 72,
-  "checks built from a case tender": 2
+  "case tenders applied": 87,
+  "checks built from a case tender": 5
  },
  "titles_cut_to_160": 118,
- "checks_json_bytes": 12577753,
+ "checks_json_bytes": 12543029,
  "coverage": {
+  "headline": {
+   "k": 53,
+   "n": 1169,
+   "share": 0.0453,
+   "definition": "Viran-set Finnish tenders with a call from 2024-01-01 on, with a signal of a proven rule (beats_chance true) more than 30 days before the call",
+   "covered_refs": [
+    "203466-2026",
+    "206211-2026",
+    "222537-2026",
+    "223690-2026",
+    "245728-2026",
+    "247101-2026",
+    "251885-2026",
+    "310248-2026",
+    "312406-2026",
+    "315658-2026",
+    "331298-2026",
+    "343888-2026",
+    "352115-2026",
+    "360917-2026",
+    "393296-2026",
+    "41239-2026",
+    "415891-2026",
+    "430718-2026",
+    "579913-2026",
+    "623647-2026",
+    "763892-2026",
+    "764371-2026",
+    "788132-2026",
+    "hilma:FI:11921_20240705",
+    "hilma:FI:13278_20240827",
+    "hilma:FI:13903_20240912",
+    "hilma:FI:16569_20241112",
+    "hilma:FI:18905_20250110",
+    "hilma:FI:19081_20250114",
+    "hilma:FI:26218_20250615",
+    "hilma:FI:26466_20250620",
+    "hilma:FI:29032_20250831",
+    "hilma:FI:29553_20250910",
+    "hilma:FI:29900_20250914",
+    "hilma:FI:36228_20251213",
+    "hilma:FI:36926_20251221",
+    "hilma:FI:40517_20260210",
+    "hilma:FI:45014_20260329",
+    "hilma:FI:45455_20260404",
+    "hilma:FI:45684_20260404",
+    "hilma:FI:4598_20240124",
+    "hilma:FI:46027_20260409",
+    "hilma:FI:46792_20260419",
+    "hilma:FI:47404_20260426",
+    "hilma:FI:47499_20260426",
+    "hilma:FI:47574_20260504",
+    "hilma:FI:48554_20260508",
+    "hilma:FI:50252_20260530",
+    "hilma:FI:51243_20260610",
+    "hilma:FI:51889_20260618",
+    "hilma:FI:55508_20260825",
+    "hilma:FI:56935_20260913",
+    "hilma:FI:5706_20240218"
+   ]
+  },
   "viran_fi": {
-   "covered": 110,
+   "covered": 99,
    "n": 1615,
-   "share": 0.0681
+   "share": 0.0613
   },
   "viran_fi_with_a_call": {
-   "covered": 110,
-   "n": 1243,
-   "share": 0.0885
+   "covered": 99,
+   "n": 1242,
+   "share": 0.0797
   },
-  "viran_fi_covered_by_backtested_rules": 102,
+  "viran_fi_covered_by_backtested_rules": 90,
   "ted_only_fi_calls": {
-   "covered": 1835,
-   "n": 24085,
-   "share": 0.0762
+   "covered": 1761,
+   "n": 24088,
+   "share": 0.0731
   },
   "all": {
-   "covered": 1945,
-   "n": 25700,
-   "share": 0.0757
+   "covered": 1860,
+   "n": 25703,
+   "share": 0.0724
   },
   "viran_first_kind": {
    "PIN": 180,
    "null": 205,
-   "call": 1228,
-   "earlier notice": 2
+   "call": 1226,
+   "earlier notice": 4
   },
-  "viran_covered_median_lead_days": 56.0,
-  "viran_covered_median_lead_vs_viran_days": 205,
-  "viran_covered_lead_vs_viran_positive": 21,
+  "viran_covered_median_lead_days": 56,
+  "viran_covered_median_lead_vs_viran_days": 150.5,
+  "viran_covered_lead_vs_viran_positive": 16,
   "earliest_signal_rule_viran": {
-   "rerun-failed": 86,
-   "retender-1m": 6,
+   "rerun-failed": 84,
    "fitout-new-building": 1,
-   "miner-rerun": 8,
+   "miner-rerun": 4,
    "miner-pin-to-call": 1,
    "miner-new-building-fitout": 4,
+   "search-pin-in-it-and-software-same-field": 1,
    "miner-reorg-shared-service": 2,
-   "inhouse-provider-privatised": 1,
-   "inhouse-law-transition": 1
+   "cycle-recurring": 1,
+   "inhouse-provider-privatised": 1
   },
   "earliest_signal_rule_all": {
-   "rerun-failed": 1794,
-   "retender-1m": 102,
+   "rerun-failed": 1788,
    "fitout-new-building": 3,
-   "miner-rerun": 8,
+   "miner-rerun": 4,
    "miner-pin-to-call": 1,
    "miner-new-building-fitout": 4,
+   "search-pin-in-it-and-software-same-field": 2,
    "miner-reorg-shared-service": 2,
+   "cycle-recurring": 21,
    "inhouse-provider-privatised": 1,
-   "inhouse-law-transition": 5,
-   "pin-to-cn": 3,
+   "retender-1m": 7,
+   "retender-title": 7,
    "inhouse-court-ends-inhouse": 3,
    "fitout-small-buyer": 2,
-   "retender-title": 6,
    "search-pin-in-consulting-and-social": 3,
    "retender-renewals": 3,
    "rerun-single-bid": 3,
-   "search-pin-in-it-and-software-same-field": 2
+   "pin-to-cn": 3,
+   "inhouse-law-transition": 3
   }
  },
  "hero_267626_2026": {
-  "covered": true,
-  "signals": [
-   {
-    "rule_id": "retender-1m",
-    "date": "2025-08-14",
-    "source_url": "https://ted.europa.eu/en/notice/-/detail/533050-2025",
-    "title": "Award notice 533050-2025: 'Hiekoitussepelin hankinta', contract ends 2026-04-30",
-    "quote": null,
-    "quote_verified": null,
-    "lead_days": 249,
-    "case_id": null
-   }
-  ],
-  "viran_first": {
-   "date": "2026-04-20",
-   "notice_ref": "ted:FI:267626-2026",
-   "kind": "call"
-  }
+  "covered": false,
+  "signals": [],
+  "viran_first": null
  }
 }

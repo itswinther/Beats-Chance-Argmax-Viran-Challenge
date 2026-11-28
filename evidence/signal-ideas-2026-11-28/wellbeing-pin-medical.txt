@@ -1,0 +1,20 @@
+command .venv/Scripts/python.exe -I scripts/test_signal.py wellbeing-pin-medical
+signal idea: wellbeing-pin-medical  (Wellbeing county PIN in medical equipment -> call)
+question: A medical-equipment supplier: when a wellbeing services county or hospital district publishes a PIN for medical equipment (CPV 33), does the call for tenders follow, and when?
+rule: IF a TED prior information notice (PIN) of a Finnish buyer B has CPV starting 33; buyer is wellbeing region THEN expect a call for tenders from B (same Y-tunnus) with the same 3-digit CPV and a similar title (title-stem Jaccard >= 0.3) WITHIN 1 days after .. 365 days after the notice
+notices that fire the IF part (all years, before eligibility): 373
+  train 2023-24          n=   98  hits   24 (24.5 %)  chance mean 12.46 (max 20 in 1000 draws)  lift 1.93  draws >= hits 0/1000  median lead 99.5 d
+  held-out 2025-26       n=  143  hits   33 (23.1 %)  chance mean 16.64 (max 25 in 1000 draws)  lift 1.98  draws >= hits 0/1000  median lead 90 d
+median lead (signal notice -> call, all hits): 93 d over 57 hits
+dated example hits (signal public on X -> call published on Y):
+  2025-06-13 383699-2025 -> 2026-03-27 213529-2026 (287 d, title sim 0.57) | HUS-yhtymä
+      signal: TIETOPYYNTÖ MARKKINAKARTOITUSTA VARTEN: Automaatiolaboratorion sekä al  https://ted.europa.eu/en/notice/-/detail/383699-2025
+      call:   Kemian ja immunokemian automatisoidun analytiikan hankinta  https://ted.europa.eu/en/notice/-/detail/213529-2026
+  2025-02-17 104887-2025 -> 2025-08-25 552419-2025 (189 d, title sim 0.67) | Vantaan ja Keravan hyvinvointialue
+      signal: Tietopyyntö koskien suun terveydenhuollon tarveaineiden ja tarvikkeide  https://ted.europa.eu/en/notice/-/detail/104887-2025
+      call:   Suun terveydenhuollon tarveaineiden ja tarvikkeiden hankinta  https://ted.europa.eu/en/notice/-/detail/552419-2025
+  2025-08-19 540951-2025 -> 2026-02-10 96401-2026 (175 d, title sim 0.67) | HUS-yhtymä
+      signal: Tietopyyntö: Neurokirurgiset tarvikkeet  https://ted.europa.eu/en/notice/-/detail/540951-2025
+      call:   Neurokirurgiset tarvikkeet  https://ted.europa.eu/en/notice/-/detail/96401-2026
+VERDICT: beats chance on held-out data (33 hits vs 16.64 by chance, 0/1000 random-date draws as good)
+(control: same signals, random date in the eligible range, 1000 seeded draws; title matcher finds about 2 of 3 true re-tenders, for rule and control alike; ran in 16 s)

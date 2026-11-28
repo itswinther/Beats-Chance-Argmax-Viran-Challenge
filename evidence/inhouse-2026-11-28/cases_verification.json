@@ -1,6 +1,12 @@
 {
- "run_at": "2026-11-28T13:08:06",
+ "run_at": "2026-11-28T17:29:29",
  "method": "quotes compared after collapsing whitespace; case-sensitive substring match",
+ "register_public": {
+  "date": "2026-10-02",
+  "source": "evidence/inhouse-2026-11-28/sources_dated/register_page.txt",
+  "found": true,
+  "news": "evidence/inhouse-2026-11-28/sources_dated/yrittajat_2026-10-08.txt"
+ },
  "cases": [
   {
    "case_id": "inhouse-vantaa-kerava-payroll",
@@ -38,7 +44,14 @@
      "jaccard": 1.0
     }
    ],
-   "first_notice_method": "same buyer id, call/PIN/market consultation, title-stem Jaccard >= 0.5 and >= 2 shared stems, Viran notices.parquet or TED (2 years up to the tender)"
+   "first_notice_method": "same buyer id, call/PIN/market consultation, title-stem Jaccard >= 0.5 and >= 2 shared stems, Viran notices.parquet or TED (2 years up to the tender)",
+   "signal": {
+    "key": "kkv_vantaa_2023_05_23",
+    "date": "2023-05-23",
+    "title": "KKV asks the Market Court (23.5.2023) to end Vantaa-Kerava wellbeing county's in-house HR/payroll contracts with Sarastia Oy 12 months after a final ruling",
+    "source_type": "court_or_authority"
+   },
+   "timeline_register_rows": []
   },
   {
    "case_id": "inhouse-luhva-payroll",
@@ -84,7 +97,14 @@
      "jaccard": 1.0
     }
    ],
-   "first_notice_method": "same buyer id, call/PIN/market consultation, title-stem Jaccard >= 0.5 and >= 2 shared stems, Viran notices.parquet or TED (2 years up to the tender)"
+   "first_notice_method": "same buyer id, call/PIN/market consultation, title-stem Jaccard >= 0.5 and >= 2 shared stems, Viran notices.parquet or TED (2 years up to the tender)",
+   "signal": {
+    "key": "luhva_pmc_2025_09_12",
+    "date": "2025-09-12",
+    "title": "Länsi-Uusimaa wellbeing county's market consultation (TED 595914-2025): HR and payroll system and outsourced services; payroll is currently outsourced to Sarastia Oy",
+    "source_type": "ted_prior_information"
+   },
+   "timeline_register_rows": []
   },
   {
    "case_id": "inhouse-kauniainen-payroll",
@@ -146,7 +166,14 @@
      "jaccard": 1.0
     }
    ],
-   "first_notice_method": "same buyer id, call/PIN/market consultation, title-stem Jaccard >= 0.5 and >= 2 shared stems, Viran notices.parquet or TED (2 years up to the tender)"
+   "first_notice_method": "same buyer id, call/PIN/market consultation, title-stem Jaccard >= 0.5 and >= 2 shared stems, Viran notices.parquet or TED (2 years up to the tender)",
+   "signal": {
+    "key": "administer_2025_06_23",
+    "date": "2025-06-23",
+    "title": "Administer Oyj (listed, private) agrees to buy Sarastia's municipal-customer finance, payroll and software business from in-house company Numera Palvelut: its customers lose their in-house supplier",
+    "source_type": "other_public"
+   },
+   "timeline_register_rows": []
   },
   {
    "case_id": "inhouse-siun-tyoterveys-finance-hr",
@@ -192,7 +219,17 @@
      "jaccard": 1.0
     }
    ],
-   "first_notice_method": "same buyer id, call/PIN/market consultation, title-stem Jaccard >= 0.5 and >= 2 shared stems, Viran notices.parquet or TED (2 years up to the tender)"
+   "first_notice_method": "same buyer id, call/PIN/market consultation, title-stem Jaccard >= 0.5 and >= 2 shared stems, Viran notices.parquet or TED (2 years up to the tender)",
+   "signal": {
+    "key": "he_2026_02_05",
+    "date": "2026-02-05",
+    "title": "Government proposal (press release 5.2.2026): a buyer must own at least 10 % of an in-house company to keep buying from it without tendering",
+    "source_type": "law_or_regulation"
+   },
+   "timeline_register_rows": [
+    "Siun työterveys Oy: 'Palvelusopimus IT- ja järjestelmäpalvelut' from Meidän IT ja talous Oy (ICT services, ownership 0.1 %, EUR 604,000, planned: other, target 31.12.2029, filed 10.9.2026)"
+   ],
+   "held": "no buyer-specific public fact before the first call (13.4.2026): the call's TED text does not name Meita, and the register row was filed 10.9.2026, after both calls"
   },
   {
    "case_id": "inhouse-polkka-finance-hr",
@@ -254,7 +291,18 @@
      "jaccard": 1.0
     }
    ],
-   "first_notice_method": "same buyer id, call/PIN/market consultation, title-stem Jaccard >= 0.5 and >= 2 shared stems, Viran notices.parquet or TED (2 years up to the tender)"
+   "first_notice_method": "same buyer id, call/PIN/market consultation, title-stem Jaccard >= 0.5 and >= 2 shared stems, Viran notices.parquet or TED (2 years up to the tender)",
+   "signal": {
+    "key": "polkka_pmc_2026_03_24",
+    "date": "2026-03-24",
+    "title": "Polkka's own market consultation (TED 200932-2026): finance and HR services, currently outsourced to in-house company Meita (Meidän IT ja Talous Oy)",
+    "source_type": "ted_prior_information"
+   },
+   "timeline_register_rows": [
+    "Polkka - Pohjois-Karjalan tukipalvelut oy: 'Palvelusopimus Henkilöstöhallinnon palvelut Puitesopimus - Liite 3.3' from Meidän IT ja talous Oy (HR services, ownership 0.1 %, EUR 1,088,000, planned: other, target 30.6.2030, filed 18.9.2026)",
+    "Polkka - Pohjois-Karjalan tukipalvelut oy: 'Palvelusopimus IT- ja järjestelmäpalvelut Puitesopimus - Liite 3.1' from Meidän IT ja talous Oy (ICT services, ownership 0.1 %, EUR 2,744,000, planned: other, target 30.6.2030, filed 18.9.2026)",
+    "Polkka - Pohjois-Karjalan tukipalvelut oy: 'Palvelusopimus Taloushallinnon palvelut Puitesopimus - Liite 3.2' from Meidän IT ja talous Oy (finance services, ownership 0.1 %, EUR 808,000, planned: other, target 30.6.2030, filed 18.9.2026)"
+   ]
   },
   {
    "case_id": "inhouse-taivassalo-ict",
@@ -292,7 +340,23 @@
      "jaccard": 1.0
     }
    ],
-   "first_notice_method": "same buyer id, call/PIN/market consultation, title-stem Jaccard >= 0.5 and >= 2 shared stems, Viran notices.parquet or TED (2 years up to the tender)"
+   "first_notice_method": "same buyer id, call/PIN/market consultation, title-stem Jaccard >= 0.5 and >= 2 shared stems, Viran notices.parquet or TED (2 years up to the tender)",
+   "signal": {
+    "key": "register_taivassalo",
+    "date": "2026-10-02",
+    "title": "State Treasury register: Taivassalo, ICT services from Tiera Oy, ownership 0.0533 %, planned: tender (target 7.1.2027); 2 contracts, EUR 380,000; filed 30.9.2026, register public by 2.10.2026",
+    "source_type": "inhouse_register",
+    "filed": "2026-09-30",
+    "register_public": "2026-10-02",
+    "register_public_source": "evidence/inhouse-2026-11-28/sources_dated/register_page.txt",
+    "register_public_found": true,
+    "rule": "date = max(filing date, register public)"
+   },
+   "timeline_register_rows": [
+    "Taivassalo: 'Palvelusopimus Monetra Oulu Oy – Taivassalon kunta' from Monetra Oulu Oy (other services, ownership 0.0607 %, EUR 1,800, planned: other, target 30.6.2030, filed 30.9.2026)",
+    "Taivassalo: 'Tieran ICT-palvelut Puitesopimus Taivassalon kunta / 3763/2022' from Tiera Oy (ICT services, ownership 0.0533 %, EUR 0, planned: tender, target 7.1.2027, filed 30.9.2026)",
+    "Taivassalo: 'Ulkoistuspalvelut Palvelusopimus Taivassalon kunta / 3778/2022' from Tiera Oy (ICT services, ownership 0.0533 %, EUR 380,000, planned: tender, target 7.1.2027, filed 30.9.2026)"
+   ]
   },
   {
    "case_id": "inhouse-sastamala-ict",
@@ -354,7 +418,37 @@
      "jaccard": 1.0
     }
    ],
-   "first_notice_method": "same buyer id, call/PIN/market consultation, title-stem Jaccard >= 0.5 and >= 2 shared stems, Viran notices.parquet or TED (2 years up to the tender)"
+   "first_notice_method": "same buyer id, call/PIN/market consultation, title-stem Jaccard >= 0.5 and >= 2 shared stems, Viran notices.parquet or TED (2 years up to the tender)",
+   "signal": {
+    "key": "register_sastamala",
+    "date": "2026-10-02",
+    "title": "State Treasury register: Sastamala, ICT services from Tiera Oy, ownership 0.077 %, planned: tender (target 30.6.2030); 2 contracts, EUR 2,500,000; filed 23.9.2026, register public by 2.10.2026",
+    "source_type": "inhouse_register",
+    "filed": "2026-09-23",
+    "register_public": "2026-10-02",
+    "register_public_source": "evidence/inhouse-2026-11-28/sources_dated/register_page.txt",
+    "register_public_found": true,
+    "rule": "date = max(filing date, register public)"
+   },
+   "timeline_register_rows": [
+    "Punkalaidun: 'Loimi-Hämeen Jätehuolto Oy:n osakassopimus' from Loimi-Hämeen Jätehuolto Oy (other services, ownership 2.96 %, EUR 0, planned: other, target none, filed 22.9.2026)",
+    "Punkalaidun: 'Palvelusopimus' from Monetra Pirkanmaa Oy (finance services, ownership 0.0031 %, EUR 250,216, planned: other, target 30.6.2030, filed 22.9.2026)",
+    "Punkalaidun: 'ICT-palveluiden Puitesopimus Punkalaitumen kunta 4725/2020' from Tiera Oy (ICT services, ownership 0.00948 %, EUR 0, planned: other, target 30.6.2030, filed 22.9.2026)",
+    "Punkalaidun: 'Tiera Vesseli Palvelusopimus / Punkalaitumen kunta' from Tiera Oy (ICT services, ownership 0.00948 %, EUR 88,000, planned: tender, target 30.6.2030, filed 22.9.2026)",
+    "Punkalaidun: 'Tiera_Infrapalvelut_Palvelusopimus_Punkalaitumen 4726/2020' from Tiera Oy (ICT services, ownership 0.00948 %, EUR 512,000, planned: other, target 30.6.2030, filed 22.9.2026)",
+    "Sastamalan Ruoka- ja Puhtauspalvelut Oy: 'Palvelusopimus' from Monetra Pirkanmaa Oy (finance services, ownership 0.0031 %, EUR 490,000, planned: other, target 30.6.2030, filed 22.9.2026)",
+    "Sastamalan Ruoka- ja Puhtauspalvelut Oy: 'Kuntien Tiera Oy Ulkoistuspalvelut  Puitesopimus Sastamalan Ruoka- ja Puhtauspalvelut Oy  4808/2020' from Tiera Oy (ICT services, ownership 0.077 %, EUR 0, planned: tender, target 30.6.2030, filed 22.9.2026)",
+    "Sastamalan Ruoka- ja Puhtauspalvelut Oy: 'Tiera_Infrapalvelut_Palvelusopimus_Sastamalan Ruoka- ja Puhtauspalvelut Oy 4809/2020' from Tiera Oy (ICT services, ownership 0.077 %, EUR 195,000, planned: tender, target 30.6.2030, filed 22.9.2026)",
+    "Sastamala: 'Palvelusopimus' from Monetra Oulu Oy (other services, ownership 0.0607 %, EUR 96,000, planned: tender, target 30.6.2030, filed 23.9.2026)",
+    "Sastamala: 'Palvelusopimus' from Monetra Pirkanmaa Oy (finance services, ownership 0.0031 %, EUR 3,340,000, planned: other, target 30.6.2030, filed 23.9.2026)",
+    "Sastamala: 'Perintäpalvelusopimus' from Monetra Pirkanmaa Oy (other services, ownership 0.0031 %, EUR 64,000, planned: tender, target 30.6.2030, filed 23.9.2026)",
+    "Sastamala: 'Osakassopimus' from Numera Palvelut Oy (other services, ownership 0.1 %, EUR 0, planned: other, target 30.6.2030, filed 23.9.2026)",
+    "Sastamala: 'Osakassopimus' from Pirkanmaan Jätehuolto Oy (other services, ownership 1.18 %, EUR 0, planned: other, target 30.6.2030, filed 23.9.2026)",
+    "Sastamala: 'Osakassopimus' from Tampereen Tilapalvelut Oy (Kiinteistö- ja toimitilapalvelut (CPV 70, 71), ownership 0.1 %, EUR 40,000, planned: other, target 30.6.2030, filed 23.9.2026)",
+    "Sastamala: 'ICT-palveluiden Puitesopimus' from Tiera Oy (ICT services, ownership 0.077 %, EUR 0, planned: tender, target 30.6.2030, filed 23.9.2026)",
+    "Sastamala: 'Tiera Infrapalvelut' from Tiera Oy (ICT services, ownership 0.077 %, EUR 2,500,000, planned: tender, target 30.6.2030, filed 23.9.2026)",
+    "Sastamala: 'Liittymissopimus osakassopimukseen' from Tuomi Logistiikka Oy (Logistiikka ja kuljetus (CPV 60, 63), ownership 0.06 %, EUR 500,000, planned: other, target 30.6.2030, filed 23.9.2026)"
+   ]
   },
   {
    "case_id": "inhouse-provincia-ict",
@@ -408,7 +502,17 @@
      "jaccard": 1.0
     }
    ],
-   "first_notice_method": "same buyer id, call/PIN/market consultation, title-stem Jaccard >= 0.5 and >= 2 shared stems, Viran notices.parquet or TED (2 years up to the tender)"
+   "first_notice_method": "same buyer id, call/PIN/market consultation, title-stem Jaccard >= 0.5 and >= 2 shared stems, Viran notices.parquet or TED (2 years up to the tender)",
+   "signal": {
+    "key": "he_2026_02_05",
+    "date": "2026-02-05",
+    "title": "Government proposal (press release 5.2.2026): a buyer must own at least 10 % of an in-house company to keep buying from it without tendering",
+    "source_type": "law_or_regulation"
+   },
+   "timeline_register_rows": [
+    "no row for this buyer in the register snapshot"
+   ],
+   "held": "no buyer-specific public fact naming Meita before the PIN (9.10.2026): Provincia Oy has no register row, and its earlier PIN 444044-2026 (29.6.2026, basic ICT) does not name Meita"
   },
   {
    "case_id": "inhouse-isonkyro-school-transport",
@@ -454,8 +558,19 @@
      "jaccard": 1.0
     }
    ],
-   "first_notice_method": "same buyer id, call/PIN/market consultation, title-stem Jaccard >= 0.5 and >= 2 shared stems, Viran notices.parquet or TED (2 years up to the tender)"
+   "first_notice_method": "same buyer id, call/PIN/market consultation, title-stem Jaccard >= 0.5 and >= 2 shared stems, Viran notices.parquet or TED (2 years up to the tender)",
+   "signal": {
+    "key": "kkv_isonkyro_2022_07_01",
+    "date": "2022-07-01",
+    "title": "KKV proposal to the Market Court (1.7.2022): Isonkyrö bought school transport (EUR 1.6M) without tendering; KKV asks for ineffectiveness and a fine",
+    "source_type": "court_or_authority"
+   },
+   "timeline_register_rows": []
   }
  ],
- "dropped": []
+ "dropped": [],
+ "held": {
+  "inhouse-siun-tyoterveys-finance-hr": "no buyer-specific public fact before the first call (13.4.2026): the call's TED text does not name Meita, and the register row was filed 10.9.2026, after both calls",
+  "inhouse-provincia-ict": "no buyer-specific public fact naming Meita before the PIN (9.10.2026): Provincia Oy has no register row, and its earlier PIN 444044-2026 (29.6.2026, basic ICT) does not name Meita"
+ }
 }

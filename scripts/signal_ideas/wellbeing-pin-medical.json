@@ -1,0 +1,10 @@
+{
+ "question": "A medical-equipment supplier: when a wellbeing services county or hospital district publishes a PIN for medical equipment (CPV 33), does the call for tenders follow, and when?",
+ "rule": {
+  "name": "Wellbeing county PIN in medical equipment -> call",
+  "signal": {"kind": "pin", "cpv_prefix": ["33"], "buyer_kind": ["wellbeing_region"]},
+  "anchor": "publication",
+  "window": [1, 365],
+  "target": {"same_cpv_digits": 3, "title_sim_min": 0.3}
+ }
+}

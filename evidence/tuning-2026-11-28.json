@@ -1,0 +1,1531 @@
+{
+ "run_at": "2026-11-28T17:34:12",
+ "command": ".venv/Scripts/python.exe -I scripts/backtest/tuning.py",
+ "grid_declared_in": "scripts/backtest/tuning.py",
+ "market_calls": 21151,
+ "draws": {
+  "published": 1000,
+  "other grid rows": 200
+ },
+ "rules": [
+  {
+   "rule_id": "rerun-failed",
+   "published": {
+    "title_min": 0.5,
+    "window": [
+     1,
+     60
+    ]
+   },
+   "rows": [
+    {
+     "setting": "published",
+     "title_min": 0.5,
+     "window": [
+      1,
+      60
+     ],
+     "signals": "published population",
+     "n": 2458,
+     "hits": 862,
+     "flags_per_year": 823.7,
+     "precision": 0.3507,
+     "precision_beyond_chance": 0.2879,
+     "fp_share": 0.6493,
+     "reachable": 1293,
+     "recall_rule": 0.6667,
+     "calls_caught": 847,
+     "control_mean": 154.44,
+     "control_max": 194,
+     "lift": 5.5815,
+     "draws_ge_hits": 0,
+     "draws": 1000,
+     "median_lead_days": 11.0,
+     "train 2023-24": {
+      "n": 908,
+      "hits": 350,
+      "control_mean": 54.04,
+      "lift": 6.4767,
+      "draws_ge_hits": 0
+     },
+     "test 2025-26": {
+      "n": 1550,
+      "hits": 512,
+      "control_mean": 101.58,
+      "lift": 5.0404,
+      "draws_ge_hits": 0
+     },
+     "recall_market": 0.04005
+    },
+    {
+     "setting": "published, common signals",
+     "title_min": 0.5,
+     "window": [
+      1,
+      60
+     ],
+     "signals": "common set: signals eligible under all three windows",
+     "n": 2136,
+     "hits": 783,
+     "flags_per_year": 806.0,
+     "precision": 0.3666,
+     "precision_beyond_chance": 0.3016,
+     "fp_share": 0.6334,
+     "reachable": 1179,
+     "recall_rule": 0.6641,
+     "calls_caught": 772,
+     "control_mean": 138.82,
+     "control_max": 171,
+     "lift": 5.6404,
+     "draws_ge_hits": 0,
+     "draws": 200,
+     "median_lead_days": 11,
+     "train 2023-24": {
+      "n": 908,
+      "hits": 350,
+      "control_mean": 54.04,
+      "lift": 6.4767,
+      "draws_ge_hits": 0
+     },
+     "test 2025-26": {
+      "n": 1228,
+      "hits": 433,
+      "control_mean": 85.96,
+      "lift": 5.0372,
+      "draws_ge_hits": 0
+     },
+     "recall_market": 0.0365
+    },
+    {
+     "setting": "title >= 0.3",
+     "title_min": 0.3,
+     "window": [
+      1,
+      60
+     ],
+     "signals": "common set: signals eligible under all three windows",
+     "n": 2136,
+     "hits": 852,
+     "flags_per_year": 806.0,
+     "precision": 0.3989,
+     "precision_beyond_chance": 0.3005,
+     "fp_share": 0.6011,
+     "reachable": 1179,
+     "recall_rule": 0.7226,
+     "calls_caught": 826,
+     "control_mean": 210.21,
+     "control_max": 248,
+     "lift": 4.0531,
+     "draws_ge_hits": 0,
+     "draws": 200,
+     "median_lead_days": 11.0,
+     "train 2023-24": {
+      "n": 908,
+      "hits": 371,
+      "control_mean": 83.49,
+      "lift": 4.4436,
+      "draws_ge_hits": 0
+     },
+     "test 2025-26": {
+      "n": 1228,
+      "hits": 481,
+      "control_mean": 127.02,
+      "lift": 3.7868,
+      "draws_ge_hits": 0
+     },
+     "recall_market": 0.03905
+    },
+    {
+     "setting": "title >= 0.8",
+     "title_min": 0.8,
+     "window": [
+      1,
+      60
+     ],
+     "signals": "common set: signals eligible under all three windows",
+     "n": 2136,
+     "hits": 650,
+     "flags_per_year": 806.0,
+     "precision": 0.3043,
+     "precision_beyond_chance": 0.2633,
+     "fp_share": 0.6957,
+     "reachable": 1179,
+     "recall_rule": 0.5513,
+     "calls_caught": 647,
+     "control_mean": 87.55,
+     "control_max": 113,
+     "lift": 7.4243,
+     "draws_ge_hits": 0,
+     "draws": 200,
+     "median_lead_days": 10.0,
+     "train 2023-24": {
+      "n": 908,
+      "hits": 295,
+      "control_mean": 36.27,
+      "lift": 8.1334,
+      "draws_ge_hits": 0
+     },
+     "test 2025-26": {
+      "n": 1228,
+      "hits": 355,
+      "control_mean": 51.17,
+      "lift": 6.9377,
+      "draws_ge_hits": 0
+     },
+     "recall_market": 0.03059
+    },
+    {
+     "setting": "window narrower +1..+30 d",
+     "title_min": 0.5,
+     "window": [
+      1,
+      30
+     ],
+     "signals": "common set: signals eligible under all three windows",
+     "n": 2136,
+     "hits": 663,
+     "flags_per_year": 806.0,
+     "precision": 0.3104,
+     "precision_beyond_chance": 0.2744,
+     "fp_share": 0.6896,
+     "reachable": 1179,
+     "recall_rule": 0.5623,
+     "calls_caught": 655,
+     "control_mean": 76.92,
+     "control_max": 100,
+     "lift": 8.6193,
+     "draws_ge_hits": 0,
+     "draws": 200,
+     "median_lead_days": 7,
+     "train 2023-24": {
+      "n": 908,
+      "hits": 304,
+      "control_mean": 29.68,
+      "lift": 10.2426,
+      "draws_ge_hits": 0
+     },
+     "test 2025-26": {
+      "n": 1228,
+      "hits": 359,
+      "control_mean": 47.6,
+      "lift": 7.542,
+      "draws_ge_hits": 0
+     },
+     "recall_market": 0.03097
+    },
+    {
+     "setting": "window wider +1..+180 d",
+     "title_min": 0.5,
+     "window": [
+      1,
+      180
+     ],
+     "signals": "common set: signals eligible under all three windows",
+     "n": 2136,
+     "hits": 953,
+     "flags_per_year": 806.0,
+     "precision": 0.4462,
+     "precision_beyond_chance": 0.2772,
+     "fp_share": 0.5538,
+     "reachable": 1179,
+     "recall_rule": 0.8083,
+     "calls_caught": 932,
+     "control_mean": 360.81,
+     "control_max": 403,
+     "lift": 2.6413,
+     "draws_ge_hits": 0,
+     "draws": 200,
+     "median_lead_days": 15,
+     "train 2023-24": {
+      "n": 908,
+      "hits": 422,
+      "control_mean": 134.53,
+      "lift": 3.1368,
+      "draws_ge_hits": 0
+     },
+     "test 2025-26": {
+      "n": 1228,
+      "hits": 531,
+      "control_mean": 226.66,
+      "lift": 2.3427,
+      "draws_ge_hits": 0
+     },
+     "recall_market": 0.04406
+    }
+   ]
+  },
+  {
+   "rule_id": "pin-to-cn",
+   "published": {
+    "title_min": 0.5,
+    "window": [
+     1,
+     365
+    ]
+   },
+   "rows": [
+    {
+     "setting": "published",
+     "title_min": 0.5,
+     "window": [
+      1,
+      365
+     ],
+     "signals": "published population",
+     "n": 2138,
+     "hits": 917,
+     "flags_per_year": 991.0,
+     "precision": 0.4289,
+     "precision_beyond_chance": 0.2216,
+     "fp_share": 0.5711,
+     "reachable": 1137,
+     "recall_rule": 0.8065,
+     "calls_caught": 873,
+     "control_mean": 443.18,
+     "control_max": 503,
+     "lift": 2.0691,
+     "draws_ge_hits": 0,
+     "draws": 1000,
+     "median_lead_days": 85,
+     "train 2023-24": {
+      "n": 1148,
+      "hits": 490,
+      "control_mean": 234.82,
+      "lift": 2.0867,
+      "draws_ge_hits": 0
+     },
+     "test 2025-26": {
+      "n": 990,
+      "hits": 427,
+      "control_mean": 208.81,
+      "lift": 2.0449,
+      "draws_ge_hits": 0
+     },
+     "recall_market": 0.04127
+    },
+    {
+     "setting": "published, common signals",
+     "title_min": 0.5,
+     "window": [
+      1,
+      365
+     ],
+     "signals": "common set: signals eligible under all three windows",
+     "n": 1636,
+     "hits": 701,
+     "flags_per_year": 984.4,
+     "precision": 0.4285,
+     "precision_beyond_chance": 0.2166,
+     "fp_share": 0.5715,
+     "reachable": 879,
+     "recall_rule": 0.7975,
+     "calls_caught": 669,
+     "control_mean": 346.64,
+     "control_max": 381,
+     "lift": 2.0223,
+     "draws_ge_hits": 0,
+     "draws": 200,
+     "median_lead_days": 82,
+     "train 2023-24": {
+      "n": 1148,
+      "hits": 490,
+      "control_mean": 234.82,
+      "lift": 2.0867,
+      "draws_ge_hits": 0
+     },
+     "test 2025-26": {
+      "n": 488,
+      "hits": 211,
+      "control_mean": 111.58,
+      "lift": 1.891,
+      "draws_ge_hits": 0
+     },
+     "recall_market": 0.03163
+    },
+    {
+     "setting": "title >= 0.3",
+     "title_min": 0.3,
+     "window": [
+      1,
+      365
+     ],
+     "signals": "common set: signals eligible under all three windows",
+     "n": 1636,
+     "hits": 830,
+     "flags_per_year": 984.4,
+     "precision": 0.5073,
+     "precision_beyond_chance": 0.2215,
+     "fp_share": 0.4927,
+     "reachable": 879,
+     "recall_rule": 0.9443,
+     "calls_caught": 772,
+     "control_mean": 467.56,
+     "control_max": 511,
+     "lift": 1.7752,
+     "draws_ge_hits": 0,
+     "draws": 200,
+     "median_lead_days": 80.5,
+     "train 2023-24": {
+      "n": 1148,
+      "hits": 583,
+      "control_mean": 319.62,
+      "lift": 1.824,
+      "draws_ge_hits": 0
+     },
+     "test 2025-26": {
+      "n": 488,
+      "hits": 247,
+      "control_mean": 147.12,
+      "lift": 1.6789,
+      "draws_ge_hits": 0
+     },
+     "recall_market": 0.0365
+    },
+    {
+     "setting": "title >= 0.8",
+     "title_min": 0.8,
+     "window": [
+      1,
+      365
+     ],
+     "signals": "common set: signals eligible under all three windows",
+     "n": 1636,
+     "hits": 403,
+     "flags_per_year": 984.4,
+     "precision": 0.2463,
+     "precision_beyond_chance": 0.1333,
+     "fp_share": 0.7537,
+     "reachable": 879,
+     "recall_rule": 0.4585,
+     "calls_caught": 398,
+     "control_mean": 185.0,
+     "control_max": 214,
+     "lift": 2.1784,
+     "draws_ge_hits": 0,
+     "draws": 200,
+     "median_lead_days": 80,
+     "train 2023-24": {
+      "n": 1148,
+      "hits": 281,
+      "control_mean": 124.16,
+      "lift": 2.2632,
+      "draws_ge_hits": 0
+     },
+     "test 2025-26": {
+      "n": 488,
+      "hits": 122,
+      "control_mean": 61.3,
+      "lift": 1.9902,
+      "draws_ge_hits": 0
+     },
+     "recall_market": 0.01882
+    },
+    {
+     "setting": "window narrower +1..+180 d",
+     "title_min": 0.5,
+     "window": [
+      1,
+      180
+     ],
+     "signals": "common set: signals eligible under all three windows",
+     "n": 1636,
+     "hits": 583,
+     "flags_per_year": 984.4,
+     "precision": 0.3564,
+     "precision_beyond_chance": 0.2463,
+     "fp_share": 0.6436,
+     "reachable": 879,
+     "recall_rule": 0.6633,
+     "calls_caught": 558,
+     "control_mean": 180.04,
+     "control_max": 217,
+     "lift": 3.2382,
+     "draws_ge_hits": 0,
+     "draws": 200,
+     "median_lead_days": 66,
+     "train 2023-24": {
+      "n": 1148,
+      "hits": 414,
+      "control_mean": 127.15,
+      "lift": 3.256,
+      "draws_ge_hits": 0
+     },
+     "test 2025-26": {
+      "n": 488,
+      "hits": 169,
+      "control_mean": 53.05,
+      "lift": 3.1857,
+      "draws_ge_hits": 0
+     },
+     "recall_market": 0.02638
+    },
+    {
+     "setting": "window wider +1..+545 d",
+     "title_min": 0.5,
+     "window": [
+      1,
+      545
+     ],
+     "signals": "common set: signals eligible under all three windows",
+     "n": 1636,
+     "hits": 732,
+     "flags_per_year": 984.4,
+     "precision": 0.4474,
+     "precision_beyond_chance": 0.1413,
+     "fp_share": 0.5526,
+     "reachable": 879,
+     "recall_rule": 0.8328,
+     "calls_caught": 694,
+     "control_mean": 500.8,
+     "control_max": 531,
+     "lift": 1.4617,
+     "draws_ge_hits": 0,
+     "draws": 200,
+     "median_lead_days": 86.0,
+     "train 2023-24": {
+      "n": 1148,
+      "hits": 513,
+      "control_mean": 324.31,
+      "lift": 1.5818,
+      "draws_ge_hits": 0
+     },
+     "test 2025-26": {
+      "n": 488,
+      "hits": 219,
+      "control_mean": 176.72,
+      "lift": 1.2392,
+      "draws_ge_hits": 0
+     },
+     "recall_market": 0.03281
+    }
+   ]
+  },
+  {
+   "rule_id": "miner-rerun",
+   "published": {
+    "title_min": 0.5,
+    "window": [
+     1,
+     183
+    ]
+   },
+   "rows": [
+    {
+     "setting": "published",
+     "title_min": 0.5,
+     "window": [
+      1,
+      183
+     ],
+     "signals": "published population",
+     "n": 36,
+     "hits": 31,
+     "flags_per_year": 14.2,
+     "precision": 0.8611,
+     "precision_beyond_chance": 0.5736,
+     "fp_share": 0.1389,
+     "reachable": 33,
+     "recall_rule": 0.9394,
+     "calls_caught": 30,
+     "control_mean": 10.35,
+     "control_max": 19,
+     "lift": 2.9952,
+     "draws_ge_hits": 0,
+     "draws": 1000,
+     "median_lead_days": 28,
+     "train 2023-24": {
+      "n": 9,
+      "hits": 8,
+      "control_mean": 2.06,
+      "lift": 3.8835,
+      "draws_ge_hits": 0
+     },
+     "test 2025-26": {
+      "n": 27,
+      "hits": 23,
+      "control_mean": 8.04,
+      "lift": 2.8607,
+      "draws_ge_hits": 0
+     },
+     "recall_market": 0.00142
+    },
+    {
+     "setting": "published, common signals",
+     "title_min": 0.5,
+     "window": [
+      1,
+      183
+     ],
+     "signals": "common set: signals eligible under all three windows",
+     "n": 15,
+     "hits": 14,
+     "flags_per_year": 8.5,
+     "precision": 0.9333,
+     "precision_beyond_chance": 0.682,
+     "fp_share": 0.0667,
+     "reachable": 15,
+     "recall_rule": 0.9333,
+     "calls_caught": 14,
+     "control_mean": 3.77,
+     "control_max": 8,
+     "lift": 3.7135,
+     "draws_ge_hits": 0,
+     "draws": 200,
+     "median_lead_days": 23.5,
+     "train 2023-24": {
+      "n": 9,
+      "hits": 8,
+      "control_mean": 2.06,
+      "lift": 3.8835,
+      "draws_ge_hits": 0
+     },
+     "test 2025-26": {
+      "n": 6,
+      "hits": 6,
+      "control_mean": 1.74,
+      "lift": 3.4483,
+      "draws_ge_hits": 0
+     },
+     "recall_market": 0.00066
+    },
+    {
+     "setting": "title >= 0.3",
+     "title_min": 0.3,
+     "window": [
+      1,
+      183
+     ],
+     "signals": "common set: signals eligible under all three windows",
+     "n": 15,
+     "hits": 14,
+     "flags_per_year": 8.5,
+     "precision": 0.9333,
+     "precision_beyond_chance": 0.6433,
+     "fp_share": 0.0667,
+     "reachable": 15,
+     "recall_rule": 0.9333,
+     "calls_caught": 14,
+     "control_mean": 4.35,
+     "control_max": 9,
+     "lift": 3.2184,
+     "draws_ge_hits": 0,
+     "draws": 200,
+     "median_lead_days": 23.5,
+     "train 2023-24": {
+      "n": 9,
+      "hits": 8,
+      "control_mean": 2.62,
+      "lift": 3.0534,
+      "draws_ge_hits": 0
+     },
+     "test 2025-26": {
+      "n": 6,
+      "hits": 6,
+      "control_mean": 1.74,
+      "lift": 3.4483,
+      "draws_ge_hits": 0
+     },
+     "recall_market": 0.00066
+    },
+    {
+     "setting": "title >= 0.8",
+     "title_min": 0.8,
+     "window": [
+      1,
+      183
+     ],
+     "signals": "common set: signals eligible under all three windows",
+     "n": 15,
+     "hits": 13,
+     "flags_per_year": 8.5,
+     "precision": 0.8667,
+     "precision_beyond_chance": 0.618,
+     "fp_share": 0.1333,
+     "reachable": 15,
+     "recall_rule": 0.8667,
+     "calls_caught": 13,
+     "control_mean": 3.73,
+     "control_max": 8,
+     "lift": 3.4853,
+     "draws_ge_hits": 0,
+     "draws": 200,
+     "median_lead_days": 24,
+     "train 2023-24": {
+      "n": 9,
+      "hits": 7,
+      "control_mean": 2.01,
+      "lift": 3.4826,
+      "draws_ge_hits": 0
+     },
+     "test 2025-26": {
+      "n": 6,
+      "hits": 6,
+      "control_mean": 1.74,
+      "lift": 3.4483,
+      "draws_ge_hits": 0
+     },
+     "recall_market": 0.00061
+    },
+    {
+     "setting": "window narrower +1..+60 d",
+     "title_min": 0.5,
+     "window": [
+      1,
+      60
+     ],
+     "signals": "common set: signals eligible under all three windows",
+     "n": 15,
+     "hits": 12,
+     "flags_per_year": 8.5,
+     "precision": 0.8,
+     "precision_beyond_chance": 0.6887,
+     "fp_share": 0.2,
+     "reachable": 15,
+     "recall_rule": 0.8,
+     "calls_caught": 12,
+     "control_mean": 1.67,
+     "control_max": 5,
+     "lift": 7.1856,
+     "draws_ge_hits": 0,
+     "draws": 200,
+     "median_lead_days": 22.5,
+     "train 2023-24": {
+      "n": 9,
+      "hits": 6,
+      "control_mean": 0.97,
+      "lift": 6.1856,
+      "draws_ge_hits": 0
+     },
+     "test 2025-26": {
+      "n": 6,
+      "hits": 6,
+      "control_mean": 0.77,
+      "lift": 7.7922,
+      "draws_ge_hits": 0
+     },
+     "recall_market": 0.00057
+    },
+    {
+     "setting": "window wider +1..+365 d",
+     "title_min": 0.5,
+     "window": [
+      1,
+      365
+     ],
+     "signals": "common set: signals eligible under all three windows",
+     "n": 15,
+     "hits": 15,
+     "flags_per_year": 8.5,
+     "precision": 1.0,
+     "precision_beyond_chance": 0.5613,
+     "fp_share": 0.0,
+     "reachable": 15,
+     "recall_rule": 1.0,
+     "calls_caught": 15,
+     "control_mean": 6.58,
+     "control_max": 11,
+     "lift": 2.2796,
+     "draws_ge_hits": 0,
+     "draws": 200,
+     "median_lead_days": 24,
+     "train 2023-24": {
+      "n": 9,
+      "hits": 9,
+      "control_mean": 3.1,
+      "lift": 2.9032,
+      "draws_ge_hits": 0
+     },
+     "test 2025-26": {
+      "n": 6,
+      "hits": 6,
+      "control_mean": 3.58,
+      "lift": 1.676,
+      "draws_ge_hits": 13
+     },
+     "recall_market": 0.00071
+    }
+   ]
+  },
+  {
+   "rule_id": "search-pin-in-it-and-software-same-field",
+   "published": {
+    "title_min": 0.3,
+    "window": [
+     60,
+     365
+    ]
+   },
+   "rows": [
+    {
+     "setting": "published",
+     "title_min": 0.3,
+     "window": [
+      60,
+      365
+     ],
+     "signals": "published population",
+     "n": 189,
+     "hits": 64,
+     "flags_per_year": 209.2,
+     "precision": 0.3386,
+     "precision_beyond_chance": 0.1756,
+     "fp_share": 0.6614,
+     "reachable": 75,
+     "recall_rule": 0.8533,
+     "calls_caught": 63,
+     "control_mean": 30.82,
+     "control_max": 44,
+     "lift": 2.0766,
+     "draws_ge_hits": 0,
+     "draws": 1000,
+     "median_lead_days": 168.5,
+     "train 2023-24": {
+      "n": 296,
+      "hits": 90,
+      "control_mean": 40.34,
+      "lift": 2.231,
+      "draws_ge_hits": 0
+     },
+     "test 2025-26": {
+      "n": 189,
+      "hits": 64,
+      "control_mean": 30.7,
+      "lift": 2.0847,
+      "draws_ge_hits": 0
+     },
+     "recall_market": 0.00298
+    },
+    {
+     "setting": "published, common signals",
+     "title_min": 0.3,
+     "window": [
+      60,
+      365
+     ],
+     "signals": "common set: signals eligible under all three windows",
+     "n": 104,
+     "hits": 36,
+     "flags_per_year": 208.7,
+     "precision": 0.3462,
+     "precision_beyond_chance": 0.1765,
+     "fp_share": 0.6538,
+     "reachable": 45,
+     "recall_rule": 0.8,
+     "calls_caught": 36,
+     "control_mean": 17.64,
+     "control_max": 26,
+     "lift": 2.0408,
+     "draws_ge_hits": 0,
+     "draws": 200,
+     "median_lead_days": 158.0,
+     "train 2023-24": {
+      "n": 291,
+      "hits": 90,
+      "control_mean": 40.34,
+      "lift": 2.231,
+      "draws_ge_hits": 0
+     },
+     "test 2025-26": {
+      "n": 104,
+      "hits": 36,
+      "control_mean": 17.64,
+      "lift": 2.0408,
+      "draws_ge_hits": 0
+     },
+     "recall_market": 0.0017
+    },
+    {
+     "setting": "title >= 0.5",
+     "title_min": 0.5,
+     "window": [
+      60,
+      365
+     ],
+     "signals": "common set: signals eligible under all three windows",
+     "n": 104,
+     "hits": 33,
+     "flags_per_year": 208.7,
+     "precision": 0.3173,
+     "precision_beyond_chance": 0.1649,
+     "fp_share": 0.6827,
+     "reachable": 45,
+     "recall_rule": 0.7333,
+     "calls_caught": 33,
+     "control_mean": 15.85,
+     "control_max": 23,
+     "lift": 2.082,
+     "draws_ge_hits": 0,
+     "draws": 200,
+     "median_lead_days": 155,
+     "train 2023-24": {
+      "n": 291,
+      "hits": 77,
+      "control_mean": 31.32,
+      "lift": 2.4585,
+      "draws_ge_hits": 0
+     },
+     "test 2025-26": {
+      "n": 104,
+      "hits": 33,
+      "control_mean": 15.85,
+      "lift": 2.082,
+      "draws_ge_hits": 0
+     },
+     "recall_market": 0.00156
+    },
+    {
+     "setting": "title >= 0.8",
+     "title_min": 0.8,
+     "window": [
+      60,
+      365
+     ],
+     "signals": "common set: signals eligible under all three windows",
+     "n": 104,
+     "hits": 22,
+     "flags_per_year": 208.7,
+     "precision": 0.2115,
+     "precision_beyond_chance": 0.1121,
+     "fp_share": 0.7885,
+     "reachable": 45,
+     "recall_rule": 0.4889,
+     "calls_caught": 22,
+     "control_mean": 10.34,
+     "control_max": 18,
+     "lift": 2.1277,
+     "draws_ge_hits": 0,
+     "draws": 200,
+     "median_lead_days": 146.0,
+     "train 2023-24": {
+      "n": 291,
+      "hits": 45,
+      "control_mean": 18.59,
+      "lift": 2.4207,
+      "draws_ge_hits": 0
+     },
+     "test 2025-26": {
+      "n": 104,
+      "hits": 22,
+      "control_mean": 10.34,
+      "lift": 2.1277,
+      "draws_ge_hits": 0
+     },
+     "recall_market": 0.00104
+    },
+    {
+     "setting": "window narrower +60..+180 d",
+     "title_min": 0.3,
+     "window": [
+      60,
+      180
+     ],
+     "signals": "common set: signals eligible under all three windows",
+     "n": 104,
+     "hits": 24,
+     "flags_per_year": 208.7,
+     "precision": 0.2308,
+     "precision_beyond_chance": 0.1658,
+     "fp_share": 0.7692,
+     "reachable": 45,
+     "recall_rule": 0.5333,
+     "calls_caught": 24,
+     "control_mean": 6.76,
+     "control_max": 12,
+     "lift": 3.5503,
+     "draws_ge_hits": 0,
+     "draws": 200,
+     "median_lead_days": 110.5,
+     "train 2023-24": {
+      "n": 291,
+      "hits": 57,
+      "control_mean": 17.36,
+      "lift": 3.2834,
+      "draws_ge_hits": 0
+     },
+     "test 2025-26": {
+      "n": 104,
+      "hits": 24,
+      "control_mean": 6.76,
+      "lift": 3.5503,
+      "draws_ge_hits": 0
+     },
+     "recall_market": 0.00113
+    },
+    {
+     "setting": "window wider +30..+545 d",
+     "title_min": 0.3,
+     "window": [
+      30,
+      545
+     ],
+     "signals": "common set: signals eligible under all three windows",
+     "n": 104,
+     "hits": 43,
+     "flags_per_year": 208.7,
+     "precision": 0.4135,
+     "precision_beyond_chance": 0.1021,
+     "fp_share": 0.5865,
+     "reachable": 45,
+     "recall_rule": 0.9556,
+     "calls_caught": 43,
+     "control_mean": 32.38,
+     "control_max": 40,
+     "lift": 1.328,
+     "draws_ge_hits": 0,
+     "draws": 200,
+     "median_lead_days": 137,
+     "train 2023-24": {
+      "n": 291,
+      "hits": 106,
+      "control_mean": 65.36,
+      "lift": 1.6218,
+      "draws_ge_hits": 0
+     },
+     "test 2025-26": {
+      "n": 104,
+      "hits": 43,
+      "control_mean": 32.38,
+      "lift": 1.328,
+      "draws_ge_hits": 0
+     },
+     "recall_market": 0.00203
+    }
+   ]
+  },
+  {
+   "rule_id": "search-pin-in-consulting-and-social",
+   "published": {
+    "title_min": 0.3,
+    "window": [
+     60,
+     365
+    ]
+   },
+   "rows": [
+    {
+     "setting": "published",
+     "title_min": 0.3,
+     "window": [
+      60,
+      365
+     ],
+     "signals": "published population",
+     "n": 79,
+     "hits": 22,
+     "flags_per_year": 91.0,
+     "precision": 0.2785,
+     "precision_beyond_chance": 0.1457,
+     "fp_share": 0.7215,
+     "reachable": 28,
+     "recall_rule": 0.7857,
+     "calls_caught": 22,
+     "control_mean": 10.49,
+     "control_max": 20,
+     "lift": 2.0972,
+     "draws_ge_hits": 0,
+     "draws": 1000,
+     "median_lead_days": 102.0,
+     "train 2023-24": {
+      "n": 114,
+      "hits": 38,
+      "control_mean": 16.69,
+      "lift": 2.2768,
+      "draws_ge_hits": 0
+     },
+     "test 2025-26": {
+      "n": 79,
+      "hits": 22,
+      "control_mean": 10.28,
+      "lift": 2.1401,
+      "draws_ge_hits": 0
+     },
+     "recall_market": 0.00104
+    },
+    {
+     "setting": "published, common signals",
+     "title_min": 0.3,
+     "window": [
+      60,
+      365
+     ],
+     "signals": "common set: signals eligible under all three windows",
+     "n": 40,
+     "hits": 9,
+     "flags_per_year": 80.3,
+     "precision": 0.225,
+     "precision_beyond_chance": 0.108,
+     "fp_share": 0.775,
+     "reachable": 12,
+     "recall_rule": 0.75,
+     "calls_caught": 9,
+     "control_mean": 4.68,
+     "control_max": 9,
+     "lift": 1.9231,
+     "draws_ge_hits": 2,
+     "draws": 200,
+     "median_lead_days": 103,
+     "train 2023-24": {
+      "n": 110,
+      "hits": 38,
+      "control_mean": 16.69,
+      "lift": 2.2768,
+      "draws_ge_hits": 0
+     },
+     "test 2025-26": {
+      "n": 40,
+      "hits": 9,
+      "control_mean": 4.68,
+      "lift": 1.9231,
+      "draws_ge_hits": 2
+     },
+     "recall_market": 0.00043
+    },
+    {
+     "setting": "title >= 0.5",
+     "title_min": 0.5,
+     "window": [
+      60,
+      365
+     ],
+     "signals": "common set: signals eligible under all three windows",
+     "n": 40,
+     "hits": 8,
+     "flags_per_year": 80.3,
+     "precision": 0.2,
+     "precision_beyond_chance": 0.0945,
+     "fp_share": 0.8,
+     "reachable": 12,
+     "recall_rule": 0.6667,
+     "calls_caught": 8,
+     "control_mean": 4.22,
+     "control_max": 8,
+     "lift": 1.8957,
+     "draws_ge_hits": 4,
+     "draws": 200,
+     "median_lead_days": 107.5,
+     "train 2023-24": {
+      "n": 110,
+      "hits": 34,
+      "control_mean": 14.88,
+      "lift": 2.2849,
+      "draws_ge_hits": 0
+     },
+     "test 2025-26": {
+      "n": 40,
+      "hits": 8,
+      "control_mean": 4.22,
+      "lift": 1.8957,
+      "draws_ge_hits": 4
+     },
+     "recall_market": 0.00038
+    },
+    {
+     "setting": "title >= 0.8",
+     "title_min": 0.8,
+     "window": [
+      60,
+      365
+     ],
+     "signals": "common set: signals eligible under all three windows",
+     "n": 40,
+     "hits": 5,
+     "flags_per_year": 80.3,
+     "precision": 0.125,
+     "precision_beyond_chance": 0.0762,
+     "fp_share": 0.875,
+     "reachable": 12,
+     "recall_rule": 0.4167,
+     "calls_caught": 5,
+     "control_mean": 1.95,
+     "control_max": 5,
+     "lift": 2.5641,
+     "draws_ge_hits": 2,
+     "draws": 200,
+     "median_lead_days": 147,
+     "train 2023-24": {
+      "n": 110,
+      "hits": 23,
+      "control_mean": 10.06,
+      "lift": 2.2863,
+      "draws_ge_hits": 0
+     },
+     "test 2025-26": {
+      "n": 40,
+      "hits": 5,
+      "control_mean": 1.95,
+      "lift": 2.5641,
+      "draws_ge_hits": 2
+     },
+     "recall_market": 0.00024
+    },
+    {
+     "setting": "window narrower +60..+180 d",
+     "title_min": 0.3,
+     "window": [
+      60,
+      180
+     ],
+     "signals": "common set: signals eligible under all three windows",
+     "n": 40,
+     "hits": 7,
+     "flags_per_year": 80.3,
+     "precision": 0.175,
+     "precision_beyond_chance": 0.127,
+     "fp_share": 0.825,
+     "reachable": 12,
+     "recall_rule": 0.5833,
+     "calls_caught": 7,
+     "control_mean": 1.92,
+     "control_max": 5,
+     "lift": 3.6458,
+     "draws_ge_hits": 0,
+     "draws": 200,
+     "median_lead_days": 101,
+     "train 2023-24": {
+      "n": 110,
+      "hits": 29,
+      "control_mean": 7.03,
+      "lift": 4.1252,
+      "draws_ge_hits": 0
+     },
+     "test 2025-26": {
+      "n": 40,
+      "hits": 7,
+      "control_mean": 1.92,
+      "lift": 3.6458,
+      "draws_ge_hits": 0
+     },
+     "recall_market": 0.00033
+    },
+    {
+     "setting": "window wider +30..+545 d",
+     "title_min": 0.3,
+     "window": [
+      30,
+      545
+     ],
+     "signals": "common set: signals eligible under all three windows",
+     "n": 40,
+     "hits": 12,
+     "flags_per_year": 80.3,
+     "precision": 0.3,
+     "precision_beyond_chance": 0.0697,
+     "fp_share": 0.7,
+     "reachable": 12,
+     "recall_rule": 1.0,
+     "calls_caught": 12,
+     "control_mean": 9.21,
+     "control_max": 12,
+     "lift": 1.3029,
+     "draws_ge_hits": 6,
+     "draws": 200,
+     "median_lead_days": 94.0,
+     "train 2023-24": {
+      "n": 110,
+      "hits": 49,
+      "control_mean": 26.27,
+      "lift": 1.8652,
+      "draws_ge_hits": 0
+     },
+     "test 2025-26": {
+      "n": 40,
+      "hits": 12,
+      "control_mean": 9.21,
+      "lift": 1.3029,
+      "draws_ge_hits": 6
+     },
+     "recall_market": 0.00057
+    }
+   ]
+  },
+  {
+   "rule_id": "retender-1m",
+   "published": {
+    "title_min": 0.5,
+    "window": [
+     -270,
+     90
+    ]
+   },
+   "rows": [
+    {
+     "setting": "published",
+     "title_min": 0.5,
+     "window": [
+      -270,
+      90
+     ],
+     "signals": "published population",
+     "n": 104,
+     "hits": 18,
+     "flags_per_year": 54.6,
+     "precision": 0.1731,
+     "precision_beyond_chance": 0.01,
+     "fp_share": 0.8269,
+     "reachable": 36,
+     "recall_rule": 0.5,
+     "calls_caught": 17,
+     "control_mean": 16.96,
+     "control_max": 22,
+     "lift": 1.0613,
+     "draws_ge_hits": 388,
+     "draws": 1000,
+     "median_lead_days": 460.0,
+     "train 2023-24": {
+      "n": 85,
+      "hits": 15,
+      "control_mean": 14.07,
+      "lift": 1.0661,
+      "draws_ge_hits": 74
+     },
+     "test 2025-26": {
+      "n": 19,
+      "hits": 3,
+      "control_mean": 2.67,
+      "lift": 1.1236,
+      "draws_ge_hits": 130
+     },
+     "recall_market": 0.0008
+    },
+    {
+     "setting": "published, common signals",
+     "title_min": 0.5,
+     "window": [
+      -270,
+      90
+     ],
+     "signals": "common set: signals eligible under all three windows",
+     "n": 61,
+     "hits": 6,
+     "flags_per_year": 44.7,
+     "precision": 0.0984,
+     "precision_beyond_chance": -0.01,
+     "fp_share": 0.9016,
+     "reachable": 18,
+     "recall_rule": 0.3333,
+     "calls_caught": 6,
+     "control_mean": 6.61,
+     "control_max": 10,
+     "lift": 0.9077,
+     "draws_ge_hits": 166,
+     "draws": 200,
+     "median_lead_days": 475.5,
+     "train 2023-24": {
+      "n": 59,
+      "hits": 6,
+      "control_mean": 6.61,
+      "lift": 0.9077,
+      "draws_ge_hits": 166
+     },
+     "test 2025-26": {
+      "n": 2,
+      "hits": 0,
+      "control_mean": 0,
+      "lift": null,
+      "draws_ge_hits": 200
+     },
+     "recall_market": 0.00028
+    },
+    {
+     "setting": "title >= 0.3",
+     "title_min": 0.3,
+     "window": [
+      -270,
+      90
+     ],
+     "signals": "common set: signals eligible under all three windows",
+     "n": 61,
+     "hits": 17,
+     "flags_per_year": 44.7,
+     "precision": 0.2787,
+     "precision_beyond_chance": 0.0067,
+     "fp_share": 0.7213,
+     "reachable": 18,
+     "recall_rule": 0.9444,
+     "calls_caught": 14,
+     "control_mean": 16.59,
+     "control_max": 19,
+     "lift": 1.0247,
+     "draws_ge_hits": 109,
+     "draws": 200,
+     "median_lead_days": 533,
+     "train 2023-24": {
+      "n": 59,
+      "hits": 17,
+      "control_mean": 16.59,
+      "lift": 1.0247,
+      "draws_ge_hits": 109
+     },
+     "test 2025-26": {
+      "n": 2,
+      "hits": 0,
+      "control_mean": 0,
+      "lift": null,
+      "draws_ge_hits": 200
+     },
+     "recall_market": 0.00066
+    },
+    {
+     "setting": "title >= 0.8",
+     "title_min": 0.8,
+     "window": [
+      -270,
+      90
+     ],
+     "signals": "common set: signals eligible under all three windows",
+     "n": 61,
+     "hits": 1,
+     "flags_per_year": 44.7,
+     "precision": 0.0164,
+     "precision_beyond_chance": -0.0036,
+     "fp_share": 0.9836,
+     "reachable": 18,
+     "recall_rule": 0.0556,
+     "calls_caught": 1,
+     "control_mean": 1.22,
+     "control_max": 3,
+     "lift": 0.8197,
+     "draws_ge_hits": 166,
+     "draws": 200,
+     "median_lead_days": 576,
+     "train 2023-24": {
+      "n": 59,
+      "hits": 1,
+      "control_mean": 1.22,
+      "lift": 0.8197,
+      "draws_ge_hits": 166
+     },
+     "test 2025-26": {
+      "n": 2,
+      "hits": 0,
+      "control_mean": 0,
+      "lift": null,
+      "draws_ge_hits": 200
+     },
+     "recall_market": 5e-05
+    },
+    {
+     "setting": "window narrower -180..+60 d",
+     "title_min": 0.5,
+     "window": [
+      -180,
+      60
+     ],
+     "signals": "common set: signals eligible under all three windows",
+     "n": 61,
+     "hits": 6,
+     "flags_per_year": 44.7,
+     "precision": 0.0984,
+     "precision_beyond_chance": 0.0203,
+     "fp_share": 0.9016,
+     "reachable": 18,
+     "recall_rule": 0.3333,
+     "calls_caught": 6,
+     "control_mean": 4.76,
+     "control_max": 8,
+     "lift": 1.2605,
+     "draws_ge_hits": 56,
+     "draws": 200,
+     "median_lead_days": 475.5,
+     "train 2023-24": {
+      "n": 59,
+      "hits": 6,
+      "control_mean": 4.76,
+      "lift": 1.2605,
+      "draws_ge_hits": 56
+     },
+     "test 2025-26": {
+      "n": 2,
+      "hits": 0,
+      "control_mean": 0,
+      "lift": null,
+      "draws_ge_hits": 200
+     },
+     "recall_market": 0.00028
+    },
+    {
+     "setting": "window wider -365..+180 d",
+     "title_min": 0.5,
+     "window": [
+      -365,
+      180
+     ],
+     "signals": "common set: signals eligible under all three windows",
+     "n": 61,
+     "hits": 9,
+     "flags_per_year": 44.7,
+     "precision": 0.1475,
+     "precision_beyond_chance": 0.0103,
+     "fp_share": 0.8525,
+     "reachable": 20,
+     "recall_rule": 0.45,
+     "calls_caught": 9,
+     "control_mean": 8.37,
+     "control_max": 10,
+     "lift": 1.0753,
+     "draws_ge_hits": 95,
+     "draws": 200,
+     "median_lead_days": 460,
+     "train 2023-24": {
+      "n": 59,
+      "hits": 9,
+      "control_mean": 8.37,
+      "lift": 1.0753,
+      "draws_ge_hits": 95
+     },
+     "test 2025-26": {
+      "n": 2,
+      "hits": 0,
+      "control_mean": 0,
+      "lift": null,
+      "draws_ge_hits": 200
+     },
+     "recall_market": 0.00043
+    }
+   ]
+  }
+ ],
+ "tier": {
+  "Proven only": {
+   "rules": [
+    "miner-rerun",
+    "pin-to-cn",
+    "rerun-failed",
+    "search-pin-in-consulting-and-social",
+    "search-pin-in-it-and-software-same-field"
+   ],
+   "flags_per_year": 2129.1,
+   "n": 4900,
+   "hits": 1896,
+   "precision": 0.3869,
+   "control_mean": 648.39,
+   "lift": 2.9242,
+   "draws_ge_hits": 0,
+   "draws": 1000,
+   "calls_caught": 1740,
+   "recall_market": 0.08227
+  },
+  "Proven + Watch": {
+   "rules": [
+    "miner-rerun",
+    "pin-to-cn",
+    "rerun-failed",
+    "retender-1m",
+    "retender-title",
+    "search-pin-in-consulting-and-social",
+    "search-pin-in-it-and-software-same-field"
+   ],
+   "flags_per_year": 2344.2,
+   "n": 5331,
+   "hits": 1957,
+   "precision": 0.3671,
+   "control_mean": 708.54,
+   "lift": 2.762,
+   "draws_ge_hits": 0,
+   "draws": 1000,
+   "calls_caught": 1780,
+   "recall_market": 0.08416
+  }
+ },
+ "inhouse_law_transition": "Not in the random-draw grid: its control is the same (buyer, service) pairs in the same calendar window of 3 past seasons plus difference-in-differences against non-register buyers (evidence/inhouse-2026-11-28/backtest_register.json). Knobs, in words: for fewer false positives keep only register pairs whose planned replacement is 'Kilpailutus' with a target date <= 2027 (the published 'planned_tender_by_2027' population) and narrow the class -> CPV mapping; for fewer false negatives take all register pairs, widen the CPV mapping to the 2-digit division, and count Hilma (national) calls and market consultations as well as TED."
+}

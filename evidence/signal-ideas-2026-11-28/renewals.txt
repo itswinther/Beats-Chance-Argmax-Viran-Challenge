@@ -1,0 +1,21 @@
+command .venv/Scripts/python.exe -I scripts/test_signal.py renewals
+signal idea: renewals  (Contract with renewal options ends: re-tender)
+question: Viran (Discord 1): contract end dates are tracked, and the max allowed renewals, 'but I don't know about the extent of how beneficial this could be'. Does a stated contract end predict the re-tender when the contract HAS renewal options, with the window stretched later to allow for renewals?
+rule: IF a TED award notice of a Finnish buyer B has winner chosen in every lot; with renewal options; stated contract end 6..48 months after the notice THEN expect a call for tenders from B (same Y-tunnus) with a similar title (title-stem Jaccard >= 0.5) WITHIN 270 days before .. 365 days after the stated contract end
+notices that fire the IF part (all years, before eligibility): 1227
+  train 2023-24          n=   32  hits    6 (18.8 %)  chance mean 5.29 (max 6 in 1000 draws)  lift 1.13  draws >= hits 413/1000  median lead 555.5 d
+  held-out 2025-26       n=    1  hits    0 (0.0 %)  chance mean 0 (max 0 in 1000 draws)  lift -  draws >= hits 1000/1000  median lead None d
+median lead (signal notice -> call, all hits): 555.5 d over 6 hits
+dated example hits (signal public on X -> call published on Y):
+  2023-11-07 675849-2023 -> 2025-09-19 613660-2025 (682 d, title sim 1.00) | Tervolan kunta
+      signal: Kunnan jääkenttien talvikunnossapito  https://ted.europa.eu/en/notice/-/detail/675849-2023
+      call:   Kunnan jääkenttien talvikunnossapito  https://ted.europa.eu/en/notice/-/detail/613660-2025
+  2024-07-03 396391-2024 -> 2026-05-04 300306-2026 (670 d, title sim 1.00) | Tuomi Logistiikka Oy
+      signal: Rakenneteräkset  https://ted.europa.eu/en/notice/-/detail/396391-2024
+      call:   Rakennushankkeiden rakennesuunnittelu  https://ted.europa.eu/en/notice/-/detail/300306-2026
+  2024-02-15 97173-2024 -> 2025-10-31 721084-2025 (624 d, title sim 1.00) | Tuomi Logistiikka Oy
+      signal: Leasingautot  https://ted.europa.eu/en/notice/-/detail/97173-2024
+      call:   Leasingautot  https://ted.europa.eu/en/notice/-/detail/721084-2025
+note: TED gives only whether renewals are allowed and their maximum (BT-58), not whether they were used. The rule language anchors on the stated end; a window up to 365 d after the end allows one 1-year renewal. Compare evidence/backtest-retender-variants-2026-11-28 (R3: end + 12 months x max renewals).
+VERDICT: too few cases (n < 30): 1 held-out signals, nothing can be claimed either way (the train half, n=32, is no better than chance: 6 hits vs 5.29 by chance, 413/1000)
+(control: same signals, random date in the eligible range, 1000 seeded draws; title matcher finds about 2 of 3 true re-tenders, for rule and control alike; ran in 20 s)

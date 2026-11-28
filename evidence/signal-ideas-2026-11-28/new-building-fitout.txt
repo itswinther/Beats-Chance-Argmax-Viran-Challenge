@@ -1,0 +1,21 @@
+command .venv/Scripts/python.exe -I scripts/test_signal.py new-building-fitout
+signal idea: new-building-fitout  (Public building construction call -> fit-out call)
+question: From the reason miner's cluster 'new_building' (73 of 861 mined tenders, evidence/reasons-clusters.txt: 'the school renovation is finished in autumn 2026'): when a buyer calls for tenders to build or renovate a school, health or sports building, does a fit-out call (furniture, kitchen, AV/IT, medical equipment) from the same buyer follow within a year?
+rule: IF a TED call for tenders of a Finnish buyer B has CPV starting 45212/45214/45215/45216 THEN expect a call for tenders from B (same Y-tunnus) with main CPV starting 391/3931/322/323/302/331 WITHIN 60 days after .. 365 days after the notice
+notices that fire the IF part (all years, before eligibility): 140
+  train 2023-24          n=   56  hits   23 (41.1 %)  chance mean 27.98 (max 34 in 1000 draws)  lift 0.82  draws >= hits 1000/1000  median lead 92 d
+  held-out 2025-26       n=   21  hits    9 (42.9 %)  chance mean 12.45 (max 16 in 1000 draws)  lift 0.72  draws >= hits 1000/1000  median lead 107 d
+median lead (signal notice -> call, all hits): 103.5 d over 32 hits
+dated example hits (signal public on X -> call published on Y):
+  2025-11-11 746558-2025 -> 2026-05-21 347777-2026 (191 d, title sim 0.00) | Vantaan ja Keravan hyvinvointialue
+      signal: Osallistumispyyntö: Tikkurilan terveys- ja perhekeskuksen hankinta vuo  https://ted.europa.eu/en/notice/-/detail/746558-2025
+      call:   Kuntoutuksen pienapuvälineet ja tarvikkeet sekä kuntoutuksen laitteet   https://ted.europa.eu/en/notice/-/detail/347777-2026
+  2025-01-28 57614-2025 -> 2025-06-30 418760-2025 (153 d, title sim 0.00) | Espoon kaupunki
+      signal: Kulttuurihistoriallisesti arvokkaiden rakennusten ja museoiden korjaus  https://ted.europa.eu/en/notice/-/detail/57614-2025
+      call:   Luonnontieteiden opetusvälineiden hankinta Vantaan ja Kauniaisten kaup  https://ted.europa.eu/en/notice/-/detail/418760-2025
+  2025-01-13 21178-2025 -> 2025-06-11 373110-2025 (149 d, title sim 0.00) | Helsingin kaupunki, kaupunkiympäristön t
+      signal: Malmin kampus, laajennus ja perusparannus, projektinjohtourakka  https://ted.europa.eu/en/notice/-/detail/21178-2025
+      call:   Kuntoutusrobotti  https://ted.europa.eu/en/notice/-/detail/373110-2025
+note: The rule language caps windows at 365 d so the held-out half stays observable; the hand-built fit-out rule (fitout-new-building, candidate) uses 6-30 months on 2021-24 data.
+VERDICT: too few cases (n < 30): 21 held-out signals, nothing can be claimed either way (the train half, n=56, is no better than chance: 23 hits vs 27.98 by chance, 1000/1000)
+(control: same signals, random date in the eligible range, 1000 seeded draws; title matcher finds about 2 of 3 true re-tenders, for rule and control alike; ran in 34 s)

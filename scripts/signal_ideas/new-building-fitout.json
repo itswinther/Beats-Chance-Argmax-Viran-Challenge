@@ -1,0 +1,11 @@
+{
+ "question": "From the reason miner's cluster 'new_building' (73 of 861 mined tenders, evidence/reasons-clusters.txt: 'the school renovation is finished in autumn 2026'): when a buyer calls for tenders to build or renovate a school, health or sports building, does a fit-out call (furniture, kitchen, AV/IT, medical equipment) from the same buyer follow within a year?",
+ "note": "The rule language caps windows at 365 d so the held-out half stays observable; the hand-built fit-out rule (fitout-new-building, candidate) uses 6-30 months on 2021-24 data.",
+ "rule": {
+  "name": "Public building construction call -> fit-out call",
+  "signal": {"kind": "cn", "cpv_prefix": ["45212", "45214", "45215", "45216"]},
+  "anchor": "publication",
+  "window": [60, 365],
+  "target": {"cpv_prefix": ["391", "3931", "322", "323", "302", "331"]}
+ }
+}

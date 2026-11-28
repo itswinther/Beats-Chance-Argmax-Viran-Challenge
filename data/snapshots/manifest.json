@@ -61,9 +61,15 @@
    "gz": "data__ted__probe__pin_2023_2026.json.gz"
   },
   {
+   "path": "evidence/backtest-cycle-2026-11-28/input_cn_2018_2023.json",
+   "sha256": "f54ee514a6beefce21416573682efc8b6f997d971e13d10e10c82cbdcf9168a0",
+   "bytes": 8699093,
+   "gz": "evidence__backtest-cycle-2026-11-28__input_cn_2018_2023.json.gz"
+  },
+  {
    "path": "evidence/backtest-rerun-2026-11-28/cases.json",
-   "sha256": "f2b0a5e9cc55fa21fe1c1ef197e689917dab5bf74f6e19e47390d2e5d9ab3479",
-   "bytes": 1132534,
+   "sha256": "c673b6e10c32f96e7336b3c0f34226fa5b74ddcc5f601a37cf73177ccfe66e8a",
+   "bytes": 1100267,
    "gz": "evidence__backtest-rerun-2026-11-28__cases.json.gz"
   },
   {

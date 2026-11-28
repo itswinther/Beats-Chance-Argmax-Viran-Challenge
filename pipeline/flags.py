@@ -65,6 +65,7 @@ STEPS_BY_KIND = {
     "register": [INHOUSE, ALERT, PINW, RFI, REFS, BID],    # State Treasury in-house register row
     "transition": [ALERT, PINW, RFI, REFS, BID],           # transition direct award after in-house ended
     "construction": [ALERT, PINW, RFI, REFS, BID],         # public building construction call (fit-out)
+    "cycle": [ALERT, PINW, RFI, REFS, BID],                # the buyer's latest call of a regular cycle
 }
 EVID = {  # rule -> (evidence cases file, filter on its rows) for the timing medians
     "retender-1m": ("evidence/backtest-retender-variants-2026-11-28/cases.json", {"variant": "R6/>=1M-noround/all 2023-25"}),
@@ -164,6 +165,16 @@ def next_due(f: dict, today: dt.date):
     return next((p["due"] for p in sorted(f["playbook"], key=lambda p: p["due"]) if p["due"] >= today.isoformat()), None)
 
 
+def step_state(f: dict, today: dt.date) -> dict:
+    """Finding 7: every step keeps its own computed date. A step whose date is before today is 'passed' (never moved
+    to today); next_step = the first step, in playbook order, still ahead (due today or later)."""
+    t = today.isoformat()
+    passed = [i for i, p in enumerate(f["playbook"]) if p["due"] < t]
+    nxt = next((i for i, p in enumerate(f["playbook"]) if p["due"] >= t), None)
+    return {"n_passed_steps": len(passed), "next_step_index": nxt,
+            "next_step": f["playbook"][nxt] if nxt is not None else None}
+
+
 def fmt_d(x: dt.date) -> str:
     return f"{x.day}.{x.month}.{x.year}"
 
@@ -219,18 +230,20 @@ def build(today: dt.date, derived: Path = DERIVED):
         return out[:5]
 
     def add(rule_id, pubno, buyers, buyer_name, title, sig, basis, s, e, lo, hi, value, st, buyer_id=None,
-            kind="award", exp="", cpvs=()):
+            kind="award", exp="", cpvs=(), force_tier=None, keep_past_expected=False):
         if rule_id not in rules:
             counts[f"{rule_id}: rule not in rules.json"] += 1
             return
-        tier = tier_of(rules[rule_id])
+        tier = force_tier or tier_of(rules[rule_id])
         if tier is None:
             counts[f"{rule_id}: no backtest and no cases, not flagged"] += 1
             return
-        if e < today:
+        if e < today and not (keep_past_expected and hi >= today):
             counts[f"{rule_id}: expected date already passed"] += 1
             return
-        if tier == "watch":
+        if e < today:
+            counts[f"{rule_id}: expected date passed, window still open (kept)"] += 1
+        if tier == "watch" and not force_tier:
             exp = "Window only, no proven timing (the rule does not beat chance on when). " + exp
         fid = f"{rule_id}:{pubno}"
         if buyer_id is None and buyers:
@@ -363,6 +376,9 @@ def build(today: dt.date, derived: Path = DERIVED):
     # ---- fit-out after a public building construction call ----
     fitout_flags(today, rules, live, add, counts, timing_used, url, stems)
 
+    # ---- cycle: the next call of a regular cycle (history lane; WATCH tier only, owner decision Sat ~21:00) ----
+    cycle_flags(today, rules, add, counts, timing_used, stems)
+
     # ---- miner-rerun: cancellation / discontinuation notices in Viran's set ----
     cancellation_flags(today, rules, add, counts, timing_used, url, stems, jacc, core_title)
 
@@ -377,7 +393,8 @@ def build(today: dt.date, derived: Path = DERIVED):
         for f in fs[1:]:
             counts[f"dedupe: {f.rule_id} flag dropped, same notice as {fs[0].rule_id}"] += 1
     out = [dataclasses.asdict(f) for f in kept]
-    out.sort(key=lambda f: (next_due(f, today) or "9999", f["expected_date"], f["flag_id"]))
+    # Default order (finding 7): by expected date, not by the next step's due date (57 flags shared one due date).
+    out.sort(key=lambda f: (f["expected_date"], f["flag_id"]))
     write_segments(out, flag_cpvs, cases, load)
     return out, counts, timing_used
 
@@ -478,6 +495,38 @@ def write_segments(flags, flag_cpvs, cases, load):
     (DERIVED / "segments.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
+CYCLE_FORWARD = "evidence/backtest-cycle-2026-11-28/forward.json"
+CYCLE_BASIS = "regular cycle, rule missed the strict held-out test by one hit (1.92×)"  # MAIN, Sat ~21:00
+
+
+def cycle_flags(today, rules, add, counts, timing_used, stems):
+    """Open regular cycles from the history lane's flag-ready list (scripts/backtest/cycle.py forward.json): always
+    WATCH tier (never in the headline), whatever the rule's backtest says."""
+    fp = ROOT / CYCLE_FORWARD
+    if not fp.exists():
+        counts["cycle: forward.json missing"] += 1
+        return
+    d = json.loads(fp.read_text(encoding="utf-8"))
+    rid = d.get("rule_id") or "cycle-recurring"
+    timing_used[f"{rid}: open cycles in forward.json"] = len(d.get("flags", []))
+    for f in d.get("flags", []):
+        if "signal" not in f:  # older list without the flag-ready fields
+            counts["cycle: row without a signal (old forward.json format)"] += 1
+            continue
+        counts["cycle: open cycles"] += 1
+        sg = f["signal"]
+        sig = Signal(date=sg["date"], source_type=sg["source_type"], source_url=sg["source_url"], title=sg["title"],
+                     quote=sg.get("quote"), quote_verified=sg.get("quote_verified"))
+        s = dt.date.fromisoformat(sg["date"])
+        e, lo, hi = (dt.date.fromisoformat(f[k]) for k in ("expected_date", "window_start", "window_end"))
+        ids = f.get("buyer_ids") or ([f["buyer_id"]] if isinstance(f.get("buyer_id"), str) else f.get("buyer_id") or [])
+        exp = f"{CYCLE_BASIS[0].upper()}{CYCLE_BASIS[1:]}: {f.get('expected_basis', '')} ({CYCLE_FORWARD})."
+        pubno = f["flag_id"].split(":", 1)[1]
+        add(rid, pubno, frozenset(ids), [f.get("buyer") or ""], f["what"], sig, f["basis"].rstrip(".") + ".", s, e,
+            lo, hi, None, stems(f["what"] or ""), buyer_id=(ids[0] if ids else None), kind="cycle", exp=exp,
+            force_tier="watch", keep_past_expected=True)  # MAIN Sat ~20:55: filter on window_end
+
+
 def cancellation_flags(today, rules, add, counts, timing_used, url, stems, jacc, core_title):
     """miner-rerun: a Finnish cancellation notice (or a 'Keskeytysilmoitus' / 'Keskeytetty' title) in Viran's set;
     one per tender, the earliest; expect a call from the same buyer with a similar title within +1..+183 d. Same
@@ -543,6 +592,127 @@ def cancellation_flags(today, rules, add, counts, timing_used, url, stems, jacc,
             kind="cancellation", exp=exp, cpvs=list(cpv or []))
 REGISTER_URL = "https://www.tutkihallintoa.fi/julkiset-hankinnat/poikkeuksellisesti-jatkettavat-sidosyksikkosopimukset/"
 LAW_END = dt.date(2027, 6, 30)
+REFORM = dt.date(2026, 6, 18)  # the in-house reform in force (scripts/inhouse/backtest_register.py REFORM)
+REG_META = {}  # register flag_id -> the register row's fields (CRM demo pick, finding 6)
+ICT_CLASSES = ("ICT-palvelut (CPV 48, 72)", "ICT-tjänster (CPV 48, 72)")
+ORG_SUFFIX = ("kunta", "kaupunki", "kuntayhtymä", "kommun", "stad")
+
+
+_TED = {}
+
+
+def ted(name: str) -> list:
+    """A TED snapshot file, read once per run."""
+    if name not in _TED:
+        from engine import load
+        _TED[name] = load(name)
+    return _TED[name]
+
+
+def _norm_name(s: str) -> list[str]:
+    import re
+    return re.sub(r"[^\wåäö\- ]", " ", (s or "").lower()).split()
+
+
+def buyer_index():
+    """Buyer name (normalised) -> Counter of Y-tunnus over the TED snapshots and Viran's notices: the register has no
+    Y-tunnus, so register flags take it from the buyer's own notices."""
+    import duckdb
+    m = collections.defaultdict(collections.Counter)
+    for name in ("can_2023_2025", "can_2026", "cn_2021_2022", "cn_2023_2026", "pin_2023_2026"):
+        for n in ted(name):
+            names, ids = n.get("buyer-name") or [], n.get("buyer-identifier") or []
+            for nm, i in zip(names if isinstance(names, list) else [names], ids):
+                if nm and i:
+                    m[" ".join(_norm_name(nm))][i] += 1
+    for nm, i, k in duckdb.connect().execute(
+            "select buyer_name, buyer_id, count(*) from read_parquet(?) where country = ? and buyer_id is not null "
+            "group by 1, 2", [(ROOT / "data/viran/notices.parquet").as_posix(), "FI"]).fetchall():
+        if nm:
+            m[" ".join(_norm_name(nm))][i] += k
+    return m
+
+
+def register_buyer_id(name: str, idx) -> tuple[str | None, str]:
+    """(Y-tunnus, how) for a register buyer name. One word (a municipality: 'Kangasniemi') matches a notice name whose
+    first word is a genitive form of it followed by kunta / kaupunki / kuntayhtymä ('Kangasniemen kunta'), the same
+    forms as scripts/inhouse/backtest_register.py name_keys; longer names match the normalised name exactly (company
+    suffix dropped). Kept only when one Y-tunnus holds >= 80 % of the matched notices."""
+    import re
+    w = _norm_name(name)
+    if not w:
+        return None, "no name"
+    c = collections.Counter()
+    if len(w) == 1:
+        b = w[0]
+        forms = {b, b + "n"} | ({b[:-1] + "en"} if b.endswith("i") else set()) | (
+            {b + "en"} if b.endswith("e") else set()) | ({b[:-3] + "sen", b[:-3] + "sten"} if b.endswith("nen") else set())
+        hit = [k for k in idx if k.split()[0] in forms and (len(k.split()) == 1 or k.split()[1] in ORG_SUFFIX)]
+    else:
+        full = re.sub(r"\s+(oy|oyj|ab|oy ab|ky|rf)$", "", " ".join(w))
+        hit = [k for k in idx if re.sub(r"\s+(oy|oyj|ab|oy ab|ky|rf)$", "", k) == full]
+    for k in hit:
+        c.update(idx[k])
+    if not c:
+        return None, "no notice with this buyer name"
+    bid, k = c.most_common(1)[0]
+    if k < 0.8 * sum(c.values()):
+        return None, f"ambiguous: {dict(c.most_common(3))}"
+    return bid, f"from {k} notices named {', '.join(sorted(hit)[:3])}"
+
+
+def buyer_service_notices(bid: str, prefixes: tuple, since: dt.date, today: dt.date) -> list[str]:
+    """TED calls / PINs and Hilma calls / PINs (Viran's set) of this Y-tunnus with a CPV starting with `prefixes`,
+    published in [since, today]."""
+    from engine import d
+    import duckdb
+    out = []
+    for name in ("cn_2023_2026", "pin_2023_2026"):
+        for n in ted(name):
+            if bid in (n.get("buyer-identifier") or []) and since <= d(n["publication-date"]) <= today and any(
+                    str(c).startswith(prefixes) for c in n.get("classification-cpv") or []):
+                out.append(f"ted:{n['publication-number']}")
+    for ref, cpv in duckdb.connect().execute(
+            "select notice_ref, cpv_codes from read_parquet(?) where country = ? and buyer_id = ? and "
+            "notice_type in ('competition', 'prior_info') and published_at::date between ? and ?",
+            [(ROOT / "data/viran/notices.parquet").as_posix(), "FI", bid, since, today]).fetchall():
+        if any(str(c).startswith(prefixes) for c in cpv or []):
+            out.append(ref)
+    return sorted(set(out))
+
+
+def crm_candidates(flags: list[dict], today: dt.date) -> dict:
+    """Finding 6 (owner approved): the CRM demo flag. Among proven in-house-law-transition register flags: an ICT-class
+    row, a known Y-tunnus, no TED / Hilma call or PIN of that buyer with CPV 48 / 72 since the reform, target date still
+    ahead. Ranked: target date 3-12 months ahead first, then the larger contract value, then the earlier target."""
+    rows = []
+    for f in flags:
+        m = REG_META.get(f["flag_id"])
+        if not m or f["tier"] != "proven" or f["rule_id"] != "inhouse-law-transition":
+            continue
+        if m["service_class"] not in ICT_CLASSES or not f.get("buyer_id"):
+            continue
+        e = dt.date.fromisoformat(f["expected_date"])
+        if e < today:
+            continue
+        seen = buyer_service_notices(f["buyer_id"], ("48", "72"), REFORM, today)
+        if seen:
+            continue
+        months = (e - today).days
+        rows.append({"flag_id": f["flag_id"], "buyer": f["buyer"], "buyer_id": f["buyer_id"],
+                     "buyer_id_from": m["buyer_id_from"], "service": f["what"],
+                     "inhouse_company": m["inhouse_provider"], "ownership_pct": m["ownership_pct"],
+                     "value_eur": f["value_eur"], "service_class": m["service_class"],
+                     "target_date": f["expected_date"], "register_filed": m["filed"],
+                     "extended_until": m["extended_until"], "days_to_target": months,
+                     "in_3_to_12_months": 90 <= months <= 365,
+                     "ted_hilma_ict_notices_since_reform": seen,
+                     "n_passed_steps": step_state(f, today)["n_passed_steps"]})
+    rows.sort(key=lambda r: (not r["in_3_to_12_months"], -(r["value_eur"] or 0), r["target_date"], r["flag_id"]))
+    return {"definition": " ".join(crm_candidates.__doc__.split()), "checked_notices":
+            "TED cn_2023_2026 + pin_2023_2026 snapshots and Viran notices.parquet (Hilma + TED), "
+            f"{REFORM.isoformat()}..{today.isoformat()}", "n_candidates": len(rows), "top": rows[:3],
+            "all": [r["flag_id"] for r in rows]}
 
 
 def inhouse_flags(today, rules, live, add, counts, timing_used, url, stems):
@@ -556,6 +726,7 @@ def inhouse_flags(today, rules, live, add, counts, timing_used, url, stems):
     # The public slim extract (committed), never the private raw TED text: local runs and a fresh clone match.
     ft = json.loads((ROOT / SLIM).read_text(encoding="utf-8"))["notices"]
     veat_cpv = {n["publication-number"]: n.get("classification-cpv") or [] for n in ft}
+    bidx = None
     for r in csv.DictReader(path.open(encoding="utf-8")):
         counts["inhouse register: rows planned tender, target by 2027"] += 1
         if r["ted_calls_since_2026-06-18"].strip():
@@ -572,9 +743,18 @@ def inhouse_flags(today, rules, live, add, counts, timing_used, url, stems):
                  f"{r['inhouse_provider']}, ownership {float(r['ownership_share'] or 0) * 100:.3f} %, with planned "
                  f"replacement 'Kilpailutus' (tender) by {fmt_d(e)}.")
         # PARALLAX-QUESTION: the register shows when a row was filed, not when it was first published; the dataset
-        # was refreshed 2026-11-23. The register has no Y-tunnus, so buyer_id is empty.
-        add(rid, f"reg-{key}", frozenset(), [r["buyer"]], r["contract"], sig, basis, s, e, s, e, v, set(), buyer_id="",
-            cpvs=CLASS_CPV.get(r["service_class"], ()),
+        # was refreshed 2026-11-23. The register has no Y-tunnus: buyer_id comes from the buyer's own TED / Viran
+        # notices by name (register_buyer_id), empty when no single Y-tunnus matches.
+        if bidx is None:
+            bidx = cached("buyer_index", buyer_index)
+        bid, how = register_buyer_id(r["buyer"], bidx)
+        counts["inhouse register: Y-tunnus found by buyer name" if bid else "inhouse register: no Y-tunnus"] += 1
+        fid = f"{rid}:reg-{key}"
+        REG_META[fid] = {"service_class": r["service_class"], "inhouse_provider": r["inhouse_provider"],
+                         "ownership_pct": round(float(r["ownership_share"] or 0) * 100, 4), "filed": r["filed"],
+                         "extended_until": r.get("extended_until"), "buyer_id_from": how}
+        add(rid, f"reg-{key}", frozenset([bid]) if bid else frozenset(), [r["buyer"]], r["contract"], sig, basis, s, e,
+            s, e, v, set(), buyer_id=bid or "", cpvs=CLASS_CPV.get(r["service_class"], ()),
             kind="register", exp=(f"The register's target date for the replacement ({fmt_d(e)}): the call must come "
                                   "before it."))
     # Transition notices (VEAT / award): the in-house deal has ended, the call is still to come.
@@ -714,6 +894,21 @@ def summary_counts(flags: list[dict], today: dt.date, only=None) -> dict:
     return dict(sorted(c.items()))
 
 
+def step_counts(flags: list[dict], today: dt.date) -> dict:
+    """Finding 7: per tier, flags with at least one passed step (computed date before today), flags with no step ahead,
+    flags whose next step falls today. Steps are never moved to today."""
+    out = {}
+    for t in ("proven", "watch"):
+        fs = [f for f in flags if f["tier"] == t]
+        st = [step_state(f, today) for f in fs]
+        out[t] = {"flags": len(fs), "with_passed_steps": sum(1 for s in st if s["n_passed_steps"]),
+                  "passed_steps": sum(s["n_passed_steps"] for s in st),
+                  "no_step_ahead": sum(1 for s in st if s["next_step"] is None),
+                  "next_step_due_today": sum(1 for s in st if s["next_step"] and s["next_step"]["due"] == today.isoformat())}
+    out["definition"] = " ".join(step_state.__doc__.split())
+    return out
+
+
 CODE = ["pipeline/flags.py", "pipeline/checks.py", "pipeline/contract.py", "scripts/backtest/engine.py",
         "scripts/backtest/title_retender.py", "scripts/backtest/retender_variants.py", "scripts/backtest/rerun.py",
         "scripts/backtest/fitout.py", "scripts/search/rulelang.py"]
@@ -726,7 +921,7 @@ INPUTS = ["data/derived/rules.json", "data/derived/cases.json", "data/ted/probe/
           "evidence/backtest-fitout-2026-11-28/cases.json", "evidence/rule-search-2026-11-28/final_test.json",
           "evidence/rule-search-2026-11-28/final_cases.json", "evidence/inhouse-2026-11-28/forward_list_2027.csv",
           "evidence/inhouse-2026-11-28/forward_veat_flags.csv", "evidence/inhouse-2026-11-28/ted_fulltext_slim.json",
-          "evidence/backtest-miner-discontinued-2026-11-28/cases.json"] + sorted({p for p, _ in EVID.values()})
+          "evidence/backtest-miner-discontinued-2026-11-28/cases.json", CYCLE_FORWARD] + sorted({p for p, _ in EVID.values()})
 
 
 def digest(paths: list[str], extra: str = "") -> str:
@@ -784,7 +979,10 @@ def main() -> int:
           "headline_rules": head,
           "headline_rule_definition": "beats_chance true (lift >= 1.5 and hits > control_max); MAIN, Sat ~13:35",
           "headline_before": summary_counts(flags, today),
-          "headline_after": summary_counts(flags, today, only=set(head))}
+          "headline_after": summary_counts(flags, today, only=set(head)),
+          "steps": step_counts(flags, today),
+          "default_order": "expected_date, then flag_id (finding 7: not the next step's due date)",
+          "crm_demo_candidates": crm_candidates(flags, today)}
     evp.write_text(json.dumps(ev, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({"all": ev["forward_flags"], "headline_after": ev["headline_after"]}, indent=1))
     return 0

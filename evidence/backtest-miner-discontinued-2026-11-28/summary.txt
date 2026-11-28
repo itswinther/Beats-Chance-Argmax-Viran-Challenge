@@ -1,11 +1,11 @@
-run_at 2026-11-28T13:22:22
+run_at 2026-11-28T17:34:22
 command .venv/Scripts/python.exe -I scripts/backtest/miner_discontinued.py
 
 signals: 60 Finnish cancellation / discontinuation notices in Viran's set, 60 tenders, 2019-11-11 .. 2026-11-20
-183d/TED + Viran   n= 36 hits  31 =  86.1%  control  11.07 [4-20]  lift 2.8004  draws>=hits 0/1000  median lead 28
-183d/TED only      n= 36 hits  26 =  72.2%  control  10.01 [3-17]  lift 2.5974  draws>=hits 0/1000  median lead 27.0
-60d/TED + Viran    n= 44 hits  26 =  59.1%  control   4.66 [0-12]  lift 5.5794  draws>=hits 0/1000  median lead 23.5
-60d/TED only       n= 44 hits  23 =  52.3%  control   4.32 [0-11]  lift 5.3241  draws>=hits 0/1000  median lead 23
+183d/TED + Viran   n= 36 hits  31 =  86.1%  control  10.35 [3-19]  lift 2.9952  draws>=hits 0/1000  median lead 28
+183d/TED only      n= 36 hits  26 =  72.2%  control   9.31 [3-17]  lift 2.7927  draws>=hits 0/1000  median lead 27.0
+60d/TED + Viran    n= 44 hits  26 =  59.1%  control   4.39 [0-12]  lift 5.9226  draws>=hits 0/1000  median lead 23.5
+60d/TED only       n= 44 hits  23 =  52.3%  control   4.08 [0-11]  lift 5.6373  draws>=hits 0/1000  median lead 23
 
   hit 2023-12-01 hilma:FI:2586_20231201 -> 2024-02-18 hilma:FI:5706_20240218 (79 d) | Red Hat -ohjelmistotuotteiden käyttöoikeudet  -> Red Hat -ohjelmistotuotteiden käyttöoikeudet 
   hit 2023-12-15 hilma:FI:3170_20231215 -> 2024-01-25 hilma:FI:4604_20240125 (41 d) | Kriisinhallinnan lähtö- ja kotiuttamisterveys -> Kriisinhallinnan lähtö- ja kotiuttamisterveys
@@ -38,7 +38,7 @@ signals: 60 Finnish cancellation / discontinuation notices in Viran's set, 60 te
   hit 2026-05-10 hilma:FI:48567_20260510 -> 2026-06-06 hilma:FI:50913_20260606 (27 d) | JÄLKI-ILMOITUS KESKEYTTÄMISPÄÄTÖKSESTÄ: Ratka -> Ratkaisukehityksen- ja ylläpidon asiantuntija
   hit 2026-05-12 hilma:FI:48750_20260512 -> 2026-06-09 393296-2026 (28 d) | ICT-asiantuntijapalveluiden puitejärjestely 2 -> ICT-asiantuntijapalveluiden puitejärjestely 2
   hit 2026-05-22 hilma:FI:49598_20260522 -> 2026-06-24 430718-2026 (33 d) | Ambulanssit -> Ambulanssit
-mined 'rerun' tenders (FI): 31; earlier notice of the same need found for 23 (median 57 d before the re-tender)
+mined 'rerun' tenders (FI): 31; earlier notice of the same need found for 22 (median 56.5 d before the re-tender)
   mined 2023-06-18 hilma:FI:131266_20230618 (competition) -> 2024-08-07 hilma:FI:12608_20240807 (416 d) |  Maatalouslomituspalveluiden hankinta Etelä-Suomen
   mined 2025-04-18 257060-2025 (competition (TED)) -> 2025-08-31 hilma:FI:29041_20250831 (135 d) | Finavia Oyj - Enterprise Performance Management- j
   mined 2025-04-08 225287-2025 (competition (TED)) -> 2025-09-21 hilma:FI:30283_20250921 (166 d) | LC-MS/MS-laitteisto Työterveyslaitokselle

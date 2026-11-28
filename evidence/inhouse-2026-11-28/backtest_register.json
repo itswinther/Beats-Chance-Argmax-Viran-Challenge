@@ -1,8 +1,9 @@
 {
- "run_at": "2026-11-28T13:07:40",
+ "run_at": "2026-11-28T17:29:01",
  "inputs": [
   "register_raw.json",
-  "ted_fi_calls_2023_2026.json"
+  "ted_fi_calls_2023_2026.json",
+  "data/viran/notices.parquet (source=hilma)"
  ],
  "register_dataset_last_refresh_utc": "2026-11-23T11:30:03.75",
  "window": [
@@ -84,7 +85,145 @@
   "value_eur_planned_tender_target_by_2027": 30543796,
   "pairs_cpv_mappable": 780,
   "buyers_matched_to_any_ted_notice": 371,
-  "buyers_in_pairs": 451
+  "buyers_in_pairs": 451,
+  "rows_by_class": {
+   "ICT-palvelut (CPV 48, 72)": {
+    "rows": 2434,
+    "eur": 1070173494.3979996,
+    "rows_planned_tender": 584,
+    "eur_planned_tender": 256450290.68,
+    "rows_planned_tender_by_2027": 46,
+    "eur_planned_tender_by_2027": 26978117
+   },
+   "Muu": {
+    "rows": 350,
+    "eur": 394097595.22999996,
+    "rows_planned_tender": 69,
+    "eur_planned_tender": 53435929.46,
+    "rows_planned_tender_by_2027": 3,
+    "eur_planned_tender_by_2027": 841688.6
+   },
+   "Taloushallinto (CPV 66, 79)": {
+    "rows": 201,
+    "eur": 150728555,
+    "rows_planned_tender": 99,
+    "eur_planned_tender": 52520957,
+    "rows_planned_tender_by_2027": 5,
+    "eur_planned_tender_by_2027": 1424311
+   },
+   "Henkilöstöhallinto (CPV 79)": {
+    "rows": 75,
+    "eur": 166977090.67000002,
+    "rows_planned_tender": 25,
+    "eur_planned_tender": 54182335,
+    "rows_planned_tender_by_2027": 1,
+    "eur_planned_tender_by_2027": 339984
+   },
+   "Jätehuolto (CPV 90)": {
+    "rows": 75,
+    "eur": 22274508,
+    "rows_planned_tender": 1,
+    "eur_planned_tender": 0,
+    "rows_planned_tender_by_2027": 0,
+    "eur_planned_tender_by_2027": 0
+   },
+   "Ruokapalvelut (CPV 55)": {
+    "rows": 46,
+    "eur": 144003032.0,
+    "rows_planned_tender": 4,
+    "eur_planned_tender": 11091680,
+    "rows_planned_tender_by_2027": 0,
+    "eur_planned_tender_by_2027": 0
+   },
+   "Pesulapalvelut (CPV 98)": {
+    "rows": 41,
+    "eur": 45777781,
+    "rows_planned_tender": 24,
+    "eur_planned_tender": 29824400,
+    "rows_planned_tender_by_2027": 2,
+    "eur_planned_tender_by_2027": 414495
+   },
+   "Kiinteistö- ja toimitilapalvelut (CPV 70, 71)": {
+    "rows": 24,
+    "eur": 26700493.240000002,
+    "rows_planned_tender": 2,
+    "eur_planned_tender": 2350616,
+    "rows_planned_tender_by_2027": 0,
+    "eur_planned_tender_by_2027": 0
+   },
+   "Siivous- ja puhtauspalvelut (CPV 90)": {
+    "rows": 18,
+    "eur": 27421617.679999996,
+    "rows_planned_tender": 4,
+    "eur_planned_tender": 1326584.4,
+    "rows_planned_tender_by_2027": 1,
+    "eur_planned_tender_by_2027": 415200
+   },
+   "Annan": {
+    "rows": 14,
+    "eur": 6233000,
+    "rows_planned_tender": 0,
+    "eur_planned_tender": 0,
+    "rows_planned_tender_by_2027": 0,
+    "eur_planned_tender_by_2027": 0
+   },
+   "Logistiikka ja kuljetus (CPV 60, 63)": {
+    "rows": 11,
+    "eur": 40926567.67,
+    "rows_planned_tender": 4,
+    "eur_planned_tender": 4780000,
+    "rows_planned_tender_by_2027": 1,
+    "eur_planned_tender_by_2027": 130000
+   },
+   "Laboratorio- ja kuvantamispalvelut (CPV 71, 85)": {
+    "rows": 6,
+    "eur": 13880388.68,
+    "rows_planned_tender": 1,
+    "eur_planned_tender": 3960388.68,
+    "rows_planned_tender_by_2027": 0,
+    "eur_planned_tender_by_2027": 0
+   },
+   "Avfallshantering (CPV 90)": {
+    "rows": 6,
+    "eur": 0,
+    "rows_planned_tender": 0,
+    "eur_planned_tender": 0,
+    "rows_planned_tender_by_2027": 0,
+    "eur_planned_tender_by_2027": 0
+   },
+   "ICT-tjänster (CPV 48, 72)": {
+    "rows": 4,
+    "eur": 817896,
+    "rows_planned_tender": 1,
+    "eur_planned_tender": 60000,
+    "rows_planned_tender_by_2027": 0,
+    "eur_planned_tender_by_2027": 0
+   },
+   "Personalförvaltning (CPV 79)": {
+    "rows": 3,
+    "eur": 1299171,
+    "rows_planned_tender": 0,
+    "eur_planned_tender": 0,
+    "rows_planned_tender_by_2027": 0,
+    "eur_planned_tender_by_2027": 0
+   },
+   "Ekonomiförvaltning (CPV 66, 79)": {
+    "rows": 2,
+    "eur": 560000,
+    "rows_planned_tender": 0,
+    "eur_planned_tender": 0,
+    "rows_planned_tender_by_2027": 0,
+    "eur_planned_tender_by_2027": 0
+   },
+   "Fastighets- och lokaltjänster (CPV 70, 71)": {
+    "rows": 1,
+    "eur": 246048,
+    "rows_planned_tender": 0,
+    "eur_planned_tender": 0,
+    "rows_planned_tender_by_2027": 0,
+    "eur_planned_tender_by_2027": 0
+   }
+  }
  },
  "results": {
   "all_pairs": {
@@ -286,8 +425,457 @@
   "random_control_mean": 230.767,
   "random_lift": 1.027
  },
+ "control_wording": "same buyers' same service in the same calendar window of 3 past seasons (1.10-28.11 of 2023, 2024 and 2025); difference-in-differences vs non-register buyers",
+ "rows_ted_vs_ted_hilma": {
+  "TED": {
+   "contract": {
+    "population": "State Treasury in-house register, (buyer, service) pairs planning a tender (register snapshot 2026-11-23); hit = TED call/PIN by the buyer with the service's CPV in 2026-10-01..2026-11-28; control = same buyers' same service in the same calendar window of 3 past seasons (1.10-28.11 of 2023, 2024 and 2025); difference-in-differences vs non-register buyers",
+    "n": 290,
+    "hits": 53,
+    "control_mean": 35,
+    "lift": 1.514,
+    "window": "TED call/PIN by the buyer with the service's CPV, 2026-10-01..2026-11-28 (after the register closed 30.9.2026) vs the same calendar window in 2023, 2024, 2025",
+    "median_lead_days": null,
+    "control_max": 38.0,
+    "base_rate": "Control: same buyers' same service in the same calendar window of 3 past seasons (1.10-28.11 of 2023, 2024 and 2025); difference-in-differences vs non-register buyers. Same buyers' same service in past seasons [37, 30, 38] (mean 35); non-register buyers moved 0.931x against their own seasons, so difference-in-differences expects 32.585 hits: lift 1.627. Not random-date draws."
+   },
+   "results": {
+    "all_pairs": {
+     "population": "register (buyer, service) pairs, CPV-mappable class",
+     "n": 780,
+     "hits": 87,
+     "control_mean": 45.8,
+     "lift": 1.9,
+     "control_hits": [
+      44,
+      30,
+      51,
+      54,
+      33,
+      40,
+      62,
+      28,
+      41,
+      44,
+      52,
+      35,
+      44,
+      46,
+      38,
+      42,
+      70,
+      61,
+      37,
+      56,
+      44,
+      33,
+      64,
+      35,
+      62,
+      42,
+      38,
+      51,
+      49,
+      48
+     ],
+     "volume_baseline_other_services": {
+      "hits": 407,
+      "control_mean": 318.1,
+      "lift": 1.279
+     },
+     "lift_over_volume_baseline": 1.486,
+     "seasonal": {
+      "hits_by_year": {
+       "2023": 59,
+       "2024": 52,
+       "2025": 69
+      },
+      "mean": 60,
+      "lift": 1.45
+     },
+     "did_seasonal": {
+      "expected": 55.86,
+      "lift": 1.557,
+      "expected_max": 64.239
+     },
+     "did_random": {
+      "lift": 1.85
+     }
+    },
+    "planned_tender": {
+     "population": "pairs whose planned replacement is 'Kilpailutus' (tender)",
+     "n": 290,
+     "hits": 53,
+     "control_mean": 27.467,
+     "lift": 1.93,
+     "control_hits": [
+      28,
+      16,
+      33,
+      30,
+      20,
+      25,
+      36,
+      20,
+      26,
+      25,
+      33,
+      23,
+      23,
+      27,
+      23,
+      27,
+      40,
+      35,
+      24,
+      33,
+      28,
+      23,
+      35,
+      23,
+      36,
+      27,
+      21,
+      30,
+      27,
+      27
+     ],
+     "volume_baseline_other_services": {
+      "hits": 165,
+      "control_mean": 136.7,
+      "lift": 1.207
+     },
+     "lift_over_volume_baseline": 1.599,
+     "seasonal": {
+      "hits_by_year": {
+       "2023": 37,
+       "2024": 30,
+       "2025": 38
+      },
+      "mean": 35,
+      "lift": 1.514
+     },
+     "did_seasonal": {
+      "expected": 32.585,
+      "lift": 1.627,
+      "expected_max": 35.378
+     },
+     "did_random": {
+      "lift": 1.879
+     }
+    },
+    "planned_tender_by_2027": {
+     "population": "pairs planning a tender with target date <= 2027-12-31",
+     "n": 29,
+     "hits": 15,
+     "control_mean": 5.367,
+     "lift": 2.795,
+     "control_hits": [
+      8,
+      2,
+      7,
+      7,
+      4,
+      4,
+      7,
+      4,
+      3,
+      6,
+      6,
+      4,
+      5,
+      6,
+      4,
+      4,
+      7,
+      7,
+      4,
+      9,
+      4,
+      4,
+      7,
+      4,
+      7,
+      4,
+      2,
+      7,
+      7,
+      7
+     ],
+     "volume_baseline_other_services": {
+      "hits": 19,
+      "control_mean": 17.2,
+      "lift": 1.105
+     },
+     "lift_over_volume_baseline": 2.529,
+     "seasonal": {
+      "hits_by_year": {
+       "2023": 7,
+       "2024": 7,
+       "2025": 3
+      },
+      "mean": 5.667,
+      "lift": 2.647
+     },
+     "did_seasonal": {
+      "expected": 5.276,
+      "lift": 2.843,
+      "expected_max": 6.517
+     },
+     "did_random": {
+      "lift": 2.721
+     }
+    }
+   },
+   "non_register": {
+    "pairs": 1816,
+    "window_hits": 237,
+    "seasonal_hits": {
+     "2023": 241,
+     "2024": 256,
+     "2025": 267
+    },
+    "seasonal_lift": 0.931,
+    "random_control_mean": 230.767,
+    "random_lift": 1.027
+   },
+   "notices": {
+    "total": 31331,
+    "in_window": 1683,
+    "by_season": {
+     "2023": 1357,
+     "2024": 1530,
+     "2025": 1493
+    }
+   }
+  },
+  "TED+Hilma": {
+   "contract": {
+    "population": "State Treasury in-house register, (buyer, service) pairs planning a tender (register snapshot 2026-11-23); hit = TED or Hilma call/PIN by the buyer with the service's CPV in 2026-10-01..2026-11-28; control = same buyers' same service in the same calendar window of 3 past seasons (1.10-28.11 of 2023, 2024 and 2025); difference-in-differences vs non-register buyers",
+    "n": 290,
+    "hits": 55,
+    "control_mean": 35,
+    "lift": 1.571,
+    "window": "TED or Hilma call/PIN by the buyer with the service's CPV, 2026-10-01..2026-11-28 (after the register closed 30.9.2026) vs the same calendar window in 2023, 2024, 2025",
+    "median_lead_days": null,
+    "control_max": 38.0,
+    "base_rate": "Control: same buyers' same service in the same calendar window of 3 past seasons (1.10-28.11 of 2023, 2024 and 2025); difference-in-differences vs non-register buyers. Same buyers' same service in past seasons [37, 30, 38] (mean 35); non-register buyers moved 0.965x against their own seasons, so difference-in-differences expects 33.775 hits: lift 1.628. Not random-date draws."
+   },
+   "results": {
+    "all_pairs": {
+     "population": "register (buyer, service) pairs, CPV-mappable class",
+     "n": 780,
+     "hits": 92,
+     "control_mean": 45.8,
+     "lift": 2.009,
+     "control_hits": [
+      44,
+      30,
+      51,
+      54,
+      33,
+      40,
+      62,
+      28,
+      41,
+      44,
+      52,
+      35,
+      44,
+      46,
+      38,
+      42,
+      70,
+      61,
+      37,
+      56,
+      44,
+      33,
+      64,
+      35,
+      62,
+      42,
+      38,
+      51,
+      49,
+      48
+     ],
+     "volume_baseline_other_services": {
+      "hits": 408,
+      "control_mean": 319.467,
+      "lift": 1.277
+     },
+     "lift_over_volume_baseline": 1.573,
+     "seasonal": {
+      "hits_by_year": {
+       "2023": 59,
+       "2024": 52,
+       "2025": 69
+      },
+      "mean": 60,
+      "lift": 1.533
+     },
+     "did_seasonal": {
+      "expected": 57.9,
+      "lift": 1.589,
+      "expected_max": 66.585
+     },
+     "did_random": {
+      "lift": 1.879
+     }
+    },
+    "planned_tender": {
+     "population": "pairs whose planned replacement is 'Kilpailutus' (tender)",
+     "n": 290,
+     "hits": 55,
+     "control_mean": 27.467,
+     "lift": 2.002,
+     "control_hits": [
+      28,
+      16,
+      33,
+      30,
+      20,
+      25,
+      36,
+      20,
+      26,
+      25,
+      33,
+      23,
+      23,
+      27,
+      23,
+      27,
+      40,
+      35,
+      24,
+      33,
+      28,
+      23,
+      35,
+      23,
+      36,
+      27,
+      21,
+      30,
+      27,
+      27
+     ],
+     "volume_baseline_other_services": {
+      "hits": 165,
+      "control_mean": 137.2,
+      "lift": 1.203
+     },
+     "lift_over_volume_baseline": 1.664,
+     "seasonal": {
+      "hits_by_year": {
+       "2023": 37,
+       "2024": 30,
+       "2025": 38
+      },
+      "mean": 35,
+      "lift": 1.571
+     },
+     "did_seasonal": {
+      "expected": 33.775,
+      "lift": 1.628,
+      "expected_max": 36.67
+     },
+     "did_random": {
+      "lift": 1.873
+     }
+    },
+    "planned_tender_by_2027": {
+     "population": "pairs planning a tender with target date <= 2027-12-31",
+     "n": 29,
+     "hits": 15,
+     "control_mean": 5.367,
+     "lift": 2.795,
+     "control_hits": [
+      8,
+      2,
+      7,
+      7,
+      4,
+      4,
+      7,
+      4,
+      3,
+      6,
+      6,
+      4,
+      5,
+      6,
+      4,
+      4,
+      7,
+      7,
+      4,
+      9,
+      4,
+      4,
+      7,
+      4,
+      7,
+      4,
+      2,
+      7,
+      7,
+      7
+     ],
+     "volume_baseline_other_services": {
+      "hits": 19,
+      "control_mean": 17.267,
+      "lift": 1.1
+     },
+     "lift_over_volume_baseline": 2.541,
+     "seasonal": {
+      "hits_by_year": {
+       "2023": 7,
+       "2024": 7,
+       "2025": 3
+      },
+      "mean": 5.667,
+      "lift": 2.647
+     },
+     "did_seasonal": {
+      "expected": 5.468,
+      "lift": 2.743,
+      "expected_max": 6.755
+     },
+     "did_random": {
+      "lift": 2.614
+     }
+    }
+   },
+   "non_register": {
+    "pairs": 1828,
+    "window_hits": 248,
+    "seasonal_hits": {
+     "2023": 242,
+     "2024": 258,
+     "2025": 271
+    },
+    "seasonal_lift": 0.965,
+    "random_control_mean": 232.033,
+    "random_lift": 1.069
+   },
+   "notices": {
+    "total": 32714,
+    "in_window": 1781,
+    "by_season": {
+     "2023": 1380,
+     "2024": 1550,
+     "2025": 1534
+    }
+   },
+   "hilma_notices_added": 1383
+  }
+ },
+ "hilma_note": "Hilma notices come from Viran's notices.parquet (source='hilma', calls and PINs), a sample that grows steeply over time, so past seasons have far fewer Hilma notices than 2026 (see notices.by_season). The seasonal control is therefore biased toward a higher lift for TED+Hilma; the difference-in-differences row corrects for this through the non-register buyers, who see the same sample growth.",
  "contract_backtest": {
-  "population": "State Treasury in-house register, (buyer, service) pairs planning a tender (register snapshot 2026-11-23)",
+  "population": "State Treasury in-house register, (buyer, service) pairs planning a tender (register snapshot 2026-11-23); hit = TED call/PIN by the buyer with the service's CPV in 2026-10-01..2026-11-28; control = same buyers' same service in the same calendar window of 3 past seasons (1.10-28.11 of 2023, 2024 and 2025); difference-in-differences vs non-register buyers",
   "n": 290,
   "hits": 53,
   "control_mean": 35,
@@ -295,6 +883,6 @@
   "window": "TED call/PIN by the buyer with the service's CPV, 2026-10-01..2026-11-28 (after the register closed 30.9.2026) vs the same calendar window in 2023, 2024, 2025",
   "median_lead_days": null,
   "control_max": 38.0,
-  "base_rate": "seasonal control [37, 30, 38]; buyers not on the register, same classes: 0.931 vs season, 1.027 vs random windows; difference-in-differences 1.627 (seasonal) to 1.879 (random windows); plain random-window lift 1.93"
+  "base_rate": "Control: same buyers' same service in the same calendar window of 3 past seasons (1.10-28.11 of 2023, 2024 and 2025); difference-in-differences vs non-register buyers. Same buyers' same service in past seasons [37, 30, 38] (mean 35); non-register buyers moved 0.931x against their own seasons, so difference-in-differences expects 32.585 hits: lift 1.627. Not random-date draws."
  }
 }

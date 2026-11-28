@@ -1,0 +1,21 @@
+run_at 2026-11-28T20:40:14
+command .venv/Scripts/python.exe -I scripts/backtest/cycle.py
+
+calls with a real title (own procurements, <= 3 buyers): 20552 ({'legacy': 7697, 'eForms': 12855}); 2018-01-04 .. 2026-11-27
+episode calls with >= 2 same-need calls in history: 2052
+
+PRIMARY >=3 calls, regular +-25 %, all due dates n=  141  hits   59 =  41.8%  control   27.59 [15-42]  lift 2.1385  draws>=hits 0/1000  median lead 367  median interval 370  beats_chance True
+PRIMARY train (due 2021-24)                  n=   85  hits   39 =  45.9%  control   17.19 [7-28]  lift 2.2688  draws>=hits 0/1000  median lead 365  median interval 370.0  beats_chance True
+PRIMARY held-out (due 2025-26)               n=   52  hits   19 =  36.5%  control    9.89 [3-19]  lift 1.9211  draws>=hits 1/1000  median lead 381  median interval 427.75  beats_chance False
+>=3 calls, no regularity filter, held-out    n=  142  hits   50 =  35.2%  control   35.70 [23-48]  lift 1.4006  draws>=hits 0/1000  median lead 372.0  median interval 428.5  beats_chance False
+>=3 calls, no regularity filter, train       n=  163  hits   61 =  37.4%  control   35.26 [23-50]  lift 1.73  draws>=hits 0/1000  median lead 366  median interval 378  beats_chance True
+2 calls (one interval), held-out             n=  261  hits   35 =  13.4%  control   29.12 [16-49]  lift 1.2019  draws>=hits 117/1000  median lead 796  median interval 509  beats_chance False
+2 calls (one interval), train                n=  404  hits   56 =  13.9%  control   38.05 [23-61]  lift 1.4717  draws>=hits 1/1000  median lead 599.5  median interval 456.0  beats_chance False
+
+dated cases: 21 (one per buyer); first 5:
+  Kuntien Hankintapalvelut KuHa Oy: 2018-09-27 420252-2018 -> 2021-01-15 18264-2021 -> 2023-11-09 679931-2023 => predicted 2026-05-31 => call 2026-01-30 71260-2026 'Huolto- ja korjauspalvelu' (lead 813 d)
+  Ministry of Social Affairs and Health: 2019-11-12 534380-2019 -> 2021-11-10 573357-2021 -> 2024-02-09 86392-2024 => predicted 2026-03-25 => call 2026-04-16 261983-2026 'Measles, mumps and rubella (MMR) vaccine 2027-2028 (2029, 2030)' (lead 797 d)
+  A-Kruunu Oy: 2019-08-09 375964-2019 -> 2022-02-22 94316-2022 -> 2023-10-05 599927-2023 => predicted 2025-11-02 => call 2025-12-08 811392-2025 'Asuinrakennushankkeiden toteuttaminen kokonaisvastuutoimituksena, proj' (lead 795 d)
+  Tornion kaupunki: 2019-05-31 252878-2019 -> 2021-08-25 431193-2021 -> 2023-03-14 152717-2023 => predicted 2025-02-03 => call 2025-04-18 254610-2025 'Kiinteistöjen ulkoalueiden hoito 2025 - 2027 (2028)' (lead 766 d)
+  Kotkan kaupunki: 2019-07-04 310862-2019 -> 2021-08-06 401356-2021 -> 2023-06-22 375687-2023 => predicted 2025-06-15 => call 2025-06-30 420019-2025 'Infran ylläpidon talvikunnossapitotyöt: työkonepalvelut' (lead 739 d)
+forward (regular cycles, window open on 2026-11-28, no similar call yet): 69; expected within 90 d: 7
