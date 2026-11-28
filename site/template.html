@@ -20,7 +20,11 @@
   <section class="band" id="band">
     <div class="band-text">
       <p class="headline" id="headline">{{HEADLINE}}</p>
-      <p class="figures" id="figures">{{FIGURES}}</p>
+      <div class="figures-row">
+        <select class="select seg-select" id="segment" aria-label="Supplier segment" hidden></select>
+        <p class="figures" id="figures">{{FIGURES}}</p>
+        <p class="figures" id="seg-line" hidden></p>
+      </div>
     </div>
     <form class="check" id="check-form" autocomplete="off" novalidate>
       <label class="check-label" for="check-input">Check a tender</label>

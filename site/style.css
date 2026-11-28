@@ -326,3 +326,12 @@ details.passed { margin-top: 8px; }
 details.passed summary { cursor: pointer; color: var(--ink-muted); }
 .rule-inline.always { display: block !important; }
 .psec-body > div > * + * { margin-top: 6px; }
+
+/* Supplier lens: the segment picker sits at the start of the figures line. */
+.figures-row { display: flex; align-items: flex-start; gap: 12px; margin-top: 4px; }
+.figures-row .figures { margin-top: 0; padding-top: 4px; }
+.seg-select { height: 28px; flex: none; max-width: 220px; }
+@media (max-width: 640px) {
+  .figures-row { flex-direction: column; gap: 8px; }
+  .seg-select { max-width: none; width: 100%; }
+}

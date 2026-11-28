@@ -161,6 +161,7 @@
     caseSort: { key: "lead", dir: -1 },
     flagSort: { key: "next", dir: 1 }, // finding 4: soonest actionable step first
     tier: "proven", // finding 3: default "Proven rules" (the headline's flags)
+    seg: "", // supplier lens: "" = all suppliers
     window: 365,
     search: "",
     ruleFilter: "",
@@ -237,12 +238,15 @@
   function renderCases() {
     const r = ruleById.get(state.rule);
     if (!r) return;
-    const list = [...(casesByRule.get(r.rule_id) || [])];
+    const ruleCases = casesByRule.get(r.rule_id) || [];
+    const list = ruleCases.filter(inSegCase);
+    const segNote = state.seg && segById.get(state.seg)
+      ? ` <span class="muted"> · ${list.length} of ${ruleCases.length} in ${esc(segById.get(state.seg).name || state.seg)}</span>` : "";
     const empty = $("cases-empty");
     const t = $("cases");
     if (!list.length) {
       const b = r.backtest;
-      $("cases-heading").innerHTML = `0 dated cases · ${esc(r.name)}` + ruleLogicLine(r);
+      $("cases-heading").innerHTML = `0 dated cases · ${esc(r.name)}` + segNote + ruleLogicLine(r);
       t.innerHTML = "";
       empty.hidden = false;
       empty.innerHTML = `<p>No dated cases yet for this rule. ${b ? `Its backtest: <span class="mono">${b.hits}</span> hits in <span class="mono">${b.n}</span>.` : "It has not been backtested yet."}</p>
@@ -256,7 +260,7 @@
     const val = (c) => (key === "signal" ? c.signal.date : key === "tender" ? c.tender.date : c.lead_days);
     list.sort((a, b) => (val(a) < val(b) ? -dir : val(a) > val(b) ? dir : a.case_id < b.case_id ? -1 : 1));
     $("cases-heading").innerHTML = `${list.length} dated ${list.length === 1 ? "case" : "cases"} · ${esc(r.name)}` +
-      (showVs ? "" : ` <span class="muted"> · first notice before the call known for ${known} of ${list.length} cases</span>`) + ruleLogicLine(r);
+      (showVs ? "" : ` <span class="muted"> · first notice before the call known for ${known} of ${list.length} cases</span>`) + segNote + ruleLogicLine(r);
     const arrow = (k) => (key === k ? (dir > 0 ? " ↑" : " ↓") : "");
     t.innerHTML = `<thead><tr>
         <th class="sortable col-signal" data-sort="signal">Signal (X)${arrow("signal")}</th>
@@ -271,8 +275,7 @@
   const nextStep = (f) => [...(f.playbook || [])].sort((a, b) => (a.due < b.due ? -1 : 1)).find((s) => s.due >= TODAY) || null;
   // Flag.tier from the data; until the logic lane writes it, a flag is proven when its rule counts in the
   // headline (summary.headline_rules), else when the rule beats chance.
-  const tierOf = (f) => f.tier || (S.headline_rules ? (S.headline_rules.includes(f.rule_id) ? "proven" : "watch")
-    : ((ruleById.get(f.rule_id) || {}).beats_chance === true ? "proven" : "watch"));
+  const tierOf = (f) => f.tier || "proven"; // Flag.tier (contract default "proven")
   const showWindowOnly = (f) => tierOf(f) === "watch" || (ruleById.get(f.rule_id) || {}).status === "candidate";
   function strengthText(f) {
     if (tierOf(f) === "watch") return "Watch list: lead time only";
@@ -280,10 +283,57 @@
     return b ? `${b.lift.toFixed(2)}× vs chance` : "not backtested";
   }
   const TIER_NAME = { proven: "Proven rules", watch: "Watch list", all: "All" };
+
+  // ---- Supplier lens (owner's request via MAIN): summary.segments from the logic lane.
+  // Membership: flag.segments / case.segments (lists of segment ids) if present, else the segment's
+  // own flag_ids / case_ids lists. A segment without membership data matches nothing (never everything).
+  const SEGS = (Array.isArray(S.segments) ? S.segments
+    : Object.entries(S.segments || {}).map(([id, v]) => ({ id, ...v }))).filter((g) => g && g.id);
+  const segById = new Map(SEGS.map((g) => [String(g.id), { ...g, flagSet: new Set(g.flag_ids || []), caseSet: new Set(g.case_ids || []) }]));
+  const inSegFlag = (f) => {
+    if (!state.seg) return true;
+    const g = segById.get(state.seg);
+    return !!g && (Array.isArray(f.segments) ? f.segments.includes(g.id) : g.flagSet.has(f.flag_id));
+  };
+  const inSegCase = (c) => {
+    if (!state.seg) return true;
+    const g = segById.get(state.seg);
+    return !!g && (Array.isArray(c.segments) ? c.segments.includes(g.id) : g.caseSet.has(c.case_id));
+  };
+  const withSeg = (h) => (state.seg && !/[?&]seg=/.test(h) ? `${h}?seg=${encodeURIComponent(state.seg)}` : h);
+  const go = (h) => { location.hash = withSeg(h); };
+  const eurText = (v) => (v >= 1e9 ? `EUR ${(v / 1e9).toFixed(1)} billion` : v >= 1e6 ? `EUR ${(v / 1e6).toFixed(1)} million` : `EUR ${int(v)}`);
+
+  function renderSegment() {
+    const sel = $("segment");
+    sel.hidden = !SEGS.length;
+    if (!SEGS.length) return;
+    if (!sel.options.length) {
+      sel.innerHTML = `<option value="">All suppliers</option>` + SEGS.map((g) => `<option value="${esc(g.id)}">${esc(g.name || g.id)}</option>`).join("");
+    }
+    sel.value = state.seg;
+    const g = segById.get(state.seg);
+    $("figures").hidden = !!g;
+    $("seg-line").hidden = !g;
+    if (!g) return;
+    // Counts come from the same flags and cases the tables show, so the line and the tables agree.
+    const proven = FLAGS.filter((f) => tierOf(f) === "proven" && inWindow(f, 365) && inSegFlag(f)).length;
+    const nCases = CASES.filter(inSegCase).length;
+    const ev = g.evidence_path;
+    const n = (v, path = ev) => evLink(path, int(v), "n");
+    const parts = [`${n(proven)} proven ${proven === 1 ? "flag" : "flags"} in 12 months`];
+    if (g.inhouse_contracts) {
+      parts.push(`${n(g.inhouse_contracts, g.inhouse_evidence || ev)} in-house contracts` +
+        (g.inhouse_value_eur ? ` worth ${evLink(g.inhouse_evidence || ev, esc(eurText(g.inhouse_value_eur)), "n")}` : "") +
+        ` must end by <span class="mono">${fmtDate(g.inhouse_deadline || "2027-06-30")}</span>`);
+    }
+    parts.push(`${n(nCases)} dated ${nCases === 1 ? "case" : "cases"}`);
+    $("seg-line").innerHTML = `${esc(g.name || g.id)}: ` + parts.join('<span class="sep"> · </span>');
+  }
   const inWindow = (f, days) => f.window_end >= TODAY && f.expected_date <= addDays(TODAY, days);
   const WINDOW_NAME = { 90: "90 days", 182: "6 months", 365: "12 months" };
 
-  const inTier = (f) => state.tier === "all" || tierOf(f) === state.tier;
+  const inTier = (f) => (state.tier === "all" || tierOf(f) === state.tier) && inSegFlag(f);
   // Search matches at the start of a word ("Stara" finds Stara, not "alustara"; finding 14).
   const matcher = (q) => {
     if (!q) return () => true;
@@ -714,13 +764,15 @@
     }
     err.hidden = true;
     input.removeAttribute("aria-invalid");
-    const h = `#check/${encodeURIComponent(String(text).trim())}`;
-    if (location.hash === h) { parseHash(); render(); } else location.hash = h;
+    const h = withSeg(`#check/${encodeURIComponent(String(text).trim())}`);
+    if (location.hash === h) { parseHash(); render(); } else go(h);
   }
 
   // ------------------------------------------------------------------ routing
   function parseHash() {
-    const h = decodeURIComponent(location.hash.replace(/^#/, ""));
+    const [h, query = ""] = decodeURIComponent(location.hash.replace(/^#/, "")).split("?");
+    const segParam = new URLSearchParams(query).get("seg");
+    if (segParam != null) state.seg = segParam === "all" || !segById.has(segParam) ? "" : segParam;
     const [head, ...rest] = h.split("/");
     const tail = rest.join("/");
     state.panel = null;
@@ -749,7 +801,7 @@
       : `#proof/rule/${encodeURIComponent(state.rule || "")}`;
   }
   function closePanel() {
-    if (state.panel) location.hash = baseHash();
+    if (state.panel) go(baseHash());
   }
 
   function render() {
@@ -758,6 +810,7 @@
     $("tab-proof").toggleAttribute("aria-current", false);
     $("tab-upcoming").toggleAttribute("aria-current", false);
     $(state.tab === "proof" ? "tab-proof" : "tab-upcoming").setAttribute("aria-current", "page");
+    renderSegment();
     if (state.tab === "proof") { renderRules(); renderCases(); } else renderUpcoming();
     renderPanel();
   }
@@ -779,7 +832,7 @@
     if (e.target.closest("a")) return;
     const tr = e.target.closest("tr[data-rule]");
     if (!tr) return;
-    location.hash = `#proof/rule/${encodeURIComponent(tr.dataset.rule)}`;
+    go(`#proof/rule/${encodeURIComponent(tr.dataset.rule)}`);
     if (matchMedia("(max-width: 640px)").matches) setTimeout(() => $("cases-region").scrollIntoView({ block: "start" }), 0);
   });
   $("rules-scroll").addEventListener("keydown", (e) => {
@@ -787,7 +840,7 @@
     e.preventDefault();
     const i = SORTED_RULES.findIndex((r) => r.rule_id === state.rule);
     const j = Math.max(0, Math.min(SORTED_RULES.length - 1, i + (e.key === "ArrowDown" ? 1 : -1)));
-    location.hash = `#proof/rule/${encodeURIComponent(SORTED_RULES[j].rule_id)}`;
+    go(`#proof/rule/${encodeURIComponent(SORTED_RULES[j].rule_id)}`);
     setTimeout(() => { const tr = $("rules").querySelector("tr.selected"); if (tr) tr.scrollIntoView({ block: "nearest" }); }, 0);
   });
   $("cases").addEventListener("click", (e) => {
@@ -800,11 +853,16 @@
     }
     if (e.target.closest("a")) return;
     const tr = e.target.closest("tr[data-case]");
-    if (tr) location.hash = `#case/${encodeURIComponent(tr.dataset.case)}`;
+    if (tr) go(`#case/${encodeURIComponent(tr.dataset.case)}`);
   });
 
   $("search").addEventListener("input", (e) => { state.search = e.target.value; renderUpcoming(); });
-  $("rule-filter").addEventListener("change", (e) => { state.ruleFilter = e.target.value; location.hash = baseHash(); });
+  $("segment").addEventListener("change", (e) => {
+    state.seg = e.target.value;
+    const [path] = location.hash.split("?");
+    location.hash = state.seg ? `${path || "#proof"}?seg=${encodeURIComponent(state.seg)}` : (path || "#proof");
+  });
+  $("rule-filter").addEventListener("change", (e) => { state.ruleFilter = e.target.value; go(baseHash()); });
   $("view-upcoming").addEventListener("click", (e) => {
     const chip = e.target.closest("[data-window]");
     if (chip) { state.window = +chip.dataset.window; renderUpcoming(); return; }
@@ -821,7 +879,7 @@
     if (crm) { crmAction(crm.dataset.crm); return; }
     if (e.target.closest("a, .cell-crm")) return;
     const tr = e.target.closest("tr[data-flag]");
-    if (tr) location.hash = `#flag/${encodeURIComponent(tr.dataset.flag)}`;
+    if (tr) go(`#flag/${encodeURIComponent(tr.dataset.flag)}`);
   });
   $("panel").addEventListener("click", (e) => {
     const crm = e.target.closest("[data-crm]");
