@@ -1,4 +1,4 @@
-# local replay 2026-11-28 20:46 FLEST with the fixed title matcher (codes/IDs ignored, >= 2 shared content stems): watcher.app.run_replay('2026-09-01', '2026-11-27') with DATA_DIR in a temp folder, code watcher/app.py, rules watcher/rules_bundle.json; only api.ted.europa.eu contacted. Replaces the Maritime run of 2026-11-28 16:24 (old matcher: rerun-failed matured 26/80, 623279 -> 777182 counted as a hit). Not yet redeployed to Maritime.
+# Maritime run 2026-11-28 21:19 EET: maritime chat argmax-tender-watch-v2 "replay" then "replay status", deployment 7d3a7513 (fixed title matcher: codes/IDs ignored, >= 2 shared content stems; bundle of commit 001e218). Identical to the local replay of 20:46. Replaces the Maritime run of 16:24 (old matcher: 26/80, counted the false 623279 -> 777182 hit).
 
 Replay 1.9.2026 .. 27.11.2026: 64 TED publication days, 4261 Finnish notices fetched (to 28.11.2026), 689 flags. Each day saw only notices published up to that day; grades use the notices after it up to the horizon.
 Per rule: flags · hits · missed · open · hit share of closed (hits / (hits + missed)) · median lead of hits

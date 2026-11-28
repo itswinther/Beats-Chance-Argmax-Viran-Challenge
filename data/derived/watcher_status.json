@@ -1,5 +1,5 @@
 {
- "pulled_at": "2026-11-28T16:09:25+02:00",
+ "pulled_at": "2026-11-28T21:20:30+02:00",
  "agent": "argmax-tender-watch-v2",
  "source": "maritime chat argmax-tender-watch-v2 \"status\" / \"today\"",
  "rules": [
@@ -15,21 +15,21 @@
    "flags": 19,
    "calls_arrived": 0,
    "windows_closed": 0,
-   "track_record": "943 / 2138 vs 457.8 by chance (2.06×) · median lead 87 d"
+   "track_record": "917 / 2138 vs 443.2 by chance (2.07×) · median lead 85 d"
   },
   {
    "rule_id": "rerun-failed",
    "flags": 26,
    "calls_arrived": 1,
    "windows_closed": 0,
-   "track_record": "887 / 2458 vs 157.6 by chance (5.63×) · median lead 11 d"
+   "track_record": "862 / 2458 vs 154.4 by chance (5.58×) · median lead 11 d"
   },
   {
    "rule_id": "search-pin-in-consulting-and-social",
    "flags": 1,
    "calls_arrived": 0,
    "windows_closed": 0,
-   "track_record": "27 / 79 vs 12.8 by chance (2.11×) · median lead 106 d"
+   "track_record": "22 / 79 vs 10.5 by chance (2.10×) · median lead 102 d"
   }
  ],
  "record_since": "2026-11-28T15:54:29+02:00",
@@ -40,10 +40,10 @@
   "open": 50
  },
  "last_scan": {
-  "time": "2026-11-28T15:54:25+02:00",
+  "time": "2026-11-28T21:20:17+02:00",
   "status": "ok",
   "notices": 361,
-  "new_flags": 58
+  "new_flags": 0
  },
  "top_flags": [
   {
