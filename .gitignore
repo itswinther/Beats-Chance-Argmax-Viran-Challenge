@@ -28,3 +28,6 @@ Thumbs.db
 # Large datasets (download with scripts)
 data/viran/
 data/ted/probe/
+
+# Playwright MCP snapshots
+.playwright-mcp/

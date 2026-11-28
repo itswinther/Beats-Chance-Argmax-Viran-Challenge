@@ -1,0 +1,10 @@
+{
+  "name": "argmax-pre-tender-signals",
+  "private": true,
+  "description": "Dev-only: Playwright page checks and the hero test (Edge via channel msedge; no browser download).",
+  "devDependencies": {
+    "playwright": "1.65.1",
+    "@fontsource/public-sans": "5.3.0",
+    "@fontsource/ibm-plex-mono": "5.3.0"
+  }
+}
