@@ -350,6 +350,24 @@ def slug(s, cap=36):
     return out
 
 
+def _fi(d):
+    return f"{d.day}.{d.month}.{d.year}"
+
+
+def plain_link(c, rule, x, y):
+    """Finding 11: plain language, no internal rule ids or 'anchor' words."""
+    who = f"Same buyer (Y-tunnus {', '.join(c['buyer_id'])})" if c["buyer_id"] else "Same buyer"
+    s, t = c["signal"]["title"], c["tender"]["title"]
+    titles = f"same title '{t}'" if c["title_similarity"] >= 0.999 else f"similar title: '{s}' and later '{t}'"
+    n = (y - x).days
+    what = {"pin": "prior information notice", "award": "award notice", "cn": "call for tenders",
+            "modification": "contract modification notice"}[rule["signal"]["kind"]]
+    end = f" The award notice stated the contract ends {_fi(dt.date.fromisoformat(c['predicted_end']))}." \
+        if c.get("predicted_end") else ""
+    return (f"{who}, {titles}. The {what} was public on {_fi(x)}; the call came on {_fi(y)}, "
+            f"{n} day{'s' if n != 1 else ''} later.{end} This case is from the held-out years 2025-26.")
+
+
 def write_lane(tried, res, cases):
     n_tried = res["rules_tried"]
     found_by = f"Found by automated rule search ({n_tried} rules tried, held-out 2025-26). {METHOD_NOTE}"
@@ -388,9 +406,7 @@ def write_lane(tried, res, cases):
                            "title": c["tender"]["title"], "buyer": names[0] if isinstance(names, list) else names,
                            "buyer_id": c["buyer_id"][0] if c["buyer_id"] else None, "value_eur": None},
                 "lead_days": (y - x).days, "viran_earliest_date": str(ve), "lead_vs_viran_days": (ve - x).days,
-                "link_reason": (f"same buyer Y-tunnus {', '.join(c['buyer_id'])}; held-out 2025-26 hit of rule "
-                                f"{row['id']}; title-stem similarity {c['title_similarity']:.2f}; call published "
-                                f"{c['offset_vs_predicted_days']} days after the rule's anchor date"),
+                "link_reason": plain_link(c, rule, x, y),
                 "evidence_path": "evidence/rule-search-2026-11-28/final_cases.json"})
         lift = round(s["hits"] / s["control_mean"], 4)
         a, b = rule["window"]
