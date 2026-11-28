@@ -1,0 +1,237 @@
+{
+ "pulled_at": "2026-11-28T16:09:25+02:00",
+ "agent": "argmax-tender-watch-v2",
+ "source": "maritime chat argmax-tender-watch-v2 \"status\" / \"today\"",
+ "rules": [
+  {
+   "rule_id": "inhouse-law-transition",
+   "flags": 12,
+   "calls_arrived": 0,
+   "windows_closed": 0,
+   "track_record": "53 / 290 vs 35.0 by chance (1.51×)"
+  },
+  {
+   "rule_id": "pin-to-cn",
+   "flags": 19,
+   "calls_arrived": 0,
+   "windows_closed": 0,
+   "track_record": "943 / 2138 vs 457.8 by chance (2.06×) · median lead 87 d"
+  },
+  {
+   "rule_id": "rerun-failed",
+   "flags": 26,
+   "calls_arrived": 1,
+   "windows_closed": 0,
+   "track_record": "887 / 2458 vs 157.6 by chance (5.63×) · median lead 11 d"
+  },
+  {
+   "rule_id": "search-pin-in-consulting-and-social",
+   "flags": 1,
+   "calls_arrived": 0,
+   "windows_closed": 0,
+   "track_record": "27 / 79 vs 12.8 by chance (2.11×) · median lead 106 d"
+  }
+ ],
+ "record_since": "2026-11-28T15:54:29+02:00",
+ "flags_total": 58,
+ "outcomes": {
+  "call_arrived": 1,
+  "call_published": 7,
+  "open": 50
+ },
+ "last_scan": {
+  "time": "2026-11-28T15:54:25+02:00",
+  "status": "ok",
+  "notices": 361,
+  "new_flags": 58
+ },
+ "top_flags": [
+  {
+   "rank": 1,
+   "buyer": "Salon kaupunki",
+   "buyer_id": "0139533-1",
+   "what": "Markkinakartoitus / kutsu markkinavuoropuheluun: Talous- ja henkilöstöhallinnon palvelukokonaisuuden hankinta",
+   "rule": "In-house contract must end by 30.6.2027 [inhouse-law-transition] · track record 53 / 290 vs 35.0 by chance (1.51×)",
+   "why": "Register buyer Salo just published a market consultation: 811499-2026, public 23.11.2026; the State Treasury in-house register lists Salo buying ICT-palvelut (CPV 48, 72) from Tiera Oy (target 31.12.2028).",
+   "expect": "18.2.2027 (window 24.11.2026 .. 31.12.2028). ≈ notice + 87 d: the median lead of past PIN -> call hits (pin-to-cn, evidence/backtest-pin-to-cn-2026-11-28/results.json); the register's target date (31.12.2028) is the latest the call can come.",
+   "next_step": "Check this contract in the State Treasury in-house list by 7.12.2026",
+   "also_fires": "pin-to-cn",
+   "rule_id": "inhouse-law-transition",
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/811499-2026",
+   "signal_date": "2026-11-23"
+  },
+  {
+   "rank": 2,
+   "buyer": "Tampereen kaupunki",
+   "buyer_id": "0211675-2",
+   "what": "Markkinointi- ja viestintätoimistopalveluiden hankinta",
+   "rule": "PIN in consulting and social services: same-field call [search-pin-in-consulting-and-social] · track record 27 / 79 vs 12.8 by chance (2.11×) · median lead 106 d",
+   "why": "Prior information notice 814825-2026, public 24.11.2026, CPV 79340000.",
+   "expect": "10.3.2027 (window 23.1.2027 .. 24.11.2027). ≈ notice + 106 d: the median of the rule's 27 held-out hits (of 27) that would still lie ahead (evidence/rule-search-2026-11-28/final_cases.json).",
+   "next_step": "Answer the RFI or comment on the draft documents by 9.1.2027",
+   "also_fires": "pin-to-cn",
+   "rule_id": "search-pin-in-consulting-and-social",
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/814825-2026",
+   "signal_date": "2026-11-24"
+  },
+  {
+   "rank": 3,
+   "buyer": "Ålands landskapsregering",
+   "buyer_id": "0145076-7",
+   "what": "Färjetrafik 2028-2042",
+   "rule": "Discontinued procedure -> re-run within weeks [rerun-failed] · track record 887 / 2458 vs 157.6 by chance (5.63×) · median lead 11 d",
+   "why": "Award notice 814415-2026, public 24.11.2026, states a lot closed with no winner.",
+   "expect": "10.12.2026 (window 25.11.2026 .. 23.1.2027). ≈ notice + 16 d: the median lead of the 637 past hits (of 887) that came later than 4 d after their signal (evidence/backtest-rerun-2026-11-28/results.json).",
+   "next_step": "Set a Hilma alert on this buyer and check its procurement plan by 8.12.2026",
+   "also_fires": null,
+   "rule_id": "rerun-failed",
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/814415-2026",
+   "signal_date": "2026-11-24"
+  },
+  {
+   "rank": 4,
+   "buyer": "Helsingin kaupunki, kaupunkiympäristön toimiala",
+   "buyer_id": "0201256-6",
+   "what": "Ennakkoilmoitus ja kutsu markkinavuoropuheluun: Pienrakennusten SR-urakoiden puitejärjestely",
+   "rule": "Prior information notice -> call (Viran's yardstick) [pin-to-cn] · track record 943 / 2138 vs 457.8 by chance (2.06×) · median lead 87 d",
+   "why": "Prior information notice 812423-2026, public 23.11.2026, announces this purchase.",
+   "expect": "18.2.2027 (window 24.11.2026 .. 23.11.2027). ≈ notice + 87 d: the median lead of the 942 past hits (of 943) that came later than 5 d after their signal (evidence/backtest-pin-to-cn-2026-11-28/results.json).",
+   "next_step": "Answer the RFI or comment on the draft documents by 20.12.2026",
+   "also_fires": null,
+   "rule_id": "pin-to-cn",
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/812423-2026",
+   "signal_date": "2026-11-23"
+  },
+  {
+   "rank": 5,
+   "buyer": "Istekki Oy",
+   "buyer_id": "2292633-0",
+   "what": "Tarjouspyyntö materiaalit luettavaksi / Ostotilausjärjestelmän hankinta istekille 2026",
+   "rule": "In-house contract must end by 30.6.2027 [inhouse-law-transition] · track record 53 / 290 vs 35.0 by chance (1.51×)",
+   "why": "Register buyer Istekki Oy just published a prior information notice: 811624-2026, public 23.11.2026; the State Treasury in-house register lists Istekki Oy buying ICT-palvelut (CPV 48, 72) from Joki ICT Oy;Tiera Oy (target 30.6.2027).",
+   "expect": "18.2.2027 (window 24.11.2026 .. 30.6.2027). ≈ notice + 87 d: the median lead of past PIN -> call hits (pin-to-cn, evidence/backtest-pin-to-cn-2026-11-28/results.json); the register's target date (30.6.2027) is the latest the call can come.",
+   "next_step": "Check this contract in the State Treasury in-house list by 7.12.2026",
+   "also_fires": "search-pin-in-it-and-software-same-field, pin-to-cn",
+   "rule_id": "inhouse-law-transition",
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/811624-2026",
+   "signal_date": "2026-11-23"
+  },
+  {
+   "rank": 6,
+   "buyer": "HUS Group",
+   "buyer_id": "1567535-0",
+   "what": "Unit Dose - Medicine Packing and Distribution System",
+   "rule": "Discontinued procedure -> re-run within weeks [rerun-failed] · track record 887 / 2458 vs 157.6 by chance (5.63×) · median lead 11 d",
+   "why": "Award notice 814941-2026, public 24.11.2026, states a lot closed with no winner.",
+   "expect": "10.12.2026 (window 25.11.2026 .. 23.1.2027). ≈ notice + 16 d: the median lead of the 637 past hits (of 887) that came later than 4 d after their signal (evidence/backtest-rerun-2026-11-28/results.json).",
+   "next_step": "Set a Hilma alert on this buyer and check its procurement plan by 8.12.2026",
+   "also_fires": null,
+   "rule_id": "rerun-failed",
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/814941-2026",
+   "signal_date": "2026-11-24"
+  },
+  {
+   "rank": 7,
+   "buyer": "Hansel Oy",
+   "buyer_id": "0988084-1",
+   "what": "Koulu-, taide- ja tekstiilityötarvikkeet 2028 (00730)",
+   "rule": "Prior information notice -> call (Viran's yardstick) [pin-to-cn] · track record 943 / 2138 vs 457.8 by chance (2.06×) · median lead 87 d",
+   "why": "Market consultation 812471-2026, public 23.11.2026, announces this purchase.",
+   "expect": "18.2.2027 (window 24.11.2026 .. 23.11.2027). ≈ notice + 87 d: the median lead of the 942 past hits (of 943) that came later than 5 d after their signal (evidence/backtest-pin-to-cn-2026-11-28/results.json).",
+   "next_step": "Answer the RFI or comment on the draft documents by 20.12.2026",
+   "also_fires": null,
+   "rule_id": "pin-to-cn",
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/812471-2026",
+   "signal_date": "2026-11-23"
+  },
+  {
+   "rank": 8,
+   "buyer": "Istekki Oy",
+   "buyer_id": "2292633-0",
+   "what": "Puhealustojen ylläpitopalvelu ja alustaan liittyvät lisäpalvelut, tuotteet ja lisenssit, kutsu markkinavuoropu",
+   "rule": "In-house contract must end by 30.6.2027 [inhouse-law-transition] · track record 53 / 290 vs 35.0 by chance (1.51×)",
+   "why": "Register buyer Istekki Oy just published a market consultation: 813604-2026, public 23.11.2026; the State Treasury in-house register lists Istekki Oy buying ICT-palvelut (CPV 48, 72) from Joki ICT Oy;Tiera Oy (target 30.6.2027).",
+   "expect": "18.2.2027 (window 24.11.2026 .. 30.6.2027). ≈ notice + 87 d: the median lead of past PIN -> call hits (pin-to-cn, evidence/backtest-pin-to-cn-2026-11-28/results.json); the register's target date (30.6.2027) is the latest the call can come.",
+   "next_step": "Check this contract in the State Treasury in-house list by 7.12.2026",
+   "also_fires": "pin-to-cn",
+   "rule_id": "inhouse-law-transition",
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/813604-2026",
+   "signal_date": "2026-11-23"
+  },
+  {
+   "rank": 9,
+   "buyer": "Helsingin kaupunki",
+   "buyer_id": "0201256-6",
+   "what": "Työkykyvalmennuspalvelut KESKEYTTÄMINEN",
+   "rule": "Discontinued procedure -> re-run within weeks [rerun-failed] · track record 887 / 2458 vs 157.6 by chance (5.63×) · median lead 11 d",
+   "why": "Award notice 815358-2026, public 24.11.2026, states a lot closed with no winner.",
+   "expect": "10.12.2026 (window 25.11.2026 .. 23.1.2027). ≈ notice + 16 d: the median lead of the 637 past hits (of 887) that came later than 4 d after their signal (evidence/backtest-rerun-2026-11-28/results.json).",
+   "next_step": "Set a Hilma alert on this buyer and check its procurement plan by 8.12.2026",
+   "also_fires": null,
+   "rule_id": "rerun-failed",
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/815358-2026",
+   "signal_date": "2026-11-24"
+  },
+  {
+   "rank": 10,
+   "buyer": "Väylävirasto",
+   "buyer_id": "1010547-1",
+   "what": "Kutsu markkinainfoon: Kt 67 & Vt 19 Kivisaari-Atria 1 vaihe, STKU",
+   "rule": "Prior information notice -> call (Viran's yardstick) [pin-to-cn] · track record 943 / 2138 vs 457.8 by chance (2.06×) · median lead 87 d",
+   "why": "Prior information notice 813304-2026, public 23.11.2026, announces this purchase.",
+   "expect": "18.2.2027 (window 24.11.2026 .. 23.11.2027). ≈ notice + 87 d: the median lead of the 942 past hits (of 943) that came later than 5 d after their signal (evidence/backtest-pin-to-cn-2026-11-28/results.json).",
+   "next_step": "Answer the RFI or comment on the draft documents by 20.12.2026",
+   "also_fires": null,
+   "rule_id": "pin-to-cn",
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/813304-2026",
+   "signal_date": "2026-11-23"
+  },
+  {
+   "rank": 11,
+   "buyer": "Helsingin seudun liikenne -kuntayhtymä",
+   "buyer_id": "2274586-3",
+   "what": "LIJ-tuki- ja ylläpitosopimuksen jatkaminen",
+   "rule": "In-house contract must end by 30.6.2027 [inhouse-law-transition] · track record 53 / 290 vs 35.0 by chance (1.51×)",
+   "why": "Register buyer Helsingin seudun liikenne -kuntayhtymä just published a direct award (VEAT): 823693-2026, public 26.11.2026; Helsingin seudun liikenne -kuntayhtymä bought this service as a transition (privatised (Sarastia -> Administer), 656353-2026 of 23.9.2026).",
+   "expect": "30.6.2027 (window 27.11.2026 .. 30.6.2027). The register's target date (30.6.2027): the call must come before it; a transition direct award states no end, so no earlier date is claimed.",
+   "next_step": "Check this contract in the State Treasury in-house list by 10.12.2026",
+   "also_fires": null,
+   "rule_id": "inhouse-law-transition",
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/823693-2026",
+   "signal_date": "2026-11-26"
+  },
+  {
+   "rank": 12,
+   "buyer": "HAUS kehittämiskeskus Oy",
+   "buyer_id": "1778388-1",
+   "what": "Sisäinen kilpailutus (DPS) Tekoälyn peruskoulutukset",
+   "rule": "Discontinued procedure -> re-run within weeks [rerun-failed] · track record 887 / 2458 vs 157.6 by chance (5.63×) · median lead 11 d",
+   "why": "Award notice 815736-2026, public 24.11.2026, states a lot closed with no winner.",
+   "expect": "10.12.2026 (window 25.11.2026 .. 23.1.2027). ≈ notice + 16 d: the median lead of the 637 past hits (of 887) that came later than 4 d after their signal (evidence/backtest-rerun-2026-11-28/results.json).",
+   "next_step": "Set a Hilma alert on this buyer and check its procurement plan by 8.12.2026",
+   "also_fires": null,
+   "rule_id": "rerun-failed",
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/815736-2026",
+   "signal_date": "2026-11-24"
+  }
+ ],
+ "hits": [
+  {
+   "buyer": "Lounais-Suomen Jätehuolto Oy",
+   "rule_id": "rerun-failed",
+   "signal_date": "2026-11-26",
+   "signal_notice": "821957-2026",
+   "signal_url": "https://ted.europa.eu/en/notice/-/detail/821957-2026",
+   "call_notice": "827570-2026",
+   "call_date": "2026-11-27",
+   "call_url": "https://ted.europa.eu/en/notice/-/detail/827570-2026",
+   "lead_days": 1,
+   "signal_resolved_from": "local TED snapshot (buyer + publication date)"
+  }
+ ],
+ "today": {
+  "date": "2026-11-28",
+  "new_flags": 58
+ },
+ "hits_total": 1
+}

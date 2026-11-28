@@ -184,7 +184,7 @@
    "in_viran_set": false,
    "viran_first": {
     "date": "2026-03-12",
-    "notice_ref": "ted:FI:171877-2026",
+    "notice_ref": "ted:171877-2026",
     "kind": "call"
    },
    "signals": [
@@ -304,7 +304,7 @@
    "in_viran_set": false,
    "viran_first": {
     "date": "2025-04-16",
-    "notice_ref": "ted:FI:248010-2025",
+    "notice_ref": "ted:248010-2025",
     "kind": "call"
    },
    "signals": [
@@ -334,7 +334,7 @@
    "in_viran_set": false,
    "viran_first": {
     "date": "2026-04-14",
-    "notice_ref": "ted:FI:251878-2026",
+    "notice_ref": "ted:251878-2026",
     "kind": "call"
    },
    "signals": [
@@ -514,7 +514,7 @@
    "in_viran_set": false,
    "viran_first": {
     "date": "2024-05-07",
-    "notice_ref": "ted:FI:270945-2024",
+    "notice_ref": "ted:270945-2024",
     "kind": "call"
    },
    "signals": [
@@ -799,9 +799,9 @@
    "url": "https://ted.europa.eu/en/notice/-/detail/385220-2026",
    "in_viran_set": true,
    "viran_first": {
-    "date": "2026-06-04",
-    "notice_ref": "ted:FI:385220-2026",
-    "kind": "call"
+    "date": "2026-03-30",
+    "notice_ref": "ted:FI:215109-2026",
+    "kind": "PIN"
    },
    "signals": [
     {
@@ -817,7 +817,7 @@
    ],
    "covered": true,
    "reason_if_not": "",
-   "lead_vs_viran_days": 346
+   "lead_vs_viran_days": 280
   },
   {
    "ref": "388333-2025",
@@ -829,9 +829,9 @@
    "url": "https://ted.europa.eu/en/notice/-/detail/388333-2025",
    "in_viran_set": false,
    "viran_first": {
-    "date": "2025-06-16",
-    "notice_ref": "ted:FI:388333-2025",
-    "kind": "call"
+    "date": "2024-09-11",
+    "notice_ref": null,
+    "kind": "earlier notice"
    },
    "signals": [
     {
@@ -847,7 +847,7 @@
    ],
    "covered": true,
    "reason_if_not": "",
-   "lead_vs_viran_days": 307
+   "lead_vs_viran_days": 29
   },
   {
    "ref": "414481-2024",
@@ -1010,7 +1010,7 @@
    "in_viran_set": false,
    "viran_first": {
     "date": "2025-08-29",
-    "notice_ref": "ted:FI:564444-2025",
+    "notice_ref": "ted:564444-2025",
     "kind": "call"
    },
    "signals": [
@@ -1069,9 +1069,9 @@
    "url": "https://ted.europa.eu/en/notice/-/detail/595353-2026",
    "in_viran_set": false,
    "viran_first": {
-    "date": "2026-08-28",
-    "notice_ref": "ted:FI:595353-2026",
-    "kind": "call"
+    "date": "2025-05-23",
+    "notice_ref": null,
+    "kind": "earlier notice"
    },
    "signals": [
     {
@@ -1087,7 +1087,7 @@
    ],
    "covered": true,
    "reason_if_not": "",
-   "lead_vs_viran_days": 564
+   "lead_vs_viran_days": 102
   },
   {
    "ref": "611181-2025",
@@ -1130,7 +1130,7 @@
    "in_viran_set": false,
    "viran_first": {
     "date": "2026-09-07",
-    "notice_ref": "ted:FI:614064-2026",
+    "notice_ref": "ted:614064-2026",
     "kind": "call"
    },
    "signals": [
@@ -1220,7 +1220,7 @@
    "in_viran_set": false,
    "viran_first": {
     "date": "2025-10-13",
-    "notice_ref": "ted:FI:670534-2025",
+    "notice_ref": "ted:670534-2025",
     "kind": "call"
    },
    "signals": [
@@ -1310,7 +1310,7 @@
    "in_viran_set": false,
    "viran_first": {
     "date": "2025-10-17",
-    "notice_ref": "ted:FI:683481-2025",
+    "notice_ref": "ted:683481-2025",
     "kind": "call"
    },
    "signals": [

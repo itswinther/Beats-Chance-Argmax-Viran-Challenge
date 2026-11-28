@@ -33,6 +33,9 @@ ROOT = SITE.parent
 DERIVED = ROOT / "data/derived"
 ACT_NOW_DAYS = 14
 HERO_KAUNIAINEN = "385220-2026"
+HERO_SEED = "757560-2026"      # owner-confirmed demo (docs/PITCH.md): Taivassalo, in-house law, 270 d
+HERO_VS_VIRAN = "688870-2026"  # Sastamala: the signal came before the first notice in Viran's data
+WATCHER = DERIVED / "watcher_status.json"
 HERO_STARA = "267626-2026"
 HERO_CRM_FLAG = None  # the owner's demo flag for the CRM push; None -> the first proven flag
 COVERAGE_FROM = "2024-01-01"
@@ -153,6 +156,82 @@ def supplier_segments(src, flags, cases, pset, today, tier, within, next_due, ev
     return out, {k: v for k, v in fseg.items() if v and k in ids}
 
 
+def _ev(path):
+    p = ROOT / path
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
+
+def funnel(rules: list[dict]) -> dict:
+    """Method funnel (docs/PITCH.md 0:20): every number read from an evidence file named next to it."""
+    fi_p, intl_p = "evidence/reasons-sample-FI_all_v2.json", "evidence/reasons-sample-INTL11x27_v2.json"
+    cl_p, se_p = "evidence/reasons-clusters.json", "evidence/rule-search-2026-11-28/final_test.json"
+    var_p = "evidence/backtest-retender-variants-2026-11-28/results.json"
+    fi, intl, cl, se, var = _ev(fi_p), _ev(intl_p), _ev(cl_p), _ev(se_p), _ev(var_p)
+    out = {"steps": []}
+    if fi and intl:
+        n, k = fi["tenders"] + intl["tenders"], fi["with_verified_stated_reason"] + intl["with_verified_stated_reason"]
+        out["steps"].append({"id": "mined", "label": "tenders whose documents the miner read", "n": n,
+                             "fi": fi["tenders"], "intl": intl["tenders"], "evidence": [fi_p, intl_p]})
+        out["steps"].append({"id": "stated_reason", "label": "with a verified stated reason (quote found verbatim)",
+                             "n": k, "share": round(k / n, 3), "fi": fi["with_verified_stated_reason"],
+                             "fi_share": fi["share_with_verified_reason"], "fi_ci95": fi["share_95ci_normal_approx"],
+                             "evidence": [fi_p, intl_p]})
+    if cl:
+        top = sorted(cl["clusters"], key=lambda c: -c["tenders"])[:5]
+        out["steps"].append({"id": "clusters", "label": "reason clusters", "n": len(cl["clusters"]),
+                             "top": [{"cluster": c["cluster"], "label": c["label"], "tenders": c["tenders"]} for c in top],
+                             "evidence": [cl_p]})
+    miner = [r for r in rules if r["rule_id"].startswith("miner-")]
+    out["steps"].append({"id": "miner_rules", "label": "candidate rules from the miner", "n": len(miner),
+                         "backtested": [r["rule_id"] for r in miner if r.get("backtest")],
+                         "evidence": ["data/derived/lanes/miner.json"]})
+    if se:
+        out["steps"].append({"id": "search", "label": "rules proposed by the rule search", "n": se["rules_tried"],
+                             "executable": se["rules_valid"], "eligible_on_train": se["rules_eligible_on_train"],
+                             "finalists": len(se["finalists"]),
+                             "survived_held_out": [f["name"] for f in se["finalists"] if f.get("survives")],
+                             "survive_if": se["survive_if"], "evidence": [se_p]})
+    bt = [r for r in rules if r.get("backtest")]
+    out["steps"].append({"id": "backtested", "label": "rules in the catalogue with a backtest", "n": len(bt),
+                         "plus_search_tried": se["rules_tried"] if se else None,
+                         "evidence": ["data/derived/rules.json"]})
+    beat = [r for r in rules if r.get("beats_chance") is True]
+    out["steps"].append({"id": "beat_chance", "label": "rules that beat chance (lift >= 1.5, hits > every draw)",
+                         "n": len(beat), "rules": [{"rule_id": r["rule_id"], "name": r["name"],
+                                                    "lift": r["backtest"]["lift"],
+                                                    "evidence": r["backtest"]["evidence_path"]} for r in beat]})
+    fails = []
+    if var:
+        x = next((y for y in var["rows"] if y["id"] == "R6/>=1M-noround/all 2023-25"), None)
+        if x:
+            fails.append({"rule_id": "retender-1m", "what": "EUR 1M+ contract ends -> re-tender", "lift": x["lift"],
+                          "hits": x["hits"], "n": x["n"], "control_mean": x["control_mean"],
+                          "draws_ge_hits": x.get("draws_ge_hits"), "draws": 1000, "evidence": var_p})
+    if se:
+        for f in se["finalists"]:
+            if not f.get("survives") and f["test"].get("lift"):
+                fails.append({"rule_id": f["id"], "what": f["name"], "lift": f["test"]["lift"], "hits": f["test"]["hits"],
+                              "n": f["test"]["n"], "control_mean": f["test"]["control_mean"],
+                              "draws_ge_hits": f["test"].get("draws_ge_hits"), "draws": 1000, "held_out": True,
+                              "evidence": se_p})
+    out["notable_failures"] = fails
+    return out
+
+
+def guaranteed_seed(pcases, by_ref):
+    """Longest-lead proven-rule case whose check is covered, leaving out PIN signals (a PIN is the notice Viran itself
+    already sees) and cases that were no earlier than Viran's first notice."""
+    for c in sorted(pcases, key=lambda c: (-c["lead_days"], c["case_id"])):
+        if c["signal"]["source_type"] == "ted_prior_information" or not (c.get("lead_vs_viran_days") or 0) > 0:
+            continue
+        ref = c["tender"]["notice_ref"]
+        key = ref.split(":")[-1] if ref.startswith("ted:") else ref
+        k = by_ref.get(key)
+        if k and k["covered"] and any(x.get("case_id") == c["case_id"] for x in k["signals"]):
+            return key
+    return None
+
+
 def summarize(rules, cases, flags, checks, today: dt.date, src: Path) -> dict:
     """First-screen numbers (brief 6). Headline = proven rules only (critic findings 1, 2, 3, 5); the all-rules
     numbers are kept as *_all_rules. Upcoming's chips count with the same `within` and `next_due` definitions."""
@@ -218,13 +297,22 @@ def summarize(rules, cases, flags, checks, today: dt.date, src: Path) -> dict:
         "viran_as_of": dt.date.fromtimestamp(pq.stat().st_mtime).isoformat() if pq.exists() else None,
         "flags_computed_at": computed[-1] if computed else None,
         # Brief 8: Kauniainen only if its check has a dated signal with a source URL and a verified quote.
-        "hero_seed": HERO_KAUNIAINEN if kau_ok else HERO_STARA,
-        "hero_seed_guaranteed": HERO_STARA,
+        "hero_seed": HERO_SEED if HERO_SEED in by_ref and by_ref[HERO_SEED]["covered"] else (
+            HERO_KAUNIAINEN if kau_ok else HERO_STARA),
+        "hero_vs_viran": HERO_VS_VIRAN if (by_ref.get(HERO_VS_VIRAN) or {}).get("lead_vs_viran_days") else None,
+        # Fallback seed (MAIN, Sat ~15:55): the proven-rule case with the longest lead whose check is covered.
+        "hero_seed_guaranteed": guaranteed_seed(pcases, by_ref) or HERO_STARA,
         # The flag the demo pushes to the CRM: the owner sets HERO_CRM_FLAG; null -> the first proven flag.
         "hero_crm_flag": HERO_CRM_FLAG or first_proven,
         "beats_chance_rules": [r["rule_id"] for r in rules if r.get("beats_chance") is True],
         "rules_by_status": {st: sum(1 for r in rules if r.get("status") == st) for st in ("backtested", "live", "candidate")},
     }
+    s["funnel"] = funnel(rules)
+    if WATCHER.exists() and src.resolve() == DERIVED.resolve():
+        try:
+            s["watcher"] = json.loads(WATCHER.read_text(encoding="utf-8"))
+        except ValueError:
+            s["watcher"] = None
     seg = supplier_segments(src, flags, cases, pset, today, tier, within, next_due,
                             f"evidence/coverage-{today.isoformat()}-summary.json" if src.resolve() == DERIVED.resolve() else None)
     if seg:

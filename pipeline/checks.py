@@ -280,7 +280,108 @@ def build(derived: Path = DERIVED, con=None):
             signals=sigs, covered=bool(sigs), reason_if_not=reason(buyers, st, near, sigs),
             lead_vs_viran_days=((dt.date.fromisoformat(vf["date"]) - dt.date.fromisoformat(sigs[0].date)).days
                                 if sigs and vf and vf["date"] < y.isoformat() else None)))
-    return [dataclasses.asdict(c) for c in checks], stats
+    out = [dataclasses.asdict(c) for c in checks]
+    apply_cases(out, cases, con, stats)
+    return out, stats
+
+
+def _first_notice_refs() -> dict:
+    """case_id -> {"ref", "date", "kind"} of the first notice Viran could see, where the in-house lane recorded it."""
+    p = ROOT / "evidence/inhouse-2026-11-28/cases_verification.json"
+    if not p.exists():
+        return {}
+    out = {}
+    for v in json.loads(p.read_text(encoding="utf-8")).get("cases", []):
+        fn = v.get("first_notice") or {}
+        if fn.get("date"):
+            out[v["case_id"]] = {"date": fn["date"], "notice_ref": fn.get("ref"), "kind": fn.get("kind") or "call"}
+    return out
+
+
+def apply_cases(checks: list[dict], cases: list[dict], con, stats) -> None:
+    """Every tender that is a case's tender is covered by that case's signal, with the case's lead and Viran-first
+    values (MAIN, Sat ~15:55); in_viran_set from Viran's notices by notice_ref or TED number. A case tender that is in
+    no check gets a check built from the case. Then assert_cases_agree() fails the build on any disagreement."""
+    from engine import url
+    viran_refs = set()
+    for (ref,) in con.execute("SELECT notice_ref FROM read_parquet(?) WHERE country = ?", [NOTICES, "FI"]).fetchall():
+        viran_refs.add(ref)
+        if ref.startswith("ted:"):
+            viran_refs.add(short_ref(ref))
+    by_ref = {}
+    for c in checks:
+        for r in [c["ref"], *c["aliases"]]:
+            by_ref.setdefault(short_ref(r), c)
+    first = _first_notice_refs()
+    for case in sorted(cases, key=lambda c: c["signal"]["date"]):
+        t = case["tender"]
+        key = short_ref(t["notice_ref"])
+        chk = by_ref.get(key)
+        if chk is None:
+            chk = {"ref": key, "aliases": [t["notice_ref"]] if t["notice_ref"] != key else [], "tender_date": t["date"],
+                   "buyer": t["buyer"], "buyer_id": t.get("buyer_id"), "title": t["title"], "url": t["url"],
+                   "in_viran_set": t["notice_ref"] in viran_refs or key in viran_refs, "viran_first": None,
+                   "signals": [], "covered": False, "reason_if_not": "", "lead_vs_viran_days": None}
+            checks.append(chk)
+            by_ref[key] = chk
+            stats["checks built from a case tender"] += 1
+        stats["case tenders applied"] += 1
+        chk["in_viran_set"] = chk["in_viran_set"] or t["notice_ref"] in viran_refs or key in viran_refs
+        chk["tender_date"] = t["date"]  # the case is the dated proof: its tender date wins
+        y = dt.date.fromisoformat(t["date"])
+        sg = case["signal"]
+        sigs = [x for x in chk["signals"] if (x.get("case_id") or x["source_url"] != sg["source_url"])
+                and x.get("case_id") != case["case_id"] and dt.date.fromisoformat(x["date"]) < y]
+        for x in sigs:
+            x["lead_days"] = (y - dt.date.fromisoformat(x["date"])).days
+        qv = sg.get("quote_verified") is True
+        sigs.append({"rule_id": case["rule_id"], "date": sg["date"], "source_url": sg["source_url"], "title": sg["title"],
+                     "quote": sg.get("quote") if qv else None, "quote_verified": True if qv else None,
+                     "lead_days": case["lead_days"], "case_id": case["case_id"]})
+        chk["signals"] = sorted(sigs, key=lambda x: (x["date"], x["rule_id"]))
+        chk["covered"], chk["reason_if_not"] = True, ""
+        if case.get("viran_earliest_date"):
+            vf = first.get(case["case_id"])
+            if vf is None:
+                same = case["viran_earliest_date"] == t["date"]
+                vf = {"date": case["viran_earliest_date"], "notice_ref": t["notice_ref"] if same else None,
+                      "kind": (t.get("kind") or "call") if same else "earlier notice"}
+            old = chk.get("viran_first")
+            if not old or old["date"] > vf["date"] or old["date"] >= t["date"]:
+                chk["viran_first"] = vf
+        earliest = chk["signals"][0]
+        if earliest.get("case_id") == case["case_id"]:
+            chk["lead_vs_viran_days"] = case.get("lead_vs_viran_days")
+        elif chk["viran_first"]:
+            chk["lead_vs_viran_days"] = (dt.date.fromisoformat(chk["viran_first"]["date"])
+                                         - dt.date.fromisoformat(earliest["date"])).days
+    assert_cases_agree(checks, cases)
+
+
+def assert_cases_agree(checks: list[dict], cases: list[dict]) -> None:
+    """Fail the build if a case tender's check disagrees with cases.json (covered, the case's signal date and lead,
+    and lead_vs_viran_days when the case's signal is the check's earliest)."""
+    by_ref = {}
+    for c in checks:
+        for r in [c["ref"], *c["aliases"]]:
+            by_ref.setdefault(short_ref(r), c)
+    errs = []
+    for case in cases:
+        k = by_ref.get(short_ref(case["tender"]["notice_ref"]))
+        if k is None:
+            errs.append(f"{case['case_id']}: no check for tender {case['tender']['notice_ref']}")
+            continue
+        sg = next((x for x in k["signals"] if x.get("case_id") == case["case_id"]), None)
+        if not k["covered"] or sg is None:
+            errs.append(f"{case['case_id']}: check {k['ref']} not covered by the case")
+        elif sg["date"] != case["signal"]["date"] or sg["lead_days"] != case["lead_days"] \
+                or k["tender_date"] != case["tender"]["date"]:
+            errs.append(f"{case['case_id']}: check {k['ref']} signal/lead/tender date differ from the case")
+        elif k["signals"][0] is sg and k["lead_vs_viran_days"] != case.get("lead_vs_viran_days"):
+            errs.append(f"{case['case_id']}: check {k['ref']} lead_vs_viran_days {k['lead_vs_viran_days']} "
+                        f"!= case {case.get('lead_vs_viran_days')}")
+    if errs:
+        raise SystemExit("checks.json disagrees with cases.json:\n" + "\n".join(errs[:20]))
 
 
 def dumps(checks: list[dict]) -> str:

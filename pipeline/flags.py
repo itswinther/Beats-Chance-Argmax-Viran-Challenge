@@ -205,13 +205,18 @@ def build(today: dt.date, derived: Path = DERIVED):
     timing_used = {}
     can_cpv = {n["publication-number"]: n.get("classification-cpv") or [] for n in load("can_2023_2025") + load("can_2026")}
 
-    def past_cases(buyers, st):
+    def past_cases(rule_id, buyers, st):
+        """Dated cases for the flag's track record (MAIN, Sat ~15:55): first the same buyer + similar need (any
+        rule, newest first), then the same rule's cases with the longest lead; at most 5."""
+        done = [c for c in cases if c["tender"]["date"] < today.isoformat()]
+        same = sorted((c for c in done if buyers and c["tender"].get("buyer_id") in buyers
+                       and jacc(st, stems(c["tender"]["title"])) >= 0.5), key=lambda c: c["tender"]["date"], reverse=True)
+        rule = sorted((c for c in done if c["rule_id"] == rule_id), key=lambda c: (-c["lead_days"], c["case_id"]))
         out = []
-        for c in cases:
-            t = c["tender"]
-            if t.get("buyer_id") in buyers and jacc(st, stems(t["title"])) >= 0.5 and t["date"] < today.isoformat():
-                out.append((t["date"], c["case_id"]))
-        return [cid for _, cid in sorted(out)]
+        for c in same + rule:
+            if c["case_id"] not in out:
+                out.append(c["case_id"])
+        return out[:5]
 
     def add(rule_id, pubno, buyers, buyer_name, title, sig, basis, s, e, lo, hi, value, st, buyer_id=None,
             kind="award", exp="", cpvs=()):
@@ -232,7 +237,7 @@ def build(today: dt.date, derived: Path = DERIVED):
             buyer_id = sorted(buyers)[0]
         f = Flag(flag_id=fid, rule_id=rule_id, buyer=first(buyer_name) or "", buyer_id=buyer_id or None,
                  what=title, signal=sig, basis=basis, expected_date=e.isoformat(), window_start=lo.isoformat(),
-                 window_end=hi.isoformat(), value_eur=value, past_case_ids=past_cases(buyers, st),
+                 window_end=hi.isoformat(), value_eur=value, past_case_ids=past_cases(rule_id, buyers, st),
                  playbook=playbook(kind, s, e), crm=CrmState(), computed_at=today.isoformat(), tier=tier,
                  expected_basis=exp.strip())
         flags[fid] = f
