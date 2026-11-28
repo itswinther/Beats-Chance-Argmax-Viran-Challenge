@@ -42,6 +42,7 @@ import sys
 import duckdb
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from engine import control, hit_share, viran_first  # noqa: E402
 from engine import (OBS_END, ROOT, Report, check_against, core_title, d, earliest_pin, load, quart,  # noqa: E402
                     stems, url, write_evidence)
 
@@ -51,7 +52,7 @@ DATA_START = dt.date(2021, 1, 1)
 A, B = 182, 913
 MAX_BUYERS = 3
 MERGE_DAYS = 180
-N_DRAWS = 20
+N_DRAWS = 20  # only for control 2 (a descriptive rate); the main control uses engine.control (1000 draws)
 PUBLIC_BUILDING = ("45212", "45214", "45215", "45216")
 ANY_BUILDING = ("4521",)
 FIT = [("3931", "kitchen equipment"), ("391", "furniture"), ("322", "AV / telecom equipment"),
@@ -159,14 +160,12 @@ def run(quiet=False):
         lk = (lambda s: distinct(s["real_title"])) if linked else (lambda s: None)
         hits = [(s, fits_in(s["buyers"], s["date"], linked_to=lk(s))) for s in elig]
         hits = [(s, f) for s, f in hits if f]
-        ctrl = []
-        for seed in range(N_DRAWS):
-            rng = random.Random(seed)
-            ctrl.append(sum(1 for s in elig if fits_in(s["buyers"], DATA_START + dt.timedelta(days=rng.randrange(span + 1)),
-                                                       linked_to=lk(s))))
-        cm = statistics.mean(ctrl) if ctrl else 0
+        shares = [hit_share([(f["date"],) for f in fits_in(s["buyers"], s["date"], a=-10**5, b=10**5, linked_to=lk(s))],
+                            DATA_START, hi_anchor, A, B) for s in elig]
+        c = control(shares, len(hits))
+        cm = c["control_mean"]
         leads = [(f[0]["date"] - s["date"]).days for s, f in hits]
-        return {"n": len(elig), "hits": len(hits), "control_draws": ctrl, "control_mean": round(cm, 2),
+        return {"n": len(elig), "hits": len(hits), **c,
                 "lift": round(len(hits) / cm, 4) if cm else None,
                 "hit_rate": round(len(hits) / len(elig), 4) if elig else None,
                 "control_rate": round(cm / len(elig), 4) if elig else None,
@@ -194,11 +193,9 @@ def run(quiet=False):
 
     # Base rate across all FI buyers with an own CN.
     buyers_all = sorted(own_count)
-    base = []
-    for seed in range(N_DRAWS):
-        rng = random.Random(2000 + seed)
-        base.append(sum(1 for b in buyers_all if fits_in([b], DATA_START + dt.timedelta(days=rng.randrange(span + 1)))))
-    base_rate = round(statistics.mean(base) / len(buyers_all), 4)
+    base = [hit_share([(f["date"],) for f in fits_in([b], DATA_START, a=-10**5, b=10**5)], DATA_START, hi_anchor, A, B)
+            for b in buyers_all]
+    base_rate = round(statistics.mean(base), 4)  # exact expectation over random dates
 
     out(f"own CNs (<= {MAX_BUYERS} buyers) 2021-01..{OBS_END}: {len(rows)}; fit-out CNs: "
         f"{sum(len(v) for v in fit_by.values())} buyer-rows; buyers: {len(buyers_all)}")
@@ -221,8 +218,8 @@ def run(quiet=False):
                 rows_out.append(row)
                 hits_keep[rid] = hits
                 out(f"{rid:<40} n={r['n']:>4} hits {r['hits']:>4} = {100*(r['hit_rate'] or 0):5.1f}%  control "
-                    f"{r['control_mean']:>6} = {100*(r['control_rate'] or 0):5.1f}% [{min(r['control_draws'] or [0])}-"
-                    f"{max(r['control_draws'] or [0])}]  lift {r['lift']}  median lead {r['median_lead_days']} IQR {r['lead_iqr']}"
+                    f"{r['control_mean']:>6} = {100*(r['control_rate'] or 0):5.1f}% [{r['control_min']}-"
+                    f"{r['control_max']}]  lift {r['lift']} draws>=hits {r['draws_ge_hits']}/1000  median lead {r['median_lead_days']} IQR {r['lead_iqr']}"
                     + (f"  | not-after-construction rate {100*c2:.1f}%" if c2 is not None else ""))
     # Same rows with Hilma fit-out notices added to the target side (rule and controls alike).
     out(f"with Hilma: Viran sample has {len(hrows)} FI Hilma competition notices with a buyer id, "
@@ -236,8 +233,13 @@ def run(quiet=False):
             rid = f"public-building/{sp}/{size}/with Hilma"
             rows_out.append({"id": rid, "window": f"+{A}..+{B} days after the construction call", **r})
             out(f"{rid:<52} n={r['n']:>4} hits {r['hits']:>4} = {100*(r['hit_rate'] or 0):5.1f}%  control "
-                f"{r['control_mean']:>6} [{min(r['control_draws'] or [0])}-{max(r['control_draws'] or [0])}]  lift {r['lift']}"
+                f"{r['control_mean']:>6} [{r['control_min']}-{r['control_max']}]  lift {r['lift']} draws>=hits {r['draws_ge_hits']}/1000"
                 f"  median lead {r['median_lead_days']}")
+    r, hits, _ = evaluate(sig_pub, linked=True)
+    rows_out.append({"id": "public-building/linked/with Hilma",
+                     "window": f"+{A}..+{B} days, fit-out title shares a distinctive word", **r})
+    out(f"{'public-building/linked/with Hilma':<52} n={r['n']:>4} hits {r['hits']:>4}  control {r['control_mean']}"
+        f"  lift {r['lift']}  draws>=hits {r['draws_ge_hits']}/1000")
     hil_cases = []
     for s in sig_pub:
         dw = distinct(s["real_title"])
@@ -252,7 +254,7 @@ def run(quiet=False):
     rows_out.append({"id": "public-building/linked", "window": f"+{A}..+{B} days, fit-out title shares a distinctive word", **r})
     hits_keep["public-building/linked"] = hits
     out(f"{'public-building/linked (real titles only)':<40} n={r['n']:>4} hits {r['hits']:>4}  control {r['control_mean']}"
-        f"  lift {r['lift']}  median lead {r['median_lead_days']}")
+        f"  lift {r['lift']}  draws>=hits {r['draws_ge_hits']}/1000  median lead {r['median_lead_days']}")
     out()
     kinds = collections.Counter(f[0]["kind"] for s, f in hits_keep["public-building/all/all buyers"])
     out(f"first fit-out call by kind (public-building hits): {dict(kinds)}")
@@ -270,7 +272,7 @@ def run(quiet=False):
             if (s["pubno"], f["pubno"]) in done:
                 continue
             done.add((s["pubno"], f["pubno"]))
-            pin = earliest_pin(s["buyers"], stems(f["real_title"] or ""), s["date"], f["date"])
+            vf = viran_first(s["buyers"], stems(f["real_title"] or ""), s["date"], f["date"])
             cases.append({
                 "buyer": s["buyer_name"], "buyer_id": sorted(s["buyers"]),
                 "signal": {"notice": s["pubno"], "published": str(s["date"]), "title": s["real_title"] or s["title"], "url": url(s["pubno"]),
@@ -285,10 +287,10 @@ def run(quiet=False):
                 "target_source": "hilma" if f["pubno"].startswith("hilma:") else "ted",
                 "small_buyer": max(own_count[b] for b in s["buyers"]) < SMALL_BUYER,
                 "buyer_own_cns": max(own_count[b] for b in s["buyers"]),
-                "earliest_similar_pin": ({"notice": pin[1], "published": str(pin[0]), "title": pin[2], "url": url(pin[1])}
-                                         if pin else None),
-                "viran_earliest": str(pin[0]) if pin else str(f["date"]),
-                "lead_vs_viran_days": ((pin[0] if pin else f["date"]) - s["date"]).days})
+                "earliest_similar_pin": ({"notice": vf["notice"], "published": str(vf["date"]), "title": vf["title"],
+                                          "url": vf["url"], "kind": vf["kind"]} if vf else None),
+                "viran_earliest": str(vf["date"]) if vf else str(f["date"]),
+                "lead_vs_viran_days": ((vf["date"] if vf else f["date"]) - s["date"]).days})
     cases.sort(key=lambda c: (not c["linked"], not c["small_buyer"], c["buyer_own_cns"], -c["signal_lead_days"]))
     out(f"dated cases: {len(cases)} ({sum(c['linked'] for c in cases)} where the fit-out title names the same building; "
         f"the rest are measured hits: same buyer, 6-30 months later)")

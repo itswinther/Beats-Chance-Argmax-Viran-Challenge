@@ -8,16 +8,38 @@
    "logic": "IF an award notice says buyer B's contract C, total value >= EUR 1M, ends on date E THEN expect a call for tenders from B (same Y-tunnus) with a similar title (title-stem Jaccard >= 0.5) WITHIN E - 270 days .. E + 90 days",
    "status": "backtested",
    "backtest": {
-    "population": "FI eForms award notices 2023-2025 with a real title, a stated contract end and total value >= EUR 1M (BT-161, EUR), deduplicated, without one-off works (CPV 45* or 'urakka' in the title, unless the buyer had a similar call before) and without discontinuation notices, whose window falls inside the CN observation 2023-10-01..2026-11-27. The EUR 1M cut was set by the owner before the run, not tuned; year splits in the evidence file.",
-    "n": 165,
-    "hits": 37,
-    "control_mean": 28.05,
-    "lift": 1.3191,
+    "population": "FI eForms award notices 2023-2025 with a real title, a stated contract end and total value >= EUR 1M (BT-161, EUR), deduplicated; without failed procedures (a lot closed with no winner), one-off works (CPV 45* or 'urakka' in the title, unless the buyer had a similar call before), discontinuation notices and round placeholder values (exactly EUR 1, 2, 5 or 10 M). Fair control: rule and control dates only where the whole window lies after the award and inside the CN observation 2023-10-01..2026-11-27. The EUR 1M cut was set before the run.",
+    "n": 105,
+    "hits": 18,
+    "control_mean": 15.51,
+    "lift": 1.1605,
     "window": "-270/+90 days around predicted date",
-    "median_lead_days": 294,
+    "median_lead_days": 460.0,
     "evidence_path": "evidence/backtest-retender-variants-2026-11-28/results.json",
-    "base_rate": null,
-    "control_max": 33
+    "base_rate": "17.1 % vs 14.8 % at a random date; draws >= hits 147/1000. With round values kept: 21/122 vs 18.68 (lift 1.12). Held-out 2025-26 alone: 2/19 vs 1.72",
+    "control_max": 23,
+    "control_draws": [
+     13,
+     17,
+     16,
+     11,
+     16,
+     15,
+     18,
+     18,
+     15,
+     17,
+     17,
+     16,
+     13,
+     15,
+     14,
+     14,
+     17,
+     14,
+     14,
+     16
+    ]
    },
    "playbook": [
     "Request the current contract, award decision and comparison table",
@@ -28,16 +50,16 @@
     "Bid / no-bid when the call is published"
    ],
    "case_ids": [
-    "retender-533050-2025-267626-2026",
-    "retender-73525-2025-611181-2025",
     "retender-337296-2024-614064-2026",
-    "retender-278623-2025-852678-2025",
     "retender-109487-2024-238189-2026",
-    "retender-785327-2025-589046-2026",
-    "retender-695052-2023-628499-2025",
-    "retender-87231-2025-564444-2025"
+    "retender-87231-2025-564444-2025",
+    "retender-431171-2024-171877-2026",
+    "retender-102564-2024-605560-2025",
+    "retender-61474-2024-270945-2024",
+    "retender-411024-2024-671740-2025",
+    "retender-488208-2024-388333-2025"
    ],
-   "found_by": "Hand-built from TED notices, backtested on the TED API snapshot (FI)",
+   "found_by": "Hand-built from TED notices, backtested on the TED API snapshot (FI) against a random-date control (1000 seeded draws). Title matcher finds about 2 of 3 true re-tenders (evidence/advisory-redteam-2026-11-28/redteam_2.txt), for rule and control alike: hit rates are lower bounds.",
    "beats_chance": false
   },
   {
@@ -46,18 +68,40 @@
    "trigger_type": "contract_expiry",
    "upstream_source": "TED award notices (eForms can-standard): contract end date or start + duration, per lot",
    "logic": "IF an award notice says buyer B's contract C ends on date E THEN expect a call for tenders from B (same Y-tunnus) with a similar title (title-stem Jaccard >= 0.5) WITHIN E - 270 days .. E + 90 days",
-   "status": "backtested",
+   "status": "candidate",
    "backtest": {
-    "population": "FI eForms award notices 2023-2025 with a real title and a stated contract end, deduplicated, without one-off works and discontinuation notices (as retender-1m), window inside the CN observation 2023-10-01..2026-11-27. Before that filter: 95/634 vs 82.4 (evidence/backtest-title-2026-11-28/results.json).",
-    "n": 561,
-    "hits": 91,
-    "control_mean": 77.95,
-    "lift": 1.1674,
+    "population": "FI eForms award notices 2023-2025 with a real title and a stated contract end, deduplicated, without failed procedures, one-off works and discontinuation notices (as retender-1m), fair control (whole window after the award, inside the CN observation 2023-10-01..2026-11-27). The v1 number with the old, handicapped control: evidence/backtest-title-2026-11-28/results.json.",
+    "n": 329,
+    "hits": 46,
+    "control_mean": 42.19,
+    "lift": 1.0903,
     "window": "-270/+90 days around predicted date",
-    "median_lead_days": 248,
+    "median_lead_days": 451.5,
     "evidence_path": "evidence/backtest-retender-variants-2026-11-28/results.json",
     "base_rate": null,
-    "control_max": 83
+    "control_max": 53,
+    "control_draws": [
+     37,
+     39,
+     41,
+     46,
+     41,
+     41,
+     43,
+     44,
+     43,
+     37,
+     46,
+     45,
+     50,
+     36,
+     37,
+     38,
+     41,
+     45,
+     38,
+     38
+    ]
    },
    "playbook": [
     "Request the current contract, award decision and comparison table",
@@ -68,52 +112,75 @@
     "Bid / no-bid when the call is published"
    ],
    "case_ids": [
-    "retender-534434-2025-277560-2026",
-    "retender-782981-2024-370187-2025",
+    "retender-482872-2024-248010-2025",
     "retender-618216-2024-683481-2025",
-    "retender-414922-2025-178270-2026",
-    "retender-543076-2024-335248-2025",
-    "retender-575469-2024-261083-2025"
+    "retender-89030-2025-595353-2026",
+    "retender-770803-2024-648482-2025",
+    "retender-293814-2024-51902-2026",
+    "retender-762747-2023-670534-2025",
+    "retender-526205-2025-251878-2026"
    ],
-   "found_by": "Hand-built from TED notices, backtested on the TED API snapshot (FI)",
-   "beats_chance": false
+   "found_by": "Hand-built from TED notices, backtested on the TED API snapshot (FI) against a random-date control (1000 seeded draws). Title matcher finds about 2 of 3 true re-tenders (evidence/advisory-redteam-2026-11-28/redteam_2.txt), for rule and control alike: hit rates are lower bounds.",
+   "beats_chance": null
   },
   {
    "rule_id": "rerun-failed",
-   "name": "Discontinued procedure -> re-tender",
+   "name": "Discontinued procedure -> re-run within weeks",
    "trigger_type": "rerun_after_failed_procedure",
    "upstream_source": "TED award notices (eForms can-standard) where a lot is closed with no winner (BT-142 = clos-nw) and the reason (BT-144: no tenders, all rejected, need changed, technical error, ...)",
-   "logic": "IF an award notice says a lot of buyer B's procedure closed with no winner THEN expect a call for tenders from B (same Y-tunnus, other procedure) with a similar title (title-stem Jaccard >= 0.5) WITHIN 365 days",
+   "logic": "IF an award notice says a lot of buyer B's procedure closed with no winner THEN expect the re-run: a call for tenders from B (same Y-tunnus, other procedure) with a similar title (title-stem Jaccard >= 0.5) WITHIN 60 days of the award notice",
    "status": "backtested",
    "backtest": {
-    "population": "FI eForms award notices 2023-10..2025-11 (open, restricted, negotiated with call, competitive dialogue) with a real title where at least one lot closed with no winner. Base rate for normal awards (winner, >= 2 tenders) is in the same evidence file. Most re-runs come fast: median 16 d, one in three after 30 d.",
-    "n": 1627,
-    "hits": 813,
-    "control_mean": 512.75,
-    "lift": 1.5856,
-    "window": "+1..+365 days after the award notice",
-    "median_lead_days": 16,
+    "population": "FI eForms award notices 2023-10..2026-09 (open, restricted, negotiated with call, competitive dialogue) with a real title where at least one lot closed with no winner, or titled 'Keskeytysilmoitus' / 'Keskeytetty'. The lead is weeks, not months: a warning to watch for the re-run call, not a planning signal. The 365-day and 180-day windows are in the same evidence file.",
+    "n": 2458,
+    "hits": 887,
+    "control_mean": 157.6,
+    "lift": 5.6282,
+    "window": "+1..+60 days after the award notice",
+    "median_lead_days": 11,
     "evidence_path": "evidence/backtest-rerun-2026-11-28/results.json",
-    "base_rate": "50.0 % of failed procedures re-run within 365 d vs 9.0 % similar calls after a normal award (443/4904, winner and >= 2 tenders)",
-    "control_max": 547
+    "base_rate": "36.1 % of failed procedures re-run within 365 d vs 9.0 % similar calls after a normal award (443/4904, winner and >= 2 tenders)",
+    "control_max": 197,
+    "control_draws": [
+     169,
+     165,
+     147,
+     148,
+     171,
+     161,
+     155,
+     153,
+     188,
+     178,
+     131,
+     150,
+     150,
+     152,
+     169,
+     144,
+     122,
+     154,
+     164,
+     162
+    ]
    },
    "playbook": [
-    "Request the current contract, award decision and comparison table",
     "Set a Hilma alert on this buyer and check its procurement plan",
+    "Request the current contract, award decision and comparison table",
     "Line up references and partners",
     "Bid / no-bid when the call is published"
    ],
    "case_ids": [
-    "rerun-841862-2025-312406-2026",
-    "rerun-822931-2025-360451-2026",
-    "rerun-229268-2024-8017-2025",
-    "rerun-11255-2024-791579-2024",
-    "rerun-599575-2024-612005-2025",
-    "rerun-292383-2025-263214-2026",
-    "rerun-463089-2024-382443-2025",
-    "rerun-201672-2025-88150-2026"
+    "rerun-134494-2025-276506-2025",
+    "rerun-267859-2026-424449-2026",
+    "rerun-623279-2026-777182-2026",
+    "rerun-165688-2024-288971-2024",
+    "rerun-765979-2023-87403-2024",
+    "rerun-245842-2024-365799-2024",
+    "rerun-392537-2024-512591-2024",
+    "rerun-511871-2026-640853-2026"
    ],
-   "found_by": "Hand-built from TED notices, backtested on the TED API snapshot (FI)",
+   "found_by": "Hand-built from TED notices, backtested on the TED API snapshot (FI) against a random-date control (1000 seeded draws). Title matcher finds about 2 of 3 true re-tenders (evidence/advisory-redteam-2026-11-28/redteam_2.txt), for rule and control alike: hit rates are lower bounds.",
    "beats_chance": true
   },
   {
@@ -127,13 +194,35 @@
     "population": "FI eForms award notices 2023-10..2025-11 (open, restricted, negotiated with call, competitive dialogue), winner chosen, a lot with one tender. This measures the regime before the hankintalaki § 125 single-bid duty, which applies only from 1.10.2026, to EU-threshold open procedures, once, with exceptions: no lift here. Re-test on awards after 1.10.2026.",
     "n": 1193,
     "hits": 94,
-    "control_mean": 149.7,
-    "lift": 0.6279,
+    "control_mean": 147.81,
+    "lift": 0.636,
     "window": "+1..+365 days after the award notice",
     "median_lead_days": 167.0,
     "evidence_path": "evidence/backtest-rerun-2026-11-28/results.json",
     "base_rate": "2023-25: 7.9 % vs 9.0 % after normal awards. 2026 so far (observed to 2026-11-27, median window 113.0 d): single-bid 10/132 vs normal 11/239; since 1.10.2026 (TED open) 0/15, median window 38 d: too early to test § 125",
-    "control_max": 161
+    "control_max": 175,
+    "control_draws": [
+     145,
+     142,
+     141,
+     141,
+     140,
+     136,
+     140,
+     142,
+     144,
+     133,
+     142,
+     151,
+     149,
+     148,
+     150,
+     143,
+     154,
+     154,
+     146,
+     132
+    ]
    },
    "playbook": [
     "Request the current contract, award decision and comparison table",
@@ -144,27 +233,49 @@
     "rerun-105066-2025-811614-2025",
     "rerun-770803-2024-648482-2025"
    ],
-   "found_by": "Hand-built from TED notices, backtested on the TED API snapshot (FI)",
+   "found_by": "Hand-built from TED notices, backtested on the TED API snapshot (FI) against a random-date control (1000 seeded draws). Title matcher finds about 2 of 3 true re-tenders (evidence/advisory-redteam-2026-11-28/redteam_2.txt), for rule and control alike: hit rates are lower bounds. Status: § 125 duty applies only from 1.10.2026; 2023-25 shows no lift.",
    "beats_chance": null
   },
   {
    "rule_id": "pin-to-cn",
    "name": "Prior information notice -> call (Viran's yardstick)",
    "trigger_type": "other",
-   "upstream_source": "TED prior information notices (pin-only, pin-rtl) and market consultations",
-   "logic": "IF buyer B publishes a prior information notice with title t THEN expect a call for tenders from B (same Y-tunnus) with a similar title (title-stem Jaccard >= 0.5) WITHIN 365 days",
+   "upstream_source": "TED prior information notices (pin-only, pin-rtl) and market consultations (pmc)",
+   "logic": "IF buyer B publishes a prior information notice or market consultation with title t THEN expect a call for tenders from B (same Y-tunnus) with a similar title (title-stem Jaccard >= 0.5) WITHIN 365 days",
    "status": "backtested",
    "backtest": {
-    "population": "FI PINs 2023-10..2025-11 with a real eForms title, first per buyer + title. This is the signal Viran already watches; its lead time is the yardstick the other rules are compared to.",
-    "n": 2028,
-    "hits": 897,
-    "control_mean": 440.05,
-    "lift": 2.0384,
+    "population": "FI PINs and market consultations (pmc) 2023-10..2025-11 with a real eForms title, first per buyer + title. This is the signal Viran already watches; its lead time is the yardstick the other rules are compared to.",
+    "n": 2138,
+    "hits": 943,
+    "control_mean": 457.75,
+    "lift": 2.0601,
     "window": "+1..+365 days after the PIN",
     "median_lead_days": 87,
     "evidence_path": "evidence/backtest-pin-to-cn-2026-11-28/results.json",
     "base_rate": null,
-    "control_max": 478
+    "control_max": 510,
+    "control_draws": [
+     452,
+     434,
+     458,
+     437,
+     462,
+     472,
+     423,
+     449,
+     454,
+     482,
+     459,
+     465,
+     464,
+     448,
+     474,
+     471,
+     477,
+     425,
+     414,
+     467
+    ]
    },
    "playbook": [
     "Watch for the market consultation or PIN and register when it opens",
@@ -177,7 +288,7 @@
     "pin-596201-2023-520453-2024",
     "pin-204124-2024-139099-2025"
    ],
-   "found_by": "Hand-built from TED notices, backtested on the TED API snapshot (FI)",
+   "found_by": "Hand-built from TED notices, backtested on the TED API snapshot (FI) against a random-date control (1000 seeded draws). Title matcher finds about 2 of 3 true re-tenders (evidence/advisory-redteam-2026-11-28/redteam_2.txt), for rule and control alike: hit rates are lower bounds.",
    "beats_chance": true
   },
   {
@@ -189,15 +300,37 @@
    "status": "candidate",
    "backtest": {
     "population": "FI eForms award notices 2023-2025 with renewal-maximum-lot > 0 whose extended end E' falls in the CN observation window: only 25 of 1,840 such awards are observable yet.",
-    "n": 25,
+    "n": 23,
     "hits": 4,
-    "control_mean": 4.1,
-    "lift": 0.9756,
+    "control_mean": 3.63,
+    "lift": 1.1019,
     "window": "-270/+90 days around predicted date",
     "median_lead_days": 677.5,
     "evidence_path": "evidence/backtest-retender-variants-2026-11-28/results.json",
     "base_rate": null,
-    "control_max": 6
+    "control_max": 6,
+    "control_draws": [
+     5,
+     2,
+     3,
+     2,
+     3,
+     5,
+     2,
+     3,
+     4,
+     3,
+     2,
+     4,
+     4,
+     3,
+     1,
+     2,
+     2,
+     6,
+     3,
+     3
+    ]
    },
    "playbook": [
     "Request the current contract, award decision and comparison table",
@@ -210,63 +343,11 @@
     "retender-730902-2023-238247-2026",
     "retender-97173-2024-751285-2025"
    ],
-   "found_by": "Hand-built from TED notices, backtested on the TED API snapshot (FI)",
+   "found_by": "Hand-built from TED notices, backtested on the TED API snapshot (FI) against a random-date control (1000 seeded draws). Title matcher finds about 2 of 3 true re-tenders (evidence/advisory-redteam-2026-11-28/redteam_2.txt), for rule and control alike: hit rates are lower bounds.",
    "beats_chance": null
   }
  ],
  "cases": [
-  {
-   "case_id": "retender-533050-2025-267626-2026",
-   "rule_id": "retender-1m",
-   "signal": {
-    "date": "2025-08-14",
-    "source_type": "ted_award_notice",
-    "source_url": "https://ted.europa.eu/en/notice/-/detail/533050-2025",
-    "title": "Award notice: 'Hiekoitussepelin hankinta', contract ends 2026-04-30, value EUR 1,000,000",
-    "quote": null,
-    "quote_verified": null
-   },
-   "tender": {
-    "date": "2026-04-20",
-    "notice_ref": "ted:267626-2026",
-    "url": "https://ted.europa.eu/en/notice/-/detail/267626-2026",
-    "title": "Hiekoitussepelin hankinta",
-    "buyer": "Stara (Helsingin kaupungin rakentamispalveluliikelaitos)",
-    "buyer_id": "0201256-6",
-    "value_eur": null
-   },
-   "lead_days": 249,
-   "viran_earliest_date": "2026-04-20",
-   "lead_vs_viran_days": 249,
-   "link_reason": "same buyer Y-tunnus 0201256-6; title-stem similarity 1.00; call published -10 days from the stated contract end 2026-04-30",
-   "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
-  },
-  {
-   "case_id": "retender-73525-2025-611181-2025",
-   "rule_id": "retender-1m",
-   "signal": {
-    "date": "2025-02-03",
-    "source_type": "ted_award_notice",
-    "source_url": "https://ted.europa.eu/en/notice/-/detail/73525-2025",
-    "title": "Award notice: 'Junaliikennettä korvaava bussiliikenne', contract ends 2025-09-29, value EUR 2,033,600",
-    "quote": null,
-    "quote_verified": null
-   },
-   "tender": {
-    "date": "2025-09-18",
-    "notice_ref": "ted:611181-2025",
-    "url": "https://ted.europa.eu/en/notice/-/detail/611181-2025",
-    "title": "Junaliikennettä korvaava bussiliikenne",
-    "buyer": "Helsingin Seudun Liikenne - kuntayhtymä",
-    "buyer_id": "2274586-3",
-    "value_eur": null
-   },
-   "lead_days": 227,
-   "viran_earliest_date": "2025-09-18",
-   "lead_vs_viran_days": 227,
-   "link_reason": "same buyer Y-tunnus 2274586-3; title-stem similarity 1.00; call published -11 days from the stated contract end 2025-09-29",
-   "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
-  },
   {
    "case_id": "retender-337296-2024-614064-2026",
    "rule_id": "retender-1m",
@@ -294,32 +375,6 @@
    "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
   },
   {
-   "case_id": "retender-278623-2025-852678-2025",
-   "rule_id": "retender-1m",
-   "signal": {
-    "date": "2025-04-30",
-    "source_type": "ted_award_notice",
-    "source_url": "https://ted.europa.eu/en/notice/-/detail/278623-2025",
-    "title": "Award notice: 'Inkoo-Karjaa stabiliteetin parantaminen, rakennusurakka 2025', contract ends 2025-10-25, value EUR 5,371,284",
-    "quote": null,
-    "quote_verified": null
-   },
-   "tender": {
-    "date": "2025-12-22",
-    "notice_ref": "ted:852678-2025",
-    "url": "https://ted.europa.eu/en/notice/-/detail/852678-2025",
-    "title": "Inkoo-Karjaa stabiliteetin parantaminen, rakennusurakka 2026-2027",
-    "buyer": "Väylävirasto",
-    "buyer_id": "1010547-1",
-    "value_eur": null
-   },
-   "lead_days": 236,
-   "viran_earliest_date": "2025-12-22",
-   "lead_vs_viran_days": 236,
-   "link_reason": "same buyer Y-tunnus 1010547-1; title-stem similarity 1.00; call published +58 days from the stated contract end 2025-10-25",
-   "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
-  },
-  {
    "case_id": "retender-109487-2024-238189-2026",
    "rule_id": "retender-1m",
    "signal": {
@@ -340,61 +395,9 @@
     "value_eur": null
    },
    "lead_days": 777,
-   "viran_earliest_date": "2026-04-08",
-   "lead_vs_viran_days": 777,
-   "link_reason": "same buyer Y-tunnus 0149669-3; title-stem similarity 1.00; call published -60 days from the stated contract end 2026-06-07",
-   "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
-  },
-  {
-   "case_id": "retender-785327-2025-589046-2026",
-   "rule_id": "retender-1m",
-   "signal": {
-    "date": "2025-11-26",
-    "source_type": "ted_award_notice",
-    "source_url": "https://ted.europa.eu/en/notice/-/detail/785327-2025",
-    "title": "Award notice: 'VESISTÖHYBRIDIVALOKUITUKAAPELIEN HANKINTA', contract ends 2026-05-31, value EUR 4,017,000",
-    "quote": null,
-    "quote_verified": null
-   },
-   "tender": {
-    "date": "2026-08-26",
-    "notice_ref": "ted:589046-2026",
-    "url": "https://ted.europa.eu/en/notice/-/detail/589046-2026",
-    "title": "VESISTÖHYBRIDIVALOKUITUKAAPELIEN HANKINTA",
-    "buyer": "Puolustusvoimien logistiikkalaitos",
-    "buyer_id": "0952029-9",
-    "value_eur": null
-   },
-   "lead_days": 273,
-   "viran_earliest_date": "2026-08-26",
-   "lead_vs_viran_days": 273,
-   "link_reason": "same buyer Y-tunnus 0952029-9; title-stem similarity 1.00; call published +87 days from the stated contract end 2026-05-31",
-   "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
-  },
-  {
-   "case_id": "retender-695052-2023-628499-2025",
-   "rule_id": "retender-1m",
-   "signal": {
-    "date": "2023-11-16",
-    "source_type": "ted_award_notice",
-    "source_url": "https://ted.europa.eu/en/notice/-/detail/695052-2023",
-    "title": "Award notice: 'Projektinhallintapalveluiden hankinta', contract ends 2025-12-31, value EUR 13,400,000",
-    "quote": null,
-    "quote_verified": null
-   },
-   "tender": {
-    "date": "2025-09-25",
-    "notice_ref": "ted:628499-2025",
-    "url": "https://ted.europa.eu/en/notice/-/detail/628499-2025",
-    "title": "Projektinjohtopalveluiden hankinta",
-    "buyer": "Helsingin Satama Oy",
-    "buyer_id": "2630555-8",
-    "value_eur": null
-   },
-   "lead_days": 679,
-   "viran_earliest_date": "2025-09-25",
-   "lead_vs_viran_days": 679,
-   "link_reason": "same buyer Y-tunnus 2630555-8; title-stem similarity 1.00; call published -97 days from the stated contract end 2025-12-31",
+   "viran_earliest_date": "2024-06-06",
+   "lead_vs_viran_days": 106,
+   "link_reason": "same buyer Y-tunnus 0149669-3; title-stem similarity 1.00; call published -60 days from the stated contract end 2026-06-07; Viran's first sighting: call 334783-2024 (2024-06-06)",
    "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
   },
   {
@@ -424,55 +427,159 @@
    "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
   },
   {
-   "case_id": "retender-534434-2025-277560-2026",
-   "rule_id": "retender-title",
+   "case_id": "retender-431171-2024-171877-2026",
+   "rule_id": "retender-1m",
    "signal": {
-    "date": "2025-08-14",
+    "date": "2024-07-18",
     "source_type": "ted_award_notice",
-    "source_url": "https://ted.europa.eu/en/notice/-/detail/534434-2025",
-    "title": "Award notice: 'Vuorisuolan hankinta', contract ends 2026-04-30, value EUR 700,000",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/431171-2024",
+    "title": "Award notice: 'Jätevedenpuhdistuksessa käytettävä vaahdonestokemikaali 2024 - 2026, TP 26/24', contract ends 2026-07-16, value EUR 6,000,000",
     "quote": null,
     "quote_verified": null
    },
    "tender": {
-    "date": "2026-04-23",
-    "notice_ref": "ted:277560-2026",
-    "url": "https://ted.europa.eu/en/notice/-/detail/277560-2026",
-    "title": "Vuorisuolan hankinta",
+    "date": "2026-03-12",
+    "notice_ref": "ted:171877-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/171877-2026",
+    "title": "Jätevedenpuhdistuksessa käytettävä vaahdonestokemikaali 2026 - 2028, TP 8/26",
+    "buyer": "HSY Helsingin seudun ympäristöpalvelut -kuntayhtymä",
+    "buyer_id": "2274241-9",
+    "value_eur": null
+   },
+   "lead_days": 602,
+   "viran_earliest_date": "2026-03-12",
+   "lead_vs_viran_days": 602,
+   "link_reason": "same buyer Y-tunnus 2274241-9; title-stem similarity 1.00; call published -126 days from the stated contract end 2026-07-16",
+   "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "retender-102564-2024-605560-2025",
+   "rule_id": "retender-1m",
+   "signal": {
+    "date": "2024-02-19",
+    "source_type": "ted_award_notice",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/102564-2024",
+    "title": "Award notice: 'Radioaktiivisten lääkevalmisteiden hankinta kaudelle 1.2.2024 - 31.1.2026', contract ends 2026-01-31, value EUR 4,500,000",
+    "quote": null,
+    "quote_verified": null
+   },
+   "tender": {
+    "date": "2025-09-17",
+    "notice_ref": "ted:605560-2025",
+    "url": "https://ted.europa.eu/en/notice/-/detail/605560-2025",
+    "title": "Radioaktiivisten lääkevalmisteiden hankinta kaudella 1.2.2026–31.1.2028",
+    "buyer": "Pirkanmaan hyvinvointialue",
+    "buyer_id": "3221308-6",
+    "value_eur": null
+   },
+   "lead_days": 576,
+   "viran_earliest_date": "2025-09-17",
+   "lead_vs_viran_days": 576,
+   "link_reason": "same buyer Y-tunnus 3221308-6; title-stem similarity 1.00; call published -136 days from the stated contract end 2026-01-31",
+   "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "retender-61474-2024-270945-2024",
+   "rule_id": "retender-1m",
+   "signal": {
+    "date": "2024-01-30",
+    "source_type": "ted_award_notice",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/61474-2024",
+    "title": "Award notice: 'Monoklonaaliset vasta-aineet ajalle 1.1-31.12.2024 + optiovuosi 2025', contract ends 2024-12-31, value EUR 30,000,000",
+    "quote": null,
+    "quote_verified": null
+   },
+   "tender": {
+    "date": "2024-05-07",
+    "notice_ref": "ted:270945-2024",
+    "url": "https://ted.europa.eu/en/notice/-/detail/270945-2024",
+    "title": "Monoklonaaliset vasta-aineet ajalle 1.1.-31.12.2025 + optiovuosi 2026",
+    "buyer": "Pohjois-Pohjanmaan hyvinvointialue, Kainuun hyvinvointialue, Keski-Pohjanmaan hyvinvointialue Soite, Lapin hyvinvointialue",
+    "buyer_id": "3221325-4",
+    "value_eur": null
+   },
+   "lead_days": 98,
+   "viran_earliest_date": "2024-05-07",
+   "lead_vs_viran_days": 98,
+   "link_reason": "same buyer Y-tunnus 3221325-4, 3221326-2, 3221331-8, 3221332-6; title-stem similarity 1.00; call published -238 days from the stated contract end 2024-12-31",
+   "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "retender-411024-2024-671740-2025",
+   "rule_id": "retender-1m",
+   "signal": {
+    "date": "2024-07-10",
+    "source_type": "ted_award_notice",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/411024-2024",
+    "title": "Award notice: 'Oulun Sivakka Oy / Järvitie 10 perusparannuksen LVIA-urakka', contract ends 2025-12-29, value EUR 9,146,340",
+    "quote": null,
+    "quote_verified": null
+   },
+   "tender": {
+    "date": "2025-10-13",
+    "notice_ref": "ted:671740-2025",
+    "url": "https://ted.europa.eu/en/notice/-/detail/671740-2025",
+    "title": "Oulun Sivakka Oy / Maahisentie 2 perusparannuksen LVIA-urakka",
+    "buyer": "Oulun Sivakka Oy",
+    "buyer_id": "0510438-6",
+    "value_eur": null
+   },
+   "lead_days": 460,
+   "viran_earliest_date": "2025-04-23",
+   "lead_vs_viran_days": 287,
+   "link_reason": "same buyer Y-tunnus 0510438-6; title-stem similarity 0.71; call published -77 days from the stated contract end 2025-12-29; Viran's first sighting: call 260799-2025 (2025-04-23)",
+   "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "retender-488208-2024-388333-2025",
+   "rule_id": "retender-1m",
+   "signal": {
+    "date": "2024-08-13",
+    "source_type": "ted_award_notice",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/488208-2024",
+    "title": "Award notice: 'Espoon Asunnot Oy / Niittykummuntie 1 Rakennusurakka', contract ends 2025-05-30, value EUR 19,810,645",
+    "quote": null,
+    "quote_verified": null
+   },
+   "tender": {
+    "date": "2025-06-16",
+    "notice_ref": "ted:388333-2025",
+    "url": "https://ted.europa.eu/en/notice/-/detail/388333-2025",
+    "title": "Espoon Asunnot Oy / Savikuja 2 Rakennusurakka",
+    "buyer": "Espoon Asunnot Oy",
+    "buyer_id": "1565281-0",
+    "value_eur": null
+   },
+   "lead_days": 307,
+   "viran_earliest_date": "2024-09-11",
+   "lead_vs_viran_days": 29,
+   "link_reason": "same buyer Y-tunnus 1565281-0; title-stem similarity 0.60; call published +17 days from the stated contract end 2025-05-30; Viran's first sighting: call 546275-2024 (2024-09-11)",
+   "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "retender-482872-2024-248010-2025",
+   "rule_id": "retender-title",
+   "signal": {
+    "date": "2024-08-12",
+    "source_type": "ted_award_notice",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/482872-2024",
+    "title": "Award notice: 'Hiekoitussepelin hankinta', contract ends 2025-04-30",
+    "quote": null,
+    "quote_verified": null
+   },
+   "tender": {
+    "date": "2025-04-16",
+    "notice_ref": "ted:248010-2025",
+    "url": "https://ted.europa.eu/en/notice/-/detail/248010-2025",
+    "title": "Hiekoitussepelin hankinta",
     "buyer": "Stara (Helsingin kaupungin rakentamispalveluliikelaitos)",
     "buyer_id": "0201256-6",
     "value_eur": null
    },
-   "lead_days": 252,
-   "viran_earliest_date": "2026-04-23",
-   "lead_vs_viran_days": 252,
-   "link_reason": "same buyer Y-tunnus 0201256-6; title-stem similarity 1.00; call published -7 days from the stated contract end 2026-04-30",
-   "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
-  },
-  {
-   "case_id": "retender-782981-2024-370187-2025",
-   "rule_id": "retender-title",
-   "signal": {
-    "date": "2024-12-20",
-    "source_type": "ted_award_notice",
-    "source_url": "https://ted.europa.eu/en/notice/-/detail/782981-2024",
-    "title": "Award notice: 'Koulukuljetukset lukuvuosi 2024 - 2025', contract ends 2025-05-30, value EUR 447,000",
-    "quote": null,
-    "quote_verified": null
-   },
-   "tender": {
-    "date": "2025-06-10",
-    "notice_ref": "ted:370187-2025",
-    "url": "https://ted.europa.eu/en/notice/-/detail/370187-2025",
-    "title": "Koulukuljetukset lukuvuosi 2025 - 2026",
-    "buyer": "Forssan kaupunki",
-    "buyer_id": "0145626-1",
-    "value_eur": null
-   },
-   "lead_days": 172,
-   "viran_earliest_date": "2025-06-10",
-   "lead_vs_viran_days": 172,
-   "link_reason": "same buyer Y-tunnus 0145626-1; title-stem similarity 1.00; call published +11 days from the stated contract end 2025-05-30",
+   "lead_days": 247,
+   "viran_earliest_date": "2025-04-16",
+   "lead_vs_viran_days": 247,
+   "link_reason": "same buyer Y-tunnus 0201256-6; title-stem similarity 1.00; call published -14 days from the stated contract end 2025-04-30",
    "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
   },
   {
@@ -502,289 +609,341 @@
    "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
   },
   {
-   "case_id": "retender-414922-2025-178270-2026",
+   "case_id": "retender-89030-2025-595353-2026",
    "rule_id": "retender-title",
    "signal": {
-    "date": "2025-06-27",
+    "date": "2025-02-10",
     "source_type": "ted_award_notice",
-    "source_url": "https://ted.europa.eu/en/notice/-/detail/414922-2025",
-    "title": "Award notice: 'Lastbil', contract ends 2026-02-17, value EUR 283,000",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/89030-2025",
+    "title": "Award notice: 'Joukkoliikennepalvelut 2_2024, K83', contract ends 2026-07-17, value EUR 110,000",
     "quote": null,
     "quote_verified": null
    },
    "tender": {
-    "date": "2026-03-16",
-    "notice_ref": "ted:178270-2026",
-    "url": "https://ted.europa.eu/en/notice/-/detail/178270-2026",
-    "title": "Upphandling av lastbil",
-    "buyer": "Ålands landskapsregering",
-    "buyer_id": "0145076-7",
+    "date": "2026-08-28",
+    "notice_ref": "ted:595353-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/595353-2026",
+    "title": "Joukkoliikenteen hankinta 2/2026",
+    "buyer": "Tampereen kaupunki",
+    "buyer_id": "0211675-2",
     "value_eur": null
    },
-   "lead_days": 262,
-   "viran_earliest_date": "2026-03-16",
-   "lead_vs_viran_days": 262,
-   "link_reason": "same buyer Y-tunnus 0145076-7; title-stem similarity 1.00; call published +27 days from the stated contract end 2026-02-17",
-   "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
-  },
-  {
-   "case_id": "retender-543076-2024-335248-2025",
-   "rule_id": "retender-title",
-   "signal": {
-    "date": "2024-09-10",
-    "source_type": "ted_award_notice",
-    "source_url": "https://ted.europa.eu/en/notice/-/detail/543076-2024",
-    "title": "Award notice: 'Meripelastusveneiden päivityskorjaus', contract ends 2025-04-17, value EUR 365,700",
-    "quote": null,
-    "quote_verified": null
-   },
-   "tender": {
-    "date": "2025-05-23",
-    "notice_ref": "ted:335248-2025",
-    "url": "https://ted.europa.eu/en/notice/-/detail/335248-2025",
-    "title": "Meripelastusveneiden päivityskorjaus",
-    "buyer": "Suomen Meripelastusseura ry",
-    "buyer_id": "0202217-4",
-    "value_eur": null
-   },
-   "lead_days": 255,
+   "lead_days": 564,
    "viran_earliest_date": "2025-05-23",
-   "lead_vs_viran_days": 255,
-   "link_reason": "same buyer Y-tunnus 0202217-4; title-stem similarity 1.00; call published +36 days from the stated contract end 2025-04-17",
+   "lead_vs_viran_days": 102,
+   "link_reason": "same buyer Y-tunnus 0211675-2; title-stem similarity 1.00; call published +42 days from the stated contract end 2026-07-17; Viran's first sighting: call 334244-2025 (2025-05-23)",
    "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
   },
   {
-   "case_id": "retender-575469-2024-261083-2025",
+   "case_id": "retender-770803-2024-648482-2025",
    "rule_id": "retender-title",
    "signal": {
-    "date": "2024-09-25",
+    "date": "2024-12-17",
     "source_type": "ted_award_notice",
-    "source_url": "https://ted.europa.eu/en/notice/-/detail/575469-2024",
-    "title": "Award notice: 'Sysmän kunnan koulukuljetukset', contract ends 2025-05-31, value EUR 300,000",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/770803-2024",
+    "title": "Award notice: 'Perunoiden hankinta kaudelle 1.12.2024 -30.11.2025', contract ends 2025-11-30, value EUR 300,000",
     "quote": null,
     "quote_verified": null
    },
    "tender": {
-    "date": "2025-04-23",
-    "notice_ref": "ted:261083-2025",
-    "url": "https://ted.europa.eu/en/notice/-/detail/261083-2025",
-    "title": "Sysmän kunnan koulukuljetukset",
-    "buyer": "Sysmän kunta",
-    "buyer_id": "0167352-2",
+    "date": "2025-10-03",
+    "notice_ref": "ted:648482-2025",
+    "url": "https://ted.europa.eu/en/notice/-/detail/648482-2025",
+    "title": "Perunoiden hankinta kaudelle 1.12.2025 -30.11.2026",
+    "buyer": "Etelä-Pohjanmaan hyvinvointialue, Kokkaamo Ateriapalvelut Oy",
+    "buyer_id": "3221323-8",
     "value_eur": null
    },
-   "lead_days": 210,
-   "viran_earliest_date": "2025-04-23",
-   "lead_vs_viran_days": 210,
-   "link_reason": "same buyer Y-tunnus 0167352-2; title-stem similarity 1.00; call published -38 days from the stated contract end 2025-05-31",
+   "lead_days": 290,
+   "viran_earliest_date": "2025-10-03",
+   "lead_vs_viran_days": 290,
+   "link_reason": "same buyer Y-tunnus 3221323-8, 3329087-6; title-stem similarity 1.00; call published -58 days from the stated contract end 2025-11-30",
    "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
   },
   {
-   "case_id": "rerun-841862-2025-312406-2026",
-   "rule_id": "rerun-failed",
+   "case_id": "retender-293814-2024-51902-2026",
+   "rule_id": "retender-title",
    "signal": {
-    "date": "2025-12-18",
+    "date": "2024-05-17",
     "source_type": "ted_award_notice",
-    "source_url": "https://ted.europa.eu/en/notice/-/detail/841862-2025",
-    "title": "Award notice: 'Hyperspectral measurement system' had a lot closed without a winner (all-rej)",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/293814-2024",
+    "title": "Award notice: 'Kasvualustat', contract ends 2026-03-30, value EUR 1,000,000",
     "quote": null,
     "quote_verified": null
    },
    "tender": {
-    "date": "2026-05-07",
-    "notice_ref": "ted:312406-2026",
-    "url": "https://ted.europa.eu/en/notice/-/detail/312406-2026",
-    "title": "Hyperspectral measurement system",
-    "buyer": "Puolustusvoimien logistiikkalaitos",
-    "buyer_id": "0952029-9",
-    "value_eur": null
-   },
-   "lead_days": 140,
-   "viran_earliest_date": "2026-05-07",
-   "lead_vs_viran_days": 140,
-   "link_reason": "same buyer Y-tunnus 0952029-9; title-stem similarity 1.00",
-   "evidence_path": "evidence/backtest-rerun-2026-11-28/cases.json"
-  },
-  {
-   "case_id": "rerun-822931-2025-360451-2026",
-   "rule_id": "rerun-failed",
-   "signal": {
-    "date": "2025-12-11",
-    "source_type": "ted_award_notice",
-    "source_url": "https://ted.europa.eu/en/notice/-/detail/822931-2025",
-    "title": "Award notice: 'Bioreactors with Control Systems' had a lot closed without a winner (ins-fund)",
-    "quote": null,
-    "quote_verified": null
-   },
-   "tender": {
-    "date": "2026-05-27",
-    "notice_ref": "ted:360451-2026",
-    "url": "https://ted.europa.eu/en/notice/-/detail/360451-2026",
-    "title": "Bioreactors with Control Systems",
-    "buyer": "Aalto University Foundation sr",
-    "buyer_id": "2228357-4",
-    "value_eur": null
-   },
-   "lead_days": 167,
-   "viran_earliest_date": "2026-05-27",
-   "lead_vs_viran_days": 167,
-   "link_reason": "same buyer Y-tunnus 2228357-4; title-stem similarity 1.00",
-   "evidence_path": "evidence/backtest-rerun-2026-11-28/cases.json"
-  },
-  {
-   "case_id": "rerun-229268-2024-8017-2025",
-   "rule_id": "rerun-failed",
-   "signal": {
-    "date": "2024-04-18",
-    "source_type": "ted_award_notice",
-    "source_url": "https://ted.europa.eu/en/notice/-/detail/229268-2024",
-    "title": "Award notice: 'Valtakunnan metsien inventointi (VMI) - koealojen maastomittaukset' had a lot closed without a winner (no-rece)",
-    "quote": null,
-    "quote_verified": null
-   },
-   "tender": {
-    "date": "2025-01-08",
-    "notice_ref": "ted:8017-2025",
-    "url": "https://ted.europa.eu/en/notice/-/detail/8017-2025",
-    "title": "Valtakunnan metsien inventointi (VMI) - koealojen maastomittaukset",
-    "buyer": "Luonnonvarakeskus",
-    "buyer_id": "0244629-2",
-    "value_eur": null
-   },
-   "lead_days": 265,
-   "viran_earliest_date": "2024-09-24",
-   "lead_vs_viran_days": 159,
-   "link_reason": "same buyer Y-tunnus 0244629-2; title-stem similarity 1.00; Viran's first sighting: PIN 574376-2024",
-   "evidence_path": "evidence/backtest-rerun-2026-11-28/cases.json"
-  },
-  {
-   "case_id": "rerun-11255-2024-791579-2024",
-   "rule_id": "rerun-failed",
-   "signal": {
-    "date": "2024-01-08",
-    "source_type": "ted_award_notice",
-    "source_url": "https://ted.europa.eu/en/notice/-/detail/11255-2024",
-    "title": "Award notice: 'Ratatöiden rakennuttamispalvelut 2024-2028, puitejärjestely' had a lot closed without a winner (tch-pr-error)",
-    "quote": null,
-    "quote_verified": null
-   },
-   "tender": {
-    "date": "2024-12-23",
-    "notice_ref": "ted:791579-2024",
-    "url": "https://ted.europa.eu/en/notice/-/detail/791579-2024",
-    "title": "Ratatöiden rakennuttamispalveluiden puitejärjestely 2025-2029",
-    "buyer": "Väylävirasto",
-    "buyer_id": "1010547-1",
-    "value_eur": null
-   },
-   "lead_days": 350,
-   "viran_earliest_date": "2024-12-23",
-   "lead_vs_viran_days": 350,
-   "link_reason": "same buyer Y-tunnus 1010547-1; title-stem similarity 1.00",
-   "evidence_path": "evidence/backtest-rerun-2026-11-28/cases.json"
-  },
-  {
-   "case_id": "rerun-599575-2024-612005-2025",
-   "rule_id": "rerun-failed",
-   "signal": {
-    "date": "2024-10-04",
-    "source_type": "ted_award_notice",
-    "source_url": "https://ted.europa.eu/en/notice/-/detail/599575-2024",
-    "title": "Award notice: 'Aluevalaistuksen huolto, ylläpito ja rakentaminen vuosille 2025 - 2027' had a lot closed without a winner (other)",
-    "quote": null,
-    "quote_verified": null
-   },
-   "tender": {
-    "date": "2025-09-18",
-    "notice_ref": "ted:612005-2025",
-    "url": "https://ted.europa.eu/en/notice/-/detail/612005-2025",
-    "title": "Aluevalaistuksen huolto, ylläpito ja rakentaminen vuosille 2026 - 2027",
-    "buyer": "Heinolan kaupunki",
-    "buyer_id": "1068892-9",
-    "value_eur": null
-   },
-   "lead_days": 349,
-   "viran_earliest_date": "2025-09-18",
-   "lead_vs_viran_days": 349,
-   "link_reason": "same buyer Y-tunnus 1068892-9; title-stem similarity 1.00",
-   "evidence_path": "evidence/backtest-rerun-2026-11-28/cases.json"
-  },
-  {
-   "case_id": "rerun-292383-2025-263214-2026",
-   "rule_id": "rerun-failed",
-   "signal": {
-    "date": "2025-05-07",
-    "source_type": "ted_award_notice",
-    "source_url": "https://ted.europa.eu/en/notice/-/detail/292383-2025",
-    "title": "Award notice: 'Monivuotiset kasvit' had a lot closed without a winner (rev-body)",
-    "quote": null,
-    "quote_verified": null
-   },
-   "tender": {
-    "date": "2026-04-17",
-    "notice_ref": "ted:263214-2026",
-    "url": "https://ted.europa.eu/en/notice/-/detail/263214-2026",
-    "title": "Monivuotiset kasvit",
+    "date": "2026-01-23",
+    "notice_ref": "ted:51902-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/51902-2026",
+    "title": "Kasvualustat",
     "buyer": "Stara (Helsingin kaupungin rakentamispalveluliikelaitos)",
     "buyer_id": "0201256-6",
     "value_eur": null
    },
-   "lead_days": 345,
-   "viran_earliest_date": "2026-04-17",
-   "lead_vs_viran_days": 345,
-   "link_reason": "same buyer Y-tunnus 0201256-6; title-stem similarity 1.00",
-   "evidence_path": "evidence/backtest-rerun-2026-11-28/cases.json"
+   "lead_days": 616,
+   "viran_earliest_date": "2026-01-23",
+   "lead_vs_viran_days": 616,
+   "link_reason": "same buyer Y-tunnus 0201256-6; title-stem similarity 1.00; call published -66 days from the stated contract end 2026-03-30",
+   "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
   },
   {
-   "case_id": "rerun-463089-2024-382443-2025",
-   "rule_id": "rerun-failed",
+   "case_id": "retender-762747-2023-670534-2025",
+   "rule_id": "retender-title",
    "signal": {
-    "date": "2024-08-01",
+    "date": "2023-12-15",
     "source_type": "ted_award_notice",
-    "source_url": "https://ted.europa.eu/en/notice/-/detail/463089-2024",
-    "title": "Award notice: 'Tapiolan uimahallin peruskorjaus ja laajennus, vedenkäsittelyurakka' had a lot closed without a winner (one-admis)",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/762747-2023",
+    "title": "Award notice: 'Sähköenergian hankinta', contract ends 2025-12-31, value EUR 220,000",
     "quote": null,
     "quote_verified": null
    },
    "tender": {
-    "date": "2025-06-13",
-    "notice_ref": "ted:382443-2025",
-    "url": "https://ted.europa.eu/en/notice/-/detail/382443-2025",
-    "title": "Tapiolan uimahallin peruskorjaus ja laajennus, vedenkäsittelyurakka",
-    "buyer": "Espoon kaupunki",
-    "buyer_id": "0101263-6",
+    "date": "2025-10-13",
+    "notice_ref": "ted:670534-2025",
+    "url": "https://ted.europa.eu/en/notice/-/detail/670534-2025",
+    "title": "Sähköenergian hankinta",
+    "buyer": "Pelkosenniemen kunta, Pelkosenniemen Vuokratalot Oy",
+    "buyer_id": "0191866-5",
     "value_eur": null
    },
-   "lead_days": 316,
-   "viran_earliest_date": "2025-06-13",
-   "lead_vs_viran_days": 316,
-   "link_reason": "same buyer Y-tunnus 0101263-6; title-stem similarity 1.00",
-   "evidence_path": "evidence/backtest-rerun-2026-11-28/cases.json"
+   "lead_days": 668,
+   "viran_earliest_date": "2025-10-13",
+   "lead_vs_viran_days": 668,
+   "link_reason": "same buyer Y-tunnus 0191866-5, 0848438-8; title-stem similarity 1.00; call published -79 days from the stated contract end 2025-12-31",
+   "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
   },
   {
-   "case_id": "rerun-201672-2025-88150-2026",
-   "rule_id": "rerun-failed",
+   "case_id": "retender-526205-2025-251878-2026",
+   "rule_id": "retender-title",
    "signal": {
-    "date": "2025-03-28",
+    "date": "2025-08-12",
     "source_type": "ted_award_notice",
-    "source_url": "https://ted.europa.eu/en/notice/-/detail/201672-2025",
-    "title": "Award notice: 'Kivennäismaiden lannoitteiden hankinta vuodelle 2025' had a lot closed without a winner (other)",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/526205-2025",
+    "title": "Award notice: 'TUOREET LEIPÄ- JA LEIPOMOTUOTTEET', contract ends 2026-07-31, value EUR 200,000",
     "quote": null,
     "quote_verified": null
    },
    "tender": {
-    "date": "2026-02-06",
-    "notice_ref": "ted:88150-2026",
-    "url": "https://ted.europa.eu/en/notice/-/detail/88150-2026",
-    "title": "Kivennäismaiden lannoitteiden hankinta vuodelle 2026",
-    "buyer": "Metsähallitus Metsätalous Oy",
-    "buyer_id": "2752751-5",
+    "date": "2026-04-14",
+    "notice_ref": "ted:251878-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/251878-2026",
+    "title": "TUOREET LEIPÄ- JA LEIPOMOTUOTTEET",
+    "buyer": "Meri-Lapin kuntapalvelut Oy",
+    "buyer_id": "3313879-4",
     "value_eur": null
    },
-   "lead_days": 315,
-   "viran_earliest_date": "2026-02-06",
-   "lead_vs_viran_days": 315,
-   "link_reason": "same buyer Y-tunnus 2752751-5; title-stem similarity 1.00",
+   "lead_days": 245,
+   "viran_earliest_date": "2026-04-14",
+   "lead_vs_viran_days": 245,
+   "link_reason": "same buyer Y-tunnus 3313879-4; title-stem similarity 1.00; call published -108 days from the stated contract end 2026-07-31",
+   "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "rerun-134494-2025-276506-2025",
+   "rule_id": "rerun-failed",
+   "signal": {
+    "date": "2025-02-28",
+    "source_type": "ted_award_notice",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/134494-2025",
+    "title": "Award notice: 'Hyvinkään lämpövaraston maanrakennusurakka (pääurakka)' had a lot closed without a winner (chan-need)",
+    "quote": null,
+    "quote_verified": null
+   },
+   "tender": {
+    "date": "2025-04-29",
+    "notice_ref": "ted:276506-2025",
+    "url": "https://ted.europa.eu/en/notice/-/detail/276506-2025",
+    "title": "Hyvinkään lämpövaraston maanrakennusurakka (pääurakka)",
+    "buyer": "Hyvinkään Lämpövoima Oy",
+    "buyer_id": "0125645-4",
+    "value_eur": null
+   },
+   "lead_days": 60,
+   "viran_earliest_date": "2025-04-29",
+   "lead_vs_viran_days": 60,
+   "link_reason": "same buyer Y-tunnus 0125645-4; title-stem similarity 1.00",
+   "evidence_path": "evidence/backtest-rerun-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "rerun-267859-2026-424449-2026",
+   "rule_id": "rerun-failed",
+   "signal": {
+    "date": "2026-04-20",
+    "source_type": "ted_award_notice",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/267859-2026",
+    "title": "Award notice: 'Keskeytysilmoitus: Henkilösuojainten, suojavaatteiden ja jalkineiden hankinta' had a lot closed without a winner (tch-pr-error)",
+    "quote": null,
+    "quote_verified": null
+   },
+   "tender": {
+    "date": "2026-06-19",
+    "notice_ref": "ted:424449-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/424449-2026",
+    "title": "Henkilösuojainten, suojavaatteiden ja jalkineiden hankinta",
+    "buyer": "Salon kaupunki",
+    "buyer_id": "0139533-1",
+    "value_eur": null
+   },
+   "lead_days": 60,
+   "viran_earliest_date": "2026-06-19",
+   "lead_vs_viran_days": 60,
+   "link_reason": "same buyer Y-tunnus 0139533-1; title-stem similarity 0.75",
+   "evidence_path": "evidence/backtest-rerun-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "rerun-623279-2026-777182-2026",
+   "rule_id": "rerun-failed",
+   "signal": {
+    "date": "2026-09-10",
+    "source_type": "ted_award_notice",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/623279-2026",
+    "title": "Award notice: 'KESKEYTYSILMOITUS: MLNRV3 (Artic X34) raitiovaunujen pysäkkinäytöt' had a lot closed without a winner (tch-pr-error)",
+    "quote": null,
+    "quote_verified": null
+   },
+   "tender": {
+    "date": "2026-11-09",
+    "notice_ref": "ted:777182-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/777182-2026",
+    "title": "MLNRV3 (ARTIC X34) -raitiovaunun vaunuvälikaapelit",
+    "buyer": "RV Kalusto ja Varikko Oy",
+    "buyer_id": "3549684-3",
+    "value_eur": null
+   },
+   "lead_days": 60,
+   "viran_earliest_date": "2026-11-09",
+   "lead_vs_viran_days": 60,
+   "link_reason": "same buyer Y-tunnus 3549684-3; title-stem similarity 0.50",
+   "evidence_path": "evidence/backtest-rerun-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "rerun-165688-2024-288971-2024",
+   "rule_id": "rerun-failed",
+   "signal": {
+    "date": "2024-03-19",
+    "source_type": "ted_award_notice",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/165688-2024",
+    "title": "Award notice: 'Puhdistuspalvelut' had a lot closed without a winner (rev-body)",
+    "quote": null,
+    "quote_verified": null
+   },
+   "tender": {
+    "date": "2024-05-16",
+    "notice_ref": "ted:288971-2024",
+    "url": "https://ted.europa.eu/en/notice/-/detail/288971-2024",
+    "title": "Puhdistuspalvelut",
+    "buyer": "Koulutuskuntayhtymä OSAO",
+    "buyer_id": "0992445-3",
+    "value_eur": null
+   },
+   "lead_days": 58,
+   "viran_earliest_date": "2024-05-16",
+   "lead_vs_viran_days": 58,
+   "link_reason": "same buyer Y-tunnus 0992445-3; title-stem similarity 1.00",
+   "evidence_path": "evidence/backtest-rerun-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "rerun-765979-2023-87403-2024",
+   "rule_id": "rerun-failed",
+   "signal": {
+    "date": "2023-12-18",
+    "source_type": "ted_award_notice",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/765979-2023",
+    "title": "Award notice: 'Laboratoriolaitteiden hankinta 2023-2025 Luonnonvarakeskukselle' had a lot closed without a winner (all-rej, rev-buyer, tch-pr-error)",
+    "quote": null,
+    "quote_verified": null
+   },
+   "tender": {
+    "date": "2024-02-12",
+    "notice_ref": "ted:87403-2024",
+    "url": "https://ted.europa.eu/en/notice/-/detail/87403-2024",
+    "title": "Laboratoriolaitteiden hankinta 2024-2026 Luonnonvarakeskukselle",
+    "buyer": "Luonnonvarakeskus",
+    "buyer_id": "0244629-2",
+    "value_eur": null
+   },
+   "lead_days": 56,
+   "viran_earliest_date": "2024-02-12",
+   "lead_vs_viran_days": 56,
+   "link_reason": "same buyer Y-tunnus 0244629-2; title-stem similarity 1.00",
+   "evidence_path": "evidence/backtest-rerun-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "rerun-245842-2024-365799-2024",
+   "rule_id": "rerun-failed",
+   "signal": {
+    "date": "2024-04-25",
+    "source_type": "ted_award_notice",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/245842-2024",
+    "title": "Award notice: 'Inkontinenssituotteiden hankinta koti- ja laitosjakeluun' had a lot closed without a winner (rev-body)",
+    "quote": null,
+    "quote_verified": null
+   },
+   "tender": {
+    "date": "2024-06-20",
+    "notice_ref": "ted:365799-2024",
+    "url": "https://ted.europa.eu/en/notice/-/detail/365799-2024",
+    "title": "Inkontinenssituotteiden hankinta koti- ja laitosjakeluun",
+    "buyer": "HUS-yhtymä, Helsingin kaupunki, Itä-Uudenmaan hyvinvointialue, Keski-Uudenmaan hyvinvointialue, Vantaan ja Keravan hyvinvointialue, Länsi-Uudenmaan hyvinvointialue, Etelä-Karjalan hyvinvointialue, Kymenlaakson hyvinvointialue, Päijät-Hämeen hyvinvointialue",
+    "buyer_id": "0201256-6",
+    "value_eur": null
+   },
+   "lead_days": 56,
+   "viran_earliest_date": "2024-06-20",
+   "lead_vs_viran_days": 56,
+   "link_reason": "same buyer Y-tunnus 0201256-6, 1567535-0, 3221309-4, 3221311-5, 3221313-1, 3221339-3, 3221340-6, 3221347-3, 3221356-1; title-stem similarity 1.00",
+   "evidence_path": "evidence/backtest-rerun-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "rerun-392537-2024-512591-2024",
+   "rule_id": "rerun-failed",
+   "signal": {
+    "date": "2024-07-02",
+    "source_type": "ted_award_notice",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/392537-2024",
+    "title": "Award notice: 'Riikinnevan bio- ja kiertotalousterminaalin kentän rakentaminen' had a lot closed without a winner (ins-fund)",
+    "quote": null,
+    "quote_verified": null
+   },
+   "tender": {
+    "date": "2024-08-27",
+    "notice_ref": "ted:512591-2024",
+    "url": "https://ted.europa.eu/en/notice/-/detail/512591-2024",
+    "title": "Riikinnevan bio- ja kiertotalousterminaalin kentän rakentaminen",
+    "buyer": "Keski-Savon Jätehuolto liikelaitoskuntayhtymä",
+    "buyer_id": "2367681-2",
+    "value_eur": null
+   },
+   "lead_days": 56,
+   "viran_earliest_date": "2024-08-27",
+   "lead_vs_viran_days": 56,
+   "link_reason": "same buyer Y-tunnus 2367681-2; title-stem similarity 1.00",
+   "evidence_path": "evidence/backtest-rerun-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "rerun-511871-2026-640853-2026",
+   "rule_id": "rerun-failed",
+   "signal": {
+    "date": "2026-07-23",
+    "source_type": "ted_award_notice",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/511871-2026",
+    "title": "Award notice: 'Steriloinnin tarvikkeet' had a lot closed without a winner (all-rej)",
+    "quote": null,
+    "quote_verified": null
+   },
+   "tender": {
+    "date": "2026-09-17",
+    "notice_ref": "ted:640853-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/640853-2026",
+    "title": "Steriloinnin tarvikkeet 2",
+    "buyer": "Servica Oy",
+    "buyer_id": "2947618-4",
+    "value_eur": null
+   },
+   "lead_days": 56,
+   "viran_earliest_date": "2026-09-17",
+   "lead_vs_viran_days": 56,
+   "link_reason": "same buyer Y-tunnus 2947618-4; title-stem similarity 1.00",
    "evidence_path": "evidence/backtest-rerun-2026-11-28/cases.json"
   },
   {
@@ -990,9 +1149,9 @@
     "value_eur": null
    },
    "lead_days": 859,
-   "viran_earliest_date": "2026-04-08",
-   "lead_vs_viran_days": 859,
-   "link_reason": "same buyer Y-tunnus 0150783-1, 2397232-0; title-stem similarity 0.50; call published -114 days from the stated contract end 2026-07-31",
+   "viran_earliest_date": "2024-11-05",
+   "lead_vs_viran_days": 340,
+   "link_reason": "same buyer Y-tunnus 0150783-1, 2397232-0; title-stem similarity 0.50; call published -114 days from the stated contract end 2026-07-31; Viran's first sighting: call 672423-2024 (2024-11-05)",
    "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
   },
   {
@@ -1016,9 +1175,9 @@
     "value_eur": null
    },
    "lead_days": 636,
-   "viran_earliest_date": "2025-11-12",
-   "lead_vs_viran_days": 636,
-   "link_reason": "same buyer Y-tunnus 2392519-6, 2722581-6, 3221308-6; title-stem similarity 1.00; call published -49 days from the stated contract end 2025-12-31",
+   "viran_earliest_date": "2025-10-31",
+   "lead_vs_viran_days": 624,
+   "link_reason": "same buyer Y-tunnus 2392519-6, 2722581-6, 3221308-6; title-stem similarity 1.00; call published -49 days from the stated contract end 2025-12-31; Viran's first sighting: call 721084-2025 (2025-10-31)",
    "evidence_path": "evidence/backtest-retender-variants-2026-11-28/cases.json"
   }
  ]

@@ -36,7 +36,7 @@ def main():
             bad += 1
             continue
         p = build_lane.load_primary(spec)
-        for k in ("n", "hits", "control_mean", "median_lead_days", "base_rate", "control_max"):
+        for k in ("n", "hits", "control_mean", "median_lead_days", "base_rate", "control_max", "control_draws"):
             if r["backtest"].get(k) != p.get(k):
                 print(f"lane: {spec['rule_id']} backtest.{k} = {r['backtest'][k]} but evidence says {p[k]}")
                 bad += 1

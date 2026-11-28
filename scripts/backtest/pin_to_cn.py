@@ -7,7 +7,9 @@
 The lead-time distribution here is what Viran's own earliest signal gives; other rules report how many
 days earlier than this they are.
 
-Inputs: data/ted/probe/{pin_2023_2026,cn_2023_2026}.json
+Market consultations (TED notice-type pmc, fetched by scripts/backtest/fetch_pmc.py) are included as
+signals since the advisory (12:36): Viran watches them too.
+Inputs: data/ted/probe/{pin_2023_2026,cn_2023_2026}.json, evidence/backtest-pin-to-cn-2026-11-28/input_pmc.json
 Writes evidence/backtest-pin-to-cn-2026-11-28/{summary.txt,results.json,cases.json}
 Run: .venv/Scripts/python.exe -I scripts/backtest/pin_to_cn.py [--check]
 """
@@ -29,7 +31,9 @@ WINDOWS = [(1, 365), (1, 180)]
 def run(quiet=False):
     out = Report(quiet)
     pins, seen = [], set()
-    rows_in = load("pin_2023_2026")
+    import json as _json
+    pmc = _json.loads((EV / "input_pmc.json").read_text(encoding="utf-8"))["rows"]
+    rows_in = sorted(load("pin_2023_2026") + pmc, key=lambda n: n["publication-date"])
     for n in rows_in:
         t = core_title(n.get("notice-title"))
         if not t:
@@ -44,7 +48,7 @@ def run(quiet=False):
         pins.append(dict(pub=pub, p=pub, lo=CN_START, buyers=buyers, st=st, title=t, pubno=n["publication-number"],
                          buyer_name=n.get("buyer-name"), year=pub.year, ntype=n["notice-type"],
                          ms=matches(buyers, st, n.get("procedure-identifier"))))
-    out(f"PINs (FI, 2023-2026): {len(rows_in)}; with a real eForms title, first per buyer+title: {len(pins)} "
+    out(f"PINs and market consultations (FI, 2023-2026; {len(pmc)} pmc): {len(rows_in)}; with a real eForms title, first per buyer+title: {len(pins)} "
         f"{dict(collections.Counter(p['ntype'] for p in pins))}")
     out(f"CN observation {CN_START} .. {OBS_END}")
     out()
@@ -58,6 +62,11 @@ def run(quiet=False):
             rows.append({"id": rid, "window": f"+{w[0]}..+{w[1]} days after the PIN", **r})
             hits_by[rid] = hits
             out(fmt(rid, r))
+    for kind in ("pmc",):
+        sub = [dict(s, hi=OBS_END - 365 * DAY) for s in pins if s["ntype"] == kind]
+        r, _ = evaluate(sub, 1, 365)
+        rows.append({"id": f"{kind}-only/365d/all", "window": "+1..+365 days after the notice", **r})
+        out(fmt(f"{kind}-only/365d/all", r))
     hits = hits_by["pin/365d/all"]
     lead = [(h[1] - s["pub"]).days for s, h in hits]
     q = statistics.quantiles(lead, n=10)

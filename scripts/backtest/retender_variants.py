@@ -21,6 +21,14 @@ Variants with nothing learned are reported on both halves and pooled.
 Inputs: data/ted/probe/{can_2023_2025,can_2026,cn_2023_2026,pin_2023_2026}.json,
         evidence/backtest-retender-variants-2026-11-28/{input_can_values,input_can_modif}.json
 Writes evidence/backtest-retender-variants-2026-11-28/{summary.txt,results.json,cases.json}
+Fixes after the advisory red team (12:19, 11:55), applied to every row:
+  * FAIR control: rule and control dates must have their whole window after the award notice
+    (engine.fair_lo); before this, control dates in the first months lost part of their window.
+  * 1000 control draws (engine.control), "draws >= hits" reported.
+  * failed procedures (a lot BT-142 = clos-nw, from evidence/backtest-rerun-2026-11-28/input_can_results.json)
+    are excluded from every row: they are re-runs (rule rerun-failed), not expiries. Row REPRO keeps them,
+    to reproduce the advisory's fair-control number for the old retender-1m population.
+  * R6/>=1M-noround drops round placeholder values (exactly EUR 1, 2, 5 or 10 M).
 Run: .venv/Scripts/python.exe -I scripts/backtest/retender_variants.py [--check]
 """
 import argparse
@@ -33,6 +41,7 @@ import statistics
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from engine import fair_lo  # noqa: E402
 from engine import (CN_START, DAY, N_DRAWS, OBS_END, ROOT, Report, case_record, check_against,  # noqa: E402
                     core_title, d, evaluate, fmt, load, matches, predicted_end, stems, write_evidence)
 
@@ -42,10 +51,20 @@ BASE_W = (-270, 90)
 
 
 def ctrl_range(pub, a, b, gap=30):
-    return max(pub + gap * DAY, CN_START - a * DAY), OBS_END - b * DAY
+    return fair_lo(max(pub + gap * DAY, CN_START - a * DAY), pub, a), OBS_END - b * DAY
+
+
+ROUND_VALUES = {1e6, 2e6, 5e6, 1e7}
+
+
+def failed_awards():
+    p = ROOT / "evidence/backtest-rerun-2026-11-28/input_can_results.json"
+    return {r["publication-number"] for r in json.loads(p.read_text(encoding="utf-8"))["rows"]
+            if "clos-nw" in (r.get("BT-142-LotResult") or [])}
 
 
 def load_awards():
+    failed = failed_awards()
     vals = {r["publication-number"]: r for r in json.loads((EV / "input_can_values.json").read_text(encoding="utf-8"))["rows"]}
     mods = collections.defaultdict(list)
     for m in json.loads((EV / "input_can_modif.json").read_text(encoding="utf-8"))["rows"]:
@@ -87,6 +106,8 @@ def load_awards():
             prior=matches(buyers, st, pid),  # for R4 (all similar CNs, any date)
             works=any(str(c).startswith("45") for c in (n.get("classification-cpv") or [])) or "urakka" in t.lower(),
             keskeytys=t.lower().lstrip().startswith(("keskeytysilmoitus", "keskeytetty")),
+            failed=n["publication-number"] in failed,
+            round_value=(val if cur == "EUR" else None) in ROUND_VALUES,
         ))
     return awards
 
@@ -98,10 +119,13 @@ def sig(a, p, w=BASE_W, gap=30, pub=None):
 
 def run(quiet=False):
     out = Report(quiet)
-    awards = load_awards()
+    awards_all = load_awards()
+    awards = [a for a in awards_all if not a["failed"]]
     rows, cases = [], []
     splits = {"all 2023-25": lambda a: a["year"] <= 2025, "train 2023-24": lambda a: a["year"] <= 2024,
               "test 2025-26": lambda a: a["year"] >= 2025}
+    out(f"failed procedures (a lot closed with no winner) excluded from every row below except REPRO: "
+        f"{len(awards_all) - len(awards)} of {len(awards_all)}")
     out(f"usable awards (real title, stated end after publication, deduplicated): {len(awards)} "
         f"(2023-24: {sum(a['year'] <= 2024 for a in awards)}, 2025-26: {sum(a['year'] >= 2025 for a in awards)})")
     out(f"CN observation {CN_START} .. {OBS_END}; title-stem Jaccard >= 0.5; control = random date, {N_DRAWS} draws")
@@ -228,6 +252,12 @@ def run(quiet=False):
                                  [sig(a, a["e"]) for a in awards if f(a) and keep(a["value_eur"])], BASE_W)
     out()
 
+    # REPRO: the advisory's fair-control check of the old retender-1m population (failed procedures kept).
+    row("REPRO/R5>=1M incl failed", "old retender-1m population, fair control (all 2023-25)",
+        [sig(a, a["e"]) for a in awards_all if a["year"] <= 2025 and a["value_eur"] is not None
+         and a["value_eur"] >= 1e6], BASE_W)
+    out()
+
     # R6 (advisory, applied to the expiry rules): drop one-off works (CPV 45* or 'urakka' in the title)
     # unless the buyer already had a similar-title call before this award (a cycle), and drop
     # 'Keskeytysilmoitus' / 'Keskeytetty' notices (they belong to the re-run rule).
@@ -247,15 +277,19 @@ def run(quiet=False):
         r6[(">=1M", sp)] = row(f"R6/>=1M/{sp}", f"value >=1M, no one-off works ({sp})",
                                [sig(a, a["e"]) for a in awards if f(a) and keep6(a) and a["value_eur"] is not None
                                 and a["value_eur"] >= 1e6], BASE_W)
+        r6[(">=1M-noround", sp)] = row(f"R6/>=1M-noround/{sp}", f"value >=1M, no round values ({sp})",
+                                       [sig(a, a["e"]) for a in awards if f(a) and keep6(a) and a["value_eur"] is not None
+                                        and a["value_eur"] >= 1e6 and not a["round_value"]], BASE_W)
     out()
 
     # cases: hits of the lane's expiry rules (R6 >= EUR 1M and R6 plain E, all 2023-25), strongest first
     for s, h in r6[("E", "all 2023-25")][1]:
         cases.append(case_record(s, h, predicted_end=str(s["e"]), how=s["how"], value_eur=s["value_eur"],
                                  variant="R6/E/all 2023-25", cn_minus_predicted_end_days=(h[1] - s["e"]).days))
-    for s, h in r6[(">=1M", "all 2023-25")][1]:
-        cases.append(case_record(s, h, predicted_end=str(s["e"]), how=s["how"], value_eur=s["value_eur"],
-                                 variant="R6/>=1M/all 2023-25", cn_minus_predicted_end_days=(h[1] - s["e"]).days))
+    for tag in (">=1M", ">=1M-noround"):
+        for s, h in r6[(tag, "all 2023-25")][1]:
+            cases.append(case_record(s, h, predicted_end=str(s["e"]), how=s["how"], value_eur=s["value_eur"],
+                                     variant=f"R6/{tag}/all 2023-25", cn_minus_predicted_end_days=(h[1] - s["e"]).days))
     _, hits = r5[(">=1M", "all 2023-25")]
     for s, h in hits:
         cases.append(case_record(s, h, predicted_end=str(s["e"]), how=s["how"], value_eur=s["value_eur"],

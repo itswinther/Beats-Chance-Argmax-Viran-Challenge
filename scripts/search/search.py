@@ -18,6 +18,13 @@ Run:  .venv/Scripts/python.exe -I scripts/search/search.py --rounds 6      (sear
       .venv/Scripts/python.exe -I scripts/search/search.py --final         (test once, write lane file)
       .venv/Scripts/python.exe -I scripts/search/search.py --check         (recompute every stored number)
       .venv/Scripts/python.exe -I scripts/search/search.py --lane          (rebuild the lane file from final_test.json)
+      .venv/Scripts/python.exe -I scripts/search/search.py --rescore       (measurement fix, run once 2026-11-28 ~13:30)
+
+--rescore (advisory 12:19 and 11:55): the engine's control was fixed (contract-end rules: the whole window must
+lie after the award for rule and control; 1000 seeded draws instead of 20) and "viran first" now also looks at
+calls, market consultations and Viran's notices. This recomputes the stored train rows and the SAME finalists'
+held-out test rows with the fixed engine. It is a measurement fix, not tuning: no rule is changed, re-selected
+or added; the numbers before the fix are kept next to the new ones (train_before_fix, test_before_fix).
 """
 import argparse
 import collections
@@ -37,7 +44,7 @@ ROOT = L.ROOT
 sys.path.insert(0, str(ROOT / "pipeline"))
 from common import openrouter_json  # noqa: E402
 from contract import PLAYBOOK_STEPS  # noqa: E402
-from engine import case_record, url  # noqa: E402
+from engine import METHOD_NOTE, case_record, url  # noqa: E402
 
 EV = ROOT / "evidence/rule-search-2026-11-28"
 TRIED = EV / "rules_tried.json"
@@ -81,8 +88,9 @@ def jsave(p, obj):
 
 
 def slim(row):
-    return {k: row[k] for k in ("n", "hits", "control_mean", "control_max", "control_draws", "lift", "hit_rate",
-                                "control_rate", "median_lead_days", "lead_iqr")}
+    return {k: row.get(k) for k in ("n", "hits", "control_mean", "control_min", "control_max", "control_draws",
+                                    "control_draws_n", "draws_ge_hits", "lift", "hit_rate", "control_rate",
+                                    "median_lead_days", "lead_iqr")}
 
 
 def score(r):
@@ -344,7 +352,7 @@ def slug(s, cap=36):
 
 def write_lane(tried, res, cases):
     n_tried = res["rules_tried"]
-    found_by = f"Found by automated rule search ({n_tried} rules tried, held-out 2025-26)"
+    found_by = f"Found by automated rule search ({n_tried} rules tried, held-out 2025-26). {METHOD_NOTE}"
     rules, out_cases, used = [], [], set()
     for row in res["finalists"]:
         if not row["survives"]:
@@ -396,8 +404,9 @@ def write_lane(tried, res, cases):
                          "n": s["n"], "hits": s["hits"], "control_mean": s["control_mean"], "lift": lift,
                          "window": f"{a:+d}/{b:+d} days from the {'notice' if rule['anchor'] == 'publication' else 'stated contract end'}",
                          "median_lead_days": s["median_lead_days"], "evidence_path": "evidence/rule-search-2026-11-28/final_test.json",
-                         "base_rate": f"{100 * s['control_rate']:.1f} % of the same signals hit at a random date (20 seeded draws)",
-                         "control_max": s["control_max"]},
+                         "base_rate": (f"{100 * s['control_rate']:.1f} % of the same signals hit at a random date "
+                                       f"({s.get('control_draws_n') or 20} seeded draws; {s.get('draws_ge_hits')} reached the hits)"),
+                         "control_max": s["control_max"], "control_draws": s.get("control_draws")},
             "playbook": playbook(rule), "case_ids": cids, "found_by": found_by,
             "beats_chance": bool(lift >= 1.5 and s["hits"] > s["control_max"])})
     jsave(LANE, {"rules": rules, "cases": out_cases})
@@ -423,7 +432,7 @@ def write_summary(tried, cost, res):
         t = r.get("train")
         if t:
             lines.append(f"{r['id']:<6} n={t['n']:>5} hits={t['hits']:>4} = {100 * (t['hit_rate'] or 0):5.1f}%  control "
-                         f"{t['control_mean']:>7} = {100 * (t['control_rate'] or 0):5.1f}% [{min(t['control_draws'] or [0])}-"
+                         f"{t['control_mean']:>7} = {100 * (t['control_rate'] or 0):5.1f}% [{t.get('control_min', min(t['control_draws'] or [0]))}-"
                          f"{t['control_max']}]  lift {t['lift']}  lead {t['median_lead_days']}  score {r.get('score')}"
                          f"{'  (' + r['why_not_eligible'] + ')' if r.get('why_not_eligible') else ''}")
             lines.append(f"       {r['rule']['name']}: {r['sentence']}")
@@ -438,7 +447,8 @@ def write_summary(tried, cost, res):
             lines.append(f"       train n={t['n']} hits={t['hits']} control={t['control_mean']} max={t['control_max']} "
                          f"lift={t['lift']} lead={t['median_lead_days']}")
             lines.append(f"       TEST  n={s['n']} hits={s['hits']} control={s['control_mean']} "
-                         f"[{min(s['control_draws'] or [0])}-{s['control_max']}] lift={s['lift']} lead={s['median_lead_days']}"
+                         f"[{s.get('control_min', min(s['control_draws'] or [0]))}-{s['control_max']}] lift={s['lift']} "
+                         f"draws>=hits {s.get('draws_ge_hits')}/{s.get('control_draws_n') or 20} lead={s['median_lead_days']}"
                          f"  -> {'SURVIVES' if row['survives'] else 'does not survive'}")
     (EV / "summary.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -452,14 +462,14 @@ def check():
         if not r.get("train"):
             continue
         row, _, _ = L.run_rule(data, r["rule"], "train")
-        for k in ("n", "hits", "control_draws", "median_lead_days"):
-            if row[k] != r["train"][k]:
+        for k in ("n", "hits", "control_draws", "control_max", "draws_ge_hits", "median_lead_days"):
+            if row.get(k) != r["train"].get(k):
                 errs.append(f"{r['id']} train {k}: {row[k]} != stored {r['train'][k]}")
     if res:
         for f in res["finalists"]:
             row, _, _ = L.run_rule(data, f["rule"], "test")
-            for k in ("n", "hits", "control_draws", "median_lead_days"):
-                if row[k] != f["test"][k]:
+            for k in ("n", "hits", "control_draws", "control_max", "draws_ge_hits", "median_lead_days"):
+                if row.get(k) != f["test"].get(k):
                     errs.append(f"{f['id']} test {k}: {row[k]} != stored {f['test'][k]}")
         lane = jload(LANE, {"rules": []})
         by = {f["name"][:60]: f for f in res["finalists"]}
@@ -475,6 +485,51 @@ def check():
     return 1 if errs else 0
 
 
+def rescore():
+    """Measurement fix (see the module docstring): recompute stored rows with the fixed engine, same rules."""
+    tried, res = jload(TRIED, []), jload(FINAL, None)
+    if res is None or res.get("rescored_at"):
+        print("nothing to rescore (no final test, or already rescored once)")
+        return 1
+    data = L.Data()
+    for r in tried:
+        if r.get("train"):
+            row, _, _ = L.run_rule(data, r["rule"], "train")
+            r["train_before_fix"] = r["train"]
+            r["train"] = slim(row)
+    jsave(TRIED, tried)
+    by_id = {r["id"]: r for r in tried}
+    rows, hits_by = [], {}
+    for f in res["finalists"]:
+        row, hits, _ = L.run_rule(data, f["rule"], "test")
+        f["test_before_fix"] = f["test"]
+        f["survived_before_fix"] = f["survives"]
+        f["test"] = slim(row)
+        f["train"] = {k: by_id[f["id"]]["train"][k] for k in ("n", "hits", "control_mean", "control_max", "lift",
+                                                               "median_lead_days")}
+        f["survives"] = bool(row["lift"] and row["lift"] > SURVIVE_LIFT and row["hits"] > row["control_max"])
+        hits_by[f["id"]] = hits
+    res["rescored_at"] = now()
+    res["rescore_note"] = ("measurement fix, not tuning: fair control for contract-end anchors (whole window after "
+                           "the award), 1000 draws, viran_first over calls/PINs/market consultations; same finalists")
+    res["survive_if"] = f"test lift > {SURVIVE_LIFT} and test hits > test control_max (max over 1000 draws)"
+    cases = {}
+    for f in res["finalists"]:
+        cs = [case_record(s, h, rule=f["id"], signal_kind=f["rule"]["signal"]["kind"]) for s, h in hits_by[f["id"]]]
+        cs.sort(key=lambda c: (c["signal_lead_days"] < 90, -c["title_similarity"], -c["signal_lead_days"]))
+        cases[f["id"]] = cs
+    jsave(FINAL, res)
+    jsave(EV / "final_cases.json", cases)
+    write_lane(tried, res, cases)
+    write_summary(tried, jload(COST, {}), res)
+    for f in res["finalists"]:
+        b, s = f["test_before_fix"], f["test"]
+        print(f"{f['id']:<6} {f['name'][:46]:<46} before {b['hits']}/{b['n']} vs {b['control_mean']} lift {b['lift']}"
+              f" -> after {s['hits']}/{s['n']} vs {s['control_mean']} lift {s['lift']} draws>=hits {s['draws_ge_hits']}/1000"
+              f" {'SURVIVES' if f['survives'] else 'fails'}")
+    return 0
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
@@ -484,7 +539,10 @@ def main():
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--summary", action="store_true")
     ap.add_argument("--lane", action="store_true")
+    ap.add_argument("--rescore", action="store_true")
     a = ap.parse_args()
+    if a.rescore:
+        return rescore()
     if a.check:
         return check()
     if a.final:

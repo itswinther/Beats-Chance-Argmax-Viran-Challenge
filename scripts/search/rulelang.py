@@ -36,9 +36,10 @@ A rule is a JSON object (validated by `validate`, executed by `run_rule`, read a
 HIT      a cn-standard of the same buyer (Y-tunnus), another procedure, not the signal itself, meeting the
          target conditions, published in [anchor + window[0], anchor + window[1]].
 CONTROL  the same signals with the anchor replaced by a random date in the signal's eligible range
-         (seeds 0..19, scripts/backtest/engine.py evaluate()): does the signal tell WHEN, or only WHO?
+         (1000 seeded draws, scripts/backtest/engine.py evaluate()): does the signal tell WHEN, or only WHO?
 ELIGIBLE the whole window lies in the CN observation 2023-10-01 .. 2026-11-27; for contract_end the
-         anchor (and every control date) is at least 30 days after the notice.
+         anchor (and every control date) is at least 30 days after the notice AND its whole window lies after
+         the notice (fair control, advisory 12:19).
 """
 from __future__ import annotations
 
@@ -51,7 +52,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "scripts/backtest"))
-from engine import CN_START, DAY, OBS_END, core_title, d, evaluate, jacc, load, predicted_end, stems  # noqa: E402
+from engine import CN_START, DAY, OBS_END, core_title, d, evaluate, fair_lo, jacc, load, predicted_end, stems  # noqa: E402
 
 RERUN_EV = ROOT / "evidence/backtest-rerun-2026-11-28/input_can_results.json"
 VAR_EV = ROOT / "evidence/backtest-retender-variants-2026-11-28"
@@ -340,13 +341,12 @@ def run_rule(data, rule, split):
         p = n["pub"] if rule["anchor"] == "publication" else n["end"]
         lo = CN_START - a * DAY
         if rule["anchor"] == "contract_end":
-            lo = max(lo, n["pub"] + 30 * DAY)
+            lo = fair_lo(max(lo, n["pub"] + 30 * DAY), n["pub"], a)  # advisory 12:19: whole window after the notice
         hi = OBS_END - b * DAY
         if not (lo <= p <= hi):
             continue
         sigs.append(dict(n, p=p, lo=lo, hi=hi, ms=target_matches(data, rule, n)))
     row, hits = evaluate(sigs, a, b)
-    row["control_max"] = max(row["control_draws"]) if row["control_draws"] else None
     return row, hits, sigs
 
 

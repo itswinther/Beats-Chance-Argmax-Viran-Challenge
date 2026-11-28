@@ -33,7 +33,7 @@ from engine import (CN_START, DAY, OBS_END, ROOT, Report, case_record, check_aga
 EV = ROOT / "evidence/backtest-rerun-2026-11-28"
 SCRIPT = "scripts/backtest/rerun.py"
 PROC_TYPES = {"open", "restricted", "neg-w-call", "comp-dial"}
-WINDOWS = [(1, 365), (1, 180)]
+WINDOWS = [(1, 365), (1, 180), (1, 60)]  # +1..+60 added after the advisory (11:55): the lift lives in weeks
 PRIMARY = (1, 365)
 
 
@@ -108,7 +108,7 @@ def run(quiet=False):
             f"-> {a['hit_rate']/b['hit_rate']:.2f}x the base rate")
     for cls in ("failed", "single-bid"):
         got = set()
-        for rid in (f"{cls}/365d/all", f"{cls}/180d/all"):  # 180 d adds signals from Dec 2025 - May 2026
+        for rid in (f"{cls}/60d/all", f"{cls}/365d/all", f"{cls}/180d/all"):  # 60 d first: the lane rule
             for s, h in hits_by[rid]:
                 if s["pubno"] in got:
                     continue
@@ -132,11 +132,11 @@ def run(quiet=False):
     before = sum(1 for s in elig if any(-120 <= (cd - s["pub"]).days <= 0 for cd, _, _ in s["ms"]))
     out(f"failed signals whose similar CN came 0-120 d BEFORE the failure notice: {before}/{len(elig)}")
     for cls in ("failed", "single-bid"):
-        cs = [c for c in cases if c["rule_class"] == cls and c["row"].endswith("365d/all")]
+        cs = [c for c in cases if c["rule_class"] == cls and c["row"].endswith("60d/all")]
         if cs:
             lv = [c["lead_vs_viran_days"] for c in cs]
             pins = sum(1 for c in cs if c["earliest_similar_pin"])
-            out(f"{cls}: {len(cs)} hits; a similar PIN came first in {pins}; signal earlier than Viran's first "
+            out(f"{cls} (+1..+60 d window): {len(cs)} hits; a similar earlier notice came first in {pins}; signal earlier than Viran's first "
                 f"notice of the re-run: median {statistics.median(lv)} d")
     cases.sort(key=lambda c: (c["rule_class"] != "failed", c["signal_lead_days"] < 60, -c["title_similarity"], -c["signal_lead_days"]))
     out()
