@@ -217,37 +217,6 @@
   }
 
   // ------------------------------------------------------------------ 6.1 Proof
-  function renderRules() {
-    const t = $("rules");
-    if (!SORTED_RULES.length) {
-      t.innerHTML = "";
-      $("cases-heading").textContent = "";
-      $("cases").innerHTML = "";
-      const e = $("cases-empty");
-      e.hidden = false;
-      e.innerHTML = `<p>No rules built yet. Run <code>python -I pipeline/merge_lanes.py</code>, then <code>python -I site/build.py</code>.</p>`;
-      return;
-    }
-    const rows = SORTED_RULES.map((r) => {
-      const b = r.backtest;
-      const n = (casesByRule.get(r.rule_id) || []).length;
-      return `<tr data-rule="${esc(r.rule_id)}" class="${r.rule_id === state.rule ? "selected" : ""}">
-        <td class="flex col-name"><div class="rule-name">${esc(r.name)}${demandOf(r.rule_id) ? ` <span class="small demand nowrap">${esc(demandOf(r.rule_id))}</span>` : ""}</div>
-          ${r.found_by ? `<div class="small foundby-inline clamp2" title="${esc(r.found_by)}">${esc(foundByText(r))}</div>` : ""}
-          <div class="small muted clamp2" title="${esc(r.logic)}">${esc(r.logic)}</div></td>
-        <td class="flex col-upstream"><div class="small source-label" title="${esc(r.upstream_source)}">${esc(sourceLabel(r.upstream_source))}</div></td>
-        <td class="flex col-foundby"><div class="small clamp2" title="${esc(r.found_by)}">${esc(r.found_by || "—")}</div></td>
-        <td class="fit col-hits">${hitsCell(r)}</td>
-        <td class="fit col-lead">${b && b.median_lead_days != null ? evLink(b.evidence_path, `${int(b.median_lead_days)} d`, "mono n") : `<span class="small muted">${b ? "not measured" : "—"}</span>`}</td>
-        <td class="fit col-cases"><span class="mono">${n}</span>${b && b.evidence_path ? `<div class="small">${evLink(b.evidence_path, "Evidence")}</div>` : ""}</td>
-      </tr>`;
-    }).join("");
-    t.innerHTML = `<thead><tr>
-        <th class="col-name">Rule</th><th class="col-upstream">Upstream source</th><th class="col-foundby">Found by</th>
-        <th class="fit col-hits">Hits vs chance</th><th class="fit col-lead">Median lead</th><th class="fit col-cases">Cases</th>
-      </tr></thead><tbody>${rows}</tbody>`;
-  }
-
   function caseRow(c, showVs) {
     const s = c.signal, t = c.tender;
     const w = Math.min(120, Math.max(1, Math.round((c.lead_days / 900) * 120)));
@@ -269,62 +238,6 @@
   // Finding 2: Viran's earliest notice counts as "earlier" only when it came before the call.
   const vsViranKnown = (c) => c.lead_vs_viran_days != null && c.lead_vs_viran_days !== c.lead_days;
 
-  function renderCases() {
-    const r = ruleById.get(state.rule);
-    if (!r) return;
-    inhouseStrip($("inhouse-proof"), r.rule_id === INHOUSE_RULE);
-    const ruleCases = casesByRule.get(r.rule_id) || [];
-    const list = ruleCases.filter(inSegCase);
-    const segNote = state.seg && segById.get(state.seg)
-      ? ` <span class="muted"> · ${list.length} of ${ruleCases.length} in ${esc(segById.get(state.seg).name || state.seg)}</span>` : "";
-    const empty = $("cases-empty");
-    const t = $("cases");
-    if (!list.length) {
-      const b = r.backtest;
-      $("cases-heading").innerHTML = `0 dated cases · ${esc(r.name)}` + segNote + ruleLogicLine(r);
-      t.innerHTML = "";
-      empty.hidden = false;
-      empty.innerHTML = `<p>No dated cases yet for this rule. ${b ? `Its backtest: <span class="mono">${b.hits}</span> hits in <span class="mono">${b.n}</span>.` : "It has not been backtested yet."}</p>
-        ${b && b.evidence_path ? `<p>${evLink(b.evidence_path, "Evidence")}</p>` : ""}`;
-      return;
-    }
-    empty.hidden = true;
-    const known = list.filter(vsViranKnown).length;
-    const showVs = known / list.length >= 0.2;
-    const { key, dir } = state.caseSort;
-    const val = (c) => (key === "signal" ? c.signal.date : key === "tender" ? c.tender.date : c.lead_days);
-    const order = (xs) => xs.sort((a, b) => (val(a) < val(b) ? -dir : val(a) > val(b) ? dir : a.case_id < b.case_id ? -1 : 1));
-    // Findings-2 #1: say which cases these are. Typical hits (near the rule's median) come from the logic
-    // lane: case.sample = "median"|"typical", or summary.case_samples[rule_id] (ids, or {median: ids}).
-    const typSet = typicalIds(r.rule_id);
-    const typical = order(list.filter((c) => typSet.has(c.case_id) || c.sample === "median" || c.sample === "typical"));
-    const main = order(list.filter((c) => !typical.includes(c)));
-    const b = r.backtest;
-    const med = b && b.median_lead_days != null ? b.median_lead_days : null;
-    let what;
-    if (!b) what = `${main.length} dated ${main.length === 1 ? "case" : "cases"}`;
-    else if (main.length >= b.hits) what = `all ${int(b.hits)} ${b.hits === 1 ? "hit" : "hits"}`;
-    else {
-      // "longest-lead" only when it is true of every row shown: each lead above the rule's median.
-      const longest = med != null && main.every((c) => c.lead_days > med);
-      what = `${main.length} ${longest ? "longest-lead" : "dated"} of ${int(b.hits)} hits`;
-    }
-    const st = ruleStrength(r);
-    const weak = st.tier === "beats" ? "" : `<span class="muted"> · </span><span class="weak-label nowrap">${st.tier === "candidate" ? "rule: untested" : "rule: no better than chance"}</span>`;
-    $("cases-heading").innerHTML = `${what} · ${esc(r.name)}${weak}` +
-      (med != null ? ` <span class="muted nowrap"> · rule median ${int(med)} d</span>` : "") +
-      (showVs ? "" : ` <span class="muted nowrap"> · first notice before the call known for ${known} of ${list.length} cases</span>`) + segNote + ruleLogicLine(r);
-    const arrow = (k) => (key === k ? (dir > 0 ? " ↑" : " ↓") : "");
-    const cols = showVs ? 4 : 3;
-    t.innerHTML = `<thead><tr>
-        <th class="sortable col-signal" data-sort="signal">Signal (X)${arrow("signal")}</th>
-        <th class="sortable col-tender" data-sort="tender">Tender (Y)${arrow("tender")}</th>
-        <th class="sortable fit" data-sort="lead">Lead${arrow("lead")}</th>
-        ${showVs ? '<th class="fit">vs Viran</th>' : ""}
-      </tr></thead><tbody>${main.map((c) => caseRow(c, showVs)).join("")}</tbody>` +
-      (typical.length ? `<tbody class="typical"><tr class="sub-head"><th colspan="${cols}">Typical hits: ${typical.length} near the median${med != null ? ` of ${int(med)} d` : ""}</th></tr>
-        ${typical.map((c) => caseRow(c, showVs)).join("")}</tbody>` : "");
-  }
   function typicalIds(ruleId) {
     const cs = (S.case_samples || {})[ruleId];
     if (!cs) return new Set();
@@ -473,37 +386,6 @@
       <div class="ih-years">${years.map((y) => `<span class="mono small" style="left:${x(`${y}-01-01`)}%">${y}</span>`).join("")}</div>`;
   }
 
-  // ---- Method funnel (owner's demo flow, beat 0:20).
-  function renderFunnel() {
-    // summary.funnel (logic lane): {steps: [{id, label, n, evidence: [paths]}], notable_failures: [{what, lift, evidence}]}.
-    const el = $("funnel");
-    const F = S.funnel || {};
-    const steps = new Map((F.steps || []).map((st) => [st.id, st]));
-    // A step without its own evidence (beat_chance lists per-rule evidence) links to the headline's file for that count.
-    const pathOf = (st) => (st && (Array.isArray(st.evidence) ? st.evidence[0] : st.evidence || st.evidence_path))
-      || (st && st.id === "beat_chance" && (S.evidence || {}).n_beats) || "";
-    const num = (st) => (st && st.n != null ? evLink(pathOf(st), int(st.n), "n") : "");
-    const parts = [];
-    if (steps.has("mined")) parts.push(`${num(steps.get("mined"))} tenders mined`);
-    if (steps.has("stated_reason")) parts.push(`${num(steps.get("stated_reason"))} state their reason`);
-    if (steps.has("search") || steps.has("miner_rules")) {
-      parts.push([steps.get("search"), steps.get("miner_rules")].filter(Boolean).map(num).join("+") + " rules proposed");
-    }
-    if (steps.has("backtested")) parts.push(`${num(steps.get("backtested"))} catalogue rules tested against random dates`);
-    if (steps.has("beat_chance")) parts.push(`${num(steps.get("beat_chance"))} beat chance`);
-    // Steps with other ids: shown with their own label, so nothing the logic lane adds is dropped silently.
-    for (const st of F.steps || []) {
-      if (!["mined", "stated_reason", "clusters", "search", "miner_rules", "backtested", "beat_chance"].includes(st.id) && st.n != null) {
-        parts.push(`${num(st)} ${esc(st.label || st.id)}`);
-      }
-    }
-    el.hidden = !parts.length;
-    if (!parts.length) return;
-    const fail = (F.notable_failures || [])[0];
-    el.innerHTML = parts.map((p) => `<span class="nowrap">${p}</span>`).join(' <span class="muted">→</span> ') +
-      (fail ? `<span class="sep"> · </span><span class="nowrap">failed: ${esc(fail.what || fail.rule_id)} ${evLink(fail.evidence || fail.evidence_path, `${Number(fail.lift).toFixed(2)}×`, "mono n")}</span>` : "");
-  }
-
   // ---- Live agent tab (owner's demo flow, last beat): summary.watcher, the logic lane's snapshot of the
   // Maritime agent (scripts/watcher_pull.py -> data/derived/watcher_status.json).
   function renderLive() {
@@ -600,15 +482,12 @@
     const all = visibleFlags();
     state.actNowDays = actNowThreshold(FLAGS.filter((f) => inWindow(f, state.window) && inTier(f)));
     const flagRules = [...new Set(FLAGS.map((f) => f.rule_id))];
-    const visRules = new Set(all.map((f) => f.rule_id));
-    const ruleConstant = flagRules.length === 1 || (visRules.size <= 1 && all.length > 0);
     const notes = [];
     if (flagRules.length === 1) notes.push(`All flags from: ${esc(ruleName(flagRules[0]))}`);
     if (state.actNowDays < 14) notes.push(state.actNowDays < 0 ? "no due-soon highlight (more than a quarter of rows due today)"
       : `highlight: due within ${state.actNowDays} ${state.actNowDays === 1 ? "day" : "days"}`);
     const computed = S.flags_computed_at || (FLAGS[0] && FLAGS[0].computed_at);
     if (computed && isStale(computed)) notes.push(`<span class="stale">Flags computed ${fmtDate(computed)}</span>`);
-    notes.push(state.crm.mode === "hubspot" ? "CRM: HubSpot" : `CRM: CSV mode (${esc(state.crm.reason)})`);
     $("filter-note").innerHTML = notes.join(" · ");
     $("flag-count").textContent = `${all.length} ${all.length === 1 ? "flag" : "flags"}`;
     for (const ch of document.querySelectorAll("#filters [data-window]")) {
@@ -645,42 +524,346 @@
     // Findings-2 #12: the phone shows cards 50 at a time.
     const phone = matchMedia("(max-width: 640px)").matches;
     const shown = phone ? all.slice(0, state.flagLimit) : all;
+    // Owner decision Sat 21:45: four one-line columns. Rule, strength, signal, window, expected basis, Y-tunnus,
+    // passed steps and the CRM button live in the flag panel (row click).
     const rows = shown.map((f) => {
       const s = nextStep(f);
       const act = s && daysFrom(TODAY, s.due) <= state.actNowDays;
-      const np = passedCount(f);
-      const passedNote = np ? `<div class="small muted">${np} earlier ${np === 1 ? "step" : "steps"} passed</div>` : "";
-      // Finding 7: proven rules show the expected date and how it was derived; watch-list and candidate
-      // rules show the window only (no point date for a rule without proven timing).
-      const exp = showWindowOnly(f)
-        ? `<span class="mono">${fmtDate(f.window_start)} – ${fmtDate(f.window_end)}</span><div class="small muted">window</div>`
-        : `<span class="num-strong">≈ ${fmtDate(f.expected_date)}</span>
-          <div class="mono small muted">${fmtDate(f.window_start)} – ${fmtDate(f.window_end)}</div>`;
+      // Finding 7: watch-list and candidate rules give no point date, so When shows their window end.
+      const when = showWindowOnly(f)
+        ? `<span class="mono" title="${esc(`window ${fmtDate(f.window_start)} – ${fmtDate(f.window_end)}`)}">by ${fmtDate(f.window_end)}</span>`
+        : `<span class="num-strong">≈ ${fmtDate(f.expected_date)}</span>`;
+      const due = s ? (act ? `<span class="act-now nowrap"><span class="mono">${fmtDate(s.due)}</span> · in ${daysFrom(TODAY, s.due)} d</span>`
+        : `<span class="mono nowrap">${fmtDate(s.due)}</span>`) : "";
       return `<tr data-flag="${esc(f.flag_id)}">
-        <td class="fit">${exp}${f.expected_basis && !showWindowOnly(f) ? `<div class="small muted basis-line clamp2" title="${esc(f.expected_basis)}">${esc(f.expected_basis)}</div>` : ""}</td>
-        <td class="flex w-buyer"><div class="ell" title="${esc(f.buyer)}">${esc(f.buyer)}</div>${f.buyer_id ? `<div class="mono small">${esc(f.buyer_id)}</div>` : ""}</td>
-        <td class="flex w-what"><div class="ell" title="${esc(f.what)}">${esc(f.what)}</div>
-          <div class="small muted ell rule-inline${ruleConstant ? " always" : ""}" title="${esc(ruleName(f.rule_id))}">${ruleConstant ? "" : `${esc(ruleName(f.rule_id))} · `}${esc(strengthText(f))}</div></td>
-        ${ruleConstant ? "" : `<td class="flex col-rule w-rule"><div class="ell" title="${esc(ruleName(f.rule_id))}">${esc(ruleName(f.rule_id))}</div><div class="small muted">${esc(strengthText(f))}</div></td>`}
-        <td class="fit"><span class="mono">${fmtDate(f.signal.date)}</span> ${ext(f.signal.source_url, "notice", "small")}</td>
-        <td class="flex w-next${act ? " act-now-cell" : ""}">${s ? `<div class="ell" title="${esc(s.step)}">${esc(s.step)}</div><div class="due">${dueText(s.due)}</div>` : '<span class="muted">No step ahead</span>'}${passedNote}</td>
-        <td class="fit cell-crm" data-crmcell="${esc(f.flag_id)}">${crmCell(f)}</td>
+        <td class="fit">${when}</td>
+        <td class="flex w-buyer"><div class="ell" title="${esc(f.buyer)}">${esc(f.buyer)}</div></td>
+        <td class="flex w-what"><div class="ell" title="${esc(f.what)}">${esc(f.what)}</div></td>
+        <td class="flex w-next${act ? " act-now-cell" : ""}">${s ? `<div class="next-line"><span class="ell" title="${esc(s.step)}">${esc(s.step)}</span>${due}</div>` : '<span class="muted">No step ahead</span>'}</td>
       </tr>`;
     }).join("");
-    t.innerHTML = `<colgroup><col><col class="w-buyer"><col class="w-what">${ruleConstant ? "" : '<col class="col-rule">'}<col><col><col></colgroup>
+    t.innerHTML = `<colgroup><col><col class="w-buyer"><col class="w-what"><col class="w-next"></colgroup>
       <thead><tr>
-        <th class="sortable fit" data-fsort="expected">Expected tender${arrow("expected")}</th>
+        <th class="sortable fit" data-fsort="expected">When${arrow("expected")}</th>
         <th class="sortable w-buyer" data-fsort="buyer">Buyer${arrow("buyer")}</th>
         <th class="w-what">What</th>
-        ${ruleConstant ? "" : '<th class="col-rule">Rule</th>'}
-        <th class="fit">Signal</th>
         <th class="sortable w-next" data-fsort="next">Next step${arrow("next")}</th>
-        <th class="fit">CRM</th>
       </tr></thead><tbody>${rows}</tbody>`;
     const more = $("flags-more");
     const left = all.length - shown.length;
     more.hidden = left <= 0;
     more.textContent = left > 0 ? `Show ${Math.min(50, left)} more (${int(left)} not shown)` : "";
+  }
+
+  // ------------------------------------------------------------------ Proof, calm layout (owner decision Sat ~22:12)
+  // Spec: docs/parallax/mockups/BUILD.md. Layer 1: headline, one dated case, the contrast, the tender check, the
+  // proven rules. Layer 2 (side panel): a rule, the rules map, the method, not-proven rules, signal ideas.
+  // Layer 3: a case (panelCase). Every number below is read from the page data.
+  const XR = D.rule_extras || {};
+  const IDEAS = D.signal_ideas || [];
+  const HERO = (D.hero || []).map((h) => ({ ...h, c: CASES.find((c) => c.tender && c.tender.notice_ref === h.ref) })).filter((h) => h.c);
+  const PROVEN = RULES.filter((r) => r.beats_chance === true).sort((a, b) => b.backtest.lift - a.backtest.lift);
+  const PROVEN_IDS = new Set(PROVEN.map((r) => r.rule_id));
+  const pct0 = (x) => `${Math.round(x * 100)} %`;
+  // Lifts: one decimal for proven rules; two below 1.5 so 1.06× never reads as "1.1×".
+  const x1 = (v) => `${Number(v).toFixed(v < 1.5 ? 2 : 1)}×`;
+  const nm = (r) => String((r && r.name) || "").replace(/\s*->\s*/g, " → ");
+  const commaInt = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  const about = (v) => (v >= 10 ? `about ${commaInt(v)}` : `about ${Number(v).toFixed(1)}`);
+  // Found-by tag (BUILD.md item 5).
+  function foundTag(r) {
+    if (r.rule_id === "inhouse-law-transition") return { cls: "", text: "hand-built · from miner finding" };
+    if (/^mined/i.test(r.found_by || "")) return { cls: "miner", text: "reason miner" };
+    if (/rule search/i.test(r.found_by || "") || /^search-/.test(r.rule_id)) return { cls: "rsearch", text: "rule search" };
+    return { cls: "", text: "hand-built" };
+  }
+  const tagHtml = (r) => { const t = foundTag(r); return `<span class="by ${t.cls}">${esc(t.text)}</span>`; };
+  const pill = (t) => (t ? `<span class="pill">${esc(t)}</span>` : "");
+  // Median lead; the in-house rule has none (dated from the register's publication): "≥ shortest case lead".
+  function leadText(r) {
+    const b = r.backtest || {};
+    if (b.median_lead_days != null) return { text: `${int(b.median_lead_days)} d`, title: "median lead before the call" };
+    // Median of the dated cases' leads, as a lower bound (each case is dated from the register's publication).
+    const ls = (casesByRule.get(r.rule_id) || []).map((c) => c.lead_days).sort((x, y) => x - y);
+    const med = ls.length ? (ls.length % 2 ? ls[(ls.length - 1) / 2] : (ls[ls.length / 2 - 1] + ls[ls.length / 2]) / 2) : null;
+    return med != null ? { text: `≥${int(med)} d`, title: `median of ${ls.length} dated cases, dated from the register's publication: the real lead is at least this` } : { text: "—", title: "" };
+  }
+  const drawsText = (r) => { const e = XR[r.rule_id] || {}; return e.draws_n ? `${commaInt(e.draws_ge)} of ${commaInt(e.draws_n)}` : ""; };
+  const isInhouse = (r) => /^inhouse/.test(r.rule_id);
+  function controlLine(r) {
+    const b = r.backtest;
+    if (!b) return "Not backtested yet.";
+    if (isInhouse(r) || !(DRAWS[r.rule_id] || []).length) return tx(b.base_rate || `Control mean ${b.control_mean}`);
+    const e = XR[r.rule_id] || {};
+    return `Control: the same ${commaInt(b.n)} signals with the signal date swapped for a random date${e.draws_n ? `, ${commaInt(e.draws_n)} times` : ""}. ` +
+      `Random dates found ${about(b.control_mean)} on average and at most ${commaInt(b.control_max)}; the rule found ${commaInt(b.hits)}.`;
+  }
+  // A chance strip on a "× chance" scale: grey ticks = random-date draws, one mark = the rule's real hits.
+  function liftStrip(r, max, { w = 520, h = 40, labels = true } = {}) {
+    const b = r.backtest;
+    const draws = (DRAWS[r.rule_id] || []).map((d) => d / b.control_mean);
+    const X = (v) => (8 + (Math.min(v, max) / max) * (w - 16)).toFixed(1);
+    const beats = r.beats_chance === true;
+    const ticks = draws.length ? draws.map((v) => `<line class="ls-tick" x1="${X(v)}" x2="${X(v)}" y1="${h / 2 - 7}" y2="${h / 2 + 7}"/>`).join("")
+      : `<rect class="ls-band" x="${X(1)}" y="${h / 2 - 5}" width="${Math.max(2, X(b.control_max / b.control_mean) - X(1))}" height="10"/>`;
+    const axis = labels ? Array.from({ length: Math.floor(max) + 1 }, (_, i) => `<text class="ls-ax" x="${X(i)}" y="${h + 10}" text-anchor="middle">${i}×</text>`).join("") : "";
+    const desc = `${b.hits} hits vs ${b.control_mean} by chance: ${b.lift.toFixed(2)}× chance`;
+    return `<svg class="lstrip" viewBox="0 0 ${w} ${h + (labels ? 14 : 0)}" preserveAspectRatio="none" role="img" aria-label="${esc(desc)}"><title>${esc(desc)}</title>
+      <line class="ls-base" x1="8" x2="${w - 8}" y1="${h / 2}" y2="${h / 2}"/>${ticks}
+      <rect class="ls-hit ${beats ? "beats" : ""}" x="${(X(b.lift) - 2).toFixed(1)}" y="${h / 2 - 15}" width="4" height="30"/>${axis}</svg>`;
+  }
+
+  function renderProof() {
+    // Sub-line: kinds of signal among the proven rules, and how early each kind comes.
+    const KIND = (r) => (/rerun|cancel/.test(r.rule_id + r.trigger_type) ? "failed or cancelled procedures"
+      : /pin/.test(r.rule_id + r.trigger_type) || r.trigger_type === "other" ? "prior information notices"
+      : isInhouse(r) ? "the in-house register" : r.trigger_type);
+    const kinds = new Map();
+    for (const r of PROVEN) {
+      const k = KIND(r), m = r.backtest.median_lead_days;
+      const early = m != null && m < 60 ? "weeks" : "months";
+      if (!kinds.has(k) || early === "weeks") kinds.set(k, early);
+    }
+    const join = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}` : xs[0] || "");
+    const wk = [...kinds].filter(([, e]) => e === "weeks").map(([k]) => k), mo = [...kinds].filter(([, e]) => e === "months").map(([k]) => k);
+    $("p-sub").innerHTML = PROVEN.length ? [
+      `${evLink((S.evidence || {}).n_beats, int(PROVEN.length), "n")} rules from ${kinds.size} kinds of signal beat random dates`,
+      wk.length ? `weeks ahead: ${esc(join(wk))}` : "", mo.length ? `months ahead: ${esc(join(mo))}` : "",
+    ].filter(Boolean).join('<span class="sep"> · </span>') : "";
+    renderHero();
+    renderContrast();
+    $("p-rules-note").textContent = "sorted by × chance · click a rule for its evidence and dated cases";
+    $("proof-rules").innerHTML = `<div class="prow phead" aria-hidden="true"><span>Rule</span><span>Came true</span><span>× chance</span><span>Median lead</span><span>Cases</span><span>Demand · found by</span><span></span></div>` +
+      PROVEN.map((r) => {
+        const b = r.backtest, ld = leadText(r), n = (casesByRule.get(r.rule_id) || []).length;
+        return `<a class="prow${state.panel && state.panel.kind === "rule" && state.panel.id === r.rule_id ? " sel" : ""}" role="listitem" data-rule="${esc(r.rule_id)}" href="#proof/rule/${encodeURIComponent(r.rule_id)}">
+          <span class="pr-name" title="${esc(r.name)}">${esc(nm(r))}</span>
+          <span class="pr-rate" title="${esc(`${b.hits} of ${b.n} signals were followed by the call`)}">${pct0(b.hits / b.n)} came true</span>
+          <span class="pr-lift">${x1(b.lift)}</span>
+          <span class="pr-lead" title="${esc(ld.title)}">${ld.text}</span>
+          <span class="pr-cases">${n} dated</span>
+          <span class="pr-tags">${pill(demandOf(r.rule_id))}${tagHtml(r)}</span>
+          <span class="chev">›</span></a>`;
+      }).join("");
+    renderEntries();
+  }
+
+  function renderHero() {
+    const el = $("hero-case");
+    if (!HERO.length) { el.innerHTML = ""; el.hidden = true; return; }
+    el.hidden = false;
+    const i = ((state.heroIdx || 0) % HERO.length + HERO.length) % HERO.length;
+    const { c, gloss } = HERO[i];
+    const r = ruleById.get(c.rule_id) || {};
+    const host = (u) => (/hankintailmoitukset/.test(u || "") ? "Hilma" : /ted\.europa/.test(u || "") ? "TED" : /tutkihallintoa/.test(u || "") ? "State Treasury register" : "source");
+    const vs = c.lead_vs_viran_days != null && c.lead_vs_viran_days > 0;
+    const q = c.tender.quote && c.tender.quote_verified === true ? c.tender.quote : c.signal.quote && c.signal.quote_verified === true ? c.signal.quote : "";
+    el.innerHTML = `<div class="hc-top"><span class="eyebrow">Dated case ${i + 1} of ${HERO.length}</span>
+        ${HERO.length > 1 ? `<span class="hc-nav"><button type="button" class="hc-btn" data-hero="-1" aria-label="Previous case">‹</button><button type="button" class="hc-btn" data-hero="1">next case ›</button></span>` : ""}</div>
+      <p class="hc-lead"><b>${int(c.lead_days)} days ahead</b>${vs ? `<span class="muted"> · ${int(c.lead_vs_viran_days)} days before the first notice of this procedure in Viran's data</span>` : ""}</p>
+      <div class="hc-line">
+        <a class="hc-box" href="${esc(c.signal.source_url)}" target="_blank" rel="noopener">
+          <span class="hc-date">${fmtDate(c.signal.date)} · ${esc(SOURCE_LABEL[c.signal.source_type] || "Public source")}${/TED|Hilma/.test(host(c.signal.source_url)) ? ` on ${host(c.signal.source_url)}` : ""}</span>
+          <span class="hc-title clamp2" title="${esc(dmy(c.signal.title))}">${tx(c.signal.title)}</span></a>
+        <span class="hc-gap"><span>${int(c.lead_days)} d</span></span>
+        <a class="hc-box hc-call" href="${esc(c.tender.url)}" target="_blank" rel="noopener">
+          <span class="hc-date">${fmtDate(c.tender.date)} · call for tenders on ${host(c.tender.url)}</span>
+          <span class="hc-title clamp2" title="${esc(c.tender.title)}"><b>${esc(c.tender.buyer)}</b>: ${esc(c.tender.title)}</span></a>
+      </div>
+      ${q ? `<blockquote class="hc-quote clamp2" title="${esc(q)}">“${esc(q)}”</blockquote>${gloss ? `<p class="hc-gloss clamp2" title="${esc(gloss)}">Our translation: ${esc(gloss)}</p>` : ""}` : ""}
+      <p class="hc-foot"><a href="#proof/rule/${encodeURIComponent(c.rule_id)}">rule: ${esc(nm(r) || c.rule_id)}</a> · ${r.beats_chance ? `beats chance ${x1(r.backtest.lift)}` : esc(ruleStrength(r).text)}
+        · found by: ${esc(foundTag(r).text)} · <a href="#case/${encodeURIComponent(c.case_id)}">open the case ›</a></p>`;
+  }
+
+  function renderContrast() {
+    const el = $("hero-contrast");
+    // BUILD.md: the obvious signal (contract end, EUR 1M+) against the cancellation rule, on one scale.
+    const pair = ["retender-1m", "miner-rerun"].map((id) => ruleById.get(id)).filter((r) => r && r.backtest);
+    if (pair.length < 2) { el.hidden = true; return; }
+    el.hidden = false;
+    const max = Math.max(3, Math.ceil(Math.max(...pair.map((r) => r.backtest.lift)) + 0.5));
+    el.innerHTML = `<p class="eyebrow">Tested against chance</p>` + pair.map((r) => {
+      const b = r.backtest, dr = drawsText(r), beats = r.beats_chance === true;
+      const what = beats ? `beats chance · median ${int(b.median_lead_days)} d ahead` : "says a re-tender will come, not when";
+      return `<a class="ct" href="#proof/rule/${encodeURIComponent(r.rule_id)}">
+        <span class="ct-head"><span class="ct-name">${esc(nm(r))}</span><span class="ct-lift ${beats ? "beats" : ""}">${x1(b.lift)}</span></span>
+        <span class="ct-sub">${commaInt(b.hits)} of ${commaInt(b.n)} vs ${about(b.control_mean)} by chance${dr ? ` · ${dr} random dates did as well` : ""}</span>
+        ${liftStrip(r, max, { w: 520, h: 30 })}
+        <span class="ct-what ${beats ? "beats" : ""}">${esc(what)}</span></a>`;
+    }).join("") + `<p class="ct-key"><span class="k-grey"></span>grey: random dates <span class="k-green"></span>green: the rule's real hits</p>`;
+  }
+
+  function renderEntries() {
+    const tested = RULES.filter((r) => r.backtest), failed = tested.filter((r) => r.beats_chance !== true), untested = RULES.filter((r) => !r.backtest);
+    const F = new Map(((S.funnel || {}).steps || []).map((s) => [s.id, s]));
+    const fn = (id) => (F.get(id) || {}).n;
+    const proposed = (fn("search") || 0) + (fn("miner_rules") || 0);
+    const r1m = ruleById.get("retender-1m");
+    const ideasOk = IDEAS.filter((i) => /^beats chance/i.test(i.verdict)).length;
+    const ict = SEGS.find((g) => g.id === "ict");
+    const pt = ict && ict.planned_tender;
+    const pc = CASES.filter((c) => PROVEN_IDS.has(c.rule_id));
+    const before = pc.filter((c) => (c.lead_vs_viran_days || 0) > 0).length;
+    const cov = S.coverage || { k: S.k_covered, n: S.n_viran_fi };
+    const e = (href, label, extra = "") => `<a class="entry" href="${href}"><b>${label}</b><span>${extra} ›</span></a>`;
+    $("entries").innerHTML = [
+      e("#proof/map", `Map of all ${RULES.length} rules: how often and how early`, "× chance against median lead"),
+      fn("mined") ? e("#proof/method", "How the rules were found",
+        `${int(fn("mined"))} tenders read → ${int(fn("stated_reason") || 0)} state their reason → ${int(proposed)} rules → ${int(tested.length)} tested → ${int(PROVEN.length)} beat chance`) : "",
+      e("#proof/notproven", `Not proven: ${failed.length} tested and failed, ${untested.length} untested`, r1m && r1m.backtest ? `incl. contract end date ${r1m.backtest.lift.toFixed(2)}×` : ""),
+      IDEAS.length ? e("#proof/ideas", `Test a signal idea: ${IDEAS.length} tried tonight, ${ideasOk} beats chance`, "question → rule → held-out verdict") : "",
+      pt ? e("#upcoming?seg=ict", `For suppliers: ${int(pt.rows)} ICT contracts on the register plan a tender`, `${esc(eurText(pt.value_eur).replace("million", "M").replace(" M", "M"))} (buyer-filed values) · Upcoming, ICT lens`) : "",
+    ].join("") + `<p class="cov">Covers ${evLink(cov.evidence_path || (S.evidence || {}).k_covered, `${int(cov.k)} of ${int(cov.n)}`, "n")} Finnish tenders in Viran's set (${(100 * cov.k / cov.n).toFixed(1)} %)
+      · ${int(before)} of ${int(pc.length)} dated cases were public before any notice of that procedure in Viran's data</p>`;
+  }
+
+  // ---- layer 2: a rule
+  function panelRule(id) {
+    const r = ruleById.get(id);
+    if (!r) return null;
+    const b = r.backtest, e = XR[id] || {};
+    const ld = leadText(r);
+    const k = PROVEN.findIndex((x) => x.rule_id === id);
+    const crumb = k >= 0 ? `Rules that beat chance › rule ${k + 1} of ${PROVEN.length}` : b ? "Not proven › tested" : "Not proven › untested";
+    const st = ruleStrength(r);
+    const big = b ? `<div class="big"><b class="${r.beats_chance ? "" : "weak"}">${x1(b.lift)}</b><small>${e.draws_n ? `${commaInt(e.draws_ge)} of ${commaInt(e.draws_n)} random draws did as well` : esc(st.text)}</small></div>` : `<div class="big"><b class="weak">—</b><small>untested</small></div>`;
+    let h = `<p class="crumb">${crumb}</p>
+      <div class="ptitle"><div><h2>${esc(nm(r))}</h2><div class="pills">${pill(demandOf(id))}${pill(st.text)}<span class="pill">${esc(foundTag(r).text)}</span></div></div>${big}</div>
+      <div class="ifthen">${tx(r.logic).replace(/\b(IF|THEN|WITHIN)\b/g, "<b>$1</b>")}</div>`;
+    if (b) {
+      const max = Math.max(3, Math.ceil(b.lift + 0.5), Math.ceil(b.control_max / b.control_mean + 0.5));
+      h += `<div class="pstrip">${liftStrip(r, max, { w: 680, h: 40 })}</div>
+        <p class="control">${controlLine(r)}</p>
+        <div class="stats">
+          <div><b>${commaInt(b.hits)} / ${commaInt(b.n)}</b><span>followed by a call (${pct0(b.hits / b.n)})</span></div>
+          <div><b>${b.control_mean.toFixed(1)}</b><span>expected by chance</span></div>
+          <div><b>${e.draws_n ? `${commaInt(e.draws_ge)} / ${commaInt(e.draws_n)}` : "—"}</b><span>${e.draws_n ? "draws as good" : "no random draws (see control)"}</span></div>
+          <div><b title="${esc(ld.title)}">${ld.text}</b><span>median lead</span></div>
+          <div><b>${(casesByRule.get(id) || []).length}</b><span>dated cases</span></div>
+        </div>
+        <p class="robust">${e.train_lift ? `Held-out check: ${e.train_lift.toFixed(2)}× on the first half, ${e.test_lift != null ? `${Number(e.test_lift).toFixed(2)}× on the held-out half` : "no held-out value"}. ` : ""}
+          Proven means at least 1.5× chance and more hits than the best control draw (${commaInt(b.control_max)}).${b.base_rate && !isInhouse(r) ? ` ${tx(b.base_rate)}` : ""}</p>
+        ${e.knobs ? `<details class="knobs"><summary>Tuning: fewer false positives or fewer false negatives</summary><p>${tx(e.knobs)} ${evLink(e.knobs_evidence, "evidence")}</p></details>` : ""}`;
+    }
+    // Dated cases (layer 3 behind each row), labelled with what they are (findings-2 #1).
+    const list = (casesByRule.get(id) || []).filter(inSegCase);
+    const typSet = typicalIds(id);
+    const typical = list.filter((c) => typSet.has(c.case_id) || c.sample === "median" || c.sample === "typical").sort((a, c) => c.lead_days - a.lead_days);
+    const main = list.filter((c) => !typical.includes(c)).sort((a, c) => c.lead_days - a.lead_days);
+    const med = b && b.median_lead_days != null ? b.median_lead_days : null;
+    let what = `${main.length} dated ${main.length === 1 ? "case" : "cases"}`;
+    if (b && main.length >= b.hits) what = `all ${int(b.hits)} hits`;
+    else if (b && main.length) what = `${med != null && main.every((c) => c.lead_days > med) ? "longest-lead " : ""}${main.length} of ${commaInt(b.hits)} hits`;
+    const caseLine = (c) => `<a class="case" href="#case/${encodeURIComponent(c.case_id)}">
+        <span class="who"><b>${esc(c.tender.buyer)}</b><small>${esc(c.tender.title)}</small></span>
+        <span class="dt">${fmtDate(c.signal.date)} → ${fmtDate(c.tender.date)}</span><span class="ld">${int(c.lead_days)} d</span><span class="chev">›</span></a>`;
+    h += `<div class="cases-h"><b>Dated cases: ${what}</b><span>${st.tier === "beats" ? "open a case for the buyer's words and the evidence" : st.tier === "candidate" ? "rule: untested" : "rule: no better than chance"}</span></div>
+      ${main.length ? main.map(caseLine).join("") : `<p class="muted">No dated cases yet for this rule.</p>`}
+      ${typical.length ? `<div class="cases-h"><b>Typical hits: ${typical.length} near the median${med != null ? ` of ${int(med)} d` : ""}</b></div>${typical.map(caseLine).join("")}` : ""}
+      ${isInhouse(r) ? `<div class="inhouse-strip" id="inhouse-panel"></div>` : ""}
+      <dl class="kv rule-meta">
+        <dt>Upstream source</dt><dd>${tx(r.upstream_source)}</dd>
+        <dt>Found by</dt><dd>${tx(r.found_by || "—")}</dd>
+        ${b ? `<dt>Population</dt><dd>${tx(b.population || "—")}</dd><dt>Window</dt><dd>${tx(b.window || "—")}</dd><dt>Evidence</dt><dd>${evLink(b.evidence_path, esc(b.evidence_path), "mono")}</dd>` : ""}
+      </dl>`;
+    return { kind: "Rule", title: "", body: h, wide: true };
+  }
+
+  // ---- layer 2: the map of all rules (× chance against median lead)
+  function panelMap() {
+    const W = 680, H = 360, L = 44, R = 16, T = 14, B = 40;
+    const pts = RULES.filter((r) => r.backtest).map((r) => {
+      const ls = (casesByRule.get(r.rule_id) || []).map((c) => c.lead_days);
+      const lead = r.backtest.median_lead_days != null ? r.backtest.median_lead_days : ls.length ? [...ls].sort((x, y) => x - y)[Math.floor((ls.length - 1) / 2)] : null;
+      return { r, lead, lift: r.backtest.lift, n: r.backtest.n, approx: r.backtest.median_lead_days == null };
+    }).filter((p) => p.lead);
+    const ymax = Math.ceil(Math.max(...pts.map((p) => p.lift)) + 0.5);
+    const lx = (d) => L + ((Math.log(d) - Math.log(5)) / (Math.log(1000) - Math.log(5))) * (W - L - R);
+    const ly = (v) => T + (1 - v / ymax) * (H - T - B);
+    const rad = (n) => 4 + Math.min(10, Math.sqrt(n) / 4);
+    const grid = Array.from({ length: ymax + 1 }, (_, i) => `<line class="mg" x1="${L}" x2="${W - R}" y1="${ly(i)}" y2="${ly(i)}"/><text class="ma" x="${L - 8}" y="${ly(i) + 4}" text-anchor="end">${i}×</text>`).join("");
+    const xt = [7, 30, 90, 180, 365, 730].map((d) => `<text class="ma" x="${lx(d)}" y="${H - B + 16}" text-anchor="middle">${d < 365 ? `${d} d` : `${d / 365} y`}</text>`).join("");
+    const ctl = (r) => (isInhouse(r) ? "control: same buyers' last 3 seasons + difference-in-differences" : "control: random dates");
+    // Proven rules carry their name (right of the dot, left of it in the right third, nudged up or down while
+    // labels collide); not-proven rules carry a number keyed in the legend under the chart.
+    const placed = [];
+    const weakList = [];
+    const dots = [...pts].sort((a, c) => c.lift - a.lift).map((p) => {
+      const beats = p.r.beats_chance === true;
+      const t = `${p.r.name}: ${p.lift.toFixed(2)}× chance, median lead ${p.approx ? "≥" : ""}${Math.round(p.lead)} d, n ${p.n}, ${ctl(p.r)}${beats ? "" : " · not proven"}`;
+      const cx = lx(p.lead), cy = ly(p.lift), rr = rad(p.n);
+      let label;
+      if (beats) label = nm(p.r).split(/\s*(?:→|:)\s*/)[0].slice(0, 34);
+      else { weakList.push(p); label = String(weakList.length); }
+      const lw = label.length * 6.1;
+      const left = cx > L + (W - L - R) * 0.62;
+      let x0 = left ? cx - rr - 4 - lw : cx + rr + 4, y = cy + 4;
+      const hit = (yy) => placed.some((b) => x0 < b.x + b.w + 4 && x0 + lw + 4 > b.x && Math.abs(yy - b.y) < 12);
+      for (let k = 1; k < 8 && hit(y); k++) y = cy + 4 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 12;
+      placed.push({ x: x0, y, w: lw });
+      return `<a href="#proof/rule/${encodeURIComponent(p.r.rule_id)}"><circle class="md ${beats ? "beats" : ""}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rr.toFixed(1)}"><title>${esc(t)}</title></circle>
+        <text class="ml ${beats ? "" : "weak"}" x="${x0.toFixed(1)}" y="${y.toFixed(1)}"><title>${esc(t)}</title>${esc(label)}</text></a>`;
+    }).join("");
+    const legend = weakList.map((p, k) => `<a href="#proof/rule/${encodeURIComponent(p.r.rule_id)}"><b>${k + 1}</b> ${esc(nm(p.r))} <span class="muted">${p.lift.toFixed(2)}× · ${p.approx ? "≥" : ""}${int(p.lead)} d · not proven</span></a>`).join("");
+    const untested = RULES.filter((r) => !r.backtest).length;
+    const body = `<p class="crumb">Map of all ${RULES.length} rules</p><div class="ptitle"><div><h2>How often and how early</h2></div></div>
+      <p class="control">Up: times better than random dates (× chance). Right: median lead before the call (log scale). Dot size: number of signals tested. Filled: proven (beats chance); hollow: not proven. Hover a dot for its control.</p>
+      <svg class="map" viewBox="0 0 ${W} ${H}" role="img" aria-label="Rules map"><rect class="mband" x="${L}" y="${ly(1.5)}" width="${W - L - R}" height="${ly(0) - ly(1.5)}"/>${grid}${xt}${dots}
+        <text class="ma" x="${W - R}" y="${H - 6}" text-anchor="end">median lead before the call →</text></svg>
+      <div class="map-legend">${legend}</div>
+      <p class="control">Shaded: below 1.5× chance, the bar a rule must clear. ${untested} untested rules have no point yet (see Not proven). The in-house rule is dated from the register's publication, so its lead is a lower bound (≥).</p>`;
+    return { kind: "Map", title: "", body, wide: true };
+  }
+
+  // ---- layer 2: how the rules were found
+  function panelMethod() {
+    const F = S.funnel || {};
+    const steps = (F.steps || []).map((st) => {
+      const ev = Array.isArray(st.evidence) ? st.evidence : st.evidence ? [st.evidence] : [];
+      const extra = st.id === "clusters" && st.top ? `<ul class="past">${st.top.map((t) => `<li>${esc(t.label)} <span class="muted">${int(t.tenders)} tenders</span></li>`).join("")}</ul>`
+        : st.id === "beat_chance" && st.rules ? `<ul class="past">${st.rules.map((x) => `<li><a href="#proof/rule/${encodeURIComponent(x.rule_id)}">${esc(x.name)}</a> <span class="muted">${Number(x.lift).toFixed(2)}×</span></li>`).join("")}</ul>`
+        : st.id === "search" && st.survived_held_out ? `<p class="small muted">${st.executable != null ? `${int(st.executable)} executable, ` : ""}${st.finalists != null ? `${int(st.finalists)} finalists; ` : ""}survived the held-out test: ${esc(st.survived_held_out.join("; "))}</p>` : "";
+      return `<div class="mstep"><b class="mn">${st.n != null ? int(st.n) : "—"}</b><div><p>${esc(st.label || st.id)}${st.share != null ? ` <span class="muted">(${pct0(st.share)})</span>` : ""}</p>${extra}
+        <p class="small">${ev.map((p) => evLink(p, esc(p), "mono")).join(" · ")}</p></div></div>`;
+    }).join("");
+    const fails = (F.notable_failures || []).map((f) => `<li>${esc(f.what || f.rule_id)} ${evLink(f.evidence || f.evidence_path, `${Number(f.lift).toFixed(2)}×`, "mono")}</li>`).join("");
+    const cov = S.coverage || {};
+    const body = `<p class="crumb">Method</p><div class="ptitle"><div><h2>How the rules were found</h2></div></div>
+      <p class="control">An LLM read tender documents and kept the buyer's stated reason only when the quote is found verbatim. Recurring reasons became explicit rules; each rule was replayed on TED against a control.</p>
+      <div class="msteps">${steps}</div>
+      ${fails ? `<p class="heading">Notable failures</p><ul class="past">${fails}</ul>` : ""}
+      ${cov.definition ? `<div class="cover"><b>Coverage ${int(cov.k)} of ${int(cov.n)}</b>: ${tx(cov.definition)} ${evLink(cov.evidence_path, "evidence")}</div>` : ""}`;
+    return { kind: "Method", title: "", body, wide: true };
+  }
+
+  // ---- layer 2: rules that are not proven
+  function panelNotProven() {
+    const rows = RULES.filter((r) => r.beats_chance !== true).sort((a, b) => (b.backtest ? 1 : 0) - (a.backtest ? 1 : 0) || ((b.backtest || {}).lift || 0) - ((a.backtest || {}).lift || 0));
+    const line = (r) => {
+      const b = r.backtest, n = (casesByRule.get(r.rule_id) || []).length;
+      return `<a class="nprow" href="#proof/rule/${encodeURIComponent(r.rule_id)}"><span class="pr-name" title="${esc(r.name)}">${esc(nm(r))}</span>
+        <span class="num">${b ? `${commaInt(b.hits)} of ${commaInt(b.n)} vs ${about(b.control_mean)}` : "not backtested"}</span>
+        <span class="pr-lift weak">${b ? `${b.lift.toFixed(2)}×` : "—"}</span><span class="pr-cases">${n} dated</span><span class="pr-tags">${pill(demandOf(r.rule_id))}${tagHtml(r)}</span><span class="chev">›</span></a>`;
+    };
+    const t = rows.filter((r) => r.backtest), u = rows.filter((r) => !r.backtest);
+    const body = `<p class="crumb">Not proven</p><div class="ptitle"><div><h2>${t.length} tested and failed, ${u.length} untested</h2></div></div>
+      <p class="control">A rule is proven only at 1.5× chance or more and with more hits than the best control draw. These rules stay on the watch list: they never make a timing claim. Their dated cases are labelled "no better than chance" or "untested".</p>
+      <div class="cases-h"><b>Tested, not better than chance</b></div>${t.map(line).join("")}
+      <div class="cases-h"><b>Untested candidates</b></div>${u.map(line).join("")}`;
+    return { kind: "Not proven", title: "", body, wide: true };
+  }
+
+  // ---- layer 2: test a signal idea
+  function panelIdeas() {
+    const body = `<p class="crumb">Test a signal idea</p><div class="ptitle"><div><h2>${IDEAS.length} ideas tried tonight</h2></div></div>
+      <p class="control">Any question becomes one explicit rule, replayed on TED on a training half and a held-out half against 1,000 random dates. Run it yourself: <code>.venv/Scripts/python.exe -I scripts/test_signal.py &lt;idea&gt;</code></p>
+      ${IDEAS.map((i) => `<div class="idea"><p class="heading">${esc(i.title || i.id)}</p>
+        <p><span class="muted">Question:</span> ${tx(i.question)}</p>
+        <p class="ifthen">${tx(i.rule).replace(/\b(IF|THEN|WITHIN)\b/g, "<b>$1</b>")}</p>
+        ${i.held_out ? `<p class="mono small">${esc(i.held_out)}</p>` : ""}
+        <p class="verdict-line ${/^beats chance/i.test(i.verdict) ? "beats" : ""}">VERDICT: ${tx(i.verdict)}</p>
+        <p class="small"><code>${esc(i.command)}</code> · ${evLink(i.evidence, "evidence")}</p></div>`).join("")}`;
+    return { kind: "Signal ideas", title: "", body, wide: true };
   }
 
   // ------------------------------------------------------------------ CRM
@@ -992,9 +1175,19 @@
       body += sec(4, "Why", whySection(signals, t, q ? q.text : ""));
       body += sec(5, "Same rule, live today", liveTodaySection(signals.map((s) => s.rule_id)));
     } else {
-      body = sec(1, "Tender", tenderSection(t));
-      body += sec(2, "Timeline", tr.timeline + `<p class="lead-sentence">No rule gave a signal before this tender.</p>
-        ${k.reason_if_not ? `<p>${esc(k.reason_if_not)}</p>` : ""}<p>${coverageLine()}</p>`);
+      // Calm no-signal answer (mockup-5-calm-v2-check.png): the tender, a clear verdict, the proven rules that were
+      // checked, the data's own reason, coverage. Per-rule reasons are not in the data, so none are invented.
+      const cov = S.coverage || { k: S.k_covered, n: S.n_viran_fi };
+      body = `<div class="tender-box"><p class="small muted">${esc(k.ref)} · call for tenders · published ${fmtDate(k.tender_date)}${k.in_viran_set ? " · in Viran's set" : ""}</p>
+          <p class="heading">${ext(k.url, tx(k.title))}</p><p class="small">${esc(k.buyer)}${k.buyer_id ? ` (${esc(k.buyer_id)})` : ""}</p></div>
+        <div class="verdict"><span class="ring">0</span><div><h3 class="lead-sentence">No public signal before this tender</h3>
+          <p>None of the ${PROVEN.length} proven rules fired for this buyer before ${fmtDate(k.tender_date)}.${k.reason_if_not ? ` ${tx(k.reason_if_not)}` : ""}
+          Most tenders look like this: a quiet answer is still an answer, and it is why the flags we do raise are worth acting on.</p></div></div>
+        <div class="checked-h"><span>Rules checked against the public record before ${fmtDate(k.tender_date)}</span><span>${PROVEN.length} of ${PROVEN.length} checked</span></div>
+        ${PROVEN.map((r) => `<div class="ck"><a href="#proof/rule/${encodeURIComponent(r.rule_id)}">${esc(nm(r))}</a><span>no signal found</span></div>`).join("")}
+        ${tr.timeline}
+        <div class="cover">We cover <b>${int(cov.k)} of ${int(cov.n)}</b> Finnish tenders in Viran's set (${(100 * cov.k / cov.n).toFixed(1)} %): we only flag what beats chance.
+          Signals that did not beat chance, such as a contract end date, are listed under <a href="#proof/notproven">Not proven</a>.</div>`;
     }
     return { kind: "Tender check", title: `${esc(k.ref)} · ${esc(k.buyer)}`, body };
   }
@@ -1034,7 +1227,16 @@
     const fGaps = goal > TODAY ? [{ from: TODAY, to: goal, text: `${int(daysFrom(TODAY, goal))} d ${proven ? "head start" : "to window end"}` }] : [];
     const fTrack = headStart(fMarks, fGaps, { from: f.window_start, to: f.window_end },
       `Signal public ${fmtDate(f.signal.date)}; window ${fmtDate(f.window_start)} to ${fmtDate(f.window_end)}${proven ? `; expected ${fmtDate(f.expected_date)}` : ""}; today ${fmtDate(TODAY)}`);
-    let body = sec(1, "Why flagged", `<p class="why-flagged">${strongNums(f.basis)}<span class="sep"> · </span>${strengthTag(r, tierOf(f))}</p>${fTrack}
+    // Owner decision Sat 21:45: the CRM action first, then everything the Upcoming row no longer shows.
+    let body = `<div class="crm-top"><div data-crmcell="${esc(f.flag_id)}">${crmCell(f)}</div>
+      <span class="small muted">${state.crm.mode === "hubspot" ? "creates a HubSpot deal with the fields in the CRM section" : `CSV for HubSpot and Salesforce import (${esc(state.crm.reason)})`}</span></div>
+      <dl class="kv flag-facts">
+        <dt>Buyer</dt><dd>${esc(f.buyer)}${f.buyer_id ? ` <span class="mono">${esc(f.buyer_id)}</span>` : ""}</dd>
+        <dt>What</dt><dd>${tx(f.what)}</dd>
+        <dt>Rule</dt><dd>${esc(r.name || f.rule_id)}${demandOf(f.rule_id) ? ` <span class="small muted">· ${esc(demandOf(f.rule_id))}</span>` : ""}</dd>
+        <dt>Signal</dt><dd><span class="mono">${fmtDate(f.signal.date)}</span> ${ext(f.signal.source_url, esc(SOURCE_LABEL[f.signal.source_type] || "notice"))}</dd>
+      </dl>`;
+    body += sec(1, "Why flagged", `<p class="why-flagged">${strongNums(f.basis)}<span class="sep"> · </span>${strengthTag(r, tierOf(f))}</p>${fTrack}
       <p>Rule: ${tx(r.logic || f.rule_id)}</p>
       ${showWindowOnly(f) ? "" : `<p>Expected tender ≈ <span class="num-strong">${fmtDate(f.expected_date)}</span>${f.expected_basis ? `: ${tx(f.expected_basis)}` : ""}</p>`}
       <p>${showWindowOnly(f) ? "Expected window" : "Window"} ${mono(`${fmtDate(f.window_start)} – ${fmtDate(f.window_end)}`)}</p>
@@ -1063,8 +1265,7 @@
     body += sec(n++, "Playbook", `${ahead.length ? `<ol class="playbook">${ahead.map(stepLi).join("")}</ol>` : `<p class="muted">No step ahead: the window for every step has passed.</p>`}
       ${passed.length ? `<details class="passed"><summary class="small">${passed.length} earlier ${passed.length === 1 ? "step" : "steps"}, window passed</summary><ol class="playbook">${passed.map(stepLi).join("")}</ol></details>` : ""}`);
     const fields = dealFields(f);
-    body += sec(n++, "CRM", `<div data-crmcell="${esc(f.flag_id)}">${crmCell(f)}</div>
-      <p class="label">${state.crm.mode === "hubspot" ? "Will create in HubSpot:" : "Will create in HubSpot (CSV import):"}</p>
+    body += sec(n++, "CRM", `<p class="label">${state.crm.mode === "hubspot" ? "Will create in HubSpot:" : "Will create in HubSpot (CSV import):"}</p>
       <dl class="kv">${fields.map(([k, v]) => `<dt class="mono">${k}</dt><dd>${/url$/.test(k) && v ? ext(v, esc(v)) : /date|_start|_end|signal_id|tunnus/.test(k) ? `<span class="mono">${esc(v)}</span>` : esc(v) || '<span class="muted">—</span>'}</dd>`).join("")}</dl>`);
     return { kind: "Flag", title: `${esc(f.buyer)} · ${esc(f.what)}`, body, stale: isStale(f.computed_at) ? `Computed ${fmtDate(f.computed_at)}: dates may have moved` : "" };
   }
@@ -1073,7 +1274,11 @@
     const p = $("panel");
     if (!state.panel) { p.hidden = true; return; }
     const { kind, id } = state.panel;
-    const v = kind === "check" ? panelCheck(id) : kind === "case" ? panelCase(id) : panelFlag(id);
+    const LAYERS = { map: panelMap, method: panelMethod, notproven: panelNotProven, ideas: panelIdeas };
+    const v = kind === "check" ? panelCheck(id) : kind === "case" ? panelCase(id) : kind === "rule" ? panelRule(id)
+      : kind === "layer" ? (LAYERS[id] || (() => null))() : panelFlag(id);
+    p.classList.toggle("wide", !!(v && v.wide));
+    p.classList.toggle("no-title", !!(v && v.wide));
     const out = v || { kind: kind === "check" ? "Tender check" : kind === "case" ? "Case" : "Flag", title: esc(id),
       body: `<p>Nothing found for <span class="mono">${esc(id)}</span>.</p><p><button class="btn" type="button" data-close>Close</button></p>` };
     $("panel-kind").textContent = out.kind;
@@ -1082,6 +1287,7 @@
     $("panel-body").scrollTop = 0;
     p.hidden = false;
     fitTracks($("panel-body"));
+    if ($("inhouse-panel")) inhouseStrip($("inhouse-panel"), true);
     $("panel-stale").hidden = !out.stale;
     $("panel-stale").textContent = out.stale || "";
     p.hidden = false;
@@ -1154,16 +1360,18 @@
       if (document.activeElement !== inp) inp.value = tail;
     } else {
       state.tab = "proof";
+      // Calm Proof: #proof/rule/<id> opens the rule in the side panel (layer 2); #proof/map|method|notproven|ideas
+      // open the other layers.
       if (rest[0] === "rule" && rest[1] && ruleById.has(rest.slice(1).join("/"))) {
         state.rule = rest.slice(1).join("/");
-        state.scrollRule = true; // findings-2 #9: an opened #proof/rule/<id> brings its row into view
-      }
+        state.panel = { kind: "rule", id: state.rule };
+      } else if (["map", "method", "notproven", "ideas"].includes(rest[0])) state.panel = { kind: "layer", id: rest[0] };
     }
   }
   function baseHash() {
     if (state.tab === "live") return "#live";
     return state.tab === "upcoming" ? (state.ruleFilter ? `#upcoming/rule/${encodeURIComponent(state.ruleFilter)}` : "#upcoming")
-      : `#proof/rule/${encodeURIComponent(state.rule || "")}`;
+      : "#proof";
   }
   function closePanel() {
     if (state.panel) go(baseHash());
@@ -1176,19 +1384,8 @@
     }
     $(`tab-${state.tab}`).setAttribute("aria-current", "page");
     renderSegment();
-    if (state.tab === "proof") {
-      renderFunnel(); renderRules(); renderCases();
-      if (state.scrollRule) {
-        state.scrollRule = false;
-        const tr = $("rules").querySelector("tr.selected");
-        const box = $("rules-scroll");
-        if (tr && !matchMedia("(max-width: 640px)").matches) {
-          const head = $("rules").tHead ? $("rules").tHead.offsetHeight : 0;
-          const top = tr.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
-          if (top < box.scrollTop + head || top + tr.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = Math.max(0, top - head - 8);
-        }
-      }
-    }
+    $("check-form-top").hidden = state.tab === "proof";
+    if (state.tab === "proof") renderProof();
     else if (state.tab === "live") renderLive();
     else renderUpcoming();
     renderPanel();
@@ -1207,34 +1404,18 @@
     runCheck(k.ref);
   });
 
-  $("rules").addEventListener("click", (e) => {
-    if (e.target.closest("a")) return;
-    const tr = e.target.closest("tr[data-rule]");
-    if (!tr) return;
-    go(`#proof/rule/${encodeURIComponent(tr.dataset.rule)}`);
-    if (matchMedia("(max-width: 640px)").matches) setTimeout(() => $("cases-region").scrollIntoView({ block: "start" }), 0);
+  $("view-proof").addEventListener("click", (e) => {
+    const hb = e.target.closest("[data-hero]");
+    if (hb) { state.heroIdx = (state.heroIdx || 0) + +hb.dataset.hero; renderHero(); }
   });
-  $("rules-scroll").addEventListener("keydown", (e) => {
-    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+  $("check-form-top").addEventListener("submit", (e) => {
     e.preventDefault();
-    const i = SORTED_RULES.findIndex((r) => r.rule_id === state.rule);
-    const j = Math.max(0, Math.min(SORTED_RULES.length - 1, i + (e.key === "ArrowDown" ? 1 : -1)));
-    go(`#proof/rule/${encodeURIComponent(SORTED_RULES[j].rule_id)}`);
-    setTimeout(() => { const tr = $("rules").querySelector("tr.selected"); if (tr) tr.scrollIntoView({ block: "nearest" }); }, 0);
+    const v = $("check-input-top").value;
+    $("check-input").value = v;
+    const bad = check(v).error;
+    $("check-input-top").toggleAttribute("aria-invalid", !!bad);
+    runCheck(v);
   });
-  $("cases").addEventListener("click", (e) => {
-    const th = e.target.closest("th[data-sort]");
-    if (th) {
-      const k = th.dataset.sort;
-      state.caseSort = state.caseSort.key === k ? { key: k, dir: -state.caseSort.dir } : { key: k, dir: k === "lead" ? -1 : 1 };
-      renderCases();
-      return;
-    }
-    if (e.target.closest("a")) return;
-    const tr = e.target.closest("tr[data-case]");
-    if (tr) go(`#case/${encodeURIComponent(tr.dataset.case)}`);
-  });
-
   $("search").addEventListener("input", (e) => { state.search = e.target.value; state.flagLimit = 50; renderUpcoming(); });
   $("segment").addEventListener("change", (e) => {
     state.seg = e.target.value;
@@ -1271,7 +1452,7 @@
   // A click outside the panel closes it, unless it opens another item or uses the band controls.
   document.addEventListener("click", (e) => {
     if (!state.panel) return;
-    if (e.target.closest("#panel, #band, .topbar, tr[data-case], tr[data-flag], tr[data-rule], a, button, input, select, th")) return;
+    if (e.target.closest("#panel, .check-band, .topbar, tr[data-case], tr[data-flag], [data-rule], a, button, input, select, th")) return;
     closePanel();
   });
   document.addEventListener("keydown", (e) => {

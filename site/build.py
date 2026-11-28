@@ -56,43 +56,19 @@ def link_num(value, key: str, ev: dict) -> str:
 
 
 def headline(s: dict) -> str:
-    ev = s.get("evidence") or {}
+    """Calm Proof page (owner decision Sat ~22:12): one honest line; the numbers sit in the sub-line,
+    the hero and the rule rows (app.js), each from the data."""
     if not s.get("n_rules"):
         return ("No rules built yet. Run <code>python -I pipeline/merge_lanes.py</code>, "
                 "then <code>python -I site/build.py</code>.")
-    # Findings-2 #8: the loud number is the strong one: rules that beat chance, then how many were tested.
-    nb, nr, nt = s.get("n_beats", 0), s["n_rules"], s.get("n_tested")
-    tested = (f"of {num(nr)} explicit rules, {num(nt)} backtested against random dates" if nt is not None and nt != nr
-              else f"of {num(nr)} tested")
-    parts = [
-        f'{link_num(nb, "n_beats", ev)} {plural(nb, "rule beats", "rules beat")} chance ({tested}). '
-        f'{"Its" if nb == 1 else "Their"} {link_num(s["n_cases"], "n_cases", ev)} dated {plural(s["n_cases"], "case", "cases")}'
-    ]
-    if s.get("median_lead") is not None:
-        parts[0] += (f': the signal was public a median {link_num(s["median_lead"], "median_lead", ev)} '
-                     "days before the tender.")
-    else:
-        parts[0] += "."
-    # The Viran count (MAIN) sits first on the figures line so the headline keeps to 2 lines.
-    # The "expected / need a step" clause moved to the figures line so the headline keeps to
-    # 2 lines at 1536 px (brief 6.0; MAIN's request).
-    return " ".join(parts)
+    return "Public signals that come before the tender, each tested against chance."
 
 
 def figures(s: dict) -> str:
     ev = s.get("evidence") or {}
     sep = '<span class="sep"> · </span>'
+    # Upcoming tab (the coverage and Viran lines moved to the Proof page's quiet coverage line).
     items = [
-        # MAIN: a count, shown whatever it is: proven rules' cases public before any notice of that procedure
-        # in Viran's data (lead_vs_viran_days > 0), computed in render() from cases.json.
-        *([f'{link_num(s["vs_before_n"], "n_vs", ev)} of {link_num(s["vs_before_m"], "n_cases", ev)} '
-           "were public before any notice of that procedure in Viran's data"] if s.get("vs_before_m") else []),
-        # Finding 14: the headline already gives the rule and case counts; say only what it doesn't.
-        # The headline now leads with the rules that beat chance; say here what all rules found.
-        (f'{num(s["n_cases_all_rules"])} dated cases across all {num(s.get("n_rules", 0))} rules'
-         if s.get("n_cases_all_rules") is not None else f'{num(s.get("n_rules", 0))} explicit rules'),
-        f'covers {link_num(s.get("k_covered", 0), "k_covered", ev)} of '
-        f'{link_num(s.get("n_viran_fi", 0), "n_viran_fi", ev)} Finnish tenders in Viran\'s set',
         f'{link_num(s.get("n_flags_90", 0), "n_flags_90", ev)} expected within 90 days, '
         f'{link_num(s.get("n_flags_365", 0), "n_flags_365", ev)} within 12 months',
         f'{link_num(s.get("n_due_14", 0), "n_due_14", ev)} need a step within 14 days'
@@ -137,9 +113,76 @@ def control_draws(bt: dict):
     return found[0] if found and all(sorted(f) == sorted(found[0]) for f in found) else None
 
 
+# ---------------------------------------------------------------- calm Proof page (owner decision Sat ~22:12)
+
+TUNING_TXT = ROOT / "evidence" / "tuning-2026-11-28.txt"
+IDEAS_DIR = ROOT / "evidence" / "signal-ideas-2026-11-28"
+# The two rotating hero cases (docs/parallax/mockups/BUILD.md): picked by tender ref, every value read from
+# cases.json. The gloss is a plain translation of the buyer's Finnish words, not a data value.
+HERO_REFS = ["ted:FI:757560-2026", "hilma:FI:45455_20260404"]
+GLOSS = {"ted:FI:757560-2026": "For years the buyer has bought these services from Tiera Oy, but as the "
+                                 "procurement law changes, Taivassalo must find a new provider. The current "
+                                 "contract with Tiera has been terminated and ends 30.6.2027."}
+
+
+def rule_extras(rules: list) -> dict:
+    """Per rule: draws as good as the rule (draws_ge / draws_n), held-out (train / test lift) and the FP/FN
+    knob sentence, read from the backtest text and evidence/tuning-2026-11-28.txt."""
+    import re
+    out = {}
+    tune = TUNING_TXT.read_text(encoding="utf-8") if TUNING_TXT.exists() else ""
+    knobs = {m.group(1): m.group(2).strip() for m in re.finditer(r"^- ([\w-]+)(?: \([^)]*\))?: (.+)$", tune, re.M)}
+    block = None
+    pub = {}
+    for line in tune.splitlines():
+        m = re.match(r"^([\w-]+) \(published:", line)
+        if m:
+            block = m.group(1)
+            continue
+        if block and line.strip().startswith("published ") and "common signals" not in line:
+            dm = re.search(r"draws>=hits (\d+)/(\d+)", line)
+            tm = re.search(r"train lift ([\d.]+) test lift ([\d.]+|None)", line)
+            pub[block] = {"draws": dm and (int(dm.group(1)), int(dm.group(2))),
+                          "train": tm and float(tm.group(1)), "test": tm and tm.group(2) != "None" and float(tm.group(2))}
+            block = None
+    for r in rules or []:
+        rid, bt = r["rule_id"], r.get("backtest") or {}
+        e = {}
+        txt = bt.get("base_rate") or ""
+        m = re.search(r"draws >= hits (\d+)/(\d+)", txt) or re.search(r"(\d+) seeded draws; (\d+) reached", txt)
+        if m and "seeded" in m.group(0):
+            e["draws_ge"], e["draws_n"] = int(m.group(2)), int(m.group(1))
+        elif m:
+            e["draws_ge"], e["draws_n"] = int(m.group(1)), int(m.group(2))
+        elif pub.get(rid, {}).get("draws"):
+            e["draws_ge"], e["draws_n"] = pub[rid]["draws"]
+        if pub.get(rid, {}).get("train"):
+            e["train_lift"], e["test_lift"] = pub[rid]["train"], pub[rid]["test"] or None
+        if rid in knobs:
+            e["knobs"] = knobs[rid]
+            e["knobs_evidence"] = "evidence/tuning-2026-11-28.txt"
+        out[rid] = e
+    return out
+
+
+def signal_ideas() -> list:
+    """The 'test a signal idea' layer: each evidence/signal-ideas-2026-11-28/*.txt, its key lines verbatim."""
+    out = []
+    for f in sorted(IDEAS_DIR.glob("*.txt")) if IDEAS_DIR.exists() else []:
+        lines = f.read_text(encoding="utf-8").splitlines()
+        get = lambda pre: next((l[len(pre):].strip() for l in lines if l.startswith(pre)), "")
+        out.append({"id": f.stem, "title": get("signal idea:"), "command": get("command"), "question": get("question:"),
+                    "rule": get("rule:"), "held_out": next((l.strip() for l in lines if l.strip().startswith("held-out")), ""),
+                    "verdict": get("VERDICT:"), "evidence": f"evidence/signal-ideas-2026-11-28/{f.name}"})
+    return out
+
+
 def page_json(d: dict) -> str:
     payload = {k: d.get(k) for k in ("rules", "cases", "flags", "checks", "checks_index", "summary")}
     payload["config"] = {"evidence_base": EVIDENCE_BASE, "act_now_days": ACT_NOW_DAYS}
+    payload["rule_extras"] = rule_extras(payload["rules"])
+    payload["signal_ideas"] = signal_ideas()
+    payload["hero"] = [{"ref": ref, "gloss": GLOSS.get(ref, "")} for ref in HERO_REFS]
     # Chance strip data: control draws per rule (not part of the rules themselves).
     payload["control_draws"] = {r["rule_id"]: control_draws(r["backtest"]) for r in payload["rules"] or []
                                 if r.get("backtest")}
