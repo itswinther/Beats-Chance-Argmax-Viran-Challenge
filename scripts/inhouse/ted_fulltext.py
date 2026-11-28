@@ -15,6 +15,10 @@ import time
 import urllib.error
 import urllib.request
 
+import sys as _sys
+_sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from redact import redact_obj  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "evidence/inhouse-2026-11-28"
 API = "https://api.ted.europa.eu/v3/notices/search"
@@ -73,7 +77,7 @@ def main() -> None:
         print(term, per_term[term])
     out = {"fetched_at": datetime.datetime.now().isoformat(timespec="seconds"), "api": API,
            "query_template": f'FT~"<term>" AND buyer-country=FIN AND publication-date>={SINCE}',
-           "per_term": per_term, "n_notices": len(notices), "notices": list(notices.values())}
+           "per_term": per_term, "n_notices": len(notices), "notices": redact_obj(list(notices.values()))}
     (OUT / "ted_fulltext.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
     print("notices", len(notices))
 

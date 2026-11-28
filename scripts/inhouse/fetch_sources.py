@@ -16,6 +16,10 @@ import subprocess
 import tempfile
 import urllib.request
 
+import sys as _sys
+_sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from redact import redact  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "evidence/inhouse-2026-11-28/sources"
 SOURCES = {
@@ -23,6 +27,10 @@ SOURCES = {
     "law_press_2026-06-16": "https://valtioneuvosto.fi/-/1410877/uusi-hankintalaki-voimaan-lisaa-kilpailua-julkisiin-hankintoihin",
     "administer_numera_2025-06-23": "https://www.inderes.fi/releases/sisapiiritieto-administer-ja-numera-palvelut-ovat-sopineet-sarastian-kunta-asiakkaiden-talous-palkka-ja-ohjelmistoliiketoiminnan-ostamisesta",
     "mao_154_2024": "https://www.kkv.fi/uploads/sites/2/paatos-nro-154-2024.pdf",
+    "kkv_proposal_vantaa_news_2023-05-23": "https://www.verkkouutiset.fi/a/kkv-sarastia-hankinta-olisi-pitanyt-kilpailuttaa/",
+    "kkv_proposal_isonkyro_2022-07-01": "https://www.kkv.fi/uploads/sites/2/r-2021-60-1192.pdf",
+    "kkv_report_2023": "https://www.kkv.fi/uploads/sites/2/julkisten-hankintojen-valvonnan-tulosten-raportointi-2023.pdf",
+    "kkv_report_2025": "https://www.kkv.fi/uploads/sites/2/julkisten-hankintojen-valvonnan-tulosten-raportointi-2025.pdf",
     "register_page": "https://www.tutkihallintoa.fi/julkiset-hankinnat/poikkeuksellisesti-jatkettavat-sidosyksikkosopimukset/",
 }
 
@@ -52,7 +60,7 @@ def pdf_text(raw: bytes) -> str:
     with tempfile.TemporaryDirectory() as d:
         p = pathlib.Path(d) / "a.pdf"
         p.write_bytes(raw)
-        subprocess.run([exe, "-enc", "UTF-8", str(p), str(p.with_suffix(".txt"))], check=True)
+        subprocess.run([exe, "-q", "-enc", "UTF-8", str(p), str(p.with_suffix(".txt"))], check=True)
         t = p.with_suffix(".txt").read_text(encoding="utf-8", errors="replace")
     return re.sub(r"\s+", " ", t).strip()
 
@@ -66,6 +74,7 @@ def main() -> None:
             text, pub = pdf_text(raw), None
         else:
             text, pub = html_text(raw)
+        text = redact(text)
         (OUT / f"{name}.txt").write_text(text, encoding="utf-8")
         index[name] = {"url": url, "fetched_at": datetime.datetime.now().isoformat(timespec="seconds"),
                        "date_published_in_page": pub, "chars": len(text)}

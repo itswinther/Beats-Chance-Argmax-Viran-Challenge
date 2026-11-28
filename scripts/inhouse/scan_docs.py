@@ -15,6 +15,10 @@ import time
 
 import duckdb
 
+import sys as _sys
+_sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from redact import redact  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DOCS = (ROOT / "data/viran/documents.parquet").as_posix()
 NOTICES = (ROOT / "data/viran/notices.parquet").as_posix()
@@ -114,7 +118,7 @@ def main() -> None:
             m = ms[0]
             a, b = max(0, m.start() - WINDOW), min(len(text), m.end() + WINDOW)
             hits.append({"tender_id": tid, "notice_ref": ref, "filename": fn, "pattern": name,
-                         "n_matches": len(ms), "window": text[a:b]})
+                         "n_matches": len(ms), "window": redact(text[a:b])})
     with (OUT / "scan_hits.jsonl").open("w", encoding="utf-8") as f:
         for h in hits:
             f.write(json.dumps(h, ensure_ascii=False) + "\n")
