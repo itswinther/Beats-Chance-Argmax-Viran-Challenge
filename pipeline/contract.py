@@ -50,6 +50,9 @@ class Tender:
     buyer: str
     buyer_id: Optional[str] = None  # Y-tunnus / national id
     value_eur: Optional[float] = None
+    kind: Optional[Literal["call", "PIN", "market consultation", "VEAT"]] = None
+    quote: Optional[str] = None           # the buyer's own sentence in the tender (e.g. naming the in-house provider)
+    quote_verified: Optional[bool] = None  # True only if found verbatim in the tender text
 
 
 @dataclass

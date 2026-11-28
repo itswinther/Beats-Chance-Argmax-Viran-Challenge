@@ -148,6 +148,8 @@ def main() -> int:
                 errors.append(f"{w}: signal {x} is not before tender {y}")
             elif case.lead_days != (y - x).days:
                 errors.append(f"{w}: lead_days {case.lead_days} != {(y - x).days}")
+        if case.tender.quote and case.tender.quote_verified is not True:
+            errors.append(f"{w}: tender quote is not verified against the tender text")
         if case.signal.quote and case.signal.quote_verified is not True:
             errors.append(f"{w}: has a quote that is not verified against its source")
         if not case.evidence_path or not (ROOT / case.evidence_path).exists():

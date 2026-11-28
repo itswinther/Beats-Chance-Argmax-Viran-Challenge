@@ -1,0 +1,301 @@
+{
+ "rules": [
+  {
+   "rule_id": "inhouse-law-transition",
+   "name": "In-house contract must end by 30.6.2027",
+   "trigger_type": "inhouse",
+   "upstream_source": "State Treasury register of in-house contracts continued by exception (tutkihallintoa.fi, Power BI, 3,311 contracts); buyers' own documents naming an in-house provider; procurement law amendment (confirmed 16.6.2026, in force 18.6.2026)",
+   "logic": "IF a buyer buys service S from an in-house company it owns less than 10 % of (it names the company as current provider in any notice or document, or it is on the State Treasury register) THEN expect a market consultation or call for tenders for S from that buyer before the contract must end: 30.6.2027, or the register's 'target date' (up to 30.6.2030) when the contract is on the exception register.",
+   "playbook": [
+    "Check this contract in the State Treasury in-house list",
+    "Set a Hilma alert on this buyer and check its procurement plan",
+    "Watch for the market consultation or PIN and register when it opens",
+    "Answer the RFI or comment on the draft documents",
+    "Line up references and partners",
+    "Bid / no-bid when the call is published",
+    "Prepare the staff transfer (liikkeenluovutus) terms and the data migration out of the in-house systems (e.g. Sarastia 365, Raindance, Populus): Kauniainen's call includes a staff transfer",
+    "Watch for the transition VEAT (direct award to the old provider for a few months): it dates the real call"
+   ],
+   "found_by": "Hand-built from the 2026 procurement law amendment (in force 18.6.2026) and the State Treasury register; cases found by a one-pass text scan of Viran's documents and a TED full-text search for in-house provider names",
+   "beats_chance": true,
+   "case_ids": [
+    "inhouse-siun-tyoterveys-finance-hr",
+    "inhouse-polkka-finance-hr",
+    "inhouse-taivassalo-ict",
+    "inhouse-sastamala-ict",
+    "inhouse-provincia-ict"
+   ],
+   "status": "backtested",
+   "backtest": {
+    "population": "State Treasury in-house register, (buyer, service) pairs planning a tender (register snapshot 2026-11-23)",
+    "n": 290,
+    "hits": 61,
+    "control_mean": 34.9,
+    "lift": 1.748,
+    "window": "TED call/PIN by the buyer with the service's CPV, 2026-09-01..2026-11-28 vs 30 random 89-day windows 2023-01-01..2025-06-01",
+    "median_lead_days": null,
+    "control_max": 46.0,
+    "base_rate": "same buyers, other services: 179 vs 154.133 (lift 1.161; TED volume grew), so lift over volume = 1.506",
+    "evidence_path": "evidence/inhouse-2026-11-28/backtest_register.json"
+   }
+  },
+  {
+   "rule_id": "inhouse-provider-privatised",
+   "name": "In-house supplier sold to a private company",
+   "trigger_type": "inhouse",
+   "upstream_source": "Stock exchange releases (e.g. Administer Oyj 23.6.2025, 16.10.2025), KKV merger approvals; follow-up VEAT 'transition' notices on TED/Hilma",
+   "logic": "IF an in-house company sells the business that serves public owners to a private buyer THEN every public customer of that business loses the in-house basis and must tender the service; expect a short VEAT/direct award for a transition period, then a call for tenders for S, typically within 12-18 months of the announcement.",
+   "playbook": [
+    "Set a Hilma alert on this buyer and check its procurement plan",
+    "Watch for the market consultation or PIN and register when it opens",
+    "Answer the RFI or comment on the draft documents",
+    "Line up references and partners",
+    "Bid / no-bid when the call is published",
+    "Prepare the staff transfer (liikkeenluovutus) terms and the data migration out of the in-house systems (e.g. Sarastia 365, Raindance, Populus): Kauniainen's call includes a staff transfer",
+    "Watch for the transition VEAT (direct award to the old provider for a few months): it dates the real call"
+   ],
+   "found_by": "Hand-built from Administer Oyj's 23.6.2025 release; cases and flags found by TED full-text search for 'Sarastia'/'Numera'",
+   "beats_chance": null,
+   "case_ids": [
+    "inhouse-kauniainen-payroll"
+   ],
+   "status": "candidate",
+   "backtest": null
+  },
+  {
+   "rule_id": "inhouse-court-ends-inhouse",
+   "name": "Court or KKV ends an in-house purchase",
+   "trigger_type": "inhouse",
+   "upstream_source": "Market Court (MAO) and KHO decisions, KKV proposals (kkv.fi)",
+   "logic": "IF the Market Court (or KHO, on a KKV proposal) rules that a minority owner cannot buy service S from in-house company C without tendering THEN expect (a) that buyer to tender S within the end date the court sets (here 12 months), and (b) other minority owners buying S from C to follow, within 6-18 months.",
+   "playbook": [
+    "Check whether the ruling is final",
+    "Set a Hilma alert on this buyer and check its procurement plan",
+    "Watch for the market consultation or PIN and register when it opens",
+    "Answer the RFI or comment on the draft documents",
+    "Line up references and partners",
+    "Bid / no-bid when the call is published",
+    "Prepare the staff transfer (liikkeenluovutus) terms and the data migration out of the in-house systems (e.g. Sarastia 365, Raindance, Populus): Kauniainen's call includes a staff transfer",
+    "Watch for the transition VEAT (direct award to the old provider for a few months): it dates the real call"
+   ],
+   "found_by": "Hand-built from Market Court decision 154/2024 (KKV v. Vantaa-Kerava)",
+   "beats_chance": null,
+   "case_ids": [
+    "inhouse-vantaa-kerava-payroll",
+    "inhouse-luhva-payroll"
+   ],
+   "status": "candidate",
+   "backtest": null
+  }
+ ],
+ "cases": [
+  {
+   "case_id": "inhouse-vantaa-kerava-payroll",
+   "rule_id": "inhouse-court-ends-inhouse",
+   "signal": {
+    "date": "2024-03-15",
+    "source_type": "court_or_authority",
+    "source_url": "https://www.kkv.fi/uploads/sites/2/paatos-nro-154-2024.pdf",
+    "title": "Market Court MAO 154/2024 (15.3.2024): Vantaa-Kerava wellbeing county had no control over Sarastia Oy, so its in-house HR/payroll contracts must end 12 months after the ruling is final",
+    "quote": "Markkinaoikeus määrää Vantaan ja Keravan hyvinvointialueen ja Sarastia Oy:n välillä 20.1.2023 allekirjoitetut Vantaan ja Keravan hyvinvointialueen hallituksen 14.12.2022 tekemään päätökseen § 271 perustuvat henkilöstöhallinon tukipalveluja koskevat sopimukset päättymään 12 kuukauden kuluttua tämän markkinaoikeuden päätöksen lainvoimaiseksi tulosta.",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2024-12-19",
+    "notice_ref": "ted:FI:779282-2024",
+    "url": "https://ted.europa.eu/en/notice/-/detail/779282-2024",
+    "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – Palkanlaskentapalvelu ja HR-järjestelmäratkaisu",
+    "buyer": "Vantaan ja Keravan hyvinvointialue",
+    "buyer_id": "3221356-1",
+    "value_eur": 10000000.0
+   },
+   "lead_days": 279,
+   "viran_earliest_date": null,
+   "lead_vs_viran_days": null,
+   "link_reason": "Same buyer, same service. The ruling says Sarastia supplied the county's payroll services and their implementation project in-house; 279 days later the county tenders exactly that (payroll service, payroll system, HR system, implementation project). The TED notice itself does not name Sarastia, so the link is by buyer + subject + timing (KKV->MAO->tender), not by the notice text. Buyer's words (sources/mao_154_2024.txt): \"Sarastia Oy on ollut ainoa tuottaja, joka on pystynyt tarjoamaan hankintayksikölle palkanlaskentapalvelut ja niiden käyttöönottoprojektin\"",
+   "evidence_path": "evidence/inhouse-2026-11-28/cases_verification.json"
+  },
+  {
+   "case_id": "inhouse-luhva-payroll",
+   "rule_id": "inhouse-court-ends-inhouse",
+   "signal": {
+    "date": "2024-03-15",
+    "source_type": "court_or_authority",
+    "source_url": "https://www.kkv.fi/uploads/sites/2/paatos-nro-154-2024.pdf",
+    "title": "Market Court MAO 154/2024 (15.3.2024): Vantaa-Kerava wellbeing county had no control over Sarastia Oy, so its in-house HR/payroll contracts must end 12 months after the ruling is final",
+    "quote": "Markkinaoikeus määrää Vantaan ja Keravan hyvinvointialueen ja Sarastia Oy:n välillä 20.1.2023 allekirjoitetut Vantaan ja Keravan hyvinvointialueen hallituksen 14.12.2022 tekemään päätökseen § 271 perustuvat henkilöstöhallinon tukipalveluja koskevat sopimukset päättymään 12 kuukauden kuluttua tämän markkinaoikeuden päätöksen lainvoimaiseksi tulosta.",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2025-09-29",
+    "notice_ref": "ted:FI:633631-2025",
+    "url": "https://ted.europa.eu/en/notice/-/detail/633631-2025",
+    "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – Osallistumispyyntö: HR- ja palkkajärjestelmän sekä palveluiden ulkoistuksen hankinta",
+    "buyer": "Länsi-Uudenmaan hyvinvointialue",
+    "buyer_id": "3221347-3",
+    "value_eur": 15500000.0
+   },
+   "lead_days": 563,
+   "viran_earliest_date": null,
+   "lead_vs_viran_days": null,
+   "link_reason": "Spill-over of the same ruling: another wellbeing county with a small stake in the same in-house company (Sarastia) for the same service. Its market consultation (TED 595914-2025, 12.9.2025) says payroll is currently outsourced to Sarastia; the call followed on 29.9.2025. Buyer's words (TED 595914-2025 notice text): \"Länsi-Uudenmaan hyvinvointialueen palkka- ja matka- sekä kululaskupalvelut ovat ulkoistettu tällä hetkellä Sarastia Oy:lle.\"",
+   "evidence_path": "evidence/inhouse-2026-11-28/cases_verification.json"
+  },
+  {
+   "case_id": "inhouse-kauniainen-payroll",
+   "rule_id": "inhouse-provider-privatised",
+   "signal": {
+    "date": "2025-06-23",
+    "source_type": "other_public",
+    "source_url": "https://www.inderes.fi/releases/sisapiiritieto-administer-ja-numera-palvelut-ovat-sopineet-sarastian-kunta-asiakkaiden-talous-palkka-ja-ohjelmistoliiketoiminnan-ostamisesta",
+    "title": "Administer Oyj (listed, private) agrees to buy Sarastia's municipal-customer finance, payroll and software business from in-house company Numera Palvelut: its customers lose their in-house supplier",
+    "quote": "Asiakaskuntaan lukeutuu yli 100 kaupunkia ja kuntaa, suurista pieniin.",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2026-06-04",
+    "notice_ref": "ted:FI:385220-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/385220-2026",
+    "title": "Suomi – Henkilöstö- ja palkanlaskentapalvelut – Palkanlaskentapalveluiden ulkoistaminen (ml. liikkeenluovutus) ja HR-järjestelmän hankinta",
+    "buyer": "Kauniaisten kaupunki",
+    "buyer_id": "0203026-2",
+    "value_eur": 1000000.0
+   },
+   "lead_days": 346,
+   "viran_earliest_date": "2026-06-04",
+   "lead_vs_viran_days": 346,
+   "link_reason": "Kauniainen buys part of its payroll from Sarastia; after Sarastia's municipal payroll business was sold to a private company the in-house basis is gone, and the city tenders payroll + HR system (with transfer of staff) 346 days after the sale was announced. Buyer's words (Viran documents.parquet, ted:FI:385220-2026 / Liite 1 Hankinnan kohteen kuvaus palkanlaskentapalvelu ja HR-järjestelmä.pdf): \"Lisäksi osa palkanlaskentapalveluista ostetaan Sarastia Oy:ltä.\"",
+   "evidence_path": "evidence/inhouse-2026-11-28/cases_verification.json"
+  },
+  {
+   "case_id": "inhouse-siun-tyoterveys-finance-hr",
+   "rule_id": "inhouse-law-transition",
+   "signal": {
+    "date": "2026-02-05",
+    "source_type": "law_or_regulation",
+    "source_url": "https://valtioneuvosto.fi/-/1410877/hallitus-esittaa-lisaa-kilpailua-julkisiin-hankintoihin",
+    "title": "Government proposal (press release 5.2.2026): a buyer must own at least 10 % of an in-house company to keep buying from it without tendering",
+    "quote": "Hallitus esittää, että hankintayksikön tulisi jatkossa omistaa vähintään 10 prosenttia yhtiömuotoisesta sidosyksiköstä, jotta hankintayksikkö voisi hyödyntää sidosyksiköitä tarvitsemiensa palvelujen ostamisessa.",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2026-04-13",
+    "notice_ref": "ted:FI:248174-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/248174-2026",
+    "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – Talous- ja henkilöstöhallinnon palvelut, Siun työterveys Oy",
+    "buyer": "Pohjois-Karjalan hankintatoimi Siun työterveys Oy",
+    "buyer_id": "0242746-2",
+    "value_eur": 100000.0
+   },
+   "lead_days": 67,
+   "viran_earliest_date": "2026-06-04",
+   "lead_vs_viran_days": 119,
+   "link_reason": "Siun työterveys Oy buys finance and HR from in-house company Meita (Meidän IT ja talous Oy); its own tender documents name Meita as the current provider. First call 13.4.2026 (TED 248174-2026), cancelled and re-tendered 4.6.2026 (TED 384183-2026, the one in Viran's set). Buyer's words (Viran documents.parquet, ted:FI:384183-2026 / Lähtötilannekuvaus.docx): \"Raindance Nykyinen palveluntarjoaja, Meita Oy\"",
+   "evidence_path": "evidence/inhouse-2026-11-28/cases_verification.json"
+  },
+  {
+   "case_id": "inhouse-polkka-finance-hr",
+   "rule_id": "inhouse-law-transition",
+   "signal": {
+    "date": "2026-02-05",
+    "source_type": "law_or_regulation",
+    "source_url": "https://valtioneuvosto.fi/-/1410877/hallitus-esittaa-lisaa-kilpailua-julkisiin-hankintoihin",
+    "title": "Government proposal (press release 5.2.2026): a buyer must own at least 10 % of an in-house company to keep buying from it without tendering",
+    "quote": "Hallitus esittää, että hankintayksikön tulisi jatkossa omistaa vähintään 10 prosenttia yhtiömuotoisesta sidosyksiköstä, jotta hankintayksikkö voisi hyödyntää sidosyksiköitä tarvitsemiensa palvelujen ostamisessa.",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2026-05-29",
+    "notice_ref": "ted:FI:367882-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/367882-2026",
+    "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – Talous- ja henkilöstöhallinnon kokonaispalveluiden hankinta / Polkka Oy",
+    "buyer": "Pohjois-Karjalan hankintatoimi Polkka - Pohjois-Karjalan tukipalvelut oy",
+    "buyer_id": "0242746-2",
+    "value_eur": 2000000.0
+   },
+   "lead_days": 113,
+   "viran_earliest_date": null,
+   "lead_vs_viran_days": null,
+   "link_reason": "Polkka's market consultation (TED 200932-2026, 24.3.2026) says finance and HR are currently outsourced to in-house company Meita; the call followed on 29.5.2026. Buyer's words (TED 200932-2026 notice text): \"Polkan talous- ja henkilöstöhallinnon palvelut on ulkoistettu tällä hetkellä Meidän IT ja Talous Oy:lle.\"",
+   "evidence_path": "evidence/inhouse-2026-11-28/cases_verification.json"
+  },
+  {
+   "case_id": "inhouse-taivassalo-ict",
+   "rule_id": "inhouse-law-transition",
+   "signal": {
+    "date": "2026-06-16",
+    "source_type": "law_or_regulation",
+    "source_url": "https://valtioneuvosto.fi/-/1410877/uusi-hankintalaki-voimaan-lisaa-kilpailua-julkisiin-hankintoihin",
+    "title": "Procurement law amendment confirmed 16.6.2026 (in force 18.6.2026): existing in-house contracts below the 10 % ownership rule may run only until 30.6.2027 (exceptions to 2030)",
+    "quote": "Olemassa olevia sidosyksiköitä voidaan hyödyntää omistusosuudesta riippumatta 30.6.2027 saakka.",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2026-11-02",
+    "notice_ref": "ted:FI:757560-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/757560-2026",
+    "title": "Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – Taivassalon kunnan ICT-peruspalveluiden hankinta",
+    "buyer": "Taivassalon kunta",
+    "buyer_id": "0139991-4",
+    "value_eur": null
+   },
+   "lead_days": 139,
+   "viran_earliest_date": null,
+   "lead_vs_viran_days": null,
+   "link_reason": "The buyer says it in its own call: it bought these ICT services from in-house company Tiera, the law change forces a new supplier, and the Tiera contract ends 30.6.2027 (the law's deadline). Buyer's words (TED 757560-2026 notice text): \"Tilaaja on jo vuosia hankkinut hankinnan kohteena olevia palveluita mm. Tiera Oy:ltä, mutta hankintalainsäädännön muuttuessa, Taivassalon on haettava itselleen uusi palveluntuottaja. Nykyinen palvelusopimus Tieran kanssa on irtisanottu, ja sopimus päättyy 30.6.2027.\"",
+   "evidence_path": "evidence/inhouse-2026-11-28/cases_verification.json"
+  },
+  {
+   "case_id": "inhouse-sastamala-ict",
+   "rule_id": "inhouse-law-transition",
+   "signal": {
+    "date": "2026-06-16",
+    "source_type": "law_or_regulation",
+    "source_url": "https://valtioneuvosto.fi/-/1410877/uusi-hankintalaki-voimaan-lisaa-kilpailua-julkisiin-hankintoihin",
+    "title": "Procurement law amendment confirmed 16.6.2026 (in force 18.6.2026): existing in-house contracts below the 10 % ownership rule may run only until 30.6.2027 (exceptions to 2030)",
+    "quote": "Olemassa olevia sidosyksiköitä voidaan hyödyntää omistusosuudesta riippumatta 30.6.2027 saakka.",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2026-10-06",
+    "notice_ref": "ted:FI:688870-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/688870-2026",
+    "title": "Suomi – Tietokonepalvelut – Sastamalan ja Punkalaitumen hankintarenkaan perustietotekniikkapalvelut",
+    "buyer": "Sastamalan kaupunki Sastamalan Vuokratalot Oy Sastamalan kaupunki Sastamalan Vesi liikelaitos Punkalaitumen kunta Suomen kirjainstituutin säätiö Sastamalan Ruoka- ja Puhtauspalvelut Oy Servi Punkalaitumen Vuokra-asunnot Oy Kiinteistö Oy Sastamalan Palvelukiinteistöt Kiinteistö Oy Sastamalan Uima- ja Liikuntakeskus Sastamalan Lämpö Oy",
+    "buyer_id": "0144411-3",
+    "value_eur": null
+   },
+   "lead_days": 112,
+   "viran_earliest_date": null,
+   "lead_vs_viran_days": null,
+   "link_reason": "Sastamala-Punkalaidun buying ring currently gets service desk, server and M365 services from in-house company Tiera; it tenders the same basic ICT services 112 days after the law was confirmed. Buyer's words (TED 688870-2026 notice text): \"Hankintarenkaalla on tällä hetkellä käytössä Tiera Oy:n (entinen Kuntien Tiera) tarjoamat käyttäjätukipalvelut\"",
+   "evidence_path": "evidence/inhouse-2026-11-28/cases_verification.json"
+  },
+  {
+   "case_id": "inhouse-provincia-ict",
+   "rule_id": "inhouse-law-transition",
+   "signal": {
+    "date": "2026-06-16",
+    "source_type": "law_or_regulation",
+    "source_url": "https://valtioneuvosto.fi/-/1410877/uusi-hankintalaki-voimaan-lisaa-kilpailua-julkisiin-hankintoihin",
+    "title": "Procurement law amendment confirmed 16.6.2026 (in force 18.6.2026): existing in-house contracts below the 10 % ownership rule may run only until 30.6.2027 (exceptions to 2030)",
+    "quote": "Olemassa olevia sidosyksiköitä voidaan hyödyntää omistusosuudesta riippumatta 30.6.2027 saakka.",
+    "quote_verified": true
+   },
+   "tender": {
+    "date": "2026-10-09",
+    "notice_ref": "ted:FI:697831-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/697831-2026",
+    "title": "[market consultation, call not yet published] Suomi – Tietotekniset palvelut: neuvonta, ohjelmistojen kehittäminen, Internet ja tuki – TIETOPYYNTÖ: Provincian ICT-, asiantuntija- ja kehityspalvelut",
+    "buyer": "Provincia Oy",
+    "buyer_id": "2516653-3",
+    "value_eur": null
+   },
+   "lead_days": 115,
+   "viran_earliest_date": "2026-10-09",
+   "lead_vs_viran_days": 115,
+   "link_reason": "Market consultation (PIN), not yet the call: Provincia's ICT comes from in-house company Meita and that cooperation ends in summer 2027, the law's 30.6.2027 deadline. EUR 1.6M estimated. Buyer's words (TED 697831-2026 notice text): \"Yhteistyö nykyisen palveluntarjoajamme Meidän IT ja Talous Oy:n (Meita) kanssa päättyy kesällä 2027.\"",
+   "evidence_path": "evidence/inhouse-2026-11-28/cases_verification.json"
+  }
+ ]
+}
