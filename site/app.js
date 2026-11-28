@@ -658,21 +658,41 @@
     const host = (u) => (/hankintailmoitukset/.test(u || "") ? "Hilma" : /ted\.europa/.test(u || "") ? "TED" : /tutkihallintoa/.test(u || "") ? "State Treasury register" : "source");
     const vs = c.lead_vs_viran_days != null && c.lead_vs_viran_days > 0;
     const q = c.tender.quote && c.tender.quote_verified === true ? c.tender.quote : c.signal.quote && c.signal.quote_verified === true ? c.signal.quote : "";
+    // Owner feedback Sat ~22:30: one short line per box (buyer · short what), everything else behind a disclosure.
+    // Short what = the data's own title, trimmed: the part after "Kind:", without ownership / value / filing details;
+    // for a TED title "Country – Category – Title" the last part.
+    const shortSignal = (t) => {
+      const body = String(t || "").replace(/^[^:']{0,40}:\s*/, "");
+      const parts = body.split(/,\s*/).filter((x) => !/ownership|EUR|filed|contracts|public by|target/i.test(x));
+      return (parts.length > 1 && !/\s/.test(parts[0]) ? parts.slice(1) : parts).slice(0, 2).join(", ").replace(/\s*\(.*$/, "");
+    };
+    // ... and without the buyer's own name in front ("Taivassalon kunnan ICT-…" -> "ICT-…").
+    const first = String(c.tender.buyer || "").split(/\s+/)[0];
+    const shortTender = (t) => { const x = String(t || "").split(/\s+[–—-]\s+/).pop(); const w = x.split(/\s+/); return first && w[0] === first && w.length > 2 ? w.slice(2).join(" ") : x; };
+    const who = esc(c.tender.buyer);
     el.innerHTML = `<div class="hc-top"><span class="eyebrow">Dated case ${i + 1} of ${HERO.length}</span>
         ${HERO.length > 1 ? `<span class="hc-nav"><button type="button" class="hc-btn" data-hero="-1" aria-label="Previous case">‹</button><button type="button" class="hc-btn" data-hero="1">next case ›</button></span>` : ""}</div>
-      <p class="hc-lead"><b>${int(c.lead_days)} days ahead</b>${vs ? `<span class="muted"> · ${int(c.lead_vs_viran_days)} days before the first notice of this procedure in Viran's data</span>` : ""}</p>
+      <p class="hc-big">${int(c.lead_days)} days ahead</p>
       <div class="hc-line">
         <a class="hc-box" href="${esc(c.signal.source_url)}" target="_blank" rel="noopener">
-          <span class="hc-date">${fmtDate(c.signal.date)} · ${esc(SOURCE_LABEL[c.signal.source_type] || "Public source")}${/TED|Hilma/.test(host(c.signal.source_url)) ? ` on ${host(c.signal.source_url)}` : ""}</span>
-          <span class="hc-title clamp2" title="${esc(dmy(c.signal.title))}">${tx(c.signal.title)}</span></a>
+          <span class="hc-date">${fmtDate(c.signal.date)} · ${esc(SOURCE_LABEL[c.signal.source_type] || "Public source")}</span>
+          <span class="hc-title ell" title="${esc(dmy(c.signal.title))}">${who} · ${tx(shortSignal(c.signal.title))}</span></a>
         <span class="hc-gap"><span>${int(c.lead_days)} d</span></span>
         <a class="hc-box hc-call" href="${esc(c.tender.url)}" target="_blank" rel="noopener">
-          <span class="hc-date">${fmtDate(c.tender.date)} · call for tenders on ${host(c.tender.url)}</span>
-          <span class="hc-title clamp2" title="${esc(c.tender.title)}"><b>${esc(c.tender.buyer)}</b>: ${esc(c.tender.title)}</span></a>
+          <span class="hc-date">${fmtDate(c.tender.date)} · call for tenders</span>
+          <span class="hc-title ell" title="${esc(c.tender.title)}">${who} · ${esc(shortTender(c.tender.title))}</span></a>
       </div>
-      ${q ? `<blockquote class="hc-quote clamp2" title="${esc(q)}">“${esc(q)}”</blockquote>${gloss ? `<p class="hc-gloss clamp2" title="${esc(gloss)}">Our translation: ${esc(gloss)}</p>` : ""}` : ""}
-      <p class="hc-foot"><a href="#proof/rule/${encodeURIComponent(c.rule_id)}">rule: ${esc(nm(r) || c.rule_id)}</a> · ${r.beats_chance ? `beats chance ${x1(r.backtest.lift)}` : esc(ruleStrength(r).text)}
-        · found by: ${esc(foundTag(r).text)} · <a href="#case/${encodeURIComponent(c.case_id)}">open the case ›</a></p>`;
+      <p class="hc-quiet">${r.beats_chance ? `rule beats chance ${x1(r.backtest.lift)}` : esc(ruleStrength(r).text)}${vs ? ` · ${int(c.lead_vs_viran_days)} days before the first notice in Viran's data` : ""}</p>
+      <details class="hc-more"${state.heroOpen ? " open" : ""}><summary>Show the buyer's words and sources</summary>
+        ${q ? `<blockquote class="hc-quote">“${esc(q)}”</blockquote>${gloss ? `<p class="hc-gloss">Our translation: ${esc(gloss)}</p>` : ""}` : ""}
+        <dl class="kv hc-kv">
+          <dt>Signal</dt><dd>${tx(c.signal.title)} · ${ext(c.signal.source_url, `${esc(host(c.signal.source_url))} ↗`)}</dd>
+          <dt>Tender</dt><dd>${esc(c.tender.title)} · ${ext(c.tender.url, `${esc(c.tender.notice_ref)} ↗`)}</dd>
+          <dt>Rule</dt><dd><a href="#proof/rule/${encodeURIComponent(c.rule_id)}">${esc(nm(r) || c.rule_id)}</a> · found by: ${esc(foundTag(r).text)}</dd>
+        </dl>
+        <p class="hc-foot"><a href="#case/${encodeURIComponent(c.case_id)}">open the case ›</a></p>
+      </details>`;
+    el.querySelector("details").addEventListener("toggle", (e) => { state.heroOpen = e.target.open; });
   }
 
   function renderContrast() {
@@ -682,14 +702,15 @@
     if (pair.length < 2) { el.hidden = true; return; }
     el.hidden = false;
     const max = Math.max(3, Math.ceil(Math.max(...pair.map((r) => r.backtest.lift)) + 0.5));
-    el.innerHTML = `<p class="eyebrow">Tested against chance</p>` + pair.map((r) => {
+    el.innerHTML = `<p class="eyebrow">Tested against chance</p>` + pair.map((r, k) => {
       const b = r.backtest, dr = drawsText(r), beats = r.beats_chance === true;
       const what = beats ? `beats chance · median ${int(b.median_lead_days)} d ahead` : "says a re-tender will come, not when";
+      // Compact (owner feedback Sat ~22:30): verdict under the lift on the right, one shared axis under the last strip.
       return `<a class="ct" href="#proof/rule/${encodeURIComponent(r.rule_id)}">
-        <span class="ct-head"><span class="ct-name">${esc(nm(r))}</span><span class="ct-lift ${beats ? "beats" : ""}">${x1(b.lift)}</span></span>
-        <span class="ct-sub">${commaInt(b.hits)} of ${commaInt(b.n)} vs ${about(b.control_mean)} by chance${dr ? ` · ${dr} random dates did as well` : ""}</span>
-        ${liftStrip(r, max, { w: 520, h: 30 })}
-        <span class="ct-what ${beats ? "beats" : ""}">${esc(what)}</span></a>`;
+        <span class="ct-main"><span class="ct-name">${esc(nm(r))}</span>
+          <span class="ct-sub">${commaInt(b.hits)} of ${commaInt(b.n)} vs ${about(b.control_mean)} by chance${dr ? ` · ${dr} draws as good` : ""}</span>
+          ${liftStrip(r, max, { w: 420, h: 26, labels: k === pair.length - 1 })}</span>
+        <span class="ct-side"><span class="ct-lift ${beats ? "beats" : ""}">${x1(b.lift)}</span><span class="ct-what ${beats ? "beats" : ""}">${esc(what)}</span></span></a>`;
     }).join("") + `<p class="ct-key"><span class="k-grey"></span>grey: random dates <span class="k-green"></span>green: the rule's real hits</p>`;
   }
 
@@ -1406,7 +1427,7 @@
 
   $("view-proof").addEventListener("click", (e) => {
     const hb = e.target.closest("[data-hero]");
-    if (hb) { state.heroIdx = (state.heroIdx || 0) + +hb.dataset.hero; renderHero(); }
+    if (hb) { state.heroIdx = (state.heroIdx || 0) + +hb.dataset.hero; state.heroOpen = false; renderHero(); }
   });
   $("check-form-top").addEventListener("submit", (e) => {
     e.preventDefault();

@@ -670,3 +670,33 @@ a.case:hover { background: var(--surface); }
 .hc-foot { display: flex; flex-wrap: wrap; column-gap: 4px; }
 .mstep p.small a { display: block; }
 @media (max-width: 640px) { .hc-lead > span { display: block; } }
+/* Hero card, shorter (owner feedback Sat ~22:30) */
+.hero { align-items: start; }
+.hc-big { margin-top: 2px; font-size: 30px; line-height: 36px; font-weight: 600; color: var(--accent); letter-spacing: -0.02em; }
+.hc-line { margin-top: 6px; }
+.hc-box { padding: 6px 12px; }
+.hc-title.ell { display: block; }
+.hc-quiet { margin-top: 6px; font-size: 12.5px; color: var(--ink-3); }
+.hc-more { margin-top: 6px; font-size: 13px; }
+.hc-more summary { cursor: pointer; color: var(--accent); font-weight: 500; font-size: 12.5px; }
+.hc-more[open] summary { margin-bottom: 6px; }
+.hc-more .hc-quote { -webkit-line-clamp: unset; display: block; }
+.hc-more .hc-gloss { display: block; }
+.hc-kv { margin-top: 6px; font-size: 12.5px; }
+.hero-contrast { gap: 2px; padding-top: 10px; padding-bottom: 10px; }
+.hero-contrast .lstrip { height: 32px; }
+.ct { padding-bottom: 2px; }
+.hero { align-items: stretch; }
+.ct { display: grid; grid-template-columns: minmax(0, 1fr) 128px; gap: 12px; align-items: start; }
+.ct-main { min-width: 0; }
+.ct-name { display: block; }
+.ct-side { text-align: right; }
+.ct-side .ct-lift { display: block; line-height: 26px; }
+.ct-side .ct-what { line-height: 15px; font-size: 11.5px; }
+.hero-contrast .lstrip { height: auto; margin-top: 2px; }
+.ct-key { margin-top: 2px; }
+.hero { align-items: start; }
+.ct-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hero { align-items: stretch; }
+.hero:has(.hc-more[open]) { align-items: start; }
+@media (max-width: 640px) { .hero { align-items: start; } }
