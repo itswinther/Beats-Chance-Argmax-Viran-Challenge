@@ -1,0 +1,29 @@
+# argmax-tender-watch-v2 on Maritime: 'replay status' reply, fetched 2026-11-28 16:24 FLEST via: maritime chat argmax-tender-watch-v2 "replay status"
+# Agent id 7f3f6a88-6c6c-48b3-b3bd-4dc7f0dd041e; code watcher/app.py (replay section), rules watcher/rules_bundle.json; only api.ted.europa.eu contacted.
+
+Replay 1.9.2026 .. 27.11.2026: 64 TED publication days, 4261 Finnish notices fetched (to 28.11.2026), 689 flags. Each day saw only notices published up to that day; grades use the notices after it up to the horizon.
+Per rule: flags · hits · missed · open · hit share of closed (hits / (hits + missed)) · median lead of hits
+- inhouse-law-transition: 129 flags · 1 hits · 0 missed · 44 open · 100.0 % of closed · median lead 36 d · 84 register-buyer calls (the rule's own event, not graded)
+  matured (whole window observed): 0 flags, 0 hits = n/a · backtest: 18.3 % hit vs 12.1 % random-date control · window to the register target date · overlaps backtest (backtest signals 2026-10-01..2026-11-28)
+- search-pin-in-it-and-software-same-field: 12 flags · 0 hits · 0 missed · 12 open · n/a of closed · median lead n/a
+  matured (whole window observed): 0 flags, 0 hits = n/a · backtest: 36.5 % hit vs 17.1 % random-date control · window +60..+365 d · outside backtest (backtest signals 2025-01-01..2025-11-27)
+- search-pin-in-consulting-and-social: 4 flags · 0 hits · 0 missed · 4 open · n/a of closed · median lead n/a
+  matured (whole window observed): 0 flags, 0 hits = n/a · backtest: 34.2 % hit vs 16.2 % random-date control · window +60..+365 d · outside backtest (backtest signals 2025-01-01..2025-11-27)
+- rerun-failed: 273 flags · 79 hits · 54 missed · 140 open · 59.4 % of closed · median lead 9 d
+  matured (whole window observed): 80 flags, 26 hits = 32.5 % · backtest: 36.1 % hit vs 6.4 % random-date control · window +1..+60 d · overlaps backtest (backtest signals 2023-10-01..2026-09-30)
+- miner-rerun: 10 flags · 3 hits · 0 missed · 7 open · 100.0 % of closed · median lead 16 d
+  matured (whole window observed): 0 flags, 0 hits = n/a · backtest: 86.1 % hit vs 30.8 % random-date control · window +1..+183 d · outside backtest (backtest signals 2023-10-01..2026-05-28)
+- pin-to-cn: 261 flags · 32 hits · 0 missed · 229 open · 100.0 % of closed · median lead 40 d
+  matured (whole window observed): 0 flags, 0 hits = n/a · backtest: 44.1 % hit vs 21.4 % random-date control · window +1..+365 d · outside backtest (backtest signals 2023-10-01..2025-11-30)
+Best hits (longest lead, at most 2 per rule):
+1. Pohjois-Pohjanmaan hyvinvointialue: TIETOPYYNTÖ: Ommelaineet, ligeeraus ja haavansulku
+   signal https://ted.europa.eu/en/notice/-/detail/632872-2026 (15.9.2026) -> call https://ted.europa.eu/en/notice/-/detail/804325-2026 (19.11.2026), 65 d [pin-to-cn]
+2. Varsinais-Suomen hyvinvointialue: Tietopyyntö: Hoivasängyt
+   signal https://ted.europa.eu/en/notice/-/detail/652659-2026 (22.9.2026) -> call https://ted.europa.eu/en/notice/-/detail/819373-2026 (25.11.2026), 64 d [pin-to-cn]
+3. RV Kalusto ja Varikko Oy: KESKEYTYSILMOITUS: MLNRV3 (Artic X34) raitiovaunujen pysäkkinäytöt
+   signal https://ted.europa.eu/en/notice/-/detail/623279-2026 (10.9.2026) -> call https://ted.europa.eu/en/notice/-/detail/777182-2026 (9.11.2026), 60 d [rerun-failed]
+4. Raision seudun koulutuskuntayhtymä: Puutavaran puitejärjestely
+   signal https://ted.europa.eu/en/notice/-/detail/651638-2026 (22.9.2026) -> call https://ted.europa.eu/en/notice/-/detail/786695-2026 (12.11.2026), 51 d [rerun-failed]
+5. Vantaan kaupunki: Kulttuuriperintöjärjestelmän hankinta
+   signal https://ted.europa.eu/en/notice/-/detail/721693-2026 (19.10.2026) -> call https://ted.europa.eu/en/notice/-/detail/816479-2026 (24.11.2026), 36 d [inhouse-law-transition]
+Read with care: 'hit share of closed' counts early hits of flags whose window is still open but none of their misses, so it is biased upward; the unbiased figure is the share of matured flags (whole window observed), comparable with the backtest's hit share. 'Open' is not a miss. The replay has no random-date control of its own; compare with the backtest's control share.

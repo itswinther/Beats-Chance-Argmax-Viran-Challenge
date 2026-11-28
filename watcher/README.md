@@ -39,6 +39,17 @@ Limits, stated:
 - `rules`: the rules applied, each with its IF/THEN, track record, control max and evidence file
 - `open`: all open flags, soonest first. `flag <TED no.>` shows one flag with its full playbook.
 - `status`: the live record, per rule
+- `replay [from to]` (default 2026-09-01 .. 2026-11-27): the same rules run day by day on past TED days. Each
+  publication day D sees only notices published up to D (the rules read the signal notice with today = D, as in the
+  daily scan). Each flag is then graded with the notices after D up to today: **hit** (the predicted call arrived:
+  same buyer and a similar title or CPV, `closes()`), **missed** (the window ended without one) or **open**. TED is
+  fetched once, week by week, at no more than 1 request per second, and cached under `/data/replay/cache`, so a replay
+  resumes if interrupted. A full 3-month replay takes about 75 s: the reply comes back as "running", and the replay
+  keeps going in the background.
+- `replay status`: totals per rule: flags, hits, missed, open, hit share of closed, the unbiased share of matured flags
+  (whole window observed), median lead of hits, the backtest's hit share against its random-date control, and whether
+  the replay months **overlap** the rule's backtest signals or lie **outside** them (`backtest_signals` in the bundle).
+  It also lists the 5 best hits (signal -> call, TED links, days). `replay json` gives the same summary as JSON.
 - anything else: help
 
 GET: `/health`, `/flags/today.json`, `/export/hubspot.csv[?date=YYYY-MM-DD]`, and `/schedules` (always `[]`: the
@@ -88,6 +99,18 @@ maritime chat argmax-tender-watch "status"
 maritime logs argmax-tender-watch -n 50
 ```
 After a rules change: run `bundle.py`, run the smoke test, commit, push, then `maritime deploy argmax-tender-watch --wait`.
+
+### What was actually done (the repo is private, so the GitHub build failed)
+Deployed from a local directory that holds the `Dockerfile`, `.dockerignore` and `watcher/` only:
+```bash
+mkdir -p deploy/watcher && cp Dockerfile .dockerignore deploy/ && cp watcher/{app.py,rules_bundle.json,inhouse_forward.csv,README.md} deploy/watcher/
+maritime agents create --name argmax-tender-watch-v2 --from-dir deploy        # first time (MAIN)
+# in-place redeploy of the same agent (keeps /data, the triggers and the live record):
+maritime agents upload-source deploy --json                                    # -> data.s3Key
+maritime deployments create --body-json '{"agentId":"<agent id>","source":"zip","uploadS3Key":"<s3Key>"}' --json
+maritime deployments get <deployment id> --json --select status,errorMessage
+```
+`maritime agents list --json --select id,name,status` gives the agent id.
 
 Not built: phrasing the digest with an LLM through `OPENROUTER_API_KEY`. It was optional, and the deterministic text is
 easier to audit. It can be added later behind an env check, with the facts still coming from the rules.

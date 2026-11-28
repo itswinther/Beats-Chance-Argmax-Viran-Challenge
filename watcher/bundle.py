@@ -78,6 +78,7 @@ def watch_specs(rules: dict) -> dict:
             "window": [1, 60], "anchor": "publication",
             "target": {"notice_types": CALL_TYPES, "title_sim_min": 0.5, "other_procedure": True},
             "leads": leads_rerun(), "kind": "rerun",
+            "backtest_signals": ["2023-10-01", "2026-09-30", "population: FI eForms award notices 2023-10..2026-09"],
             "defined_in": "scripts/backtest/rerun.py (classify, load_signals); pipeline/flags.py rerun-failed",
             "in_words": "a TED award notice where a lot closed with no winner (BT-142 = clos-nw), or titled "
                         "'Keskeytysilmoitus' / 'Keskeytetty'",
@@ -87,6 +88,7 @@ def watch_specs(rules: dict) -> dict:
             "window": [1, 183], "anchor": "publication",
             "target": {"notice_types": CALL_TYPES, "title_sim_min": 0.5, "other_procedure": True},
             "leads": leads_miner(), "kind": "cancellation",
+            "backtest_signals": ["2023-10-01", "2026-05-28", "population: cancellation notices published 2023-10-01..2026-05-28"],
             "defined_in": "scripts/backtest/miner_discontinued.py; pipeline/flags.py cancellation_flags",
             "in_words": "a TED notice titled 'Keskeytysilmoitus' / 'Keskeytetty' / 'Keskeytys' (cancellation). "
                         "Hilma cancellations are not on TED, so the agent sees only the TED share of this rule",
@@ -96,6 +98,7 @@ def watch_specs(rules: dict) -> dict:
             "window": [1, 365], "anchor": "publication",
             "target": {"notice_types": CALL_TYPES, "title_sim_min": 0.5, "other_procedure": False},
             "leads": leads_pin(), "kind": "pin",
+            "backtest_signals": ["2023-10-01", "2025-11-30", "population: FI PINs and market consultations 2023-10..2025-11"],
             "defined_in": "scripts/backtest/pin_to_cn.py; pipeline/flags.py pin-to-cn",
             "in_words": "a TED prior information notice or market consultation (pin-only, pin-rtl, pmc, ...)",
         },
@@ -104,6 +107,7 @@ def watch_specs(rules: dict) -> dict:
             "window": None, "anchor": "register target date (law: 30.6.2027 at the latest unless on the register)",
             "target": {"notice_types": CALL_TYPES, "cpv_prefix": "the pair's service class"},
             "leads": [], "kind": "register",
+            "backtest_signals": ["2026-10-01", "2026-11-28", "window: TED call/PIN 2026-10-01..2026-11-28 (register filed 2026-06..09)"],
             "defined_in": "scripts/inhouse/backtest_register.py (name_keys, CLASS_CPV); pipeline/flags.py inhouse_flags",
             "in_words": "a new TED call, PIN, market consultation or VEAT by a buyer on the State Treasury in-house "
                         "register (planning a tender) in that service's CPV",
@@ -124,6 +128,8 @@ def watch_specs(rules: dict) -> dict:
             "target": {"notice_types": CALL_TYPES, "title_sim_min": rule["target"]["title_sim_min"],
                        "same_cpv_digits": rule["target"]["same_cpv_digits"], "other_procedure": False},
             "leads": [h["offset_vs_predicted_days"] for h in fc.get(fin["id"], [])], "kind": "pin",
+            "backtest_signals": ["2025-01-01", "2025-11-27", "held-out test: PINs 2025-26 whose +365 d window is "
+                                 "observable (calls to 2026-11-27)"],
             "defined_in": f"evidence/rule-search-2026-11-28/final_test.json ({fin['id']}); scripts/search/rulelang.py",
             "in_words": "a TED prior information notice with any CPV starting " + "/".join(rule["signal"]["cpv_prefix"]),
         }
@@ -278,6 +284,13 @@ def main() -> int:
         w = csv.DictWriter(fh, fieldnames=cols)
         w.writeheader()
         w.writerows(rows)
+    for rid, path, get in (
+            ("rerun-failed", "evidence/backtest-rerun-2026-11-28/cases.json", lambda r: r["signal"]["published"]),
+            ("pin-to-cn", "evidence/backtest-pin-to-cn-2026-11-28/cases.json", lambda r: r["signal"]["published"])):
+        ds = [get(r) for r in rd(ROOT / path) if isinstance(r.get("signal"), dict)]
+        a, b = next(r["watch"]["backtest_signals"] for r in rules if r["rule_id"] == rid)[:2]
+        assert a <= min(ds) and max(ds) <= b, (rid, min(ds), max(ds), a, b)
+        print(f"{rid}: backtest hit signals {min(ds)}..{max(ds)} inside the stated period {a}..{b}")
     unwatched = [r["rule_id"] for r in rules if not r["watch"]]
     print(f"rules_bundle.json: {len(rules)} rules that beat chance ({', '.join(r['rule_id'] for r in rules)}); "
           f"{len(not_applied)} not applied; without a TED watch: {unwatched or 'none'}")

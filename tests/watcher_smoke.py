@@ -197,7 +197,48 @@ def main() -> int:
         check("1 predicted calls arrived" in chat(port, "status"), "'status' live record")
     finally:
         p.kill()
-    print(f"PASS watcher_smoke: bundle current ({len(want)} rules), 4 fixture flags explainable, CSV ok, live hit recorded")
+    # ---- 5. replay: day by day, only notices up to D; graded with later notices
+    rp = [
+        notice("910001-2026", "2026-09-02", "can-standard", "7777777-7", "Replaykaupunki", ["90910000"],
+               "Finland – Cleaning – Koulujen siivouspalvelut 2027", proc="r-a", lots=["clos-nw"]),
+        notice("910002-2026", "2026-09-04", "can-standard", "7777777-7", "Replaykaupunki", ["90910000"],
+               "Finland – Cleaning – Koulujen siivouspalvelut 2027", proc="r-a", lots=["clos-nw"]),  # same procedure
+        notice("910003-2026", "2026-09-20", "cn-standard", "7777777-7", "Replaykaupunki", ["90910000"],
+               "Finland – Cleaning – Koulujen siivouspalvelut 2027", proc="r-b"),                     # the re-run: hit
+        notice("910010-2026", "2026-09-02", "cn-standard", "8888888-8", "Replaykunta", ["34100000"],
+               "Finland – Vehicles – Pakettiautojen hankinta"),                                     # before its signal
+        notice("910011-2026", "2026-09-03", "can-standard", "8888888-8", "Replaykunta", ["34100000"],
+               "Finland – Vehicles – Pakettiautojen hankinta", lots=["clos-nw"]),                   # no re-run: missed
+        notice("910012-2026", "2026-11-20", "cn-standard", "8888888-8", "Replaykunta", ["34100000"],
+               "Finland – Vehicles – Pakettiautojen hankinta"),                                     # after the window
+        notice("910020-2026", "2026-11-02", "pin-only", "9999999-9", "Replayyhtymä", ["45000000"],
+               "Finland – Construction – Uimahallin peruskorjaus"),                                 # PIN: still open
+    ]
+    fx2 = tmp / "fixture_replay.json"
+    fx2.write_text(json.dumps(rp, ensure_ascii=False), encoding="utf-8")
+    p, port = run_app(tmp / "data_replay", fx2, "2026-11-28")
+    try:
+        r = chat(port, "replay 2026-09-01 2026-11-27")
+        check(r.startswith("Replay 1.9.2026 .. 27.11.2026"), f"replay reply: {r[:300]}")
+        check("rerun-failed: 2 flags · 1 hits · 1 missed · 0 open · 50.0 % of closed · median lead 18 d" in r,
+              f"replay rerun-failed totals: {r}")
+        check("matured (whole window observed): 2 flags, 1 hits = 50.0 %" in r, "replay matured share")
+        check("pin-to-cn: 1 flags · 0 hits · 0 missed · 1 open" in r, f"replay pin-to-cn totals: {r}")
+        s = r.split("- rerun-failed")[1]
+        check("overlaps backtest" in s.split("- ")[0], "rerun-failed should overlap its backtest (2023-10..2026-09)")
+        check("outside backtest" in r.split("- pin-to-cn")[1], "pin-to-cn should be outside its backtest (to 2025-11)")
+        check("910001-2026" in r and "910003-2026" in r and "18 d" in r, "best hit signal -> call")
+        check(chat(port, "replay status") == r, "'replay status' should repeat the stored result")
+        res = json.loads(next((tmp / "data_replay" / "replay").glob("replay_*.json")).read_text(encoding="utf-8"))
+        g = {f["flag_id"]: f["grade"] for f in res["flags"]}
+        check(g == {"rerun-failed:910001-2026": "hit", "rerun-failed:910011-2026": "missed",
+                    "pin-to-cn:910020-2026": "open"}, f"replay grades {g}")
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/replay/latest.json", timeout=5) as resp:
+            check(json.loads(resp.read())["summary"]["flags"] == 3, "replay JSON endpoint")
+    finally:
+        p.kill()
+    print(f"PASS watcher_smoke: bundle current ({len(want)} rules), 4 fixture flags explainable, CSV ok, live hit "
+          "recorded, replay graded (hit, missed, open; overlap labels)")
     return 0
 
 

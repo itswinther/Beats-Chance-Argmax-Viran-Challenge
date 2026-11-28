@@ -193,13 +193,17 @@ def slim(n: dict) -> dict:
 
 
 def fetch_recent(days: int, t: dt.date) -> tuple[list[dict], dict]:
-    since = t - dt.timedelta(days=days)
-    q = f"buyer-country=FIN AND publication-date>={since:%Y%m%d}"
+    return fetch_range(t - dt.timedelta(days=days), t)
+
+
+def fetch_range(since: dt.date, until: dt.date) -> tuple[list[dict], dict]:
+    """Finnish TED notices published since..until (both inclusive), all types, slimmed."""
+    q = f"buyer-country=FIN AND publication-date>={since:%Y%m%d} AND publication-date<{until + DAY:%Y%m%d}"
     meta = {"query": q, "pages": 0, "total": None, "source": "fixture" if FIXTURE else TED_API}
     if FIXTURE:
         raw = json.loads(Path(FIXTURE).read_text(encoding="utf-8"))
         rows = [slim(n) for n in raw]
-        rows = [r for r in rows if since.isoformat() <= r["date"] <= t.isoformat()]
+        rows = [r for r in rows if since.isoformat() <= r["date"] <= until.isoformat()]
         meta["total"] = len(rows)
         return rows, meta
     out, token = [], None
@@ -534,6 +538,7 @@ def run_scan(days: int | None = None) -> dict:
             return res
         st = load_state()
         new, closed = [], []
+        keys = {dup_key(f) for f in st["flags"].values()}
         for n in sorted(notices, key=lambda n: n["date"]):
             # 1) does this notice close an open flag (the predicted call arrived)?
             for f in st["flags"].values():
@@ -546,8 +551,9 @@ def run_scan(days: int | None = None) -> dict:
                     closed.append(f["flag_id"])
             # 2) is it a new signal?
             f = evaluate(n, t)
-            if f and f["flag_id"] not in st["flags"]:
+            if f and f["flag_id"] not in st["flags"] and dup_key(f) not in keys:
                 st["flags"][f["flag_id"]] = f
+                keys.add(dup_key(f))
                 new.append(f["flag_id"])
         expired = []
         for f in st["flags"].values():
@@ -599,6 +605,253 @@ def scan_in_background(days=None) -> tuple[dict | None, bool]:
     th.start()
     th.join(CHAT_BUDGET_S)
     return (SCAN["last_result"] if not th.is_alive() else None), True
+
+
+def dup_key(f: dict):
+    """Repeated notices of one procedure (same rule, buyers and title) give one flag, the earliest (as rerun.py)."""
+    return (f["rule_id"], tuple(sorted(f["buyer_ids"])), (f["what"] or "").lower().strip())
+
+# ---------------------------------------------------------------- replay: the same rules, day by day, on past notices
+# For each TED publication day D in [from, to], the rules see only notices published up to D: they read the signal
+# notice itself with today = D, exactly as the daily scan does. Each flag is then graded with the notices published
+# after D up to the day of the replay: hit (the rule's predicted call arrived, closes()), missed (window ended without
+# one), open. Notices are fetched once, week by week, and cached under DATA_DIR/replay/cache (a rerun resumes).
+
+REPLAY_DEFAULT = ("2026-09-01", "2026-11-27")
+REPLAY = {"thread": None, "progress": {}, "result": None}
+RLOCK = threading.Lock()
+
+
+def replay_dir() -> Path:
+    return DATA / "replay"
+
+
+def week_chunks(a: dt.date, b: dt.date):
+    out, x = [], a
+    while x <= b:
+        y = min(x + 6 * DAY, b)
+        out.append((x, y))
+        x = y + DAY
+    return out
+
+
+def replay_notices(a: dt.date, horizon: dt.date, progress: dict) -> list[dict]:
+    cache = replay_dir() / "cache"
+    cache.mkdir(parents=True, exist_ok=True)
+    chunks = week_chunks(a, horizon)
+    progress.update({"weeks": len(chunks), "weeks_done": 0, "pages": 0})
+    seen, out = set(), []
+    for x, y in chunks:
+        fp = cache / f"{x}_{y}.json"
+        got = json.loads(fp.read_text(encoding="utf-8")) if fp.exists() else None
+        if not got or got.get("fetched_on", "") <= y.isoformat():  # refetch a week fetched before it had ended
+            rows, meta = fetch_range(x, y)
+            got = {"fetched_on": today().isoformat(), "fetched_at": stamp(), "query": meta["query"],
+                   "source": meta["source"], "total": meta["total"], "notices": rows}
+            write_json(fp, got)
+            progress["pages"] += meta["pages"]
+            if not FIXTURE:
+                time.sleep(1.1)  # <= 1 request per second, also between weeks
+        progress["weeks_done"] += 1
+        for n in got["notices"]:
+            if n["pubno"] not in seen:
+                seen.add(n["pubno"])
+                out.append(n)
+    return sorted(out, key=lambda n: (n["date"], n["pubno"]))
+
+
+def overlap_text(rule: dict, a: str, b: str) -> str:
+    p = (rule.get("watch") or {}).get("backtest_signals")
+    if not p:
+        return "backtest period unknown"
+    s, e = p[0], p[1]
+    word = "overlaps backtest" if s <= b and a <= e else "outside backtest"
+    return f"{word} (backtest signals {s}..{e})"
+
+
+def run_replay(a: str, b: str, progress: dict) -> dict:
+    horizon = today()
+    progress.update({"from": a, "to": b, "horizon": horizon.isoformat(), "started": stamp(), "phase": "fetch"})
+    notices = replay_notices(dt.date.fromisoformat(a), horizon, progress)
+    progress["phase"] = "evaluate"
+    calls = {}
+    for n in notices:
+        if n["type"] in CALL_TYPES:
+            for bid in n["buyers"]:
+                calls.setdefault(bid, []).append(n)
+    flags, keys = [], set()
+    days = sorted({n["date"] for n in notices if a <= n["date"] <= b})
+    for n in notices:
+        if not (a <= n["date"] <= b):
+            continue
+        d = dt.date.fromisoformat(n["date"])  # replay day D: the rules see this notice with today = D
+        f = evaluate(n, d)
+        if not f or dup_key(f) in keys:
+            continue
+        keys.add(dup_key(f))
+        f.pop("found_at", None)
+        if f["status"] == "call_published":
+            f["grade"] = "register_call"
+        else:
+            cands = sorted({c["pubno"]: c for bid in f["buyer_ids"] for c in calls.get(bid, [])
+                            if f["signal"]["date"] < c["date"] <= horizon.isoformat()}.values(),
+                           key=lambda c: (c["date"], c["pubno"]))
+            hit = next((c for c in cands if closes(f, c)), None)
+            if hit:
+                f["grade"] = "hit"
+                f["outcome"] = {"result": "hit", "call": hit["pubno"], "call_url": tender_url(hit["pubno"]),
+                                "date": hit["date"], "title": hit["title"],
+                                "lead_days": (dt.date.fromisoformat(hit["date"]) - d).days}
+            elif f["window_end"] < horizon.isoformat():
+                f["grade"] = "missed"
+            else:
+                f["grade"] = "open"
+        flags.append(f)
+    summary = replay_summary(flags, a, b, horizon, len(notices), len(days))
+    res = {"ok": True, "from": a, "to": b, "horizon": horizon.isoformat(), "finished": stamp(),
+           "notices": len(notices), "publication_days": len(days), "summary": summary,
+           "method": "Each publication day D uses only notices published up to D (the rules read the signal notice, "
+                     "today = D); grades use notices published after D up to the horizon. Same code as the daily "
+                     "scan (evaluate, closes). Repeated notices of one procedure give one flag.",
+           "flags": flags}
+    write_json(replay_dir() / f"replay_{a}_{b}.json", res)
+    write_json(replay_dir() / "latest.json", {k: v for k, v in res.items() if k != "flags"})
+    progress["phase"] = "done"
+    return res
+
+
+def replay_summary(flags, a, b, horizon, n_notices, n_days) -> dict:
+    per = {}
+    for f in flags:
+        r = per.setdefault(f["rule_id"], {"flags": 0, "hit": 0, "missed": 0, "open": 0, "register_call": 0, "leads": [],
+                                          "matured": 0, "matured_hits": 0})
+        r["flags"] += 1
+        r[f["grade"]] += 1
+        if f["grade"] != "register_call" and f["window_end"] < horizon.isoformat():  # whole window observed
+            r["matured"] += 1
+            r["matured_hits"] += f["grade"] == "hit"
+        if f["grade"] == "hit":
+            r["leads"].append(f["outcome"]["lead_days"])
+    rules = {}
+    for rid in sorted(per, key=lambda x: priority(RULES.get(x, {"rule_id": x}))):
+        r, rule = per[rid], RULES.get(rid, {})
+        bt = rule.get("backtest") or {}
+        closed = r["hit"] + r["missed"]
+        rules[rid] = {
+            "name": rule.get("name", rid), "flags": r["flags"], "hits": r["hit"], "missed": r["missed"],
+            "open": r["open"], "register_calls": r["register_call"],
+            "hit_share_of_closed": round(r["hit"] / closed, 4) if closed else None,
+            "matured": r["matured"], "matured_hits": r["matured_hits"],
+            "hit_share_of_matured": round(r["matured_hits"] / r["matured"], 4) if r["matured"] else None,
+            "median_lead_days_of_hits": statistics.median(r["leads"]) if r["leads"] else None,
+            "backtest_hit_share": round(bt["hits"] / bt["n"], 4) if bt.get("n") else None,
+            "backtest_chance_share": round(bt["control_mean"] / bt["n"], 4) if bt.get("n") else None,
+            "window": (rule.get("watch") or {}).get("window"), "overlap": overlap_text(rule, a, b),
+        }
+    hits = [f for f in flags if f["grade"] == "hit"]
+    best, per_rule = [], {}
+    for f in sorted(hits, key=lambda f: (-f["outcome"]["lead_days"], f["flag_id"])):
+        if per_rule.get(f["rule_id"], 0) < 2:
+            per_rule[f["rule_id"]] = per_rule.get(f["rule_id"], 0) + 1
+            best.append({"rule_id": f["rule_id"], "buyer": f["buyer"], "what": f["what"][:90],
+                         "signal": f["signal"]["source_url"], "signal_date": f["signal"]["date"],
+                         "call": f["outcome"]["call_url"], "call_date": f["outcome"]["date"],
+                         "call_title": (f["outcome"]["title"] or "")[:90], "lead_days": f["outcome"]["lead_days"]})
+        if len(best) == 5:
+            break
+    return {"from": a, "to": b, "horizon": horizon.isoformat(), "notices": n_notices, "publication_days": n_days,
+            "flags": len(flags), "rules": rules, "best_hits": best}
+
+
+def replay_in_background(a: str, b: str):
+    """Start or join the replay worker; wait up to CHAT_BUDGET_S. Returns (result or None, progress)."""
+    with RLOCK:
+        th = REPLAY["thread"]
+        if not (th and th.is_alive()):
+            prog = {}
+            REPLAY["progress"] = prog
+
+            def job():
+                try:
+                    REPLAY["result"] = run_replay(a, b, prog)
+                except Exception as e:  # noqa: BLE001  (TED error: report; cached weeks are kept, a rerun resumes)
+                    REPLAY["result"] = {"ok": False, "from": a, "to": b, "error": f"{type(e).__name__}: {e}"[:300]}
+
+            REPLAY["result"] = None
+            th = threading.Thread(target=job, daemon=True)
+            REPLAY["thread"] = th
+            th.start()
+    th.join(CHAT_BUDGET_S)
+    return (REPLAY["result"] if not th.is_alive() else None), REPLAY["progress"]
+
+
+def load_replay_summary():
+    fp = replay_dir() / "latest.json"
+    return json.loads(fp.read_text(encoding="utf-8")) if fp.exists() else None
+
+
+def pct(x):
+    return "n/a" if x is None else f"{x * 100:.1f} %"
+
+
+def replay_status_text(res: dict) -> str:
+    s = res["summary"]
+    out = [f"Replay {fmt_d(s['from'])} .. {fmt_d(s['to'])}: {s['publication_days']} TED publication days, "
+           f"{s['notices']} Finnish notices fetched (to {fmt_d(s['horizon'])}), {s['flags']} flags. Each day saw only "
+           "notices published up to that day; grades use the notices after it up to the horizon.",
+           "Per rule: flags · hits · missed · open · hit share of closed (hits / (hits + missed)) · median lead of hits"]
+    for rid, r in s["rules"].items():
+        med = r["median_lead_days_of_hits"]
+        line = (f"- {rid}: {r['flags']} flags · {r['hits']} hits · {r['missed']} missed · {r['open']} open · "
+                f"{pct(r['hit_share_of_closed'])} of closed · median lead {'n/a' if med is None else str(round(med)) + ' d'}")
+        if r["register_calls"]:
+            line += f" · {r['register_calls']} register-buyer calls (the rule's own event, not graded)"
+        win = f"+{r['window'][0]}..+{r['window'][1]} d" if r["window"] else "to the register target date"
+        line += (f"\n  matured (whole window observed): {r['matured']} flags, {r['matured_hits']} hits = "
+                 f"{pct(r['hit_share_of_matured'])} · backtest: {pct(r['backtest_hit_share'])} hit vs "
+                 f"{pct(r['backtest_chance_share'])} random-date control · window {win} · {r['overlap']}")
+        out.append(line)
+    if s["best_hits"]:
+        out.append("Best hits (longest lead, at most 2 per rule):")
+        for i, h in enumerate(s["best_hits"], 1):
+            out.append(f"{i}. {h['buyer']}: {h['what']}\n   signal {h['signal']} ({fmt_d(h['signal_date'])}) -> call "
+                       f"{h['call']} ({fmt_d(h['call_date'])}), {h['lead_days']} d [{h['rule_id']}]")
+    out.append("Read with care: 'hit share of closed' counts early hits of flags whose window is still open but none of "
+               "their misses, so it is biased upward; the unbiased figure is the share of matured flags (whole window "
+               "observed), comparable with the backtest's hit share. 'Open' is not a miss. The replay has no "
+               "random-date control of its own; compare with the backtest's control share.")
+    return "\n".join(out)
+
+
+def reply_replay(msg: str) -> str:
+    if re.search(r"replay\s+json", msg):
+        r = load_replay_summary()
+        return json.dumps(r["summary"], ensure_ascii=False) if r else "No replay yet."
+    if re.search(r"replay\s+status", msg):
+        th = REPLAY["thread"]
+        if th and th.is_alive():
+            return f"Replay running: {json.dumps(REPLAY['progress'], ensure_ascii=False)}"
+        r = load_replay_summary()
+        if r:
+            return replay_status_text(r)
+        return "No replay yet. Send 'replay' (default 2026-09-01 .. 2026-11-27) or 'replay <from> <to>'."
+    ds = re.findall(r"\d{4}-\d{2}-\d{2}", msg)
+    a, b = (ds + list(REPLAY_DEFAULT)[len(ds):])[:2]
+    try:
+        da, db = dt.date.fromisoformat(a), dt.date.fromisoformat(b)
+    except ValueError:
+        return "Dates as YYYY-MM-DD: 'replay 2026-09-01 2026-11-27'."
+    if not (da <= db <= today()) or (db - da).days > 200:
+        return f"Range must be from <= to <= today ({today()}) and at most 200 days."
+    res, prog = replay_in_background(a, b)
+    if res is None:
+        return (f"Replay {a} .. {b} running: {prog.get('phase', 'start')}, week {prog.get('weeks_done', 0)} of "
+                f"{prog.get('weeks', '?')} fetched (TED, <= 1 request per second; cached, so it resumes). "
+                "Send 'replay status' in a minute.")
+    if not res.get("ok"):
+        return f"Replay failed: {res.get('error')}. Cached weeks are kept; send 'replay' again to resume."
+    return replay_status_text(res)
+
 
 # ---------------------------------------------------------------- chat replies (plain text, no LLM)
 
@@ -747,11 +1000,15 @@ HELP = ("argmax-tender-watch: watches Finnish TED notices daily with explicit, b
         "  open                -> all open flags, soonest first\n"
         "  flag <notice no.>   -> one flag with its playbook\n"
         "  status              -> live record: predicted calls that arrived vs windows that closed\n"
+        "  replay [from to]    -> rerun the rules day by day on past TED days (default 2026-09-01 2026-11-27)\n"
+        "  replay status       -> the replay's hits, misses and open flags per rule, and its best hits\n"
         "It never contacts buyers or anyone, and never pushes to a CRM: a person imports the CSV.")
 
 
 def answer(msg: str) -> str:
     m = (msg or "").strip().lower()
+    if re.search(r"\breplay\b", m):
+        return reply_replay(m)
     if re.search(r"\bscan\b", m):
         return reply_scan(m)
     if re.search(r"what'?s new|\btoday\b|\bnew\b|digest", m):
@@ -789,6 +1046,10 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, "ok")
         if p.path == "/schedules":  # no in-process timers; the daily scan is a Maritime cron trigger (README)
             return self._send(200, "[]", "application/json")
+        if p.path == "/replay/latest.json":
+            r = load_replay_summary()
+            return self._send(200 if r else 404, json.dumps(r, ensure_ascii=False) if r else '{"error": "no replay yet"}',
+                              "application/json")
         if p.path == "/flags/today.json":
             df = day_file(today().isoformat())
             return self._send(200, df.read_text(encoding="utf-8") if df.exists() else '{"new_flags": []}', "application/json")
