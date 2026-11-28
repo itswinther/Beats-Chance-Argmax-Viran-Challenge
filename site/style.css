@@ -700,3 +700,21 @@ a.case:hover { background: var(--surface); }
 .hero { align-items: stretch; }
 .hero:has(.hc-more[open]) { align-items: start; }
 @media (max-width: 640px) { .hero { align-items: start; } }
+
+/* Review round 3 */
+.nprow { grid-template-columns: minmax(0, 1fr) 150px 56px 64px 14px; }
+.nprow .pr-name { white-space: normal; overflow: visible; }
+.nprow .pr-tags { display: none; }
+.np-why { font-size: 12px; color: var(--ink-3); padding: 2px 4px 8px; border-bottom: 1px solid var(--border); margin-top: -1px; }
+.cov-link { color: var(--ink-2); text-decoration: none; }
+.cov-link:hover { color: var(--accent); }
+.prow .pr-rate { text-align: left; }
+.prow { grid-template-columns: minmax(0, 1fr) 140px 104px 92px 70px 290px 14px; }
+@media (max-width: 1366px) { .prow { grid-template-columns: minmax(0, 1fr) 136px 96px 84px 64px 200px 12px; } }
+@media (max-width: 640px) { .prow { grid-template-columns: minmax(0, 1fr) auto 14px; } }
+.live-board > .muted { display: block; font-size: 12.5px; }
+.nprow { grid-template-columns: minmax(0, 1fr) 172px 56px 64px 14px; }
+@media (max-width: 640px) { .nprow { grid-template-columns: minmax(0, 1fr) auto 14px; } }
+.ct-replay { display: block; margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--border); font-size: 12px; color: var(--ink-2); text-decoration: none; }
+.ct-replay:hover { color: var(--accent); }
+.replay-tbl td.flex .ell { white-space: normal; overflow: visible; }

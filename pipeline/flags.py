@@ -149,6 +149,39 @@ def playbook(kind: str, s: dt.date, e: dt.date) -> list[dict]:
     return [dataclasses.asdict(p) for p in out]
 
 
+LATE_PIN_DAYS = 270
+LATE_PIN_RULES = ("pin-to-cn", "search-pin-in-it-and-software-same-field", "search-pin-in-consulting-and-social")
+PIN_LEADS = {}  # rule -> (lead days of its backtest hits, evidence file); search rules fill it in search_flags
+
+
+def late_pin(flags: list, today: dt.date, counts, timing_used) -> None:
+    """Owner-approved fix (Sat 22:45): a proven flag of a PIN rule whose PIN is more than LATE_PIN_DAYS old moves to the
+    watch tier (kept in flags.json, out of the proven headline), with the share of the rule's own past hits that came
+    this late."""
+    if "pin-to-cn" not in PIN_LEADS:
+        PIN_LEADS["pin-to-cn"] = (timing("pin-to-cn"), EVID["pin-to-cn"][0])
+    for f in flags:
+        if f["rule_id"] not in LATE_PIN_RULES or f["tier"] != "proven":
+            continue
+        age = (today - dt.date.fromisoformat(f["signal"]["date"])).days
+        if age <= LATE_PIN_DAYS:
+            continue
+        leads, ev = PIN_LEADS.get(f["rule_id"], ([], ""))
+        if leads:
+            x = sum(1 for v in leads if v > LATE_PIN_DAYS)
+            why = (f"{x} of {len(leads)} past hits came after {LATE_PIN_DAYS} d, median lead "
+                   f"{round(statistics.median(leads))} d; {ev}")
+        else:
+            why = "no backtest hits in the cache"
+        f["tier"] = "watch"
+        f["expected_basis"] = (f"Late in window: the PIN is {age} days old; this rule's calls rarely come this late "
+                                f"({why}). " + f["expected_basis"])
+        counts[f"late PIN: {f['rule_id']} proven -> watch (PIN > {LATE_PIN_DAYS} d old)"] += 1
+    timing_used["late PIN: lead days of past hits per rule"] = {
+        k: {"hits": len(v[0]), f"after_{LATE_PIN_DAYS}_d": sum(1 for x in v[0] if x > LATE_PIN_DAYS), "evidence": v[1]}
+        for k, v in PIN_LEADS.items()}
+
+
 def tier_of(rule: dict | None):
     """proven: the rule beats chance (MAIN, Sat ~13:35: beats_chance only); watch: a backtest or dated cases but no
     proven timing (incl. unbacktested in-house rules); None: neither (no flags)."""
@@ -393,6 +426,7 @@ def build(today: dt.date, derived: Path = DERIVED):
         for f in fs[1:]:
             counts[f"dedupe: {f.rule_id} flag dropped, same notice as {fs[0].rule_id}"] += 1
     out = [dataclasses.asdict(f) for f in kept]
+    late_pin(out, today, counts, timing_used)
     # Default order (finding 7): by expected date, not by the next step's due date (57 flags shared one due date).
     out.sort(key=lambda f: (f["expected_date"], f["flag_id"]))
     write_segments(out, flag_cpvs, cases, load)
@@ -802,6 +836,8 @@ def search_flags(today, rules, add, counts, timing_used, url):
         rule = fin["rule"]
         a, b = rule["window"]
         offs = [h["offset_vs_predicted_days"] for h in hits.get(fin["id"], [])]
+        if rule["anchor"] == "publication":
+            PIN_LEADS[rid] = (offs, "evidence/rule-search-2026-11-28/final_cases.json")  # anchor = the PIN: offset = lead
         timing_used[f"{rid}: backtest hits for the timing"] = len(offs)
         for n in rulelang.select(data, rule):
             p = n["pub"] if rule["anchor"] == "publication" else n["end"]
@@ -878,10 +914,12 @@ def fitout_flags(today, rules, live, add, counts, timing_used, url, stems):
                  "(evidence/backtest-fitout-2026-11-28/cases.json)."))
 
 
-def summary_counts(flags: list[dict], today: dt.date, only=None) -> dict:
+def summary_counts(flags: list[dict], today: dt.date, only=None, tier=None) -> dict:
     c = collections.Counter()
     for f in flags:
         if only is not None and f["rule_id"] not in only:
+            continue
+        if tier is not None and f["tier"] != tier:
             continue
         e = dt.date.fromisoformat(f["expected_date"])
         c["all"] += 1
@@ -963,11 +1001,22 @@ def main() -> int:
         print(f"flags.json up to date (inputs unchanged, sha256 {dg[:12]}); --force recomputes")
         return 0
     flags, counts, timing_used = build(today)
+    late = [f for f in flags if f["expected_basis"].startswith("Late in window")]
     all_counts = summary_counts(flags, today)
     # The page's widest window is 12 months (brief 6.2); later flags stay counted in evidence, not written.
     horizon = (today + HORIZON_DAYS * DAY).isoformat()
     # In-house flags: expected = the legal or register deadline (up to 31.12.2027), kept whatever the horizon.
     flags = [f for f in flags if f["expected_date"] <= horizon or f["rule_id"].startswith("inhouse")]
+    late_ids = {f["flag_id"] for f in late}
+    undo = [{**f, "tier": "proven"} if f["flag_id"] in late_ids else f for f in flags]
+    pin_proven_before = [f for f in undo if f["rule_id"] in LATE_PIN_RULES and f["tier"] == "proven"]
+    late_pin_counts = {
+        "definition": " ".join(late_pin.__doc__.split()),
+        "pin_rule_proven_flags_before": len(pin_proven_before),
+        "moved_to_watch": sum(1 for f in flags if f["flag_id"] in late_ids),
+        "moved_by_rule": dict(collections.Counter(f["rule_id"] for f in flags if f["flag_id"] in late_ids)),
+        "proven_before": summary_counts(undo, today, tier="proven"),
+        "proven_after": summary_counts(flags, today, tier="proven")}
     rules = {r["rule_id"]: r for r in json.loads((DERIVED / "rules.json").read_text(encoding="utf-8"))["rules"]}
     head = sorted(k for k, r in rules.items() if headline_rule(r))
     (DERIVED / "flags.json").write_text(json.dumps({"flags": flags}, ensure_ascii=False, separators=(",", ":")),
@@ -982,7 +1031,8 @@ def main() -> int:
           "headline_rules": head,
           "headline_rule_definition": "beats_chance true (lift >= 1.5 and hits > control_max); MAIN, Sat ~13:35",
           "headline_before": summary_counts(flags, today),
-          "headline_after": summary_counts(flags, today, only=set(head)),
+          "headline_after": summary_counts(flags, today, only=set(head), tier="proven"),
+          "late_pin": late_pin_counts,
           "steps": step_counts(flags, today),
           "default_order": "expected_date, then flag_id (finding 7: not the next step's due date)",
           "crm_demo_candidates": crm_candidates(flags, today)}

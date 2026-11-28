@@ -1,5 +1,5 @@
 {
- "run_at": "2026-11-28T22:36:07",
+ "run_at": "2026-11-28T23:00:10",
  "command": ".venv/Scripts/python.exe -I site/data.py (called by site/build.py on every build)",
  "inputs": [
   "data/derived/rules.json",
@@ -26,21 +26,21 @@
   "median_vs": 0,
   "n_cases_all_rules": 87,
   "median_lead_all_rules": 341,
-  "n_flags_90": 475,
-  "n_due_14": 329,
-  "n_flags_365": 498,
+  "n_flags_90": 378,
+  "n_due_14": 291,
+  "n_flags_365": 401,
   "flags_by_tier": {
    "proven": {
-    "n": 511,
-    "n_90": 475,
-    "n_365": 498,
-    "n_due_14": 329
+    "n": 414,
+    "n_90": 378,
+    "n_365": 401,
+    "n_due_14": 291
    },
    "watch": {
-    "n": 1088,
-    "n_90": 177,
-    "n_365": 1085,
-    "n_due_14": 136
+    "n": 1185,
+    "n_90": 274,
+    "n_365": 1182,
+    "n_due_14": 174
    }
   },
   "flags_all_tiers": {
@@ -129,6 +129,41 @@
    ],
    "n_candidates": 12,
    "evidence_path": "evidence/flags-2026-11-28.json"
+  },
+  "late_pin": {
+   "definition": "Owner-approved fix (Sat 22:45): a proven flag of a PIN rule whose PIN is more than LATE_PIN_DAYS old moves to the watch tier (kept in flags.json, out of the proven headline), with the share of the rule's own past hits that came this late.",
+   "pin_rule_proven_flags_before": 349,
+   "moved_to_watch": 97,
+   "moved_by_rule": {
+    "pin-to-cn": 83,
+    "search-pin-in-it-and-software-same-field": 14
+   },
+   "proven_before": {
+    "all": 511,
+    "expected within 365 d": 498,
+    "expected within 90 d": 475,
+    "next step due within 14 d": 329,
+    "rule inhouse-law-transition": 21,
+    "rule miner-rerun": 14,
+    "rule pin-to-cn": 257,
+    "rule rerun-failed": 127,
+    "rule search-pin-in-consulting-and-social": 11,
+    "rule search-pin-in-it-and-software-same-field": 81,
+    "tier proven": 511
+   },
+   "proven_after": {
+    "all": 414,
+    "expected within 365 d": 401,
+    "expected within 90 d": 378,
+    "next step due within 14 d": 291,
+    "rule inhouse-law-transition": 21,
+    "rule miner-rerun": 14,
+    "rule pin-to-cn": 174,
+    "rule rerun-failed": 127,
+    "rule search-pin-in-consulting-and-social": 11,
+    "rule search-pin-in-it-and-software-same-field": 67,
+    "tier proven": 414
+   }
   },
   "n_rules_tested": 13,
   "n_rules_candidate": 13,
@@ -608,14 +643,14 @@
   },
   "flag_steps": {
    "proven": {
-    "flags": 511,
-    "with_passed_steps": 323,
+    "flags": 414,
+    "with_passed_steps": 226,
     "next_step_due_today": 31,
     "no_step_ahead": 0
    },
    "watch": {
-    "flags": 1088,
-    "with_passed_steps": 1061,
+    "flags": 1185,
+    "with_passed_steps": 1158,
     "next_step_due_today": 6,
     "no_step_ahead": 3
    }
@@ -1253,10 +1288,10 @@
      "48",
      "72"
     ],
-    "proven_90": 102,
-    "proven_365": 120,
-    "proven_due_14": 57,
-    "watch_365": 108,
+    "proven_90": 86,
+    "proven_365": 104,
+    "proven_due_14": 53,
+    "watch_365": 124,
     "value_eur_proven": 1789657,
     "value_eur_watch": 1332197727,
     "flags_with_value": 106,
@@ -1586,10 +1621,10 @@
     "cpv": [
      "45"
     ],
-    "proven_90": 58,
-    "proven_365": 58,
-    "proven_due_14": 47,
-    "watch_365": 90,
+    "proven_90": 47,
+    "proven_365": 47,
+    "proven_due_14": 42,
+    "watch_365": 101,
     "value_eur_proven": 0,
     "value_eur_watch": 551657252,
     "flags_with_value": 78,
@@ -1793,10 +1828,10 @@
     "cpv": [
      "33"
     ],
-    "proven_90": 122,
-    "proven_365": 122,
-    "proven_due_14": 81,
-    "watch_365": 139,
+    "proven_90": 91,
+    "proven_365": 91,
+    "proven_due_14": 70,
+    "watch_365": 170,
     "value_eur_proven": 0,
     "value_eur_watch": 150933476,
     "flags_with_value": 93,
@@ -2113,10 +2148,10 @@
     "cpv": [
      "79"
     ],
-    "proven_90": 26,
-    "proven_365": 29,
-    "proven_due_14": 21,
-    "watch_365": 82,
+    "proven_90": 24,
+    "proven_365": 27,
+    "proven_due_14": 20,
+    "watch_365": 84,
     "value_eur_proven": 379984,
     "value_eur_watch": 45276122,
     "flags_with_value": 67,
@@ -2302,10 +2337,10 @@
     "cpv": [
      "60"
     ],
-    "proven_90": 20,
-    "proven_365": 20,
-    "proven_due_14": 13,
-    "watch_365": 104,
+    "proven_90": 14,
+    "proven_365": 14,
+    "proven_due_14": 12,
+    "watch_365": 110,
     "value_eur_proven": 0,
     "value_eur_watch": 165659977,
     "flags_with_value": 95,
@@ -2491,10 +2526,10 @@
     "cpv": [
      "90"
     ],
-    "proven_90": 21,
-    "proven_365": 22,
-    "proven_due_14": 15,
-    "watch_365": 109,
+    "proven_90": 16,
+    "proven_365": 17,
+    "proven_due_14": 14,
+    "watch_365": 114,
     "value_eur_proven": 415200,
     "value_eur_watch": 104865957,
     "flags_with_value": 91,
@@ -2787,10 +2822,10 @@
     "cpv": [
      "39"
     ],
-    "proven_90": 13,
-    "proven_365": 13,
+    "proven_90": 12,
+    "proven_365": 12,
     "proven_due_14": 12,
-    "watch_365": 61,
+    "watch_365": 62,
     "value_eur_proven": 0,
     "value_eur_watch": 26243985,
     "flags_with_value": 23,

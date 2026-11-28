@@ -404,8 +404,12 @@
     const nRules = W.n_rules != null ? W.n_rules : (S.beats_chance_rules || []).length;
     const when = (iso) => (iso ? `${fmtDate(iso)}${String(iso).length > 10 ? ` ${String(iso).slice(11, 16)}` : ""}` : "");
     const n = (v) => evLink(ev, int(v || 0), "num-strong n");
+    // Review round 3 #2: the replay record first, then the live record in plain words, then the latest scan.
+    const arrived = hits.filter((h) => h.lead_days != null);
     el.innerHTML = `<h2 class="live-head">Running on Maritime: scans new Finnish TED notices every morning with the
-        ${evLink(ev, int(nRules), "n")} rules that beat chance, and grades itself</h2>
+        ${evLink(ev, int(nRules), "n")} rules that beat chance</h2>
+      ${replaySection(W.replay)}
+      <h3 class="psec-title">Live since ${esc(when(W.record_since) || "the first scan")}</h3>
       <p class="small muted meta-line">${[
         W.agent ? `Agent ${mono(W.agent)}` : "",
         scan.time ? `last scan <span class="mono">${esc(when(scan.time))}</span>` : "",
@@ -413,8 +417,8 @@
         W.record_since ? `record since <span class="mono">${esc(when(W.record_since))}</span>` : "",
         W.pulled_at ? `snapshot <span class="mono">${esc(when(W.pulled_at))}</span>` : "",
       ].filter(Boolean).map((t) => `<span class="nowrap">${t}</span>`).join('<span aria-hidden="true">·</span>')}</p>
-      <p class="live-board meta-line"><span class="nowrap">Its predictions: ${n(o.open)} open</span>
-        <span class="nowrap">· ${n(o.call_arrived)} arrived</span>
+      <p class="live-board meta-line"><span class="nowrap">${o.call_arrived ? `${n(o.call_arrived)} ${o.call_arrived === 1 ? "prediction" : "predictions"} already arrived${arrived.length ? ` (${arrived.map((h) => `${int(h.lead_days)} d`).join(", ")})` : ""}` : "No prediction has arrived yet"}</span>
+        <span class="nowrap">· ${n(o.open)} still open</span>
         <span class="nowrap">· ${n(o.window_closed)} missed</span>
         ${o.call_published ? `<span class="nowrap muted">· ${int(o.call_published)} already called when flagged</span>` : ""}</p>
       <h3 class="psec-title">Predictions that arrived</h3>
@@ -433,18 +437,30 @@
           <td class="flex"><div class="ell" title="${esc(f.rule || "")}">${esc(ruleName(f.rule_id))}</div></td>
           <td class="flex"><div class="clamp2" title="${esc(dmy(f.why))}">${tx(f.why)}</div>${f.next_step ? `<div class="small muted ell" title="${esc(f.next_step)}">Next: ${tx(f.next_step)}</div>` : ""}</td>
           <td class="fit"><span class="mono">${fmtDate(f.signal_date)}</span> ${ext(f.signal_url, "notice", "small")}</td></tr>`).join("")}
-        </tbody></table>` : `<p class="muted">No flags in the latest scan.</p>`}
-      ${replaySection(W.replay)}`;
+        </tbody></table>` : `<p class="muted">No flags in the latest scan.</p>`}`;
   }
 
   // Replay track record (MAIN, Sat 16:28): summary.watcher.replay = the agent's "replay json" (or its
   // "summary" part): per rule flags / hits / missed / open, matured share vs the backtest, overlap label.
+  // Matured replay flags across rules (round 3 #2/#4): hits / matured, chance = matured-weighted backtest chance share.
+  function replayMatured(raw) {
+    if (!raw) return null;
+    const R = raw.summary || raw;
+    const rs = (Array.isArray(R.rules) ? R.rules : Object.entries(R.rules || {}).map(([rule_id, r]) => ({ rule_id, ...r }))).filter((r) => r.matured > 0);
+    const n = rs.reduce((t, r) => t + r.matured, 0);
+    if (!n) return null;
+    const P = R.period || raw.period || R;
+    return { n, hits: rs.reduce((t, r) => t + (r.matured_hits || 0), 0), chance: rs.reduce((t, r) => t + r.matured * (r.backtest_chance_share || 0), 0) / n,
+      names: rs.map((r) => nm(ruleById.get(r.rule_id)) || r.name || r.rule_id), from: P.from || R.from, ev: raw.evidence_path || R.evidence_path };
+  }
   function replaySection(raw) {
     if (!raw) return "";
     const R = raw.summary || raw;
     const ev = raw.evidence_path || R.evidence_path || "evidence/watcher-replay-2026-11-28.json";
     const n = (v, cls = "n") => evLink(ev, int(v || 0), cls);
-    const pct = (x) => (x == null ? "\u2014" : `${(x * 100).toFixed(1)}\u00a0%`);
+    // half-even rounding, as the Python evidence files round (25/80 -> 31.2 %, not 31.3 %)
+    const r1 = (v) => { const s = v * 10, f = Math.floor(s); const k = Math.abs(s - f - 0.5) < 1e-9 ? (f % 2 === 0 ? f : f + 1) : Math.round(s); return (k / 10).toFixed(1); };
+    const pct = (x) => (x == null ? "\u2014" : `${r1(x * 100)}\u00a0%`);
     // Findings-2 #5: dates live under period (or summary.period); rules is a list with rule_id (or a map).
     const P = R.period || raw.period || R;
     const from = P.from || R.from, to = P.to || R.to;
@@ -452,11 +468,13 @@
       .sort((a, b) => (b[1].flags || 0) - (a[1].flags || 0));
     const best = (R.best_hits || raw.best_hits || []).slice(0, 3);
     const notice = (u) => String(u || "").split("/").pop();
+    const mat = replayMatured(raw);
     return `<h3 class="psec-title">Track record: replay of every morning since ${fmtDate(from)}</h3>
+      ${mat ? `<p class="live-board">${n(mat.hits, "num-strong n")} of ${n(mat.n, "num-strong n")} matured flags were followed by a tender (${pct(mat.hits / mat.n)}), vs ${pct(mat.chance)} by chance${mat.names.length === 1 ? ` <span class="muted">(${esc(mat.names[0])}; the other rules' windows are still open)</span>` : ""}</p>` : ""}
       <p>A replay runs the agent once for each publication day from <span class="mono">${fmtDate(from)}</span> to
         <span class="mono">${fmtDate(to)}</span>; each day it saw only the notices public that day, then calls that came later
         grade its flags. ${n(R.publication_days)} publication days, ${n(R.notices)} notices, ${n(R.flags)} flags.</p>
-      ${rules.length ? `<table class="tbl live-tbl replay-tbl"><thead><tr><th class="w-rrule">Rule</th><th class="fit">Flags</th><th class="fit">Came true</th>
+      ${rules.length ? `<table class="tbl live-tbl replay-tbl"><thead><tr><th class="w-rrule">Rule</th><th class="fit">Flags</th><th class="fit">Followed by a tender</th>
         <th class="fit">Missed</th><th class="fit">Still open</th><th class="fit">Median lead</th><th class="w-rmat">Matured flags vs the backtest</th></tr></thead><tbody>
         ${rules.map(([id, r]) => `<tr>
           <td class="flex"><div class="ell" title="${esc(r.name || ruleName(id))}">${esc(r.name || ruleName(id))}</div>
@@ -627,19 +645,19 @@
     const join = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}` : xs[0] || "");
     const wk = [...kinds].filter(([, e]) => e === "weeks").map(([k]) => k), mo = [...kinds].filter(([, e]) => e === "months").map(([k]) => k);
     $("p-sub").innerHTML = PROVEN.length ? [
-      `${evLink((S.evidence || {}).n_beats, int(PROVEN.length), "n")} rules from ${kinds.size} kinds of signal beat random dates`,
+      `${evLink((S.evidence || {}).n_beats, int(PROVEN.length), "n")} rules from ${kinds.size} kinds of signal beat chance (random dates${PROVEN.some(isInhouse) ? "; in-house rule: the same buyers' past seasons" : ""})`,
       wk.length ? `weeks ahead: ${esc(join(wk))}` : "", mo.length ? `months ahead: ${esc(join(mo))}` : "",
     ].filter(Boolean).join('<span class="sep"> · </span>') : "";
     renderHero();
     renderContrast();
-    $("p-rules-note").textContent = "sorted by × chance · click a rule for its evidence and dated cases";
-    $("proof-rules").innerHTML = `<div class="prow phead" aria-hidden="true"><span>Rule</span><span>Came true</span><span>× chance</span><span>Median lead</span><span>Cases</span><span>Demand · found by</span><span></span></div>` +
+    $("p-rules-note").textContent = "sorted by × random dates · click a rule for its evidence and dated cases";
+    $("proof-rules").innerHTML = `<div class="prow phead" aria-hidden="true"><span>Rule</span><span>Followed by a tender</span><span>× random dates</span><span>Median lead</span><span>Cases</span><span>Demand · found by</span><span></span></div>` +
       PROVEN.map((r) => {
         const b = r.backtest, ld = leadText(r), n = (casesByRule.get(r.rule_id) || []).length;
         return `<a class="prow${state.panel && state.panel.kind === "rule" && state.panel.id === r.rule_id ? " sel" : ""}" role="listitem" data-rule="${esc(r.rule_id)}" href="#proof/rule/${encodeURIComponent(r.rule_id)}">
           <span class="pr-name" title="${esc(r.name)}">${esc(nm(r))}</span>
-          <span class="pr-rate" title="${esc(`${b.hits} of ${b.n} signals were followed by the call`)}">${pct0(b.hits / b.n)} came true</span>
-          <span class="pr-lift">${x1(b.lift)}</span>
+          <span class="pr-rate" title="${esc(`${b.hits} of ${b.n} signals were followed by a tender`)}">${pct0(b.hits / b.n)}</span>
+          <span class="pr-lift" title="${esc(isInhouse(r) ? "times the same buyers' past seasons" : "times random dates")}">${x1(b.lift)}</span>
           <span class="pr-lead" title="${esc(ld.title)}">${ld.text}</span>
           <span class="pr-cases">${n} dated</span>
           <span class="pr-tags">${pill(demandOf(r.rule_id))}${tagHtml(r)}</span>
@@ -711,7 +729,9 @@
           <span class="ct-sub">${commaInt(b.hits)} of ${commaInt(b.n)} vs ${about(b.control_mean)} by chance${dr ? ` · ${dr} draws as good` : ""}</span>
           ${liftStrip(r, max, { w: 420, h: 26, labels: k === pair.length - 1 })}</span>
         <span class="ct-side"><span class="ct-lift ${beats ? "beats" : ""}">${x1(b.lift)}</span><span class="ct-what ${beats ? "beats" : ""}">${esc(what)}</span></span></a>`;
-    }).join("") + `<p class="ct-key"><span class="k-grey"></span>grey: random dates <span class="k-green"></span>green: the rule's real hits</p>`;
+    }).join("") + `<p class="ct-key"><span class="k-grey"></span>grey: random dates <span class="k-green"></span>green: the rule's real hits</p>` +
+      // Round 3 #4: the replay record on the first screen, linked to the Live tab.
+      ((mat) => (mat ? `<a class="ct-replay" href="#live">Replayed every morning since ${fmtDate(mat.from)}: ${int(mat.hits)} of ${int(mat.n)} matured flags were followed by a tender vs ${(100 * mat.chance).toFixed(1)}\u00a0% by chance ›</a>` : ""))(replayMatured((S.watcher || {}).replay));
   }
 
   function renderEntries() {
@@ -731,7 +751,7 @@
       e("#proof/map", `Map of all ${RULES.length} rules: how often and how early`, "× chance against median lead"),
       fn("mined") ? e("#proof/method", "How the rules were found",
         `${int(fn("mined"))} tenders read → ${int(fn("stated_reason") || 0)} state their reason → ${int(proposed)} rules → ${int(tested.length)} tested → ${int(PROVEN.length)} beat chance`) : "",
-      e("#proof/notproven", `Not proven: ${failed.length} tested and failed, ${untested.length} untested`, r1m && r1m.backtest ? `incl. contract end date ${r1m.backtest.lift.toFixed(2)}×` : ""),
+      e("#proof/notproven", `Not proven: ${failed.length} tested, not proven · ${untested.length} untested`, r1m && r1m.backtest ? `incl. contract end date ${r1m.backtest.lift.toFixed(2)}×` : ""),
       IDEAS.length ? e("#proof/ideas", `Test a signal idea: ${IDEAS.length} tried tonight, ${ideasOk} beats chance`, "question → rule → held-out verdict") : "",
       pt ? e("#upcoming?seg=ict", `For suppliers: ${int(pt.rows)} ICT contracts on the register plan a tender`, `${esc(eurText(pt.value_eur).replace("million", "M").replace(" M", "M"))} (buyer-filed values) · Upcoming, ICT lens`) : "",
     ].join("") + `<p class="cov">Covers ${evLink(cov.evidence_path || (S.evidence || {}).k_covered, `${int(cov.k)} of ${int(cov.n)}`, "n")} Finnish tenders in Viran's set (${(100 * cov.k / cov.n).toFixed(1)} %)
@@ -756,7 +776,7 @@
       h += `<div class="pstrip">${liftStrip(r, max, { w: 680, h: 40 })}</div>
         <p class="control">${controlLine(r)}</p>
         <div class="stats">
-          <div><b>${commaInt(b.hits)} / ${commaInt(b.n)}</b><span>followed by a call (${pct0(b.hits / b.n)})</span></div>
+          <div><b>${commaInt(b.hits)} / ${commaInt(b.n)}</b><span>followed by a tender (${pct0(b.hits / b.n)})</span></div>
           <div><b>${b.control_mean.toFixed(1)}</b><span>expected by chance</span></div>
           <div><b>${e.draws_n ? `${commaInt(e.draws_ge)} / ${commaInt(e.draws_n)}` : "—"}</b><span>${e.draws_n ? "draws as good" : "no random draws (see control)"}</span></div>
           <div><b title="${esc(ld.title)}">${ld.text}</b><span>median lead</span></div>
@@ -867,9 +887,15 @@
         <span class="pr-lift weak">${b ? `${b.lift.toFixed(2)}×` : "—"}</span><span class="pr-cases">${n} dated</span><span class="pr-tags">${pill(demandOf(r.rule_id))}${tagHtml(r)}</span><span class="chev">›</span></a>`;
     };
     const t = rows.filter((r) => r.backtest), u = rows.filter((r) => !r.backtest);
-    const body = `<p class="crumb">Not proven</p><div class="ptitle"><div><h2>${t.length} tested and failed, ${u.length} untested</h2></div></div>
+    // Near miss (round 3 #1): at least 1.5x, but hits no more than the best control draw.
+    const near = t.filter((r) => r.backtest.lift >= 1.5 && r.backtest.hits <= r.backtest.control_max);
+    const rest = t.filter((r) => !near.includes(r));
+    const why = (r) => { const b = r.backtest, e = XR[r.rule_id] || {};
+      return `${commaInt(b.hits)} hits, and the best random draw also reached ${commaInt(b.control_max)}${e.draws_n ? ` (${e.draws_ge} of ${commaInt(e.draws_n)} draws as good)` : ""} · ${b.lift.toFixed(2)}× · median lead ${b.median_lead_days != null ? `${int(b.median_lead_days)} d` : "—"}`; };
+    const body = `<p class="crumb">Not proven</p><div class="ptitle"><div><h2>${t.length} tested, not proven</h2><p class="control">plus ${u.length} untested candidates below</p></div></div>
       <p class="control">A rule is proven only at 1.5× chance or more and with more hits than the best control draw. These rules stay on the watch list: they never make a timing claim. Their dated cases are labelled "no better than chance" or "untested".</p>
-      <div class="cases-h"><b>Tested, not better than chance</b></div>${t.map(line).join("")}
+      ${near.length ? `<div class="cases-h"><b>Near miss</b><span>at least 1.5×, but a random draw did as well</span></div>${near.map((r) => line(r) + `<p class="np-why">${why(r)}</p>`).join("")}` : ""}
+      <div class="cases-h"><b>Tested, not better than chance</b></div>${rest.map(line).join("")}
       <div class="cases-h"><b>Untested candidates</b></div>${u.map(line).join("")}`;
     return { kind: "Not proven", title: "", body, wide: true };
   }
@@ -1202,8 +1228,7 @@
       body = `<div class="tender-box"><p class="small muted">${esc(k.ref)} · call for tenders · published ${fmtDate(k.tender_date)}${k.in_viran_set ? " · in Viran's set" : ""}</p>
           <p class="heading">${ext(k.url, tx(k.title))}</p><p class="small">${esc(k.buyer)}${k.buyer_id ? ` (${esc(k.buyer_id)})` : ""}</p></div>
         <div class="verdict"><span class="ring">0</span><div><h3 class="lead-sentence">No public signal before this tender</h3>
-          <p>None of the ${PROVEN.length} proven rules fired for this buyer before ${fmtDate(k.tender_date)}.${k.reason_if_not ? ` ${tx(k.reason_if_not)}` : ""}
-          Most tenders look like this: a quiet answer is still an answer, and it is why the flags we do raise are worth acting on.</p></div></div>
+          <p>None of the ${PROVEN.length} proven rules fired for this buyer before ${fmtDate(k.tender_date)}.${k.reason_if_not ? ` ${tx(k.reason_if_not)}` : ""}</p></div></div>
         <div class="checked-h"><span>Rules checked against the public record before ${fmtDate(k.tender_date)}</span><span>${PROVEN.length} of ${PROVEN.length} checked</span></div>
         ${PROVEN.map((r) => `<div class="ck"><a href="#proof/rule/${encodeURIComponent(r.rule_id)}">${esc(nm(r))}</a><span>no signal found</span></div>`).join("")}
         ${tr.timeline}
@@ -1416,6 +1441,14 @@
   window.addEventListener("hashchange", () => { parseHash(); render(); });
 
   $("check-form").addEventListener("submit", (e) => { e.preventDefault(); runCheck($("check-input").value); });
+  // Round 3 #3: a random tender a proven rule caught at least 30 days ahead.
+  $("caught").addEventListener("click", () => {
+    const pool = CHECKS.filter((k) => k.covered === true && (k.signals || []).some((sg) => PROVEN_IDS.has(sg.rule_id) && sg.lead_days >= 30));
+    if (!pool.length) return;
+    const k = pool[Math.floor(Math.random() * pool.length)];
+    $("check-input").value = k.ref;
+    runCheck(k.ref);
+  });
   $("random").addEventListener("click", () => {
     // Uniform over every entry in Viran's set, covered or not (brief 6.0; acceptance "Random is unbiased").
     const pool = CHECKS.filter((k) => k.in_viran_set === true);

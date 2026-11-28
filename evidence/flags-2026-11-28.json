@@ -1,5 +1,5 @@
 {
- "run_at": "2026-11-28T21:10:57",
+ "run_at": "2026-11-28T22:55:19",
  "today": "2026-11-28",
  "command": ".venv/Scripts/python.exe -I pipeline/flags.py --today 2026-11-28",
  "inputs": [
@@ -37,7 +37,7 @@
   "scripts/backtest/fitout.py",
   "scripts/search/rulelang.py"
  ],
- "inputs_sha256": "8943fad5883147032e04d0d4e771e1ff6825ec58906d491aac8afbfd43d6b86a",
+ "inputs_sha256": "5abc1edda721fe9fcb0ac51f505097d2ab883eef123f7f71fc9c6914c525030b",
  "timing_from_evidence": {
   "retender-1m: median call date - stated end (d)": -69.5,
   "retender-title: median call date - stated end (d)": -74,
@@ -48,7 +48,24 @@
   "fitout-small-buyer: evidence cases for the timing": 12,
   "fitout-new-building: evidence cases for the timing": 34,
   "cycle-recurring: open cycles in forward.json": 69,
-  "miner-rerun: backtest hits for the timing": 31
+  "miner-rerun: backtest hits for the timing": 31,
+  "late PIN: lead days of past hits per rule": {
+   "search-pin-in-it-and-software-same-field": {
+    "hits": 64,
+    "after_270_d": 6,
+    "evidence": "evidence/rule-search-2026-11-28/final_cases.json"
+   },
+   "search-pin-in-consulting-and-social": {
+    "hits": 22,
+    "after_270_d": 1,
+    "evidence": "evidence/rule-search-2026-11-28/final_cases.json"
+   },
+   "pin-to-cn": {
+    "hits": 917,
+    "after_270_d": 44,
+    "evidence": "evidence/backtest-pin-to-cn-2026-11-28/cases.json"
+   }
+  }
  },
  "filter_counts": {
   "cycle-recurring: expected date passed, window still open (kept)": 3,
@@ -78,6 +95,8 @@
   "inhouse transition notices": 7,
   "inhouse-law-transition: flagged": 22,
   "inhouse-provider-privatised: flagged": 5,
+  "late PIN: pin-to-cn proven -> watch (PIN > 270 d old)": 83,
+  "late PIN: search-pin-in-it-and-software-same-field proven -> watch (PIN > 270 d old)": 14,
   "miner-rerun: cancellation notices, last 183 d": 22,
   "miner-rerun: flagged": 14,
   "miner-rerun: no past hit came this late": 1,
@@ -114,8 +133,8 @@
   "rule retender-title": 3041,
   "rule search-pin-in-consulting-and-social": 11,
   "rule search-pin-in-it-and-software-same-field": 81,
-  "tier proven": 511,
-  "tier watch": 4367
+  "tier proven": 414,
+  "tier watch": 4464
  },
  "written_to_flags_json": "expected_date <= 2027-11-28 (today + 365 d)",
  "forward_flags": {
@@ -135,8 +154,8 @@
   "rule retender-title": 763,
   "rule search-pin-in-consulting-and-social": 11,
   "rule search-pin-in-it-and-software-same-field": 81,
-  "tier proven": 511,
-  "tier watch": 1088
+  "tier proven": 414,
+  "tier watch": 1185
  },
  "headline_rules": [
   "inhouse-law-transition",
@@ -164,34 +183,69 @@
   "rule retender-title": 763,
   "rule search-pin-in-consulting-and-social": 11,
   "rule search-pin-in-it-and-software-same-field": 81,
-  "tier proven": 511,
-  "tier watch": 1088
+  "tier proven": 414,
+  "tier watch": 1185
  },
  "headline_after": {
-  "all": 511,
-  "expected within 365 d": 498,
-  "expected within 90 d": 475,
-  "next step due within 14 d": 329,
+  "all": 414,
+  "expected within 365 d": 401,
+  "expected within 90 d": 378,
+  "next step due within 14 d": 291,
   "rule inhouse-law-transition": 21,
   "rule miner-rerun": 14,
-  "rule pin-to-cn": 257,
+  "rule pin-to-cn": 174,
   "rule rerun-failed": 127,
   "rule search-pin-in-consulting-and-social": 11,
-  "rule search-pin-in-it-and-software-same-field": 81,
-  "tier proven": 511
+  "rule search-pin-in-it-and-software-same-field": 67,
+  "tier proven": 414
+ },
+ "late_pin": {
+  "definition": "Owner-approved fix (Sat 22:45): a proven flag of a PIN rule whose PIN is more than LATE_PIN_DAYS old moves to the watch tier (kept in flags.json, out of the proven headline), with the share of the rule's own past hits that came this late.",
+  "pin_rule_proven_flags_before": 349,
+  "moved_to_watch": 97,
+  "moved_by_rule": {
+   "pin-to-cn": 83,
+   "search-pin-in-it-and-software-same-field": 14
+  },
+  "proven_before": {
+   "all": 511,
+   "expected within 365 d": 498,
+   "expected within 90 d": 475,
+   "next step due within 14 d": 329,
+   "rule inhouse-law-transition": 21,
+   "rule miner-rerun": 14,
+   "rule pin-to-cn": 257,
+   "rule rerun-failed": 127,
+   "rule search-pin-in-consulting-and-social": 11,
+   "rule search-pin-in-it-and-software-same-field": 81,
+   "tier proven": 511
+  },
+  "proven_after": {
+   "all": 414,
+   "expected within 365 d": 401,
+   "expected within 90 d": 378,
+   "next step due within 14 d": 291,
+   "rule inhouse-law-transition": 21,
+   "rule miner-rerun": 14,
+   "rule pin-to-cn": 174,
+   "rule rerun-failed": 127,
+   "rule search-pin-in-consulting-and-social": 11,
+   "rule search-pin-in-it-and-software-same-field": 67,
+   "tier proven": 414
+  }
  },
  "steps": {
   "proven": {
-   "flags": 511,
-   "with_passed_steps": 323,
-   "passed_steps": 672,
+   "flags": 414,
+   "with_passed_steps": 226,
+   "passed_steps": 478,
    "no_step_ahead": 0,
    "next_step_due_today": 31
   },
   "watch": {
-   "flags": 1088,
-   "with_passed_steps": 1061,
-   "passed_steps": 2447,
+   "flags": 1185,
+   "with_passed_steps": 1158,
+   "passed_steps": 2641,
    "no_step_ahead": 3,
    "next_step_due_today": 6
   },
