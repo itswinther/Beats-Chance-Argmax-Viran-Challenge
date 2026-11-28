@@ -13,7 +13,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import build_lane  # noqa: E402
 
-SCRIPTS = ["title_retender.py", "retender_variants.py", "rerun.py", "pin_to_cn.py", "fitout.py"]
+SCRIPTS = ["title_retender.py", "retender_variants.py", "rerun.py", "pin_to_cn.py", "fitout.py", "rerun_2026.py"]
 
 
 def main():

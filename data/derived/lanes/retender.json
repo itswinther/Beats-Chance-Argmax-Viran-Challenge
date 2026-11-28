@@ -132,7 +132,7 @@
     "window": "+1..+365 days after the award notice",
     "median_lead_days": 167.0,
     "evidence_path": "evidence/backtest-rerun-2026-11-28/results.json",
-    "base_rate": null,
+    "base_rate": "2023-25: 7.9 % vs 9.0 % after normal awards. 2026 so far (observed to 2026-11-27, median window 113.0 d): single-bid 10/132 vs normal 11/239; since 1.10.2026 (TED open) 0/15, median window 38 d: too early to test § 125",
     "control_max": 161
    },
    "playbook": [

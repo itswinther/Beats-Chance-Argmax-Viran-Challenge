@@ -16,7 +16,7 @@
     "window": "+182..+913 days after the construction call",
     "median_lead_days": 339,
     "evidence_path": "evidence/backtest-fitout-2026-11-28/results.json",
-    "base_rate": "62.3 % after a construction call; same buyers in windows not following a construction call 56.1 %; all FI buyers at a random date 10.9 %",
+    "base_rate": "62.3 % after a construction call; same buyers in windows not following a construction call 56.1 %; all FI buyers at a random date 10.9 %; with Viran's Hilma sample as extra targets 34/53 vs control 29 (lift 1.17)",
     "control_max": 32
    },
    "playbook": [
@@ -28,6 +28,7 @@
    ],
    "case_ids": [
     "fitout-207825-2024-210810-2025",
+    "fitout-109657-2024-hilma-FI-154706_20250307",
     "fitout-342325-2023-133943-2025",
     "fitout-45321-2022-605313-2023"
    ],
@@ -50,7 +51,7 @@
     "window": "+182..+913 days after the construction call",
     "median_lead_days": 361,
     "evidence_path": "evidence/backtest-fitout-2026-11-28/results.json",
-    "base_rate": "45.8 % after a construction call; same buyers in windows not following a construction call 31.7 %; all FI buyers at a random date 10.9 %",
+    "base_rate": "45.8 % after a construction call; same buyers in windows not following a construction call 31.7 %; all FI buyers at a random date 10.9 %; with Viran's Hilma sample as extra targets 12/24 vs control 6.5 (lift 1.85)",
     "control_max": 10
    },
    "playbook": [
@@ -94,6 +95,32 @@
    "viran_earliest_date": "2025-04-02",
    "lead_vs_viran_days": 358,
    "link_reason": "same buyer Y-tunnus 3307983-5; IT equipment call (CPV 37000000, 37400000, 37453000) 358 days after the construction call (rule window 182-913 d); both titles name the building: jalkap, sekä, sisäpe, yleisu; buyer has 4 own TED calls 2021-26",
+   "evidence_path": "evidence/backtest-fitout-2026-11-28/cases.json"
+  },
+  {
+   "case_id": "fitout-109657-2024-hilma-FI-154706_20250307",
+   "rule_id": "fitout-new-building",
+   "signal": {
+    "date": "2024-02-22",
+    "source_type": "ted_call_or_cancellation",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/109657-2024",
+    "title": "Call for tenders, building construction: 'Pjelax skola och daghem - Sähkötekniset työt / eltekniska arbeten' (CPV 45214210, 45215221, 45214210)",
+    "quote": null,
+    "quote_verified": null
+   },
+   "tender": {
+    "date": "2025-03-07",
+    "notice_ref": "hilma:FI:154706_20250307",
+    "url": "https://www.hankintailmoitukset.fi/fi/public/procurement/106677/notice/154706/overview",
+    "title": "Köksutrustning till Pjelax skola och daghem",
+    "buyer": "Närpes stad - Närpiön kaupunki",
+    "buyer_id": "0181367-9",
+    "value_eur": null
+   },
+   "lead_days": 379,
+   "viran_earliest_date": "2025-03-07",
+   "lead_vs_viran_days": 379,
+   "link_reason": "same buyer Y-tunnus 0181367-9; kitchen equipment call (CPV 39314000) 379 days after the construction call (rule window 182-913 d); both titles name the building: daghem, pjelax; buyer has 47 own TED calls 2021-26",
    "evidence_path": "evidence/backtest-fitout-2026-11-28/cases.json"
   },
   {

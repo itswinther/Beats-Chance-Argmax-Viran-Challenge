@@ -20,7 +20,13 @@ signals 2021-22, test = 2023-24 (a 30-month window is observable only for signal
 2025-26 cannot be tested yet). Secondary rows: any 4521* building CPV; small buyers (< 50 own CNs);
 "linked" (the fit-out title shares a distinctive word with the construction title; real titles only).
 
-Inputs: data/ted/probe/{cn_2021_2022,cn_2023_2026,pin_2023_2026}.json, data/derived/lanes/miner.json (cross-check)
+"with Hilma" rows: the target side also counts Hilma competition notices (national portal) of the same
+buyer (buyer_id = Y-tunnus) from Viran's data/viran/notices.parquet, CPV from cpv_codes and lots[].cpv_codes.
+That set is a sample of Hilma (about 1,200 FI competition notices 2018-09..2026-11), so it can only add hits;
+the same index is used for the rule and its controls.
+
+Inputs: data/ted/probe/{cn_2021_2022,cn_2023_2026,pin_2023_2026}.json, data/viran/notices.parquet,
+        data/derived/lanes/miner.json (cross-check)
 Writes evidence/backtest-fitout-2026-11-28/{summary.txt,results.json,cases.json}
 Run: .venv/Scripts/python.exe -I scripts/backtest/fitout.py [--check]
 """
@@ -32,6 +38,8 @@ import pathlib
 import random
 import statistics
 import sys
+
+import duckdb
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from engine import (OBS_END, ROOT, Report, check_against, core_title, d, earliest_pin, load, quart,  # noqa: E402
@@ -102,6 +110,26 @@ def run(quiet=False):
                 fit_by[b].append(r)
     for v in fit_by.values():
         v.sort(key=lambda r: r["date"])
+    # Hilma competition notices from Viran's sample (target side only).
+    con = duckdb.connect()
+    hq = ("select notice_ref, published_at::date, buyer_id, title, url, "
+          "list_distinct(flatten([coalesce(cpv_codes, []), "
+          "coalesce(flatten(list_transform(coalesce(lots, []), lambda x: coalesce(x.cpv_codes, []))), [])])) "
+          "from read_parquet(?) where source = ? and country = ? and notice_type = ? and buyer_id is not null")
+    hrows = con.execute(hq, [(ROOT / "data/viran/notices.parquet").as_posix(), "hilma", "FI", "competition"]).fetchall()
+    hdates = [r[1] for r in hrows if r[1]]
+    fit_by_h = collections.defaultdict(list, {k: list(v) for k, v in fit_by.items()})
+    n_hfit = 0
+    for ref, pd_, bid, t, u, cpv in hrows:
+        k = fit_kind([str(c) for c in (cpv or [])])
+        if not k or not pd_:
+            continue
+        n_hfit += 1
+        fit_by_h[bid].append(dict(date=pd_, buyers=frozenset([bid]), cpv=list(cpv), title=t, real_title=t, pubno=ref,
+                                  url=u, kind=k, buyer_name=None))
+    for v in fit_by_h.values():
+        v.sort(key=lambda r: r["date"])
+    IDX = {"cur": fit_by}
 
     def signals(prefixes):
         cand = sorted((r for r in rows if any(c.startswith(prefixes) for c in r["cpv"])), key=lambda r: r["date"])
@@ -117,7 +145,7 @@ def run(quiet=False):
     def fits_in(buyers, x, a=A, b=B, linked_to=None):
         res = []
         for bb in buyers:
-            for f in fit_by.get(bb, []):
+            for f in IDX["cur"].get(bb, []):
                 off = (f["date"] - x).days
                 if a <= off <= b and (linked_to is None or (distinct(f["real_title"]) & linked_to)):
                     res.append(f)
@@ -196,6 +224,30 @@ def run(quiet=False):
                     f"{r['control_mean']:>6} = {100*(r['control_rate'] or 0):5.1f}% [{min(r['control_draws'] or [0])}-"
                     f"{max(r['control_draws'] or [0])}]  lift {r['lift']}  median lead {r['median_lead_days']} IQR {r['lead_iqr']}"
                     + (f"  | not-after-construction rate {100*c2:.1f}%" if c2 is not None else ""))
+    # Same rows with Hilma fit-out notices added to the target side (rule and controls alike).
+    out(f"with Hilma: Viran sample has {len(hrows)} FI Hilma competition notices with a buyer id, "
+        f"{min(hdates)} .. {max(hdates)}, {n_hfit} of them fit-out by CPV "
+        f"(per year: {dict(sorted(collections.Counter(x.year for x in hdates).items()))})")
+    IDX["cur"] = fit_by_h
+    for sp, f in splits.items():
+        for size, g in (("all buyers", lambda s: True),
+                        ("small buyers", lambda s: max(own_count[b] for b in s["buyers"]) < SMALL_BUYER)):
+            r, hits, elig = evaluate([s for s in sig_pub if f(s) and g(s)])
+            rid = f"public-building/{sp}/{size}/with Hilma"
+            rows_out.append({"id": rid, "window": f"+{A}..+{B} days after the construction call", **r})
+            out(f"{rid:<52} n={r['n']:>4} hits {r['hits']:>4} = {100*(r['hit_rate'] or 0):5.1f}%  control "
+                f"{r['control_mean']:>6} [{min(r['control_draws'] or [0])}-{max(r['control_draws'] or [0])}]  lift {r['lift']}"
+                f"  median lead {r['median_lead_days']}")
+    hil_cases = []
+    for s in sig_pub:
+        dw = distinct(s["real_title"])
+        if dw:
+            for f in fits_in(s["buyers"], s["date"], linked_to=dw):
+                if f["pubno"].startswith("hilma:"):
+                    hil_cases.append((s, f))
+                    break
+    IDX["cur"] = fit_by
+    out()
     r, hits, _ = evaluate(sig_pub, linked=True)
     rows_out.append({"id": "public-building/linked", "window": f"+{A}..+{B} days, fit-out title shares a distinctive word", **r})
     hits_keep["public-building/linked"] = hits
@@ -212,7 +264,7 @@ def run(quiet=False):
                    for s in sig_pub if distinct(s["real_title"])]
     measured = [(s, f[:1]) for s, f in hits_keep["public-building/all/all buyers"]]
     done = set()
-    for s, fl in linked_sigs + measured:
+    for s, fl in linked_sigs + measured + [(s, [f]) for s, f in hil_cases]:
         dw = distinct(s["real_title"])
         for f in fl:
             if (s["pubno"], f["pubno"]) in done:
@@ -223,12 +275,14 @@ def run(quiet=False):
                 "buyer": s["buyer_name"], "buyer_id": sorted(s["buyers"]),
                 "signal": {"notice": s["pubno"], "published": str(s["date"]), "title": s["real_title"] or s["title"], "url": url(s["pubno"]),
                            "cpv": s["cpv"]},
-                "tender": {"notice": f["pubno"], "published": str(f["date"]), "title": f["real_title"] or f["title"], "url": url(f["pubno"]),
+                "tender": {"notice": f["pubno"], "published": str(f["date"]), "title": f["real_title"] or f["title"],
+                           "url": f.get("url") or url(f["pubno"]),
                            "cpv": f["cpv"], "kind": f["kind"]},
                 "shared_words": sorted(dw & distinct(f["real_title"])), "title_similarity": None,
                 "signal_lead_days": (f["date"] - s["date"]).days,
                 "in_measured_population": DATA_START <= s["date"] <= hi_anchor,
                 "linked": bool(dw & distinct(f["real_title"])),
+                "target_source": "hilma" if f["pubno"].startswith("hilma:") else "ted",
                 "small_buyer": max(own_count[b] for b in s["buyers"]) < SMALL_BUYER,
                 "buyer_own_cns": max(own_count[b] for b in s["buyers"]),
                 "earliest_similar_pin": ({"notice": pin[1], "published": str(pin[0]), "title": pin[2], "url": url(pin[1])}

@@ -43,9 +43,22 @@ def rerun_base(res, r):
 
 def fitout_base(res, r):
     c2 = r.get("control2_rate_not_after_construction")
+    h = _row(res, r["id"] + "/with Hilma")
     return (f"{100*r['hit_rate']:.1f} % after a construction call; same buyers in windows not following a "
             f"construction call {100*(c2 or 0):.1f} %; all FI buyers at a random date "
-            f"{100*res['base_rate_all_buyers']:.1f} %")
+            f"{100*res['base_rate_all_buyers']:.1f} %; with Viran's Hilma sample as extra targets "
+            f"{h['hits']}/{h['n']} vs control {h['control_mean']} (lift {h['lift']:.2f})")
+
+
+def single_base(res, r):
+    import json as _j
+    y = _j.loads((ROOT / "evidence/backtest-rerun-single-2026-2026-11-28/results.json").read_text(encoding="utf-8"))
+    a, b = _row(y, "single/2026"), _row(y, "normal/2026")
+    c = _row(y, "single/since 1.10.2026/TED open")
+    return (f"2023-25: {100*r['hit_rate']:.1f} % vs {100*_row(res, 'normal/365d/all')['hit_rate']:.1f} % after normal "
+            f"awards. 2026 so far (observed to {y['last_observed']}, median window {a['median_window_days']} d): "
+            f"single-bid {a['hits']}/{a['n']} vs normal {b['hits']}/{b['n']}; since 1.10.2026 (TED open) "
+            f"{c['hits']}/{c['n']}, median window {c['median_window_days']} d: too early to test § 125")
 
 
 FITOUT_PLAYBOOK = [ALERT, PINW, RFI, REFS, BID]
@@ -115,7 +128,7 @@ RULES = [
                        "dialogue), winner chosen, a lot with one tender. This measures the regime before the "
                        "hankintalaki § 125 single-bid duty, which applies only from 1.10.2026, to EU-threshold open "
                        "procedures, once, with exceptions: no lift here. Re-test on awards after 1.10.2026."),
-        "playbook": [REQ, ALERT],
+        "playbook": [REQ, ALERT], "base_rate_fn": single_base,
         "max_cases": 3, "filter": {"rule_class": "single-bid"},
     },
     {
@@ -160,8 +173,8 @@ RULES = [
                        "own procurements (<= 3 buyers), repeated construction calls of a buyer within 180 d merged. "
                        "Lift 1.18 on 2021-22 and 1.20 on 2023-24 separately. TED only: fit-out calls below the EU "
                        "threshold are on Hilma and not counted, so the hit rate is a lower bound."),
-        "playbook": FITOUT_PLAYBOOK, "max_cases": 3, "min_lead": 182,
-        "feature": ["207825-2024", "342325-2023", "45321-2022"],
+        "playbook": FITOUT_PLAYBOOK, "max_cases": 4, "min_lead": 182,
+        "feature": ["207825-2024", "109657-2024", "342325-2023", "45321-2022"],
     },
     {
         "rule_id": "fitout-small-buyer", "lane": "fitout",
@@ -225,11 +238,11 @@ def to_case(rule_id, c, evidence_path):
         reason += f"; Viran's first sighting: PIN {c['earliest_similar_pin']['notice']}"
     viran = c.get("viran_earliest")
     return {
-        "case_id": f"{rule_id.split('-')[0]}-{s['notice']}-{t['notice']}",
+        "case_id": f"{rule_id.split('-')[0]}-{s['notice']}-{t['notice']}".replace(':', '-'),
         "rule_id": rule_id,
         "signal": {"date": str(x), "source_type": src, "source_url": s["url"], "title": sig_title,
                    "quote": None, "quote_verified": None},
-        "tender": {"date": str(y), "notice_ref": f"ted:{t['notice']}", "url": t["url"], "title": t["title"],
+        "tender": {"date": str(y), "notice_ref": t["notice"] if ":" in t["notice"] else f"ted:{t['notice']}", "url": t["url"], "title": t["title"],
                    "buyer": buyer, "buyer_id": ids[0] if ids else None, "value_eur": None},
         "lead_days": (y - x).days,
         "viran_earliest_date": viran,
@@ -273,7 +286,7 @@ def main():
         all_cases = json.loads((ROOT / spec["evidence"] / "cases.json").read_text(encoding="utf-8"))
         rc = []
         pre = spec["rule_id"].split("-")[0]
-        all_cases = [c for c in all_cases if f"{pre}-{c['signal']['notice']}-{c['tender']['notice']}" not in used]
+        all_cases = [c for c in all_cases if f"{pre}-{c['signal']['notice']}-{c['tender']['notice']}".replace(':', '-') not in used]
         for c in pick(all_cases, spec):
             case = to_case(spec["rule_id"], c, f"{spec['evidence']}/cases.json")
             if case["case_id"] in used:  # same pair proven by two rules: show it once
