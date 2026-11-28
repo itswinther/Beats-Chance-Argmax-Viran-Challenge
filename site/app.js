@@ -8,6 +8,12 @@
   const RULES = D.rules || [];
   const CASES = D.cases || [];
   const FLAGS = D.flags || [];
+  // build.py sends each playbook step's text and legal basis once (page size); expand to PlaybookStep.
+  const PB = D.playbook_steps || [];
+  for (const f of FLAGS) {
+    f.playbook = (f.playbook || []).map((p) => (Array.isArray(p) ? { step: PB[p[0]][0], due: p[1], legal_basis: PB[p[0]][1] } : p));
+  }
+  const DRAWS = D.control_draws || {};
   const CHECKS = D.checks || [];
   const ruleById = new Map(RULES.map((r) => [r.rule_id, r]));
   const caseById = new Map(CASES.map((c) => [c.case_id, c]));
@@ -91,7 +97,41 @@
     // carry a backtest in the data; the data wins, so any rule with a backtest shows its figures.
     if (!b) return chanceLabel(r);
     return `${evLink(b.evidence_path, `${b.hits} / ${b.n} vs ${b.control_mean.toFixed(1)}`, "num-strong n nowrap")}
+      ${chanceStrip(r)}
       <div class="nowrap"><span class="mono">${b.lift.toFixed(2)}×</span> ${chanceLabel(r)}</div>`;
+  }
+
+  // Chance strip (owner's request via MAIN, third graphic): the random-date control draws as thin
+  // ticks, this rule's hit count as one bold mark, on one scale per row 0 .. max(hits, control_max) × 1.1.
+  // A rule that doesn't beat chance has its mark among the ticks. Without the draws: a band from the
+  // control mean to the control max, with a tick at the mean.
+  function chanceStrip(r) {
+    const b = r.backtest;
+    const draws = DRAWS[r.rule_id];
+    const top = Math.max(b.hits, b.control_max != null ? b.control_max : b.control_mean, ...(draws || [])) * 1.1 || 1;
+    const W = 140, H = 16;
+    const x = (v) => (2 + (v / top) * (W - 4)).toFixed(1);
+    let ctl, desc;
+    if (draws && draws.length) {
+      ctl = draws.map((v) => `<line class="cs-tick" x1="${x(v)}" x2="${x(v)}" y1="4" y2="12"/>`).join("");
+      desc = `${draws.length} random-date draws: ${Math.min(...draws)} to ${Math.max(...draws)} hits; this rule: ${b.hits} hits`;
+    } else {
+      const hi = b.control_max != null ? b.control_max : b.control_mean;
+      ctl = `<rect class="cs-band" x="${x(b.control_mean)}" y="5" width="${Math.max(1, x(hi) - x(b.control_mean)).toFixed(1)}" height="6"/>` +
+        `<line class="cs-tick" x1="${x(b.control_mean)}" x2="${x(b.control_mean)}" y1="3" y2="13"/>`;
+      desc = `Random-date control: mean ${b.control_mean.toFixed(1)}${b.control_max != null ? `, highest ${b.control_max}` : ""} hits; this rule: ${b.hits} hits`;
+    }
+    return `<svg class="chance-strip" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(desc)}"><title>${esc(desc)}</title>
+      <line class="cs-base" x1="0" x2="${W}" y1="8" y2="8"/>${ctl}
+      <rect class="cs-hit" x="${(x(b.hits) - 1.5).toFixed(1)}" y="1" width="3" height="14"/></svg>`;
+  }
+
+  // Upstream source as a label: the first phrase of the source text, cut only at a word boundary.
+  // The full text stays in the title attribute.
+  function sourceLabel(u) {
+    let s = String(u || "").split(/\s*[(:;,]\s*|\s+-\s+/)[0].trim() || String(u || "");
+    if (s.length > 48) s = s.slice(0, 48).replace(/\s+\S*$/, "") + "…";
+    return s;
   }
   const ruleSortKey = (r) => {
     const b = r.backtest;
@@ -151,7 +191,7 @@
       return `<tr data-rule="${esc(r.rule_id)}" class="${r.rule_id === state.rule ? "selected" : ""}">
         <td class="flex col-name"><div class="rule-name">${esc(r.name)}</div>
           <div class="small muted clamp2" title="${esc(r.logic)}">${esc(r.logic)}</div></td>
-        <td class="flex col-upstream"><div class="small clamp2" title="${esc(r.upstream_source)}">${esc(r.upstream_source)}</div></td>
+        <td class="flex col-upstream"><div class="small source-label" title="${esc(r.upstream_source)}">${esc(sourceLabel(r.upstream_source))}</div></td>
         <td class="flex col-foundby"><div class="small clamp2" title="${esc(r.found_by)}">${esc(r.found_by || "—")}</div></td>
         <td class="fit col-hits">${hitsCell(r)}</td>
         <td class="fit col-lead">${b && b.median_lead_days != null ? evLink(b.evidence_path, `${int(b.median_lead_days)} d`, "mono n") : '<span class="muted">—</span>'}</td>
@@ -179,7 +219,7 @@
     </tr>`;
   }
 
-  const foundByLine = (r) => (r.found_by ? `<span class="found-by-line">Found by: ${esc(r.found_by)}</span>` : "");
+  const foundByLine = (r) => (r.found_by ? `<span class="found-by-line">${/^found by/i.test(r.found_by) ? "" : "Found by: "}${esc(r.found_by)}</span>` : "");
 
   function renderCases() {
     const r = ruleById.get(state.rule);

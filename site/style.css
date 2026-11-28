@@ -308,3 +308,11 @@ blockquote.quote { margin: 0; padding: 0 0 0 12px; border-left: 3px solid var(--
 .flags th.w-what { width: 30%; }
 .flags th.col-rule { width: 14%; }
 .flags th.w-next { width: 32%; }
+
+/* Chance strip in Hits vs chance (owner's request): ink-muted control, ink hit mark. */
+.chance-strip { display: block; margin: 4px 0 2px; shape-rendering: crispEdges; }
+.chance-strip .cs-base { stroke: var(--border); stroke-width: 1; }
+.chance-strip .cs-tick { stroke: var(--ink-muted); stroke-width: 1; }
+.chance-strip .cs-band { fill: var(--border); }
+.chance-strip .cs-hit { fill: var(--ink); }
+.source-label { overflow-wrap: normal; hyphens: none; }

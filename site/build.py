@@ -72,9 +72,8 @@ def headline(s: dict) -> str:
     if s.get("n_vs"):
         parts.append(f'On {link_num(s["n_vs"], "n_vs", ev)} of them that was a median '
                      f'{link_num(s["median_vs"], "median_vs", ev)} days before the first notice Viran\'s data shows.')
-    parts.append(f'{link_num(s["n_flags_90"], "n_flags_90", ev)} '
-                 f'{plural(s["n_flags_90"], "tender", "tenders")} expected in the next 90 days, '
-                 f'{link_num(s["n_due_14"], "n_due_14", ev)} need a step in the next 14 days.')
+    # The "expected / need a step" clause moved to the figures line so the headline keeps to
+    # 2 lines at 1536 px (brief 6.0; MAIN's request).
     return " ".join(parts)
 
 
@@ -87,14 +86,68 @@ def figures(s: dict) -> str:
         f'{link_num(s.get("n_cases", 0), "n_cases", ev)} dated {plural(s.get("n_cases", 0), "case", "cases")}',
         f'covers {link_num(s.get("k_covered", 0), "k_covered", ev)} of '
         f'{link_num(s.get("n_viran_fi", 0), "n_viran_fi", ev)} Finnish tenders in Viran\'s set',
-        f'{link_num(s.get("n_flags_365", 0), "n_flags_365", ev)} expected within 12 months',
+        f'{link_num(s.get("n_flags_90", 0), "n_flags_90", ev)} expected within 90 days, '
+        f'{link_num(s.get("n_flags_365", 0), "n_flags_365", ev)} within 12 months',
+        f'{link_num(s.get("n_due_14", 0), "n_due_14", ev)} need a step within 14 days',
     ]
     return sep.join(items)
+
+
+def control_draws(bt: dict):
+    """The random-date control draws behind a backtest, for the chance strip (6.1).
+
+    Prefers Backtest.control_draws if the contract has it. Otherwise looks in the backtest's
+    evidence file for a list of numbers whose mean and max equal control_mean and control_max, so a
+    list is used only when it provably is this rule's control. None when not found (the page then
+    draws the mean-to-max band).
+    PARALLAX-QUESTION: reading evidence/ here is a stopgap until Backtest.control_draws exists.
+    """
+    if bt.get("control_draws"):
+        return bt["control_draws"]
+    path, mean, top = bt.get("evidence_path"), bt.get("control_mean"), bt.get("control_max")
+    if not path or mean is None or top is None or not (ROOT / path).exists():
+        return None
+    try:
+        doc = json.loads((ROOT / path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    found = []
+
+    def walk(o):
+        if isinstance(o, dict):
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            if 5 <= len(o) <= 5000 and all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in o):
+                if abs(sum(o) / len(o) - mean) < 0.006 and abs(max(o) - top) < 1e-9:
+                    found.append(o)
+            else:
+                for v in o:
+                    walk(v)
+
+    walk(doc)
+    return found[0] if found and all(sorted(f) == sorted(found[0]) for f in found) else None
 
 
 def page_json(d: dict) -> str:
     payload = {k: d.get(k) for k in ("rules", "cases", "flags", "checks", "checks_index", "summary")}
     payload["config"] = {"evidence_base": EVIDENCE_BASE, "act_now_days": ACT_NOW_DAYS}
+    # Chance strip data: control draws per rule (not part of the rules themselves).
+    payload["control_draws"] = {r["rule_id"]: control_draws(r["backtest"]) for r in payload["rules"] or []
+                                if r.get("backtest")}
+    # Page size: each playbook step repeats its text and legal basis on every flag. Send each pair
+    # once and refer to it by index; app.js expands it back to PlaybookStep on load.
+    steps, index, flags = [], {}, []
+    for f in payload["flags"] or []:
+        pb = []
+        for st in f.get("playbook", []):
+            key = (st["step"], st["legal_basis"])
+            if key not in index:
+                index[key] = len(steps)
+                steps.append(list(key))
+            pb.append([index[key], st["due"]])
+        flags.append({**f, "playbook": pb})
+    payload["flags"], payload["playbook_steps"] = flags, steps
     s = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     return s.replace("</", "<\\/").replace("<!--", "<\\!--")
 

@@ -80,6 +80,7 @@ class Backtest:
     evidence_path: str = ""
     base_rate: Optional[str] = None  # optional comparison in words, e.g. "9.0 % after a normal award"
     control_max: Optional[float] = None  # highest hit count over the random-date draws
+    control_draws: Optional[list[int]] = None  # hit count of each random-date draw (for the chance strip)
 
 
 @dataclass
