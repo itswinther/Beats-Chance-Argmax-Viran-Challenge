@@ -1,0 +1,158 @@
+{
+ "prereg_commit": "43ec982416bf287d34085364d56f145569632f23",
+ "raw_pins": 3255,
+ "raw_with_stated": 2322,
+ "dedup_pins": 2580,
+ "dedup_with_stated": 2177,
+ "rule_main": "IF a buyer publishes a PIN that states an estimated call date S THEN expect its call for tenders (same buyer, similar title) between S-60 and S+60 days",
+ "rule_variant": "IF a buyer publishes a PIN (that states a date) THEN expect its call between pub+1 and pub+121 days",
+ "stated_on_or_before_pub": 62,
+ "forward_flags_stated_after_obs_end": 86,
+ "stated_window_crosses_obs_end": 73,
+ "stated_vs_actual": {
+  "n": 895,
+  "median_error_days": 20,
+  "median_abs_error_days": 23,
+  "share_within_60": 0.7017,
+  "share_within_30": 0.5676,
+  "share_call_before_stated": 0.1408
+ },
+ "signal_set": 1041,
+ "rows": [
+  {
+   "id": "stated/121d/2023-24",
+   "n": 509,
+   "hits": 119,
+   "control_mean": 39.48,
+   "control_expected": 39.18,
+   "control_min": 24,
+   "control_max": 64,
+   "control_draws_n": 1000,
+   "draws_ge_hits": 0,
+   "lift": 3.0142,
+   "hit_rate": 0.2338,
+   "control_rate": 0.0776,
+   "median_lead_days": 116,
+   "lead_iqr": [
+    91.0,
+    155.0
+   ]
+  },
+  {
+   "id": "stated/121d/2025-26",
+   "n": 532,
+   "hits": 142,
+   "control_mean": 83.76,
+   "control_expected": 83.81,
+   "control_min": 62,
+   "control_max": 104,
+   "control_draws_n": 1000,
+   "draws_ge_hits": 0,
+   "lift": 1.6953,
+   "hit_rate": 0.2669,
+   "control_rate": 0.1574,
+   "median_lead_days": 107.0,
+   "lead_iqr": [
+    90.0,
+    157.0
+   ]
+  },
+  {
+   "id": "pubanchor/121d/2023-24",
+   "n": 509,
+   "hits": 76,
+   "control_mean": 39.48,
+   "control_expected": 39.18,
+   "control_min": 24,
+   "control_max": 64,
+   "control_draws_n": 1000,
+   "draws_ge_hits": 0,
+   "lift": 1.925,
+   "hit_rate": 0.1493,
+   "control_rate": 0.0776,
+   "median_lead_days": 92.0,
+   "lead_iqr": [
+    74.25,
+    110.5
+   ]
+  },
+  {
+   "id": "pubanchor/121d/2025-26",
+   "n": 532,
+   "hits": 93,
+   "control_mean": 83.76,
+   "control_expected": 83.81,
+   "control_min": 62,
+   "control_max": 104,
+   "control_draws_n": 1000,
+   "draws_ge_hits": 83,
+   "lift": 1.1103,
+   "hit_rate": 0.1748,
+   "control_rate": 0.1574,
+   "median_lead_days": 91,
+   "lead_iqr": [
+    80.0,
+    104.0
+   ]
+  }
+ ],
+ "verdict_main": "beats chance on held-out data (142 hits vs 83.76 by chance, 0/1000 random-date draws as good)",
+ "verdict_variant": "no better than chance (93 hits vs 83.76 by chance, 83/1000 random-date draws as good)",
+ "cases": [
+  {
+   "buyer": [
+    "Väylävirasto"
+   ],
+   "pin": "73549-2025",
+   "pin_published": "2025-02-03",
+   "stated_call_date": "2025-04-15",
+   "pin_title": "Digiroad-palvelukokonaisuuden hankinta",
+   "pin_url": "https://ted.europa.eu/en/notice/-/detail/73549-2025",
+   "call": "244941-2025",
+   "call_published": "2025-04-15",
+   "call_title": "Digiroad-palvelukokonaisuuden hankinta",
+   "call_url": "https://ted.europa.eu/en/notice/-/detail/244941-2025",
+   "call_minus_stated_days": 0,
+   "lead_pin_to_call_days": 71,
+   "title_similarity": 1.0,
+   "split": "2025-26"
+  },
+  {
+   "buyer": [
+    "Hansel Oy"
+   ],
+   "pin": "67548-2025",
+   "pin_published": "2025-01-31",
+   "stated_call_date": "2025-08-27",
+   "pin_title": "Kyberturvan ja tietosuojan asiantuntijapalvelut 2025 (00751)",
+   "pin_url": "https://ted.europa.eu/en/notice/-/detail/67548-2025",
+   "call": "561420-2025",
+   "call_published": "2025-08-28",
+   "call_title": "Kyberturvan ja tietosuojan asiantuntijapalvelut 2025 (00751)",
+   "call_url": "https://ted.europa.eu/en/notice/-/detail/561420-2025",
+   "call_minus_stated_days": 1,
+   "lead_pin_to_call_days": 209,
+   "title_similarity": 1.0,
+   "split": "2025-26"
+  },
+  {
+   "buyer": [
+    "Tampereen Tilapalvelut Oy"
+   ],
+   "pin": "612137-2025",
+   "pin_published": "2025-09-18",
+   "stated_call_date": "2026-01-28",
+   "pin_title": "Tampereen taidemuseo laajennus ja perusparannus rakennus- ja talotekniikkaurakat",
+   "pin_url": "https://ted.europa.eu/en/notice/-/detail/612137-2025",
+   "call": "64745-2026",
+   "call_published": "2026-01-29",
+   "call_title": "Tampereen taidemuseo laajennus ja perusparannus rakennus- ja talotekniikkaurakat",
+   "call_url": "https://ted.europa.eu/en/notice/-/detail/64745-2026",
+   "call_minus_stated_days": 1,
+   "lead_pin_to_call_days": 133,
+   "title_similarity": 1.0,
+   "split": "2025-26"
+  }
+ ],
+ "all_main_hits": 261
+}
