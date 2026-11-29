@@ -1,0 +1,17 @@
+{
+ "name": "pin-stated-date",
+ "registered": "2026-11-29 ~13:25 Helsinki, before any outcome was computed (only the count of PINs with a stated date, 2322 of 3255 raw rows, was looked at)",
+ "question": "Does anchoring the window on the buyer's stated call date (BT-127, TED field future-notice) carry more timing information than anchoring at the PIN publication date?",
+ "signals": "Finnish TED PINs (pin-only, pin-rtl, pin-cfc-standard, pin-buyer) published 2023-01..2026-11 with a real eForms title, first per buyer+title (same dedupe as pin_to_cn.py), WITH a parseable future-notice date S (date part only). Market consultations are not used (they carry no BT-127 in our fetch). The SAME signal set is used for main and variant: S >= pub + 61 d and S + 60 d <= 2026-11-27 and pub + 121 d <= 2026-11-27.",
+ "target": "engine.py hit definition, unchanged: a cn-standard from the same buyer Y-tunnus, another procedure, title-stem Jaccard >= 0.5; additionally only calls published AFTER the PIN count (matches(..., after=pub)), for rule and control alike.",
+ "main": {"id": "stated/121d", "anchor": "stated date S", "window_days": [-60, 60],
+          "rule": "IF a buyer publishes a PIN that states an estimated call date S THEN expect its call for tenders (same buyer, similar title) between S-60 and S+60 days",
+          "control": "same signals, anchor replaced by a random date q in [pub+61, 2026-11-27 - 60], window [q-60, q+60] (whole window after the PIN), 1000 seeded draws (engine.control)"},
+ "variant": {"id": "pubanchor/121d", "anchor": "PIN publication date", "window_days": [1, 121],
+          "rule": "IF a buyer publishes a PIN (that states a date) THEN expect its call between pub+1 and pub+121 days",
+          "control": "same signals, anchor replaced by a random date q in [pub, 2026-11-27 - 121], window [q+1, q+121], 1000 seeded draws"},
+ "split": "train = PIN published 2023-24, held-out = 2025-26",
+ "verdict": "scripts/test_signal.py thresholds, unchanged: held-out n < 30 -> too few; held-out hits > control mean and draws >= hits <= 50/1000 -> beats chance; else no better than chance. Comparison main vs variant: same signals, same window length (121 d), so more hits = more timing information in the stated date.",
+ "descriptive": "stated vs actual: for signals with any matching call after the PIN, error = first such call date - S (days); report median error, median |error| and share |error| <= 60. Forward flags: deduped PINs with S > 2026-11-27 (unscorable), counted separately.",
+ "note": "Lifts here are NOT comparable with pin-to-cn's 2.06x: this control only draws windows after the PIN (stricter, tests timing only)."
+}
