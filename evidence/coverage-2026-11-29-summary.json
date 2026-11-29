@@ -1,5 +1,5 @@
 {
- "run_at": "2026-11-29T13:59:40",
+ "run_at": "2026-11-29T14:14:53",
  "command": ".venv/Scripts/python.exe -I site/data.py (called by site/build.py on every build)",
  "inputs": [
   "data/derived/rules.json",
@@ -64,7 +64,7 @@
   "k_covered_all_rules": 99,
   "n_viran_fi_all": 1615,
   "ted_as_of": "2026-11-27",
-  "viran_as_of": "2026-11-29",
+  "viran_as_of": "2026-11-28",
   "flags_computed_at": "2026-11-29",
   "hero_seed": "757560-2026",
   "hero_vs_viran": "hilma:FI:45455_20260404",

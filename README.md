@@ -34,7 +34,7 @@ In all: 20 rules, 14 tested, 7 beat chance, 28 dated cases with both public noti
 ## Rules that beat chance
 A rule counts as proven if it does at least 1.5× better than its control **and** beats the best of 1,000 random draws. The in-house rule is the one exception: its control is the same buyers' last three seasons (and difference-in-differences against buyers not on the register), because its signal exists only since October 2026.
 
-Of the 6 proven rules, 3 were found by the machine (reason miner: cancellation → re-tender; rule search: two PIN sector rules) and 3 were written by hand (in-house register, failed procedure, PIN → call). The current numbers are in `data/derived/rules.json`. The Proof tab shows the 6 proven rules, the 7 that were tested and not proven (including near misses), and 6 untested candidates.
+Of the 7 proven rules, 3 were found by the machine (reason miner: cancellation → re-tender; rule search: two PIN sector rules) and 4 were written by hand (in-house register, failed procedure, PIN → call, a PIN's stated call date). The current numbers are in `data/derived/rules.json`. The Proof tab shows the 7 proven rules, the 7 that were tested and not proven (including near misses), and 6 untested candidates.
 
 **What to tune.** For fewer misses, widen a rule's window: the failed-procedure rule at 180 days instead of 60 catches 81 % of re-runs instead of 66 %, and its lift falls from 5.6× to 2.6×. For fewer false alarms, narrow it: PIN → call at 180 days instead of 365 rises from 2.0× to 3.2× and catches 66 % instead of 80 %. The full table is in `evidence/tuning-2026-11-28.txt`.
 

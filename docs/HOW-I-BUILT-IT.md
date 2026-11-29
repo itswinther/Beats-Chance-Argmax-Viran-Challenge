@@ -22,7 +22,7 @@ Three rules held throughout:
 ## What held up
 - **Signals that beat chance** (1,000 random draws, none as good): failed procedure → re-run **5.6×** in Finland, **6.4×** Sweden, **2.5×** Spain; prior notice → call **2.1× / 1.9× / 1.7×**; cancellation → re-tender, found by the reason miner, **31 of 36 vs 10.35 (3.0×)** (`evidence/backtest-*`, `backtest-countries-2026-11-28/`).
 - **A source nobody sells:** the State Treasury register of in-house contracts. 818 of 3,311 plan a tender, 585 in ICT (EUR 256.5M); **1.51×** against the same buyers' past seasons (`inhouse-2026-11-28/`).
-- **25 dated cases** with both public notices linked; 15 were public before any notice of that procedure in Viran's data.
+- **28 dated cases** with both public notices linked; 15 were public before any notice of that procedure in Viran's data.
 - **A supplier view:** each flag shows its last competition ("1 bid last time", "never tendered") and a dated playbook with each step's legal basis; a live HubSpot push.
 - **A Maritime agent** scans TED every morning with only the proven rules. Its replay on Maritime reproduces the backtest without look-ahead (25 of 80, 31 %, vs 6.3 % by chance).
 - **Limits stated plainly:** 4.5 % coverage; weeks of lead from re-runs, months from the register and PINs.

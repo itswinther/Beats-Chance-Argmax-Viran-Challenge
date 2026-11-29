@@ -18,8 +18,9 @@
 | Cancellation → re-tender (found by the miner) | 31 of 36 vs 10 by chance, 3.0× |
 | Failed procedure → re-run | 5.6× in Finland, 6.4× Sweden, 2.5× Spain |
 | PIN → call | 2.1× Finland, 1.9× Sweden, 1.7× Spain |
-| Proven rules | 6 of 19 (13 tested); 3 found by the machine, 3 by hand |
-| Dated cases | 25, each with both public notices |
+| Proven rules | 7 of 20 (14 tested); 3 found by the machine, 4 by hand |
+| Dated cases | 28, each with both public notices |
+| PIN stated call date (new) | 142 of 532 vs 84 at random dates, 1.7×; vs a placebo that shuffles only the date, 1.25×; median lead 107 d. Say both numbers together |
 | Lead time | weeks: cancellation 28 d, failed re-run 11 d · months: PIN 85 d, IT PINs 169 d, register |
 | In-house register | 3,311 contracts; 818 plan a tender; 585 ICT, EUR 256.5M; 1.5× vs past seasons (2.6× for 2027 targets) |
 | Hero cases | Taivassalo 2.10 → 2.11.2026, 31 d · Velora 17.12.2025 → 4.4.2026, 108 d (second longest of 31, longest 125; median 28) |
