@@ -1,5 +1,5 @@
 {
- "run_at": "2026-11-29T00:21:20",
+ "run_at": "2026-11-29T13:36:15",
  "command": ".venv/Scripts/python.exe -I pipeline/checks.py",
  "inputs": [
   "data/derived/rules.json",
@@ -21,6 +21,8 @@
   "evidence/inhouse-2026-11-28/ted_fulltext_slim.json",
   "evidence/backtest-miner-discontinued-2026-11-28/cases.json",
   "evidence/backtest-cycle-2026-11-28/forward.json",
+  "data/ted/probe/pin_future_2023_2026.json",
+  "evidence/signal-ideas-2026-11-29/pin-stated-date.json",
   "evidence/backtest-pin-to-cn-2026-11-28/cases.json",
   "evidence/backtest-rerun-2026-11-28/cases.json",
   "evidence/backtest-retender-variants-2026-11-28/cases.json"
@@ -36,16 +38,16 @@
   "scripts/backtest/fitout.py",
   "scripts/search/rulelang.py"
  ],
- "inputs_sha256": "2f38f15649abae9aa5aebceb44cae8265f7d4ff9dc33adabc257cac146717dc2",
+ "inputs_sha256": "d4fc9c06147beb6e3931997e2aa2991db7a6c12bec0d583d88715c888b82a863",
  "population": {
   "viran FI tenders": 1615,
   "viran: no call for tenders in the set": 373,
   "TED-only FI calls": 24083,
-  "case tenders applied": 86,
+  "case tenders applied": 89,
   "checks built from a case tender": 5
  },
  "titles_cut_to_160": 118,
- "checks_json_bytes": 12542640,
+ "checks_json_bytes": 12543463,
  "coverage": {
   "headline": {
    "k": 53,
@@ -120,14 +122,14 @@
   },
   "viran_fi_covered_by_backtested_rules": 90,
   "ted_only_fi_calls": {
-   "covered": 1760,
+   "covered": 1762,
    "n": 24088,
    "share": 0.0731
   },
   "all": {
-   "covered": 1859,
+   "covered": 1861,
    "n": 25703,
-   "share": 0.0723
+   "share": 0.0724
   },
   "viran_first_kind": {
    "PIN": 180,
@@ -163,9 +165,10 @@
    "retender-title": 7,
    "inhouse-court-ends-inhouse": 3,
    "fitout-small-buyer": 2,
-   "search-pin-in-consulting-and-social": 3,
+   "pin-stated-date": 3,
    "retender-renewals": 3,
    "rerun-single-bid": 3,
+   "search-pin-in-consulting-and-social": 2,
    "pin-to-cn": 3,
    "inhouse-law-transition": 2
   }
