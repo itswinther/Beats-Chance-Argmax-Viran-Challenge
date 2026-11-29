@@ -32,6 +32,7 @@ Its control is stricter than pin-to-cn's, so its lift cannot be compared with pi
 | * | dated cases of proven rules | 25 | 28 | summary.n_cases |
 | * | median lead of those cases (d) | 86 | 88 | summary.median_lead |
 | * | dated cases, all rules | 86 | 89 | summary.n_cases_all_rules |
+| * | median lead, all rules' cases (d) | 342 | 336 | summary.median_lead_all_rules (read from evidence/coverage-2026-11-29-summary.json, main vs branch) |
 | * | proven cases where Viran's data holds a notice before the tender | 12 | 15 | summary.n_vs |
 | | median lead vs Viran of those (d) | 0 | 0 | summary.median_vs |
 | | proven cases strictly before Viran's first notice (lead_vs_viran_days > 0) | 15 | 15 | cases.json + rules.json beats_chance |
