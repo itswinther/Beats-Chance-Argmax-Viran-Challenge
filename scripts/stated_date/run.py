@@ -1,6 +1,7 @@
 """Run the pre-registered pin-stated-date test (scripts/stated_date/prereg.json, commit 43ec982).
 Writes evidence/signal-ideas-2026-11-29/pin-stated-date.{txt,json}"""
 import datetime as dt, json, pathlib, statistics, sys
+sys.stdout.reconfigure(encoding="utf-8")  # -I ignores PYTHONIOENCODING; check_all reads this output as UTF-8
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/backtest")); sys.path.insert(0, str(ROOT / "scripts"))
 from engine import DAY, OBS_END, core_title, d, evaluate, load, matches, stems, url  # noqa
