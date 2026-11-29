@@ -1,5 +1,5 @@
 {
- "run_at": "2026-11-29T13:35:23",
+ "run_at": "2026-11-29T13:59:01",
  "today": "2026-11-29",
  "command": ".venv/Scripts/python.exe -I pipeline/flags.py --today 2026-11-29",
  "inputs": [
@@ -39,7 +39,7 @@
   "scripts/backtest/fitout.py",
   "scripts/search/rulelang.py"
  ],
- "inputs_sha256": "9ae1e6a960d114c61a316388ce315a1e557d476d252c71ff9b02d5ad56b9e925",
+ "inputs_sha256": "6e5ad7a6213cda8dbd30fb00c6484daae5436fc579cf160be1b9cbca74c3401e",
  "timing_from_evidence": {
   "retender-1m: median call date - stated end (d)": -69.5,
   "retender-title: median call date - stated end (d)": -74,

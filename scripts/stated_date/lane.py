@@ -22,7 +22,9 @@ RULE_ID = "pin-stated-date"
 PRIMARY, TRAIN, VARIANT = "stated/121d/2025-26", "stated/121d/2023-24", "pubanchor/121d/2025-26"
 FOUND_BY = ("Hand-built: idea from another Viran team's public repo (Foretender), tested under our pre-registered "
             "method (scripts/stated_date/prereg.json, commit 43ec982); stricter control than pin-to-cn (windows only "
-            "after the PIN), so lifts are not comparable.")
+            "after the PIN), so lifts are not comparable. Independent review (Sun 13:41): no look-ahead found; against a like-for-like placebo that keeps each PIN "
+            "and shuffles only the stated-date offset, 142 vs 113.9 on held-out 2025-26 (1.25x, 0/300 draws), train 1.27x: the stated date "
+            "adds real timing on top of the PIN, less than 1.70x suggests. evidence/signal-ideas-2026-11-29/pin-stated-date-review.txt")
 
 
 def rows(res):

@@ -1,0 +1,26 @@
+Independent read-only review of pin-stated-date (Opus, Sun 2026-11-29 13:25-13:41), reported to MAIN; the reviewer's
+script (rev4.py, imports scripts/backtest/engine.py and rebuilds run.py's 1041-signal set) ran from the session
+scratchpad and was not saved in the repo, so the figures below are the reviewer's reported output, not recomputed here.
+
+VERDICT: claim with caveat.
+
+Look-ahead: none found. S is read from each PIN's own record (run.py:10-11); dedupe keeps the earliest PIN (rows sorted
+by publication date, run.py:13); scored set is 1017 pin-only + 24 pin-rtl (no PIN-as-call types); every match is
+published after the PIN; no held-out hit within 30 d of its PIN. 67 of 532 held-out signals are re-announcements
+(same buyer already had a similar PIN earlier): legitimate, each public on its own date.
+
+Like-for-like placebo (keeps each PIN, buyer and title; shuffles only the S - pub offset among PINs, offsets limited
+to windows that end before 2026-11-27):
+  held-out 2025-26: 142 hits vs 113.9 mean (max 126), 0/300 draws >= 142, lift 1.25
+  train 2023-24:    lift 1.27, 0/300
+Fixed-offset windows (+-60 d), held-out hits: pub+61 93, pub+90 115, pub+105 124, pub+120 137, pub+150 128; stated S 142.
+Reading: most of the 1.70x is "a call follows a PIN by about 3-4 months"; the stated date adds about 1.25x on top.
+Do not say the publication date carries no timing information.
+
+Corrections to the experiment's own record:
+- prereg.json says "registered ~13:25"; the pre-registration commit (43ec982 on t3/pin-stated-date-signal, 106a0df after
+  the rebase) is 13:13:47 and the result commit 13:15:22. run.py was committed together with the result, so the
+  pre-registered commit holds the rule and window but not the analysis code.
+- The "another procedure" exclusion is inert: PIN rows carry no procedure identifier (2 of 2580), so it was not checked.
+  Not a leak (each call is a later public notice), but do not claim it.
+- Stated vs actual: median |error| 23 d, 70.2 % within 60 d (n=895); the 0-1 d cases shown are the best ones.
