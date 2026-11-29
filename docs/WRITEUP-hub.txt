@@ -13,7 +13,7 @@ A method that finds pre-tender signals, writes each one as an IF-THEN rule and t
 
 3. A way to find more. An LLM reads published tender documents and keeps the buyer's own stated reason for buying, quoted word for word (305 of 861 tenders state one). The reasons are hypotheses: each recurring one becomes a rule on something public earlier. The cancellation rule came from it. A rule search proposed 64 more, scored on 2023-24 and tested once on held-out 2025-26. Any new idea takes one command and about 30 seconds.
 
-The full count: 19 rules, 13 tested, 6 beat chance, 25 dated cases with both notices linked. Three of the six are PIN rules. They rank Viran's existing signal (a PIN becomes a call within a year 43 % of the time against 21 % by chance, median 85 days) and add no new source. The 7 that failed stay on the page.
+The full count: 20 rules, 14 tested, 7 beat chance, 28 dated cases with both notices linked. Four of the seven are PIN rules. They rank and time Viran's existing signal (a PIN becomes a call within a year 43 % of the time against 21 % by chance, median 85 days) and add no new source. The 7 that failed stay on the page.
 
 Beyond Finland: the failed-procedure rule and the PIN rule were run unchanged on Sweden and Spain against the same random-date control. Both hold. A failed procedure is re-run at 6.4× chance in Sweden and 2.5× in Spain, and a PIN becomes a call at 1.9× and 1.7×. The two PIN sector rules found in Finland did not transfer.
 

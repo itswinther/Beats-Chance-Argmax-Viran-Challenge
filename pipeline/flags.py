@@ -18,6 +18,11 @@ sections 6.2 and 10.
   pin-to-cn
       signal   prior information notice of the last 365 d
       window, expected: as rerun-failed, from the pin-to-cn backtest hits
+  pin-stated-date
+      signal   prior information notice stating a call date S (BT-127), first per buyer + title, S >= PIN + 61 d
+      window   S - 60 .. S + 60 d (the pre-registered window, scripts/stated_date/prereg.json)
+      expected S, the buyer's own date; kept while the window is open. Preferred over pin-to-cn on the same PIN
+               and not moved to watch by PIN age (LATE_PIN_RULES): the stated date, not the age, drives its timing.
 
 A flag is kept only while the call has not yet come (no similar call from the buyer since the window
 opened) and the expected date is today or later. Playbook steps come only from contract.PLAYBOOK_STEPS,
@@ -78,6 +83,10 @@ WIN_EXPIRY = (-270, 90)
 WIN_AFTER = (1, 365)
 WIN_RERUN = (1, 60)
 HORIZON_DAYS = 365
+STATED_FILE = "data/ted/probe/pin_future_2023_2026.json"  # TED future-notice (BT-127) per PIN, scripts/stated_date/fetch_future.py
+STATED_EV = "evidence/signal-ideas-2026-11-29/pin-stated-date.json"
+WIN_STATED = (-60, 60)
+STATED_MIN_AHEAD = 61  # the backtest's signal set: S >= PIN + 61 d (scripts/stated_date/prereg.json)
 
 
 CACHE = DERIVED / "cache"
@@ -542,6 +551,9 @@ def build(today: dt.date, derived: Path = DERIVED):
         add("pin-to-cn", n["publication-number"], buyers, n.get("buyer-name"), t, sig, basis, pub, e, lo, hi, None, st,
             kind="pin", exp=exp, cpvs=n.get("classification-cpv") or [])
 
+    # ---- pin-stated-date: the call date the PIN itself states ----
+    stated_flags(today, rules, add, counts, timing_used, url, stems, matches, core_title, d, load)
+
     # ---- in-house: State Treasury register rows and transition (VEAT) notices ----
     inhouse_flags(today, rules, live, add, counts, timing_used, url, stems)
 
@@ -578,12 +590,14 @@ def build(today: dt.date, derived: Path = DERIVED):
 
 def priority(rule: dict):
     """Which rule a notice's flag belongs to: in-house, then held-out search rules, then rules that beat chance,
-    then the rest; higher lift first."""
+    then the rest; higher lift first. pin-stated-date goes before pin-to-cn on the same PIN whatever the lift: its
+    timing (the stated date) is the tested one, and the two lifts use different controls (not comparable)."""
     rid = rule["rule_id"]
     lift = (rule.get("backtest") or {}).get("lift") or 0
     tier = 0 if rid.startswith("inhouse") else 1 if rid.startswith("search-") and rule.get("beats_chance") else \
         2 if rule.get("beats_chance") else 3
-    return (tier, -lift, rid)
+    first_in_tier = 0 if rid == "pin-stated-date" and rule.get("beats_chance") else 1
+    return (tier, first_in_tier, -lift, rid)
 
 
 def headline_rule(rule: dict) -> bool:
@@ -670,6 +684,56 @@ def write_segments(flags, flag_cpvs, cases, load):
     out = {"segments": SEGMENTS, "flags": {f["flag_id"]: segments_of(flag_cpvs.get(f["flag_id"], [])) for f in flags},
            "cases": case_seg}
     (DERIVED / "segments.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+def stated_flags(today, rules, add, counts, timing_used, url, stems, matches, core_title, d, load):
+    """pin-stated-date (scripts/stated_date/run.py, lane scripts/stated_date/lane.py): a PIN that states an estimated
+    call date S -> the call within S - 60 .. S + 60 d. The backtest's signals: first PIN per buyer + title (all PINs
+    2023-26, as run.py), S >= PIN + 61 d. Flagged while S + 60 d is today or later and no matching call (same buyer,
+    another procedure, title-stem Jaccard >= 0.5) has come since the PIN. Expected = S."""
+    rid = "pin-stated-date"
+    fp = ROOT / STATED_FILE
+    if rid not in rules or not fp.exists():
+        counts[f"{rid}: rule or {STATED_FILE} missing"] += 1
+        return
+    b = rules[rid]["backtest"]
+    timing_used[f"{rid}: expected = the stated date S; window"] = {"days_around_S": list(WIN_STATED),
+                                                                   "evidence": STATED_EV}
+    fut = {n["publication-number"]: n.get("future-notice") for n in json.loads(fp.read_text(encoding="utf-8"))}
+    seen = set()
+    for n in sorted(load("pin_2023_2026"), key=lambda n: n["publication-date"]):
+        t = core_title(n.get("notice-title"))
+        if not t:
+            continue
+        buyers = frozenset(n.get("buyer-identifier") or [])
+        key = (buyers, t.lower())
+        if key in seen:  # several PINs for the same need: keep the first (as the backtest)
+            continue
+        seen.add(key)
+        pub, f = d(n["publication-date"]), fut.get(n["publication-number"])
+        if pub > today or not f:
+            continue
+        s_ = dt.date.fromisoformat(f[:10])
+        lo, hi = s_ + WIN_STATED[0] * DAY, s_ + WIN_STATED[1] * DAY
+        if hi < today:
+            continue
+        counts[f"{rid}: stated window open or ahead"] += 1
+        if s_ < pub + STATED_MIN_AHEAD * DAY:
+            counts[f"{rid}: stated date < PIN + {STATED_MIN_AHEAD} d (not the tested signal set)"] += 1
+            continue
+        st = stems(t)
+        if already_called(matches(buyers, st, n.get("procedure-identifier"), after=pub), pub + DAY, today):
+            counts[f"{rid}: call already published"] += 1
+            continue
+        pno = n["publication-number"]
+        sig = Signal(date=pub.isoformat(), source_type="ted_prior_information", source_url=url(pno),
+                     title=f"Prior information notice {pno}: call expected {fmt_d(s_)}")
+        basis = (f"Prior information notice {pno}, public {fmt_d(pub)}, states the call for tenders is expected on "
+                 f"{fmt_d(s_)} (BT-127).")
+        exp = (f"= the call date the PIN states, {fmt_d(s_)}; tested window ±60 d around it (held-out: {b['hits']} of "
+               f"{b['n']} PINs vs {b['control_mean']} at random dates; {STATED_EV}).")
+        add(rid, pno, buyers, n.get("buyer-name"), t, sig, basis, pub, s_, lo, hi, None, st,
+            kind="pin", exp=exp, cpvs=n.get("classification-cpv") or [], keep_past_expected=True)
 
 
 CYCLE_FORWARD = "evidence/backtest-cycle-2026-11-28/forward.json"
@@ -1105,7 +1169,7 @@ INPUTS = ["data/derived/rules.json", "data/derived/cases.json", "data/ted/probe/
           "evidence/backtest-fitout-2026-11-28/cases.json", "evidence/rule-search-2026-11-28/final_test.json",
           "evidence/rule-search-2026-11-28/final_cases.json", "evidence/inhouse-2026-11-28/forward_list_2027.csv",
           "evidence/inhouse-2026-11-28/forward_veat_flags.csv", "evidence/inhouse-2026-11-28/ted_fulltext_slim.json",
-          "evidence/backtest-miner-discontinued-2026-11-28/cases.json", CYCLE_FORWARD] + sorted({p for p, _ in EVID.values()})
+          "evidence/backtest-miner-discontinued-2026-11-28/cases.json", CYCLE_FORWARD, STATED_FILE, STATED_EV] + sorted({p for p, _ in EVID.values()})
 
 
 def digest(paths: list[str], extra: str = "") -> str:

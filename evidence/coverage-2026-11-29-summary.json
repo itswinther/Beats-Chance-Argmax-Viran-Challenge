@@ -1,5 +1,5 @@
 {
- "run_at": "2026-11-29T14:00:38",
+ "run_at": "2026-11-29T13:59:40",
  "command": ".venv/Scripts/python.exe -I site/data.py (called by site/build.py on every build)",
  "inputs": [
   "data/derived/rules.json",
@@ -9,45 +9,46 @@
  ],
  "summary": {
   "today": "2026-11-29",
-  "n_rules": 19,
-  "n_beats": 6,
+  "n_rules": 20,
+  "n_beats": 7,
   "proven_rules": [
    "inhouse-law-transition",
    "miner-rerun",
+   "pin-stated-date",
    "pin-to-cn",
    "rerun-failed",
    "search-pin-in-consulting-and-social",
    "search-pin-in-it-and-software-same-field"
   ],
   "proven_rule_definition": "beats_chance true (lift >= 1.5 and hits > control_max)",
-  "n_cases": 25,
-  "median_lead": 86,
-  "n_vs": 12,
+  "n_cases": 28,
+  "median_lead": 88,
+  "n_vs": 15,
   "median_vs": 0,
-  "n_cases_all_rules": 86,
-  "median_lead_all_rules": 342,
-  "n_flags_90": 373,
-  "n_due_14": 278,
-  "n_flags_365": 396,
+  "n_cases_all_rules": 89,
+  "median_lead_all_rules": 336,
+  "n_flags_90": 334,
+  "n_due_14": 246,
+  "n_flags_365": 379,
   "flags_by_tier": {
    "proven": {
-    "n": 409,
-    "n_90": 373,
-    "n_365": 396,
-    "n_due_14": 278
+    "n": 416,
+    "n_90": 334,
+    "n_365": 379,
+    "n_due_14": 246
    },
    "watch": {
-    "n": 1184,
-    "n_90": 273,
-    "n_365": 1181,
+    "n": 1178,
+    "n_90": 267,
+    "n_365": 1175,
     "n_due_14": 173
    }
   },
   "flags_all_tiers": {
-   "n": 1593,
-   "n_90": 646,
-   "n_365": 1577,
-   "n_due_14": 451
+   "n": 1594,
+   "n_90": 601,
+   "n_365": 1554,
+   "n_due_14": 419
   },
   "k_covered": 53,
   "n_viran_fi": 1169,
@@ -63,7 +64,7 @@
   "k_covered_all_rules": 99,
   "n_viran_fi_all": 1615,
   "ted_as_of": "2026-11-27",
-  "viran_as_of": "2026-11-28",
+  "viran_as_of": "2026-11-29",
   "flags_computed_at": "2026-11-29",
   "hero_seed": "757560-2026",
   "hero_vs_viran": "hilma:FI:45455_20260404",
@@ -132,62 +133,64 @@
   },
   "late_pin": {
    "definition": "Owner-approved fix (Sat 22:45): a proven flag of a PIN rule whose PIN is more than LATE_PIN_DAYS old moves to the watch tier (kept in flags.json, out of the proven headline), with the share of the rule's own past hits that came this late.",
-   "pin_rule_proven_flags_before": 346,
-   "moved_to_watch": 96,
+   "pin_rule_proven_flags_before": 276,
+   "moved_to_watch": 90,
    "moved_by_rule": {
     "search-pin-in-consulting-and-social": 1,
-    "pin-to-cn": 80,
+    "pin-to-cn": 74,
     "search-pin-in-it-and-software-same-field": 15
    },
    "proven_before": {
-    "all": 505,
-    "expected within 365 d": 492,
-    "expected within 90 d": 469,
-    "next step due within 14 d": 315,
+    "all": 506,
+    "expected within 365 d": 493,
+    "expected within 90 d": 448,
+    "next step due within 14 d": 283,
     "rule inhouse-law-transition": 21,
     "rule miner-rerun": 14,
-    "rule pin-to-cn": 254,
+    "rule pin-stated-date": 71,
+    "rule pin-to-cn": 184,
     "rule rerun-failed": 124,
     "rule search-pin-in-consulting-and-social": 11,
     "rule search-pin-in-it-and-software-same-field": 81,
-    "tier proven": 505
+    "tier proven": 506
    },
    "proven_after": {
-    "all": 409,
-    "expected within 365 d": 396,
-    "expected within 90 d": 373,
-    "next step due within 14 d": 278,
+    "all": 416,
+    "expected within 365 d": 403,
+    "expected within 90 d": 358,
+    "next step due within 14 d": 246,
     "rule inhouse-law-transition": 21,
     "rule miner-rerun": 14,
-    "rule pin-to-cn": 174,
+    "rule pin-stated-date": 71,
+    "rule pin-to-cn": 110,
     "rule rerun-failed": 124,
     "rule search-pin-in-consulting-and-social": 10,
     "rule search-pin-in-it-and-software-same-field": 66,
-    "tier proven": 409
+    "tier proven": 416
    }
   },
   "edge": {
    "proven": {
-    "flags": 409,
-    "with_edge": 175,
+    "flags": 416,
+    "with_edge": 169,
     "single_bid": 2,
     "by_source": {
      "failed_award": 138,
-     "award": 18,
+     "award": 12,
      "inhouse": 19
     },
     "with_bids_known": 91,
     "with_winner": 21
    },
    "watch": {
-    "flags": 1184,
-    "with_edge": 963,
+    "flags": 1178,
+    "with_edge": 961,
     "single_bid": 126,
     "by_source": {
-     "award": 963
+     "award": 961
     },
-    "with_bids_known": 564,
-    "with_winner": 68
+    "with_bids_known": 562,
+    "with_winner": 66
    },
    "definition": "Owner fix Sat 23:45 (\"your edge\"): per flag, the public award record that shows why it is winnable. rerun-failed: the failed award notice itself; miner-rerun: the cancelled procedure; PIN rules: the buyer's latest earlier award with a similar title (title-stem Jaccard >= 0.5, before the PIN); award-signal rules (expiry, search award rules): the signal award itself; in-house register: the in-house provider, never tendered.",
    "data": [
@@ -197,15 +200,15 @@
     "data/ted/probe/can_*.json"
    ]
   },
-  "n_rules_tested": 13,
+  "n_rules_tested": 14,
   "n_rules_candidate": 13,
   "headline_basis": {
-   "n_beats": 6,
-   "n_rules": 19,
-   "n_rules_tested": 13,
+   "n_beats": 7,
+   "n_rules": 20,
+   "n_rules_tested": 14,
    "n_rules_candidate": 13,
    "n_rules_tested_not_beating": 7,
-   "n_cases_from_beating_rules": 25,
+   "n_cases_from_beating_rules": 28,
    "definition": "n_beats: beats_chance true (lift >= 1.5 and hits > control_max); n_rules_tested: rules with a backtest in rules.json; n_rules_candidate: status 'candidate'; n_rules: all rules in rules.json"
   },
   "rule_demand": {
@@ -227,7 +230,8 @@
    "pin-to-cn": "new demand",
    "retender-renewals": "re-tender",
    "search-pin-in-it-and-software-same-field": "new demand",
-   "search-pin-in-consulting-and-social": "new demand"
+   "search-pin-in-consulting-and-social": "new demand",
+   "pin-stated-date": "new demand"
   },
   "case_samples": {
    "cycle-recurring": {
@@ -669,18 +673,42 @@
     "selection": "longest-lead",
     "label": "3 longest-lead of 22 hits",
     "evidence_path": "evidence/rule-search-2026-11-28/final_test.json"
+   },
+   "pin-stated-date": {
+    "median_lead_days": 107.0,
+    "median_from": "backtest median lead (rules.json backtest.median_lead_days)",
+    "case_ids": [
+     "statedate-612137-2025-64745-2026",
+     "statedate-73549-2025-244941-2025",
+     "statedate-67548-2025-561420-2025"
+    ],
+    "leads": [
+     133,
+     71,
+     209
+    ],
+    "n_cases_shown": 3,
+    "n_backtest_hits": 142,
+    "n_backtest_signals": 532,
+    "shown_lead_range": [
+     71,
+     209
+    ],
+    "selection": "spans the median",
+    "label": "3 dated of 142 hits",
+    "evidence_path": "evidence/signal-ideas-2026-11-29/pin-stated-date.json"
    }
   },
   "flag_steps": {
    "proven": {
-    "flags": 409,
-    "with_passed_steps": 227,
-    "next_step_due_today": 18,
-    "no_step_ahead": 0
+    "flags": 416,
+    "with_passed_steps": 255,
+    "next_step_due_today": 13,
+    "no_step_ahead": 24
    },
    "watch": {
-    "flags": 1184,
-    "with_passed_steps": 1157,
+    "flags": 1178,
+    "with_passed_steps": 1151,
     "next_step_due_today": 9,
     "no_step_ahead": 3
    }
@@ -692,10 +720,11 @@
    "rerun-failed",
    "pin-to-cn",
    "search-pin-in-it-and-software-same-field",
-   "search-pin-in-consulting-and-social"
+   "search-pin-in-consulting-and-social",
+   "pin-stated-date"
   ],
   "rules_by_status": {
-   "backtested": 6,
+   "backtested": 7,
    "live": 0,
    "candidate": 13
   },
@@ -793,7 +822,7 @@
     {
      "id": "backtested",
      "label": "rules in the catalogue with a backtest",
-     "n": 13,
+     "n": 14,
      "plus_search_tried": 64,
      "evidence": [
       "data/derived/rules.json"
@@ -802,7 +831,7 @@
     {
      "id": "beat_chance",
      "label": "rules that beat chance (lift >= 1.5, hits > every draw)",
-     "n": 6,
+     "n": 7,
      "rules": [
       {
        "rule_id": "inhouse-law-transition",
@@ -839,6 +868,12 @@
        "name": "PIN in consulting and social services: same-field call",
        "lift": 2.0972,
        "evidence": "evidence/rule-search-2026-11-28/final_test.json"
+      },
+      {
+       "rule_id": "pin-stated-date",
+       "name": "PIN states a call date -> call near that date",
+       "lift": 1.6953,
+       "evidence": "evidence/signal-ideas-2026-11-29/pin-stated-date.json"
       }
      ]
     }
@@ -1340,9 +1375,11 @@
      "search-pin-in-it-and-software-same-field-739481-2025-686250-2026",
      "search-pin-in-it-and-software-same-field-749786-2025-685978-2026",
      "search-pin-in-it-and-software-same-field-416746-2025-289970-2026",
-     "search-pin-in-consulting-and-social-67548-2025-561420-2025"
+     "search-pin-in-consulting-and-social-67548-2025-561420-2025",
+     "statedate-73549-2025-244941-2025",
+     "statedate-67548-2025-561420-2025"
     ],
-    "cases_all": 16,
+    "cases_all": 18,
     "flag_ids": [
      "rerun-failed:678638-2026",
      "search-pin-in-consulting-and-social:147723-2026",
@@ -1597,7 +1634,9 @@
      "search-pin-in-it-and-software-same-field-739481-2025-686250-2026",
      "search-pin-in-it-and-software-same-field-749786-2025-685978-2026",
      "search-pin-in-it-and-software-same-field-416746-2025-289970-2026",
-     "search-pin-in-consulting-and-social-67548-2025-561420-2025"
+     "search-pin-in-consulting-and-social-67548-2025-561420-2025",
+     "statedate-73549-2025-244941-2025",
+     "statedate-67548-2025-561420-2025"
     ],
     "inhouse_contracts": 2438,
     "inhouse_value_eur": 1070991390,
@@ -1646,10 +1685,10 @@
     "cpv": [
      "45"
     ],
-    "proven_90": 47,
-    "proven_365": 47,
-    "proven_due_14": 41,
-    "watch_365": 101,
+    "proven_90": 45,
+    "proven_365": 46,
+    "proven_due_14": 39,
+    "watch_365": 100,
     "value_eur_proven": 0,
     "value_eur_watch": 551657252,
     "flags_with_value": 78,
@@ -1664,10 +1703,12 @@
      "miner-rerun-hilma-fi-39053-20260127-hilma-fi-47574-20260504",
      "rerun-134494-2025-276506-2025",
      "rerun-219828-2026-366413-2026",
-     "rerun-722217-2023-47965-2024"
+     "rerun-722217-2023-47965-2024",
+     "statedate-612137-2025-64745-2026"
     ],
-    "cases_all": 8,
+    "cases_all": 9,
     "flag_ids": [
+     "pin-stated-date:89993-2026",
      "rerun-failed:690009-2026",
      "rerun-failed:690496-2026",
      "rerun-failed:697859-2026",
@@ -1701,20 +1742,22 @@
      "pin-to-cn:50306-2026",
      "retender-1m:780463-2025",
      "pin-to-cn:86927-2026",
-     "pin-to-cn:89993-2026",
      "pin-to-cn:92439-2026",
      "pin-to-cn:122633-2026",
      "miner-rerun:hilma:FI:58772_20261007",
      "retender-1m:310486-2026",
      "retender-1m:620931-2026",
      "pin-to-cn:178950-2026",
+     "pin-stated-date:790405-2026",
      "retender-title:373295-2025",
      "retender-title:373756-2025",
      "retender-title:374653-2025",
      "retender-title:376437-2025",
+     "pin-stated-date:786244-2026",
      "retender-1m:375273-2025",
      "pin-to-cn:383178-2026",
      "pin-to-cn:406135-2026",
+     "pin-stated-date:612483-2026",
      "pin-to-cn:375227-2026",
      "pin-to-cn:392803-2026",
      "pin-to-cn:740883-2026",
@@ -1725,18 +1768,13 @@
      "pin-to-cn:745121-2026",
      "pin-to-cn:638887-2026",
      "pin-to-cn:730466-2026",
-     "pin-to-cn:716495-2026",
      "pin-to-cn:473232-2026",
      "pin-to-cn:606749-2026",
      "pin-to-cn:611019-2026",
-     "pin-to-cn:612483-2026",
      "pin-to-cn:615235-2026",
      "pin-to-cn:606006-2026",
      "pin-to-cn:561562-2026",
      "pin-to-cn:564793-2026",
-     "pin-to-cn:781776-2026",
-     "pin-to-cn:786244-2026",
-     "pin-to-cn:790405-2026",
      "pin-to-cn:791004-2026",
      "pin-to-cn:801524-2026",
      "retender-1m:652576-2026",
@@ -1758,6 +1796,7 @@
      "retender-1m:237673-2026",
      "retender-title:333613-2026",
      "retender-title:334417-2026",
+     "pin-stated-date:781776-2026",
      "retender-1m:309773-2026",
      "retender-title:560705-2026",
      "retender-title:560840-2026",
@@ -1825,7 +1864,8 @@
      "retender-411024-2024-671740-2025",
      "rerun-134494-2025-276506-2025",
      "rerun-219828-2026-366413-2026",
-     "rerun-722217-2023-47965-2024"
+     "rerun-722217-2023-47965-2024",
+     "statedate-612137-2025-64745-2026"
     ],
     "inhouse_contracts": 0,
     "inhouse_value_eur": 0,
@@ -1853,9 +1893,9 @@
     "cpv": [
      "33"
     ],
-    "proven_90": 91,
-    "proven_365": 91,
-    "proven_due_14": 66,
+    "proven_90": 65,
+    "proven_365": 79,
+    "proven_due_14": 46,
     "watch_365": 168,
     "value_eur_proven": 0,
     "value_eur_watch": 150933476,
@@ -1874,6 +1914,23 @@
     ],
     "cases_all": 9,
     "flag_ids": [
+     "pin-stated-date:291792-2026",
+     "pin-stated-date:463718-2026",
+     "pin-stated-date:325024-2026",
+     "pin-stated-date:522804-2026",
+     "pin-stated-date:451109-2026",
+     "pin-stated-date:187539-2026",
+     "pin-stated-date:574810-2026",
+     "pin-stated-date:474625-2026",
+     "pin-stated-date:600157-2026",
+     "pin-stated-date:541830-2026",
+     "pin-stated-date:458982-2026",
+     "pin-stated-date:469070-2026",
+     "pin-stated-date:629123-2026",
+     "pin-stated-date:286033-2026",
+     "pin-stated-date:579111-2026",
+     "pin-stated-date:230302-2026",
+     "pin-stated-date:288601-2026",
      "rerun-failed:692765-2026",
      "pin-to-cn:812614-2025",
      "fitout-small-buyer:51294-2025",
@@ -1884,6 +1941,7 @@
      "pin-to-cn:833335-2025",
      "pin-to-cn:867531-2025",
      "rerun-failed:723190-2026",
+     "pin-stated-date:451976-2026",
      "pin-to-cn:447-2026",
      "pin-to-cn:850452-2025",
      "rerun-failed:755334-2026",
@@ -1901,6 +1959,7 @@
      "rerun-failed:820827-2026",
      "rerun-failed:799247-2026",
      "rerun-failed:814941-2026",
+     "pin-stated-date:274205-2026",
      "pin-to-cn:16851-2026",
      "pin-to-cn:17949-2026",
      "fitout-small-buyer:78207-2025",
@@ -1925,99 +1984,77 @@
      "pin-to-cn:114845-2026",
      "pin-to-cn:129194-2026",
      "pin-to-cn:129308-2026",
-     "pin-to-cn:274205-2026",
      "pin-to-cn:150162-2026",
      "pin-to-cn:277222-2026",
      "pin-to-cn:282858-2026",
      "pin-to-cn:152349-2026",
      "pin-to-cn:229890-2026",
-     "pin-to-cn:230302-2026",
      "pin-to-cn:252639-2026",
-     "pin-to-cn:286033-2026",
+     "pin-stated-date:432991-2026",
      "pin-to-cn:142509-2026",
      "pin-to-cn:204611-2026",
      "pin-to-cn:231621-2026",
      "pin-to-cn:247326-2026",
      "pin-to-cn:260430-2026",
-     "pin-to-cn:288601-2026",
-     "pin-to-cn:291792-2026",
      "pin-to-cn:292391-2026",
+     "pin-stated-date:761018-2025",
      "pin-to-cn:176213-2026",
      "pin-to-cn:180584-2026",
-     "pin-to-cn:187539-2026",
      "pin-to-cn:188146-2026",
      "pin-to-cn:304122-2026",
+     "pin-stated-date:757699-2026",
      "retender-title:121516-2024",
      "pin-to-cn:319470-2026",
-     "pin-to-cn:325024-2026",
      "pin-to-cn:332410-2026",
      "search-pin-in-it-and-software-same-field:197418-2026",
      "search-pin-in-it-and-software-same-field:359657-2026",
      "fitout-new-building:690003-2024",
      "pin-to-cn:400681-2026",
+     "pin-stated-date:541094-2026",
+     "pin-stated-date:633899-2026",
+     "pin-stated-date:685994-2026",
      "pin-to-cn:359396-2026",
-     "pin-to-cn:738309-2026",
      "pin-to-cn:414388-2026",
-     "pin-to-cn:451109-2026",
-     "pin-to-cn:451976-2026",
-     "pin-to-cn:735431-2026",
-     "pin-to-cn:458982-2026",
-     "pin-to-cn:633899-2026",
-     "pin-to-cn:726355-2026",
      "pin-to-cn:732455-2026",
-     "pin-to-cn:629123-2026",
-     "pin-to-cn:642234-2026",
-     "pin-to-cn:719986-2026",
-     "pin-to-cn:755149-2026",
-     "pin-to-cn:432991-2026",
+     "pin-stated-date:600817-2026",
      "pin-to-cn:434354-2026",
-     "pin-to-cn:463718-2026",
-     "pin-to-cn:469070-2026",
-     "pin-to-cn:685994-2026",
-     "pin-to-cn:691463-2026",
-     "pin-to-cn:474625-2026",
-     "pin-to-cn:522804-2026",
-     "pin-to-cn:608895-2026",
      "pin-to-cn:693952-2026",
      "pin-to-cn:696685-2026",
      "pin-to-cn:697492-2026",
-     "pin-to-cn:757699-2026",
+     "pin-stated-date:786861-2026",
      "pin-to-cn:477150-2026",
      "pin-to-cn:479427-2026",
      "pin-to-cn:537566-2026",
-     "pin-to-cn:600157-2026",
-     "pin-to-cn:600817-2026",
-     "pin-to-cn:541094-2026",
-     "pin-to-cn:541830-2026",
      "pin-to-cn:548325-2026",
      "pin-to-cn:558516-2026",
-     "pin-to-cn:565372-2026",
-     "pin-to-cn:574810-2026",
-     "pin-to-cn:579111-2026",
-     "pin-to-cn:777535-2026",
-     "pin-to-cn:786375-2026",
-     "pin-to-cn:786861-2026",
      "retender-title:616678-2025",
      "pin-to-cn:790110-2026",
-     "pin-to-cn:800248-2026",
-     "pin-to-cn:807230-2026",
-     "pin-to-cn:820733-2026",
-     "pin-to-cn:823791-2026",
+     "pin-stated-date:565372-2026",
      "retender-1m:294093-2026",
      "retender-1m:514326-2025",
      "retender-1m:520111-2025",
      "fitout-new-building:38946-2026",
      "retender-title:708236-2026",
+     "pin-stated-date:755149-2026",
+     "pin-stated-date:777535-2026",
      "fitout-new-building:121331-2025",
+     "pin-stated-date:719986-2026",
      "fitout-new-building:139980-2025",
+     "pin-stated-date:800248-2026",
      "fitout-small-buyer:60264-2026",
      "retender-title:459716-2026",
      "retender-title:457677-2026",
      "fitout-new-building:830865-2025",
+     "pin-stated-date:735431-2026",
+     "pin-stated-date:738309-2026",
+     "pin-stated-date:820733-2026",
+     "pin-stated-date:823791-2026",
      "fitout-new-building:148498-2026",
      "retender-1m:452895-2026",
      "retender-title:538780-2026",
      "retender-title:809624-2026",
+     "pin-stated-date:807230-2026",
+     "pin-stated-date:786375-2026",
      "retender-title:546865-2026",
      "retender-1m:460019-2025",
      "retender-title:510468-2025",
@@ -2026,16 +2063,19 @@
      "retender-1m:516988-2025",
      "retender-title:570356-2025",
      "retender-title:452568-2025",
+     "pin-stated-date:608895-2026",
      "retender-title:707409-2024",
      "retender-title:708776-2024",
      "retender-title:539794-2026",
      "fitout-new-building:254692-2026",
      "retender-title:804188-2026",
+     "pin-stated-date:691463-2026",
      "fitout-new-building:325640-2026",
      "fitout-new-building:783889-2025",
      "retender-title:542181-2025",
      "fitout-new-building:445627-2025",
      "fitout-new-building:308422-2026",
+     "pin-stated-date:726355-2026",
      "fitout-new-building:318032-2026",
      "fitout-small-buyer:311274-2026",
      "retender-title:517513-2025",
@@ -2080,6 +2120,7 @@
      "retender-title:748582-2025",
      "retender-1m:251441-2026",
      "retender-1m:729785-2025",
+     "pin-stated-date:642234-2026",
      "retender-title:805656-2026",
      "retender-title:765192-2025",
      "retender-title:771192-2025",
@@ -2174,7 +2215,7 @@
     "proven_90": 23,
     "proven_365": 26,
     "proven_due_14": 19,
-    "watch_365": 85,
+    "watch_365": 84,
     "value_eur_proven": 379984,
     "value_eur_watch": 45276122,
     "flags_with_value": 67,
@@ -2188,10 +2229,12 @@
     "cases_proven": [
      "inhouse-polkka-finance-hr",
      "search-pin-in-consulting-and-social-67548-2025-561420-2025",
-     "search-pin-in-consulting-and-social-432610-2025-17496-2026"
+     "search-pin-in-consulting-and-social-432610-2025-17496-2026",
+     "statedate-67548-2025-561420-2025"
     ],
-    "cases_all": 5,
+    "cases_all": 6,
     "flag_ids": [
+     "pin-stated-date:20380-2026",
      "search-pin-in-consulting-and-social:147723-2026",
      "rerun-failed:701299-2026",
      "rerun-failed:715649-2026",
@@ -2212,7 +2255,6 @@
      "rerun-failed:816472-2026",
      "rerun-failed:817345-2026",
      "search-pin-in-consulting-and-social:351242-2026",
-     "pin-to-cn:20380-2026",
      "retender-title:741190-2026",
      "retender-title:802871-2026",
      "search-pin-in-consulting-and-social:382520-2026",
@@ -2311,7 +2353,8 @@
      "inhouse-kauniainen-payroll",
      "inhouse-polkka-finance-hr",
      "search-pin-in-consulting-and-social-67548-2025-561420-2025",
-     "search-pin-in-consulting-and-social-432610-2025-17496-2026"
+     "search-pin-in-consulting-and-social-432610-2025-17496-2026",
+     "statedate-67548-2025-561420-2025"
     ],
     "inhouse_contracts": 281,
     "inhouse_value_eur": 319564817,
@@ -2362,8 +2405,8 @@
     ],
     "proven_90": 13,
     "proven_365": 13,
-    "proven_due_14": 11,
-    "watch_365": 110,
+    "proven_due_14": 10,
+    "watch_365": 107,
     "value_eur_proven": 0,
     "value_eur_watch": 165659977,
     "flags_with_value": 95,
@@ -2380,6 +2423,10 @@
     ],
     "cases_all": 5,
     "flag_ids": [
+     "pin-stated-date:111513-2026",
+     "pin-stated-date:115924-2026",
+     "pin-stated-date:40356-2026",
+     "pin-stated-date:570039-2026",
      "pin-to-cn:849232-2025",
      "rerun-failed:735250-2026",
      "rerun-failed:745905-2026",
@@ -2388,19 +2435,15 @@
      "rerun-failed:777591-2026",
      "rerun-failed:814415-2026",
      "retender-title:802871-2026",
-     "pin-to-cn:40356-2026",
      "pin-to-cn:59878-2026",
      "pin-to-cn:86939-2026",
-     "pin-to-cn:111513-2026",
-     "pin-to-cn:115924-2026",
      "pin-to-cn:227134-2026",
+     "pin-stated-date:665520-2026",
      "retender-title:850445-2025",
      "pin-to-cn:726559-2026",
      "retender-title:451043-2026",
-     "pin-to-cn:710374-2026",
-     "pin-to-cn:665520-2026",
+     "pin-stated-date:710374-2026",
      "pin-to-cn:700736-2026",
-     "pin-to-cn:570039-2026",
      "retender-1m:856579-2025",
      "pin-to-cn:805545-2026",
      "retender-title:627495-2026",
@@ -2548,10 +2591,10 @@
     "cpv": [
      "90"
     ],
-    "proven_90": 15,
-    "proven_365": 16,
-    "proven_due_14": 13,
-    "watch_365": 114,
+    "proven_90": 14,
+    "proven_365": 15,
+    "proven_due_14": 12,
+    "watch_365": 113,
     "value_eur_proven": 415200,
     "value_eur_watch": 104865957,
     "flags_with_value": 91,
@@ -2567,6 +2610,8 @@
     ],
     "cases_all": 6,
     "flag_ids": [
+     "pin-stated-date:127396-2026",
+     "pin-stated-date:405484-2026",
      "pin-to-cn:822337-2025",
      "rerun-failed:701299-2026",
      "rerun-failed:708198-2026",
@@ -2587,14 +2632,12 @@
      "pin-to-cn:14757-2026",
      "pin-to-cn:35355-2026",
      "retender-title:142781-2025",
-     "pin-to-cn:127396-2026",
      "pin-to-cn:144047-2026",
      "retender-title:698369-2025",
      "retender-title:112344-2026",
      "retender-title:223055-2024",
      "retender-title:527332-2025",
      "retender-title:514663-2025",
-     "pin-to-cn:405484-2026",
      "pin-to-cn:644773-2026",
      "pin-to-cn:588352-2026",
      "retender-1m:856579-2025",
@@ -2843,9 +2886,9 @@
     "cpv": [
      "39"
     ],
-    "proven_90": 12,
-    "proven_365": 12,
-    "proven_due_14": 12,
+    "proven_90": 11,
+    "proven_365": 11,
+    "proven_due_14": 10,
     "watch_365": 62,
     "value_eur_proven": 0,
     "value_eur_watch": 26243985,
@@ -2864,6 +2907,7 @@
     ],
     "cases_all": 9,
     "flag_ids": [
+     "pin-stated-date:578860-2026",
      "rerun-failed:691837-2026",
      "fitout-small-buyer:51294-2025",
      "rerun-failed:735250-2026",
@@ -2877,14 +2921,13 @@
      "pin-to-cn:106851-2026",
      "retender-1m:248566-2025",
      "retender-1m:70981-2025",
+     "pin-stated-date:695395-2026",
      "retender-title:179092-2026",
      "pin-to-cn:332410-2026",
      "fitout-new-building:690003-2024",
      "pin-to-cn:400681-2026",
      "pin-to-cn:744201-2026",
      "pin-to-cn:730466-2026",
-     "pin-to-cn:695395-2026",
-     "pin-to-cn:578860-2026",
      "retender-title:359675-2025",
      "retender-title:627495-2026",
      "fitout-new-building:38946-2026",
@@ -2972,12 +3015,90 @@
    }
   ],
   "flag_segments": {
+   "pin-stated-date:111513-2026": [
+    "transport"
+   ],
+   "pin-stated-date:115924-2026": [
+    "transport"
+   ],
+   "pin-stated-date:127396-2026": [
+    "cleaning"
+   ],
+   "pin-stated-date:20380-2026": [
+    "consulting"
+   ],
+   "pin-stated-date:291792-2026": [
+    "health"
+   ],
+   "pin-stated-date:40356-2026": [
+    "transport"
+   ],
+   "pin-stated-date:463718-2026": [
+    "health"
+   ],
+   "pin-stated-date:325024-2026": [
+    "health"
+   ],
+   "pin-stated-date:405484-2026": [
+    "cleaning"
+   ],
+   "pin-stated-date:89993-2026": [
+    "construction"
+   ],
+   "pin-stated-date:522804-2026": [
+    "health"
+   ],
+   "pin-stated-date:451109-2026": [
+    "health"
+   ],
+   "pin-stated-date:187539-2026": [
+    "health"
+   ],
+   "pin-stated-date:574810-2026": [
+    "health"
+   ],
+   "pin-stated-date:474625-2026": [
+    "health"
+   ],
+   "pin-stated-date:600157-2026": [
+    "health"
+   ],
+   "pin-stated-date:541830-2026": [
+    "health"
+   ],
+   "pin-stated-date:458982-2026": [
+    "health"
+   ],
+   "pin-stated-date:469070-2026": [
+    "health"
+   ],
+   "pin-stated-date:578860-2026": [
+    "furniture"
+   ],
+   "pin-stated-date:629123-2026": [
+    "health"
+   ],
+   "pin-stated-date:286033-2026": [
+    "health"
+   ],
+   "pin-stated-date:579111-2026": [
+    "health"
+   ],
+   "pin-stated-date:230302-2026": [
+    "health"
+   ],
+   "pin-stated-date:570039-2026": [
+    "transport"
+   ],
    "rerun-failed:678638-2026": [
     "ict"
    ],
    "search-pin-in-consulting-and-social:147723-2026": [
     "ict",
     "consulting"
+   ],
+   "pin-stated-date:288601-2026": [
+    "health"
    ],
    "rerun-failed:690009-2026": [
     "construction"
@@ -3082,6 +3203,9 @@
    ],
    "search-pin-in-it-and-software-same-field:66839-2026": [
     "ict"
+   ],
+   "pin-stated-date:451976-2026": [
+    "health"
    ],
    "pin-to-cn:447-2026": [
     "health"
@@ -3328,6 +3452,9 @@
    "miner-rerun:hilma:FI:61850_20261112": [
     "cleaning"
    ],
+   "pin-stated-date:274205-2026": [
+    "health"
+   ],
    "pin-to-cn:16851-2026": [
     "health"
    ],
@@ -3336,9 +3463,6 @@
    ],
    "pin-to-cn:18397-2026": [
     "construction"
-   ],
-   "pin-to-cn:20380-2026": [
-    "consulting"
    ],
    "search-pin-in-it-and-software-same-field:43435-2026": [
     "ict"
@@ -3385,9 +3509,6 @@
    ],
    "pin-to-cn:35355-2026": [
     "cleaning"
-   ],
-   "pin-to-cn:40356-2026": [
-    "transport"
    ],
    "pin-to-cn:40797-2026": [
     "health"
@@ -3484,9 +3605,6 @@
    "search-pin-in-it-and-software-same-field:108663-2026": [
     "ict"
    ],
-   "pin-to-cn:89993-2026": [
-    "construction"
-   ],
    "pin-to-cn:90028-2026": [
     "health"
    ],
@@ -3530,14 +3648,8 @@
    "search-pin-in-it-and-software-same-field:121223-2026": [
     "ict"
    ],
-   "pin-to-cn:111513-2026": [
-    "transport"
-   ],
    "pin-to-cn:114845-2026": [
     "health"
-   ],
-   "pin-to-cn:115924-2026": [
-    "transport"
    ],
    "search-pin-in-it-and-software-same-field:269726-2026": [
     "ict"
@@ -3563,16 +3675,10 @@
    "search-pin-in-it-and-software-same-field:255104-2026": [
     "ict"
    ],
-   "pin-to-cn:127396-2026": [
-    "cleaning"
-   ],
    "pin-to-cn:129194-2026": [
     "health"
    ],
    "pin-to-cn:129308-2026": [
-    "health"
-   ],
-   "pin-to-cn:274205-2026": [
     "health"
    ],
    "search-pin-in-it-and-software-same-field:157799-2026": [
@@ -3606,17 +3712,17 @@
    "pin-to-cn:229890-2026": [
     "health"
    ],
-   "pin-to-cn:230302-2026": [
-    "health"
-   ],
    "pin-to-cn:252639-2026": [
-    "health"
-   ],
-   "pin-to-cn:286033-2026": [
     "health"
    ],
    "search-pin-in-it-and-software-same-field:145489-2026": [
     "ict"
+   ],
+   "pin-stated-date:432991-2026": [
+    "health"
+   ],
+   "pin-stated-date:695395-2026": [
+    "furniture"
    ],
    "pin-to-cn:142509-2026": [
     "health"
@@ -3634,12 +3740,6 @@
     "health"
    ],
    "pin-to-cn:260430-2026": [
-    "health"
-   ],
-   "pin-to-cn:288601-2026": [
-    "health"
-   ],
-   "pin-to-cn:291792-2026": [
     "health"
    ],
    "search-pin-in-it-and-software-same-field:287867-2026": [
@@ -3675,6 +3775,12 @@
    "miner-rerun:hilma:FI:58972_20261009": [
     "ict"
    ],
+   "pin-stated-date:665520-2026": [
+    "transport"
+   ],
+   "pin-stated-date:761018-2025": [
+    "health"
+   ],
    "retender-title:559964-2025": [
     "consulting"
    ],
@@ -3708,9 +3814,6 @@
    "pin-to-cn:182944-2026": [
     "ict"
    ],
-   "pin-to-cn:187539-2026": [
-    "health"
-   ],
    "pin-to-cn:188146-2026": [
     "health"
    ],
@@ -3722,6 +3825,12 @@
    ],
    "search-pin-in-it-and-software-same-field:422127-2026": [
     "ict"
+   ],
+   "pin-stated-date:757699-2026": [
+    "health"
+   ],
+   "pin-stated-date:790405-2026": [
+    "construction"
    ],
    "retender-title:373295-2025": [
     "construction"
@@ -3774,9 +3883,6 @@
    "pin-to-cn:319470-2026": [
     "health"
    ],
-   "pin-to-cn:325024-2026": [
-    "health"
-   ],
    "retender-title:514663-2025": [
     "cleaning"
    ],
@@ -3789,6 +3895,9 @@
    ],
    "search-pin-in-it-and-software-same-field:343340-2026": [
     "ict"
+   ],
+   "pin-stated-date:786244-2026": [
+    "construction"
    ],
    "pin-to-cn:332410-2026": [
     "health",
@@ -3855,14 +3964,23 @@
     "health",
     "furniture"
    ],
-   "pin-to-cn:405484-2026": [
-    "cleaning"
-   ],
    "pin-to-cn:406135-2026": [
     "construction"
    ],
    "search-pin-in-it-and-software-same-field:373481-2026": [
     "ict"
+   ],
+   "pin-stated-date:541094-2026": [
+    "health"
+   ],
+   "pin-stated-date:612483-2026": [
+    "construction"
+   ],
+   "pin-stated-date:633899-2026": [
+    "health"
+   ],
+   "pin-stated-date:685994-2026": [
+    "health"
    ],
    "pin-to-cn:375227-2026": [
     "construction"
@@ -3874,9 +3992,6 @@
     "ict"
    ],
    "pin-to-cn:359396-2026": [
-    "health"
-   ],
-   "pin-to-cn:738309-2026": [
     "health"
    ],
    "pin-to-cn:740883-2026": [
@@ -3897,17 +4012,8 @@
    "pin-to-cn:450150-2026": [
     "construction"
    ],
-   "pin-to-cn:451109-2026": [
-    "health"
-   ],
-   "pin-to-cn:451976-2026": [
-    "health"
-   ],
    "pin-to-cn:733941-2026": [
     "construction"
-   ],
-   "pin-to-cn:735431-2026": [
-    "health"
    ],
    "pin-to-cn:744201-2026": [
     "construction",
@@ -3919,17 +4025,8 @@
    "search-pin-in-it-and-software-same-field:386011-2026": [
     "ict"
    ],
-   "pin-to-cn:458982-2026": [
-    "health"
-   ],
-   "pin-to-cn:633899-2026": [
-    "health"
-   ],
    "pin-to-cn:638887-2026": [
     "construction"
-   ],
-   "pin-to-cn:726355-2026": [
-    "health"
    ],
    "pin-to-cn:726559-2026": [
     "transport"
@@ -3944,20 +4041,11 @@
    "retender-title:451043-2026": [
     "transport"
    ],
-   "pin-to-cn:629123-2026": [
+   "pin-stated-date:600817-2026": [
     "health"
    ],
-   "pin-to-cn:642234-2026": [
-    "health"
-   ],
-   "pin-to-cn:716495-2026": [
-    "construction"
-   ],
-   "pin-to-cn:719986-2026": [
-    "health"
-   ],
-   "pin-to-cn:755149-2026": [
-    "health"
+   "pin-stated-date:710374-2026": [
+    "transport"
    ],
    "search-pin-in-it-and-software-same-field:466356-2026": [
     "ict"
@@ -3965,62 +4053,26 @@
    "search-pin-in-it-and-software-same-field:466464-2026": [
     "ict"
    ],
-   "pin-to-cn:432991-2026": [
-    "health"
-   ],
    "pin-to-cn:434354-2026": [
-    "health"
-   ],
-   "pin-to-cn:463718-2026": [
-    "health"
-   ],
-   "pin-to-cn:469070-2026": [
     "health"
    ],
    "pin-to-cn:644773-2026": [
     "cleaning"
    ],
-   "pin-to-cn:685994-2026": [
-    "health"
-   ],
-   "pin-to-cn:691463-2026": [
-    "health"
-   ],
-   "pin-to-cn:710374-2026": [
-    "transport"
-   ],
    "pin-to-cn:473232-2026": [
     "construction"
-   ],
-   "pin-to-cn:474625-2026": [
-    "health"
-   ],
-   "pin-to-cn:522804-2026": [
-    "health"
    ],
    "pin-to-cn:606749-2026": [
     "construction"
    ],
-   "pin-to-cn:608895-2026": [
-    "health"
-   ],
    "pin-to-cn:611019-2026": [
-    "construction"
-   ],
-   "pin-to-cn:612483-2026": [
     "construction"
    ],
    "pin-to-cn:615235-2026": [
     "construction"
    ],
-   "pin-to-cn:665520-2026": [
-    "transport"
-   ],
    "pin-to-cn:693952-2026": [
     "health"
-   ],
-   "pin-to-cn:695395-2026": [
-    "furniture"
    ],
    "pin-to-cn:696685-2026": [
     "health"
@@ -4031,14 +4083,14 @@
    "pin-to-cn:700736-2026": [
     "transport"
    ],
-   "pin-to-cn:757699-2026": [
-    "health"
-   ],
    "search-pin-in-it-and-software-same-field:475486-2026": [
     "ict"
    ],
    "search-pin-in-it-and-software-same-field:482267-2026": [
     "ict"
+   ],
+   "pin-stated-date:786861-2026": [
+    "health"
    ],
    "pin-to-cn:477150-2026": [
     "health"
@@ -4049,20 +4101,8 @@
    "pin-to-cn:537566-2026": [
     "health"
    ],
-   "pin-to-cn:600157-2026": [
-    "health"
-   ],
-   "pin-to-cn:600817-2026": [
-    "health"
-   ],
    "retender-title:277578-2025": [
     "ict"
-   ],
-   "pin-to-cn:541094-2026": [
-    "health"
-   ],
-   "pin-to-cn:541830-2026": [
-    "health"
    ],
    "pin-to-cn:548325-2026": [
     "health"
@@ -4082,21 +4122,6 @@
    "pin-to-cn:564793-2026": [
     "construction"
    ],
-   "pin-to-cn:565372-2026": [
-    "health"
-   ],
-   "pin-to-cn:570039-2026": [
-    "transport"
-   ],
-   "pin-to-cn:574810-2026": [
-    "health"
-   ],
-   "pin-to-cn:578860-2026": [
-    "furniture"
-   ],
-   "pin-to-cn:579111-2026": [
-    "health"
-   ],
    "retender-1m:856579-2025": [
     "transport",
     "cleaning"
@@ -4104,35 +4129,14 @@
    "search-pin-in-it-and-software-same-field:504392-2026": [
     "ict"
    ],
-   "pin-to-cn:777535-2026": [
-    "health"
-   ],
-   "pin-to-cn:781776-2026": [
-    "construction"
-   ],
-   "pin-to-cn:786244-2026": [
-    "construction"
-   ],
-   "pin-to-cn:786375-2026": [
-    "health"
-   ],
-   "pin-to-cn:786861-2026": [
-    "health"
-   ],
    "retender-title:616678-2025": [
     "health"
    ],
    "pin-to-cn:790110-2026": [
     "health"
    ],
-   "pin-to-cn:790405-2026": [
-    "construction"
-   ],
    "pin-to-cn:791004-2026": [
     "construction"
-   ],
-   "pin-to-cn:800248-2026": [
-    "health"
    ],
    "pin-to-cn:801524-2026": [
     "construction"
@@ -4143,9 +4147,6 @@
    "pin-to-cn:805545-2026": [
     "transport"
    ],
-   "pin-to-cn:807230-2026": [
-    "health"
-   ],
    "retender-title:609311-2026": [
     "ict"
    ],
@@ -4154,6 +4155,9 @@
    ],
    "retender-title:392339-2026": [
     "ict"
+   ],
+   "pin-stated-date:565372-2026": [
+    "health"
    ],
    "retender-title:342001-2026": [
     "cleaning"
@@ -4223,12 +4227,6 @@
    "retender-title:450747-2026": [
     "transport"
    ],
-   "pin-to-cn:820733-2026": [
-    "health"
-   ],
-   "pin-to-cn:823791-2026": [
-    "health"
-   ],
    "retender-1m:291499-2025": [
     "transport"
    ],
@@ -4281,6 +4279,12 @@
    "search-pin-in-consulting-and-social:800550-2026": [
     "consulting"
    ],
+   "pin-stated-date:755149-2026": [
+    "health"
+   ],
+   "pin-stated-date:777535-2026": [
+    "health"
+   ],
    "retender-1m:333104-2024": [
     "ict"
    ],
@@ -4297,6 +4301,9 @@
    "retender-1m:776240-2026": [
     "cleaning"
    ],
+   "pin-stated-date:719986-2026": [
+    "health"
+   ],
    "search-pin-in-it-and-software-same-field:633753-2026": [
     "ict"
    ],
@@ -4309,6 +4316,9 @@
    "fitout-new-building:139980-2025": [
     "health",
     "furniture"
+   ],
+   "pin-stated-date:800248-2026": [
+    "health"
    ],
    "search-pin-in-it-and-software-same-field:657566-2026": [
     "ict"
@@ -4489,6 +4499,18 @@
    "search-pin-in-it-and-software-same-field:705994-2026": [
     "ict"
    ],
+   "pin-stated-date:735431-2026": [
+    "health"
+   ],
+   "pin-stated-date:738309-2026": [
+    "health"
+   ],
+   "pin-stated-date:820733-2026": [
+    "health"
+   ],
+   "pin-stated-date:823791-2026": [
+    "health"
+   ],
    "fitout-new-building:148498-2026": [
     "health",
     "furniture"
@@ -4524,6 +4546,9 @@
    "retender-1m:388959-2024": [
     "ict"
    ],
+   "pin-stated-date:807230-2026": [
+    "health"
+   ],
    "retender-title:571565-2026": [
     "construction"
    ],
@@ -4533,6 +4558,9 @@
    ],
    "search-pin-in-it-and-software-same-field:745194-2026": [
     "ict"
+   ],
+   "pin-stated-date:786375-2026": [
+    "health"
    ],
    "retender-title:450438-2026": [
     "transport"
@@ -4634,6 +4662,9 @@
    "inhouse-law-transition:reg-13500c1eb3": [
     "cleaning"
    ],
+   "pin-stated-date:608895-2026": [
+    "health"
+   ],
    "retender-1m:528059-2025": [
     "transport"
    ],
@@ -4667,6 +4698,9 @@
     "ict"
    ],
    "retender-title:804188-2026": [
+    "health"
+   ],
+   "pin-stated-date:691463-2026": [
     "health"
    ],
    "retender-title:64646-2026": [
@@ -4757,6 +4791,9 @@
     "health",
     "furniture"
    ],
+   "pin-stated-date:726355-2026": [
+    "health"
+   ],
    "retender-1m:216309-2024": [
     "transport"
    ],
@@ -4825,6 +4862,9 @@
     "construction"
    ],
    "retender-title:334417-2026": [
+    "construction"
+   ],
+   "pin-stated-date:781776-2026": [
     "construction"
    ],
    "retender-title:261132-2024": [
@@ -5369,6 +5409,9 @@
    ],
    "retender-title:767440-2026": [
     "transport"
+   ],
+   "pin-stated-date:642234-2026": [
+    "health"
    ],
    "retender-title:805656-2026": [
     "ict",
@@ -6345,6 +6388,15 @@
    "demand": "new demand",
    "demand_basis": "MAIN's mapping: inhouse*, pin*, search-pin*, fitout*, miner-new-building*",
    "evidence_path": "evidence/rule-search-2026-11-28/final_test.json"
+  },
+  {
+   "rule_id": "pin-stated-date",
+   "status": "backtested",
+   "beats_chance": true,
+   "proven": true,
+   "demand": "new demand",
+   "demand_basis": "MAIN's mapping: inhouse*, pin*, search-pin*, fitout*, miner-new-building*",
+   "evidence_path": "evidence/signal-ideas-2026-11-29/pin-stated-date.json"
   }
  ],
  "cases_counted": [
@@ -6572,6 +6624,33 @@
    "viran_earliest_date": "2025-07-03",
    "counted_vs_viran": true,
    "evidence_path": "evidence/rule-search-2026-11-28/final_cases.json"
+  },
+  {
+   "case_id": "statedate-73549-2025-244941-2025",
+   "rule_id": "pin-stated-date",
+   "lead_days": 71,
+   "lead_vs_viran_days": 0,
+   "viran_earliest_date": "2025-02-03",
+   "counted_vs_viran": true,
+   "evidence_path": "evidence/signal-ideas-2026-11-29/pin-stated-date.json"
+  },
+  {
+   "case_id": "statedate-67548-2025-561420-2025",
+   "rule_id": "pin-stated-date",
+   "lead_days": 209,
+   "lead_vs_viran_days": 0,
+   "viran_earliest_date": "2025-01-31",
+   "counted_vs_viran": true,
+   "evidence_path": "evidence/signal-ideas-2026-11-29/pin-stated-date.json"
+  },
+  {
+   "case_id": "statedate-612137-2025-64745-2026",
+   "rule_id": "pin-stated-date",
+   "lead_days": 133,
+   "lead_vs_viran_days": 0,
+   "viran_earliest_date": "2025-09-18",
+   "counted_vs_viran": true,
+   "evidence_path": "evidence/signal-ideas-2026-11-29/pin-stated-date.json"
   }
  ],
  "covered_tenders": [

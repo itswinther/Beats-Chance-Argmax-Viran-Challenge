@@ -44,7 +44,7 @@ TED_API = "https://api.ted.europa.eu/v3/notices/search"
 ALLOWED_HOSTS = {"api.ted.europa.eu"}  # the agent talks to nobody else
 FIELDS = ["publication-number", "publication-date", "notice-type", "buyer-identifier", "buyer-name",
           "classification-cpv", "notice-title", "procedure-identifier", "procedure-type",
-          "BT-142-LotResult", "BT-144-LotResult"]
+          "BT-142-LotResult", "BT-144-LotResult", "future-notice"]
 CHAT_BUDGET_S = 22   # reply well inside Maritime's 30 s; a longer scan finishes in the background
 SCAN_COOLDOWN_S = 60
 DAY = dt.timedelta(days=1)
@@ -222,6 +222,7 @@ def slim(n: dict) -> dict:
         "full_title": title or "", "title": core_title(title) or "", "proc_type": n.get("procedure-type") or "",
         "proc_id": first_val(n.get("procedure-identifier")) or "",
         "lot_results": list(n.get("BT-142-LotResult") or []), "no_winner_reasons": sorted(set(n.get("BT-144-LotResult") or [])),
+        "stated": (first_val(n.get("future-notice")) or "")[:10],  # BT-127 estimated call date (pin-stated-date)
     }
 
 
@@ -268,9 +269,11 @@ def track_record(rule: dict) -> str:
 
 
 def priority(rule: dict):
-    """As pipeline/flags.py priority(): in-house, then held-out search rules, then the rest by lift."""
+    """As pipeline/flags.py priority(): in-house, then held-out search rules, then the rest by lift; pin-stated-date
+    before pin-to-cn on the same PIN (its timing, the stated date, is the tested one)."""
     rid, lift = rule["rule_id"], (rule.get("backtest") or {}).get("lift") or 0
-    return (0 if rid.startswith("inhouse") else 1 if rid.startswith("search-") else 2, -lift, rid)
+    return (0 if rid.startswith("inhouse") else 1 if rid.startswith("search-") else 2,
+            0 if rid == "pin-stated-date" else 1, -lift, rid)
 
 
 def fires(rule: dict, n: dict) -> bool:
@@ -292,6 +295,12 @@ def fires(rule: dict, n: dict) -> bool:
         return False  # the backtests use only notices with a real eForms title
     if s.get("cpv_prefix") and not any(c.startswith(tuple(s["cpv_prefix"])) for c in n["cpvs"]):
         return False
+    if s.get("stated_min_ahead") is not None:  # pin-stated-date: the PIN states a call date S >= PIN + 61 d
+        try:
+            st_ = dt.date.fromisoformat(n.get("stated") or "")
+        except ValueError:
+            return False
+        return st_ >= dt.date.fromisoformat(n["date"]) + s["stated_min_ahead"] * DAY
     return True
 
 
@@ -356,12 +365,17 @@ def make_flag(rule: dict, n: dict, t: dt.date, also: list[str]) -> dict | None:
     w = rule["watch"]
     pub = dt.date.fromisoformat(n["date"])
     a, b = w["window"]
-    lo, hi = pub + a * DAY, pub + b * DAY
+    anchor = dt.date.fromisoformat(n["stated"]) if w.get("anchor") == "stated date" else pub
+    lo, hi = anchor + a * DAY, anchor + b * DAY
     if hi < t:
         return None
     elapsed = (t - pub).days
     leads = w.get("leads") or []
-    if rule["rule_id"].startswith("search-"):
+    if w.get("anchor") == "stated date":
+        e = anchor
+        exp = (f"= the call date the PIN states (BT-127), {fmt_d(anchor)}; tested window ±60 d around it "
+               f"({rule['backtest'].get('evidence_path', '')}).")
+    elif rule["rule_id"].startswith("search-"):
         later = [x for x in leads if pub + round(x) * DAY >= t]
         if not later:
             return None

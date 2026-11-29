@@ -14,7 +14,7 @@ sys.path.insert(0, str(HERE))
 import build_lane  # noqa: E402
 
 SCRIPTS = ["title_retender.py", "retender_variants.py", "rerun.py", "pin_to_cn.py", "fitout.py", "rerun_2026.py",
-           "miner_discontinued.py", "tuning.py", "cycle.py"]
+           "miner_discontinued.py", "tuning.py", "cycle.py", "../stated_date/run.py"]
 
 
 def main():
@@ -53,6 +53,23 @@ def main():
                     if r["backtest"].get(k) != row.get(k):
                         print(f"miner lane: {r['rule_id']} backtest.{k} = {r['backtest'].get(k)} but evidence says {row.get(k)}")
                         bad += 1
+    # the stated-date lane (scripts/stated_date/lane.py) against its evidence
+    sp = build_lane.ROOT / "data/derived/lanes/statedate.json"
+    sys.path.insert(0, str(build_lane.ROOT / "scripts/stated_date"))
+    import lane as sd_lane  # noqa: E402
+    want = sd_lane.rule_and_cases()[0]
+    got = next((r for r in json.loads(sp.read_text(encoding="utf-8"))["rules"] if r["rule_id"] == want["rule_id"]), None)         if sp.exists() else None
+    if got is None:
+        print(f"statedate lane: rule {want['rule_id']} missing (run scripts/stated_date/lane.py)")
+        bad += 1
+    else:
+        for k in ("n", "hits", "control_mean", "lift", "control_max", "median_lead_days", "control_draws"):
+            if got["backtest"].get(k) != want["backtest"].get(k):
+                print(f"statedate lane: backtest.{k} = {got['backtest'].get(k)} but evidence says {want['backtest'].get(k)}")
+                bad += 1
+        if got.get("beats_chance") != want["beats_chance"]:
+            print(f"statedate lane: beats_chance = {got.get('beats_chance')} but evidence says {want['beats_chance']}")
+            bad += 1
     if not bad:
         print(f"ok: {len(SCRIPTS)} backtests recompute; {len(build_lane.RULES)} lane rules match their evidence")
     return 1 if bad else 0

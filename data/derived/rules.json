@@ -865,6 +865,39 @@
    ],
    "found_by": "Found by automated rule search (64 rules tried, held-out 2025-26). Title matcher finds about 2 of 3 true re-tenders (evidence/advisory-redteam-2026-11-28/redteam_2.txt), for rule and control alike: hit rates are lower bounds.",
    "beats_chance": true
+  },
+  {
+   "rule_id": "pin-stated-date",
+   "name": "PIN states a call date -> call near that date",
+   "trigger_type": "other",
+   "upstream_source": "TED prior information notices (eForms BT-127 'estimated date of publication of a contract notice', TED field future-notice)",
+   "logic": "IF a buyer's prior information notice states an estimated call date S (BT-127) THEN expect its call for tenders from the same buyer (same Y-tunnus, another procedure, title-stem Jaccard >= 0.5, published after the PIN) WITHIN S - 60 .. S + 60 days",
+   "status": "backtested",
+   "backtest": {
+    "population": "FI TED PINs 2023-01..2026-11 with a real eForms title, first per buyer + title, stating a call date S with S >= PIN + 61 d and S + 60 d <= 27.11.2026: 1041 signals. Held-out = PINs of 2025-26 (shown); train = 2023-24. Control: the same PINs, the window centred on a random date after the PIN (1000 seeded draws).",
+    "n": 532,
+    "hits": 142,
+    "control_mean": 83.76,
+    "lift": 1.6953,
+    "window": "S - 60 .. S + 60 days around the call date the PIN states",
+    "median_lead_days": 107.0,
+    "evidence_path": "evidence/signal-ideas-2026-11-29/pin-stated-date.json",
+    "base_rate": "Train 2023-24: 119/509 vs 39.48 by chance (lift 3.0142, max 64, 0/1000 draws as good). Anchored at the PIN date instead (same signals, same 121-day window): held-out 93/532 vs 83.76, 83/1000 draws as good: no better than chance. The timing is in the stated date.",
+    "control_max": 104,
+    "control_draws": null
+   },
+   "playbook": [
+    "Answer the RFI or comment on the draft documents",
+    "Line up references and partners",
+    "Bid / no-bid when the call is published"
+   ],
+   "case_ids": [
+    "statedate-73549-2025-244941-2025",
+    "statedate-67548-2025-561420-2025",
+    "statedate-612137-2025-64745-2026"
+   ],
+   "found_by": "Hand-built: idea from another Viran team's public repo (Foretender), tested under our pre-registered method (scripts/stated_date/prereg.json, commit 43ec982); stricter control than pin-to-cn (windows only after the PIN), so lifts are not comparable. Independent review (Sun 13:41): no look-ahead found; against a like-for-like placebo that keeps each PIN and shuffles only the stated-date offset, 142 vs 113.9 on held-out 2025-26 (1.25x, 0/300 draws), train 1.27x: the stated date adds real timing on top of the PIN, less than 1.70x suggests. evidence/signal-ideas-2026-11-29/pin-stated-date-review.txt",
+   "beats_chance": true
   }
  ]
 }

@@ -102,6 +102,17 @@ def watch_specs(rules: dict) -> dict:
             "defined_in": "scripts/backtest/pin_to_cn.py; pipeline/flags.py pin-to-cn",
             "in_words": "a TED prior information notice or market consultation (pin-only, pin-rtl, pmc, ...)",
         },
+        "pin-stated-date": {
+            "signal": {"notice_types": PIN_TYPES, "stated_min_ahead": 61},
+            "window": [-60, 60], "anchor": "stated date",
+            "target": {"notice_types": CALL_TYPES, "title_sim_min": 0.5, "other_procedure": True},
+            "leads": [], "kind": "pin",
+            "backtest_signals": ["2023-01-01", "2026-11-27", "population: FI PINs 2023-01..2026-11 stating a call date "
+                                 "S >= PIN + 61 d with S + 60 d <= 2026-11-27 (held-out = 2025-26)"],
+            "defined_in": "scripts/stated_date/prereg.json, scripts/stated_date/run.py; pipeline/flags.py stated_flags",
+            "in_words": "a TED prior information notice that states an estimated call date (BT-127, future-notice) "
+                        "at least 61 days after the PIN",
+        },
         "inhouse-law-transition": {
             "signal": {"notice_types": CALL_TYPES + PIN_TYPES + ["pmc", "veat"], "buyer_list": "inhouse_forward.csv"},
             "window": None, "anchor": "register target date (law: 30.6.2027 at the latest unless on the register)",

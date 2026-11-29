@@ -1,0 +1,49 @@
+run_at 2026-11-29T13:15:09
+command .venv/Scripts/python.exe -I scripts/stated_date/run.py
+
+RULE (main)    IF a buyer publishes a PIN that states an estimated call date S THEN expect its call for tenders (same buyer, similar title) between S-60 and S+60 days
+RULE (variant) IF a buyer publishes a PIN (that states a date) THEN expect its call between pub+1 and pub+121 days
+TARGET engine.py hit definition, unchanged: a cn-standard from the same buyer Y-tunnus, another procedure, title-stem Jaccard >= 0.5; additionally only calls published AFTER the PIN count (matches(..., after=pub)), for rule and control alike.
+CONTROL main: same signals, anchor replaced by a random date q in [pub+61, 2026-11-27 - 60], window [q-60, q+60] (whole window after the PIN), 1000 seeded draws (engine.control); variant: same signals, anchor replaced by a random date q in [pub, 2026-11-27 - 121], window [q+1, q+121], 1000 seeded draws
+NOTE both controls draw exactly the same set of 121-day windows (all after the PIN), so main and variant share one chance baseline; only the anchor differs.
+NOTE Lifts here are NOT comparable with pin-to-cn's 2.06x: this control only draws windows after the PIN (stricter, tests timing only).
+
+Pre-registration commit 43ec982416bf287d34085364d56f145569632f23 (scripts/stated_date/prereg.json)
+PINs FI 2023-01..2026-11: 3255 raw, 2322 state a call date (BT-127)
+first per buyer+title with a real eForms title: 2580; of which state a date: 2177
+stated date <= PIN date: 62; stated date after 2026-11-27 (forward flags, unscorable): 86; window S+60 crosses 2026-11-27: 73
+stated vs actual (PINs with S <= 2026-11-27 and any matching call after the PIN, first such call; n=895): median error (call - S) 20 d, median |error| 23 d, within 60 d 70.2 %, within 30 d 56.8 %
+pre-registered signal set (S >= pub+61, S+60 <= 2026-11-27, pub+121 <= 2026-11-27): 1041
+
+stated/121d/2023-24  n= 509 hits  119 (23.4 %) control mean 39.48 (max 64) draws>=hits 0/1000 lift 3.0142 median lead PIN->call 116 d
+stated/121d/2025-26  n= 532 hits  142 (26.7 %) control mean 83.76 (max 104) draws>=hits 0/1000 lift 1.6953 median lead PIN->call 107.0 d
+pubanchor/121d/2023-24  n= 509 hits   76 (14.9 %) control mean 39.48 (max 64) draws>=hits 0/1000 lift 1.925 median lead PIN->call 92.0 d
+pubanchor/121d/2025-26  n= 532 hits   93 (17.5 %) control mean 83.76 (max 104) draws>=hits 83/1000 lift 1.1103 median lead PIN->call 91 d
+
+VERDICT main (stated date):    beats chance on held-out data (142 hits vs 83.76 by chance, 0/1000 random-date draws as good)
+VERDICT variant (pub anchor): no better than chance (93 hits vs 83.76 by chance, 83/1000 random-date draws as good)
+
+Dated cases (main rule hits):
+  ['Väylävirasto']: PIN 2025-02-03 states 2025-04-15 -> call 2025-04-15 (+0 d vs stated, lead 71 d)
+    Digiroad-palvelukokonaisuuden hankinta | Digiroad-palvelukokonaisuuden hankinta
+    https://ted.europa.eu/en/notice/-/detail/73549-2025
+    https://ted.europa.eu/en/notice/-/detail/244941-2025
+  ['Hansel Oy']: PIN 2025-01-31 states 2025-08-27 -> call 2025-08-28 (+1 d vs stated, lead 209 d)
+    Kyberturvan ja tietosuojan asiantuntijapalvelut 2025 (00751) | Kyberturvan ja tietosuojan asiantuntijapalvelut 2025 (00751)
+    https://ted.europa.eu/en/notice/-/detail/67548-2025
+    https://ted.europa.eu/en/notice/-/detail/561420-2025
+  ['Tampereen Tilapalvelut Oy']: PIN 2025-09-18 states 2026-01-28 -> call 2026-01-29 (+1 d vs stated, lead 133 d)
+    Tampereen taidemuseo laajennus ja perusparannus rakennus- ja talotekniikkaurakat | Tampereen taidemuseo laajennus ja perusparannus rakennus- ja talotekniikkaurakat
+    https://ted.europa.eu/en/notice/-/detail/612137-2025
+    https://ted.europa.eu/en/notice/-/detail/64745-2026
+
+READING (no new numbers; all figures above)
+- Same 1041 signals, same 121-day window length, one shared chance baseline: anchoring at the stated date
+  catches more calls than anchoring at the PIN date in both halves (train and held-out rows above).
+- Under this strict control (random windows only after the PIN, so it tests timing alone) the publication
+  anchor is no better than chance on held-out; the stated date beats it. This disagrees with the other team's
+  1.00x report; their placebo design is unknown to us, so we only report our method.
+- Not pre-registered and not run: a paired significance test of main vs variant hits.
+- Forward flags (stated date after 2026-11-27) are counted above; they are unscored.
+- Nothing was tuned: one run of the committed pre-registration (re-run only to add the rule text header;
+  the numbers are deterministic and unchanged).
