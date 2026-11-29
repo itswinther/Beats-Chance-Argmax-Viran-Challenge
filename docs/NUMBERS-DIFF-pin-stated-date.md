@@ -1,8 +1,8 @@
 # Numbers diff: rule pin-stated-date (branch feat/pin-stated-date)
 
-**Before** = main's code (commit b7a8a46), `bash verify.sh` run in this worktree on 2026-11-29 (flags `--today 2026-11-29`).
-Its `rules.json` and `flags.json` are byte-identical to the ones in the main checkout's `data/derived/`.
-**After** = this branch, the same run.
+**Before** = main's code at commit b7a8a46, `bash verify.sh` run in this worktree on 2026-11-29 (flags `--today 2026-11-29`).
+Main's tip 68d1917 changes no code, only docs and the newly tracked `rules.json` / `cases.json`. Those two files have the same JSON as this baseline's. The baseline `flags.json` is byte-identical to the main checkout's.
+**After** = this branch (rebased on 68d1917), the same run.
 Every number below was read by a script from `data/derived/summary.json`, `rules.json`, `flags.json` and `cases.json`.
 None was typed by hand. The script is described at the end. `*` marks a changed number.
 
