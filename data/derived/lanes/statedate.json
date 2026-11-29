@@ -1,0 +1,120 @@
+{
+ "rules": [
+  {
+   "rule_id": "pin-stated-date",
+   "name": "PIN states a call date -> call near that date",
+   "trigger_type": "other",
+   "upstream_source": "TED prior information notices (eForms BT-127 'estimated date of publication of a contract notice', TED field future-notice)",
+   "logic": "IF a buyer's prior information notice states an estimated call date S (BT-127) THEN expect its call for tenders from the same buyer (same Y-tunnus, another procedure, title-stem Jaccard >= 0.5, published after the PIN) WITHIN S - 60 .. S + 60 days",
+   "status": "backtested",
+   "backtest": {
+    "population": "FI TED PINs 2023-01..2026-11 with a real eForms title, first per buyer + title, stating a call date S with S >= PIN + 61 d and S + 60 d <= 27.11.2026: 1041 signals. Held-out = PINs of 2025-26 (shown); train = 2023-24. Control: the same PINs, the window centred on a random date after the PIN (1000 seeded draws).",
+    "n": 532,
+    "hits": 142,
+    "control_mean": 83.76,
+    "lift": 1.6953,
+    "window": "S - 60 .. S + 60 days around the call date the PIN states",
+    "median_lead_days": 107.0,
+    "evidence_path": "evidence/signal-ideas-2026-11-29/pin-stated-date.json",
+    "base_rate": "Train 2023-24: 119/509 vs 39.48 by chance (lift 3.0142, max 64, 0/1000 draws as good). Anchored at the PIN date instead (same signals, same 121-day window): held-out 93/532 vs 83.76, 83/1000 draws as good: no better than chance. The timing is in the stated date.",
+    "control_max": 104,
+    "control_draws": null
+   },
+   "playbook": [
+    "Answer the RFI or comment on the draft documents",
+    "Line up references and partners",
+    "Bid / no-bid when the call is published"
+   ],
+   "case_ids": [
+    "statedate-73549-2025-244941-2025",
+    "statedate-67548-2025-561420-2025",
+    "statedate-612137-2025-64745-2026"
+   ],
+   "found_by": "Hand-built: idea from another Viran team's public repo (Foretender), tested under our pre-registered method (scripts/stated_date/prereg.json, commit 43ec982); stricter control than pin-to-cn (windows only after the PIN), so lifts are not comparable.",
+   "beats_chance": true
+  }
+ ],
+ "cases": [
+  {
+   "case_id": "statedate-73549-2025-244941-2025",
+   "rule_id": "pin-stated-date",
+   "signal": {
+    "date": "2025-02-03",
+    "source_type": "ted_prior_information",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/73549-2025",
+    "title": "Prior information notice: 'Digiroad-palvelukokonaisuuden hankinta', call expected 15.4.2025",
+    "quote": null,
+    "quote_verified": null
+   },
+   "tender": {
+    "date": "2025-04-15",
+    "notice_ref": "ted:244941-2025",
+    "url": "https://ted.europa.eu/en/notice/-/detail/244941-2025",
+    "title": "Digiroad-palvelukokonaisuuden hankinta",
+    "buyer": "Väylävirasto",
+    "buyer_id": "1010547-1",
+    "value_eur": null,
+    "kind": "call"
+   },
+   "lead_days": 71,
+   "viran_earliest_date": "2025-02-03",
+   "lead_vs_viran_days": 0,
+   "link_reason": "Same buyer (Y-tunnus 1010547-1), same title 'Digiroad-palvelukokonaisuuden hankinta'. The prior information notice of 3.2.2025 stated the call would come about 15.4.2025; it came on 15.4.2025, +0 days from the stated date and 71 days after the PIN.",
+   "evidence_path": "evidence/signal-ideas-2026-11-29/pin-stated-date.json"
+  },
+  {
+   "case_id": "statedate-67548-2025-561420-2025",
+   "rule_id": "pin-stated-date",
+   "signal": {
+    "date": "2025-01-31",
+    "source_type": "ted_prior_information",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/67548-2025",
+    "title": "Prior information notice: 'Kyberturvan ja tietosuojan asiantuntijapalvelut 2025 (00751)', call expected 27.8.2025",
+    "quote": null,
+    "quote_verified": null
+   },
+   "tender": {
+    "date": "2025-08-28",
+    "notice_ref": "ted:561420-2025",
+    "url": "https://ted.europa.eu/en/notice/-/detail/561420-2025",
+    "title": "Kyberturvan ja tietosuojan asiantuntijapalvelut 2025 (00751)",
+    "buyer": "Hansel Oy",
+    "buyer_id": "0988084-1",
+    "value_eur": null,
+    "kind": "call"
+   },
+   "lead_days": 209,
+   "viran_earliest_date": "2025-01-31",
+   "lead_vs_viran_days": 0,
+   "link_reason": "Same buyer (Y-tunnus 0988084-1), same title 'Kyberturvan ja tietosuojan asiantuntijapalvelut 2025 (00751)'. The prior information notice of 31.1.2025 stated the call would come about 27.8.2025; it came on 28.8.2025, +1 days from the stated date and 209 days after the PIN.",
+   "evidence_path": "evidence/signal-ideas-2026-11-29/pin-stated-date.json"
+  },
+  {
+   "case_id": "statedate-612137-2025-64745-2026",
+   "rule_id": "pin-stated-date",
+   "signal": {
+    "date": "2025-09-18",
+    "source_type": "ted_prior_information",
+    "source_url": "https://ted.europa.eu/en/notice/-/detail/612137-2025",
+    "title": "Prior information notice: 'Tampereen taidemuseo laajennus ja perusparannus rakennus- ja talotekniikkaurakat', call expected 28.1.2026",
+    "quote": null,
+    "quote_verified": null
+   },
+   "tender": {
+    "date": "2026-01-29",
+    "notice_ref": "ted:64745-2026",
+    "url": "https://ted.europa.eu/en/notice/-/detail/64745-2026",
+    "title": "Tampereen taidemuseo laajennus ja perusparannus rakennus- ja talotekniikkaurakat",
+    "buyer": "Tampereen Tilapalvelut Oy",
+    "buyer_id": "2863261-6",
+    "value_eur": null,
+    "kind": "call"
+   },
+   "lead_days": 133,
+   "viran_earliest_date": "2025-09-18",
+   "lead_vs_viran_days": 0,
+   "link_reason": "Same buyer (Y-tunnus 2863261-6), same title 'Tampereen taidemuseo laajennus ja perusparannus rakennus- ja talotekniikkaurakat'. The prior information notice of 18.9.2025 stated the call would come about 28.1.2026; it came on 29.1.2026, +1 days from the stated date and 133 days after the PIN.",
+   "evidence_path": "evidence/signal-ideas-2026-11-29/pin-stated-date.json"
+  }
+ ]
+}

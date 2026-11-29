@@ -102,6 +102,17 @@ out(); out("Dated cases (main rule hits):")
 for c in res["cases"]:
     out(f"  {c['buyer']}: PIN {c['pin_published']} states {c['stated_call_date']} -> call {c['call_published']} "
         f"({c['call_minus_stated_days']:+d} d vs stated, lead {c['lead_pin_to_call_days']} d)\n    {c['pin_title']} | {c['call_title']}\n    {c['pin_url']}\n    {c['call_url']}")
+if "--check" in sys.argv[1:]:  # recompute and compare with the committed evidence (scripts/backtest/check_all.py)
+    old = json.loads((EV / "pin-stated-date.json").read_text(encoding="utf-8"))
+    new = json.loads(json.dumps(res, ensure_ascii=False, default=str))
+    errs = [f"{k}: evidence {old.get(k)!r} != recomputed {new.get(k)!r}" for k in sorted(set(old) | set(new))
+            if old.get(k) != new.get(k)]
+    txt = (EV / "pin-stated-date.txt").read_text(encoding="utf-8").splitlines()[3:]
+    lines = "\n".join(L).splitlines()
+    if txt[:len(lines)] != lines:
+        errs.append("pin-stated-date.txt: printed lines differ from the recomputed ones")
+    print("ok: pin-stated-date recomputes" if not errs else "pin-stated-date does NOT recompute:\n  " + "\n  ".join(errs))
+    sys.exit(1 if errs else 0)
 EV.mkdir(parents=True, exist_ok=True)
 head = [f"run_at {dt.datetime.now().isoformat(timespec='seconds')}", "command .venv/Scripts/python.exe -I scripts/stated_date/run.py", ""]
 (EV / "pin-stated-date.txt").write_text("\n".join(head + L) + "\n", encoding="utf-8")
