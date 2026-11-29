@@ -22,7 +22,7 @@
 | Dated cases | 25, each with both public notices |
 | Lead time | weeks: cancellation 28 d, failed re-run 11 d · months: PIN 85 d, IT PINs 169 d, register |
 | In-house register | 3,311 contracts; 818 plan a tender; 585 ICT, EUR 256.5M; 1.5× vs past seasons (2.6× for 2027 targets) |
-| Hero cases | Taivassalo 2.10 → 2.11.2026, 31 d · Velora 17.12.2025 → 4.4.2026, 108 d (longest of 31; median 28) |
+| Hero cases | Taivassalo 2.10 → 2.11.2026, 31 d · Velora 17.12.2025 → 4.4.2026, 108 d (second longest of 31, longest 125; median 28) |
 | Supplier edge | 8 uncontested-last-time tenders in 12 months (6 never tendered, 2 single bid); Kangasniemi M365, EUR 200,000, target 30.6.2027 |
 | Maritime replay | 25 of 80 = 31 % vs backtest 35 %, random 6.3 %; a reproduction (September flags), new flags mature in December |
 | Coverage | 53 of 1,169 Finnish calls since 2024 (4.5 %) |
