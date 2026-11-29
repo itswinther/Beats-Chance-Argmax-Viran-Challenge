@@ -83,7 +83,7 @@ The image is built from the repo-root `Dockerfile` and contains `watcher/app.py`
 # 0. push main so that Dockerfile, .dockerignore and watcher/ are on GitHub (git push origin main, never --all)
 npm install -g maritime-cli && maritime login && maritime whoami --json
 # 1. create from the repo (custom framework; the app reads $PORT, which Maritime injects)
-maritime create argmax-tender-watch --repo https://github.com/itswinther/28.11.26-hackaton --branch main --framework custom --json
+maritime create argmax-tender-watch --repo https://github.com/itswinther/Beats-Chance-Argmax-Viran-Challenge --branch main --framework custom --json
 #    for a public read-only URL to /export/hubspot.csv as well, add: --public --port 8080
 maritime status argmax-tender-watch --json                 # wait until it is running
 # 2. optional settings (not secret)

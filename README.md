@@ -1,4 +1,4 @@
-# Pre-tender signals
+# Beats Chance: pre-tender signals, tested
 
 **Viran challenge, "Win before the tender drops"** (Aaltoes Prompt Strategy Hackathon, 28–29.11.2026, solo team Argmax).
 

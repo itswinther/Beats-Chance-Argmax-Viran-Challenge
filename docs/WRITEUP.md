@@ -1,4 +1,4 @@
-# Argmax · Pre-tender signals
+# Beats Chance
 
 **Tagline:** Public signals that come before the tender, each tested against chance, with dated proof.
 
@@ -35,5 +35,5 @@ The eight uncontested flags are open bets with dates on them. Then the same loop
 My agent argmax-tender-watch-v2 runs on Maritime, deployed from a Dockerfile. A cron trigger sends it "scan" daily at 04:00 UTC. It reads the last week of Finnish TED notices, applies only the proven rules, and keeps every flag and its outcome under /data. No LLM, so the same input gives the same flags. To check for look-ahead I replayed it on Maritime for every TED day since 1.9.2026, each day seeing only its own notices. 25 of 80 matured failed-procedure flags came true (31 %), close to the backtest's 35 %. Those flags fall inside the backtest period, so this is a reproduction; the first new flags mature in December.
 
 ## Links
-- **Repo:** https://github.com/itswinther/28.11.26-hackaton
+- **Repo:** https://github.com/itswinther/Beats-Chance-Argmax-Viran-Challenge
 - **Demo:** https://itswinther.github.io/pre-tender-signals/
