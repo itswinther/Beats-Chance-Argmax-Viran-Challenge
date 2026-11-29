@@ -44,7 +44,6 @@ Structure agreed with the owner (Sat 16:05): **finding → machine → angle →
 - **"Re-tenders or new demand?"** (Viran, Discord 3) Both, tagged per rule in the rules table (`summary.rule_demand`). Re-tenders: failed-procedure re-run, cancellation re-run, the recurring cycle. New to the market: the in-house register (contracts that were never tendered, so no incumbent wrote the spec), PIN → call and the two search rules.
 - **"Do renewals help?"** (Viran, Discord 1) Not yet provable: with renewal options and the window stretched, 6 hits vs 5.3 by chance on 32 train signals and only 1 held-out signal (`evidence/signal-ideas-2026-11-28/renewals.txt`); the expiry-with-renewals variant is 3 of 23 vs 2.31 by chance, 1.30×, 410/1000 random draws as good (`evidence/backtest-retender-variants-2026-11-28/results.json` row `R3/E+R-own/all 2023-25`): a candidate.
 
-
 ## Notes
 - TED publishes no notices at weekends (FI counts: Fri 27.11 = 77, Sat/Sun = 0; TED API, Sat 16:10), so the Sunday 06:00 scan finds nothing new. The watcher's track record for the pitch comes from its replay of 1.9.-27.11.2026 (evidence/watcher-replay-2026-11-28.txt), labelled per rule "overlaps backtest" / "outside backtest".
 - HubSpot: three deals on the owner's account: Stara (test, watch tier) and Loppi (in-house, pushed Sat 16:08), and **Kangasniemi M365** (`inhouse-law-transition:reg-b523a17824`, the demo flag, owner pick, pushed Sat 21:11, 1 note). Signal date = register public date 2.10.2026.

@@ -10,4 +10,4 @@ dated example hits (signal public on X -> call published on Y):
   none
 note: Same anchor and window as the expiry rule family (stated contract end, -270..+90 d); only the CPV filter differs.
 VERDICT: too few cases (n < 30): 0 held-out signals, nothing can be claimed either way
-(control: same signals, random date in the eligible range, 1000 seeded draws; title matcher finds about 2 of 3 true re-tenders, for rule and control alike; ran in 6 s)
+(control: same signals, random date in the eligible range, 1000 seeded draws; title matcher finds about 2 of 3 true re-tenders, for rule and control alike; ran in 12 s)

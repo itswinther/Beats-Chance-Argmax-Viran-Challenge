@@ -1,5 +1,5 @@
 {
- "run_at": "2026-11-29T01:39:21",
+ "run_at": "2026-11-29T14:00:38",
  "command": ".venv/Scripts/python.exe -I site/data.py (called by site/build.py on every build)",
  "inputs": [
   "data/derived/rules.json",
